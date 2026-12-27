@@ -17,8 +17,10 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -31,6 +33,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -49,8 +52,11 @@ import com.riangle.nimbra.app.FirstSyncHost
 import com.riangle.nimbra.app.ToastHost
 import com.riangle.nimbra.app.WindowShape
 import com.riangle.nimbra.app.keyboard.LocalMailKeys
+import com.riangle.nimbra.design.GlassIconButton
+import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.glass
+import com.riangle.nimbra.features.calendar.CalendarScreen
 import com.riangle.nimbra.features.inbox.threadSwipes
 import com.riangle.nimbra.features.inboxzero.InboxZeroView
 import com.riangle.nimbra.features.labels.LabelEditing
@@ -173,10 +179,21 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
         setFullScreen(true)
         model.notifiedThreadShown()
     }
+    // Something asked for the calendar: a tapped reminder, an event of an invitation.
+    var openingsSeen by rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(state.calendar.openings) {
+        val isNew = state.calendar.openings != 0 && state.calendar.openings != openingsSeen
+        openingsSeen = state.calendar.openings
+        if (!isNew) return@LaunchedEffect
+        choose(ListChoice.Calendar)
+        isThreadFullScreen = false
+        searching = false
+    }
     // The keyboard's Search.
     SideEffect {
         keys?.search = { searching = true }
         keys?.isSearching = searching
+        keys?.showsCalendar = list == ListChoice.Calendar
     }
     DisposableEffect(keys) { onDispose { keys?.search = null } }
     // Find related: Search opens with its search, over the thread it came from.
@@ -190,7 +207,7 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
     BackHandler(searching) { if (searchThread != null) searchThread = null else searching = false }
     BackHandler(isThreadFullScreen && !searching) { setFullScreen(false) }
     BackHandler(list is ListChoice.Gatekeeper && !searching && !isThreadFullScreen && !floatsSidebar) { closeGatekeeper() }
-    BackHandler(list == ListChoice.Templates && !searching && !floatsSidebar) { closeTemplates() }
+    BackHandler((list == ListChoice.Templates || list == ListChoice.Calendar) && !searching && !floatsSidebar) { closeTemplates() }
     BackHandler(floatsSidebar) { floatsSidebar = false }
 
     // The sidebar beside the list, not floating.
@@ -236,6 +253,21 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
                     sidebar(Modifier.statusBarsPadding().padding(start = RegularColumnWidths.SIDEBAR_INSET.dp, top = TopGap, bottom = 8.dp).navigationBarsPadding())
                 }
                 listColumn(Modifier.weight(1f))
+            }
+        } else if (list == ListChoice.Calendar) {
+            // The calendar in the place of the list and the thread, beside the sidebar.
+            Row(Modifier.fillMaxSize()) {
+                AnimatedVisibility(sidebarInline, enter = slideInHorizontally() + fadeIn(), exit = slideOutHorizontally() + fadeOut()) {
+                    sidebar(Modifier.statusBarsPadding().padding(start = RegularColumnWidths.SIDEBAR_INSET.dp, top = TopGap, bottom = 8.dp).navigationBarsPadding())
+                }
+                Box(Modifier.weight(1f).fillMaxHeight()) {
+                    CalendarScreen(
+                        model, state,
+                        bottomInset = 16.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
+                        isWide = true,
+                        leading = if (sidebarInline) null else ({ GlassIconButton(NimbraIcon.Sidebar, stringResource(R.string.show_sidebar), { setSidebar(true) }) }),
+                    )
+                }
             }
         } else {
             // The sidebar (where it docks), the list and the thread, side by side. The sidebar

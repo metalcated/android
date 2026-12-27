@@ -197,7 +197,10 @@ fun AppModel.signIn(provider: OAuthProvider, again: String? = null, fullAccess: 
         return
     }
     work.launch {
-        pending?.let { old -> engine(null) { it.cancelSignIn(old.requestId) } }
+        pending?.let { old ->
+            if (old.calendar != null) calendarSignInEnded()
+            engine(null) { it.cancelSignIn(old.requestId) }
+        }
         pending = null
         _state.update { it.copy(isSigningIn = true) }
         val request = engine(again, report = true) { engine ->
@@ -227,6 +230,7 @@ fun AppModel.signInPageOpened() {
 fun AppModel.signInPageClosed() {
     val waiting = pending?.takeIf { it.opened } ?: return
     pending = null
+    if (waiting.calendar != null) calendarSignInEnded()
     _state.update { it.copy(isSigningIn = false) }
     work.launch { engine(null) { it.cancelSignIn(waiting.requestId) } }
 }
@@ -235,7 +239,11 @@ fun AppModel.signInPageClosed() {
 fun AppModel.signInPageFailed() {
     val waiting = pending ?: return
     pending = null
-    _state.update { it.copy(isSigningIn = false, alert = MailError.Worded(R.string.sign_in_page_failed)) }
+    if (waiting.calendar != null) {
+        calendarSignInEnded(Words.Resource(R.string.sign_in_page_failed))
+    } else {
+        _state.update { it.copy(isSigningIn = false, alert = MailError.Worded(R.string.sign_in_page_failed)) }
+    }
     work.launch { engine(null) { it.cancelSignIn(waiting.requestId) } }
 }
 
@@ -248,6 +256,10 @@ fun AppModel.finishSignIn(callback: String) {
     val waiting = pending ?: return
     if (!callback.startsWith(waiting.scheme + ":")) return
     pending = null
+    if (waiting.calendar != null) {
+        finishCalendarSignIn(waiting, callback)
+        return
+    }
     work.launch {
         _state.update { it.copy(isSigningIn = true) }
         val added = engine(waiting.accountId, report = true) { engine ->

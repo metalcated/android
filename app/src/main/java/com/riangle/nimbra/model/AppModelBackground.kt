@@ -74,6 +74,7 @@ fun AppModel.enteredBackground() {
     work.launch {
         updateBadge()
         scheduleSnoozeReturns()
+        scheduleEventAlerts()
         flush()
         scheduleBackgroundRefresh()
     }
@@ -106,6 +107,7 @@ suspend fun AppModel.runBackgroundRefresh(budget: Duration = BackgroundRefresh.b
         catchUpOutbox(inBackground = inBackground || _state.value.phase != Phase.SignedIn)
         // Renews what is about to end, and brings back push lost meanwhile.
         syncPush()
+        refreshCalendarInBackground()
     }
     val finished = withTimeoutOrNull(budget) { running.join() } != null
     updateBadge()

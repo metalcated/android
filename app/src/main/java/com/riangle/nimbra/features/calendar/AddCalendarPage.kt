@@ -1,0 +1,307 @@
+package com.riangle.nimbra.features.calendar
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.autofill.ContentType
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.contentType
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.dp
+import com.riangle.nimbra.R
+import com.riangle.nimbra.core.CalendarProvider
+import com.riangle.nimbra.core.EventCalendar
+import com.riangle.nimbra.design.FieldRow
+import com.riangle.nimbra.design.GroupCard
+import com.riangle.nimbra.design.GroupFootnote
+import com.riangle.nimbra.design.Icon
+import com.riangle.nimbra.design.NimbraIcon
+import com.riangle.nimbra.design.NimbraTextStyle
+import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.NoticeRow
+import com.riangle.nimbra.design.PrimaryButton
+import com.riangle.nimbra.design.text
+import com.riangle.nimbra.model.AddWay
+import com.riangle.nimbra.model.AddingCalendar
+import com.riangle.nimbra.model.AppModel
+import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.addCalendarAccount
+import com.riangle.nimbra.model.addCalendarLink
+import com.riangle.nimbra.model.addDeviceCalendar
+import com.riangle.nimbra.model.addMailAccountCalendars
+import com.riangle.nimbra.model.changeCalendarPassword
+import com.riangle.nimbra.model.signInToCalendars
+import com.riangle.nimbra.model.startAdding
+
+/** One way to add a calendar, or to sign in to one again: its fields, how it goes and why it did not. */
+@Composable
+internal fun AddCalendarPage(model: AppModel, state: AppState, adding: AddingCalendar, back: () -> Unit) {
+    val colors = NimbraTheme.colors
+    val way = adding.way
+    // What is typed lasts as long as the page, and no longer: a password is never kept.
+    var user by remember(way) { mutableStateOf((way as? AddWay.Password)?.user.orEmpty()) }
+    var password by remember(way) { mutableStateOf("") }
+    var server by remember(way) { mutableStateOf("") }
+    var link by remember(way) { mutableStateOf("") }
+    var name by remember(way) { mutableStateOf("") }
+    val taken = state.calendar.calendars.map { it.color }
+    var color by remember(way) { mutableStateOf(calendarColors.map { it.first }.firstOrNull { it !in taken } ?: calendarColors.first().first) }
+
+    fun add(server: String) = when (way) {
+        is AddWay.MailAccount -> model.addMailAccountCalendars(way.accountId, server)
+        is AddWay.Provider -> model.signInToCalendars(way)
+        AddWay.Account -> model.addCalendarAccount(server, user, password)
+        AddWay.Link -> model.addCalendarLink(link, name)
+        AddWay.Device -> model.addDeviceCalendar(name, color)
+        is AddWay.Password -> model.changeCalendarPassword(way.sourceId, password)
+    }
+    val canAdd = !adding.isBusy && when (way) {
+        is AddWay.MailAccount, is AddWay.Provider -> true
+        AddWay.Account -> user.isNotBlank() && password.isNotEmpty()
+        AddWay.Link -> link.isNotBlank()
+        AddWay.Device -> name.isNotBlank()
+        is AddWay.Password -> password.isNotEmpty()
+    }
+    val go = { if (canAdd) add(server) }
+
+    BackHandler(onBack = back)
+    Column(Modifier.fillMaxSize()) {
+        SheetBar(way.title(), back, closes = false)
+        Column(
+            Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            adding.refusal?.let { why -> GroupCard { NoticeRow(NimbraIcon.Alert, colors.accentRose, why.text()) } }
+            when (way) {
+                is AddWay.MailAccount -> LaunchedEffect(way) { model.addMailAccountCalendars(way.accountId) }
+                is AddWay.Provider -> ProviderNote(way, adding.inBrowser)
+                AddWay.Account -> Column {
+                    GroupCard {
+                        AddressField(user, { user = it }, stringResource(R.string.calendar_user), stringResource(R.string.calendar_user_example), divider = false, enabled = !adding.isBusy)
+                        PasswordField(password, { password = it }, divider = true, enabled = !adding.isBusy, action = ImeAction.Next) {}
+                        ServerField(server, { server = it }, enabled = !adding.isBusy, onDone = go)
+                    }
+                    GroupFootnote(stringResource(R.string.calendar_account_note), Modifier.padding(top = 4.dp))
+                }
+                AddWay.Link -> Column {
+                    GroupCard {
+                        LinkField(link, { link = it }, enabled = !adding.isBusy)
+                        NameField(name, { name = it }, divider = true, enabled = !adding.isBusy, onDone = go)
+                    }
+                    GroupFootnote(stringResource(R.string.calendar_link_note), Modifier.padding(top = 4.dp))
+                }
+                AddWay.Device -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    GroupCard { NameField(name, { name = it }, divider = false, enabled = !adding.isBusy, onDone = go) }
+                    CalendarSwatches(color) { color = it }
+                    GroupFootnote(stringResource(R.string.calendar_here_note))
+                }
+                is AddWay.Password -> Column {
+                    GroupCard { PasswordField(password, { password = it }, divider = false, enabled = !adding.isBusy, action = ImeAction.Done, onDone = go) }
+                    GroupFootnote(stringResource(R.string.calendar_sign_in_as, way.user), Modifier.padding(top = 4.dp))
+                }
+            }
+            if (adding.isBusy) {
+                GroupCard {
+                    NoticeRow(
+                        NimbraIcon.Loader, colors.accent,
+                        stringResource(if (adding.inBrowser) R.string.calendar_browser_waiting else R.string.calendar_looking), spins = true,
+                    )
+                }
+            }
+            // A mail account's sign-in is known: it is looked up at once, and again only once it failed.
+            if (way !is AddWay.MailAccount || adding.refusal != null) {
+                val signsIn = way is AddWay.Provider || way is AddWay.Account || way is AddWay.Password
+                val title = when {
+                    way is AddWay.MailAccount -> R.string.try_again
+                    signsIn -> R.string.calendar_sign_in
+                    else -> R.string.calendar_add_go
+                }
+                PrimaryButton(stringResource(title), go, enabled = canAdd)
+            }
+        }
+    }
+    adding.elsewhere?.let { url ->
+        val host = hostOf(url)
+        AskDialog(
+            title = stringResource(R.string.calendar_elsewhere_title, host),
+            text = stringResource(R.string.calendar_elsewhere_body, host),
+            confirm = stringResource(R.string.calendar_sign_in),
+            onConfirm = {
+                server = url
+                add(url)
+            },
+            onDismiss = { model.startAdding(way) },
+        )
+    }
+}
+
+/** The host of a server's address, which is what is agreed to. */
+private fun hostOf(url: String): String = runCatching { java.net.URI(url).host }.getOrNull() ?: url
+
+@Composable
+private fun AddWay.title(): String = when (this) {
+    is AddWay.MailAccount -> email
+    is AddWay.Provider -> stringResource(if (provider == CalendarProvider.GOOGLE) R.string.calendar_add_google else R.string.calendar_add_microsoft)
+    AddWay.Account -> stringResource(R.string.calendar_add_account)
+    AddWay.Link -> stringResource(R.string.calendar_add_link)
+    AddWay.Device -> stringResource(R.string.calendar_add_here)
+    is AddWay.Password -> stringResource(R.string.calendar_change_password)
+}
+
+@Composable
+private fun ProviderNote(way: AddWay.Provider, inBrowser: Boolean) {
+    val company = if (way.provider == CalendarProvider.GOOGLE) "Google" else "Microsoft"
+    Text(
+        stringResource(R.string.calendar_browser_body, company),
+        style = NimbraTextStyle.Subhead.style, color = NimbraTheme.colors.textSecondary, modifier = Modifier.padding(horizontal = 4.dp),
+    )
+    val user = way.hint
+    if (way.sourceId != null && user != null && !inBrowser) GroupFootnote(stringResource(R.string.calendar_sign_in_as, user))
+}
+
+// Fields
+
+private val addressKeyboard = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Email, imeAction = ImeAction.Next)
+private val linkKeyboard = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next)
+
+@Composable
+private fun AddressField(value: String, onChange: (String) -> Unit, label: String, example: String, divider: Boolean, enabled: Boolean) {
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    FieldRow(
+        label, value, onChange, divider, placeholder = example, enabled = enabled, keyboardOptions = addressKeyboard,
+        fieldModifier = Modifier.focusRequester(focus).semantics { contentType = ContentType.Username + ContentType.EmailAddress },
+    )
+}
+
+@Composable
+private fun PasswordField(value: String, onChange: (String) -> Unit, divider: Boolean, enabled: Boolean, action: ImeAction, onDone: () -> Unit) {
+    FieldRow(
+        stringResource(R.string.calendar_password), value, onChange, divider, enabled = enabled,
+        fieldModifier = Modifier.semantics { contentType = ContentType.Password },
+        visualTransformation = PasswordVisualTransformation(),
+        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Password, imeAction = action),
+        keyboardActions = KeyboardActions(onDone = { onDone() }),
+    )
+}
+
+@Composable
+private fun ServerField(value: String, onChange: (String) -> Unit, enabled: Boolean, onDone: () -> Unit) {
+    FieldRow(
+        stringResource(R.string.calendar_server), value, onChange, divider = true, placeholder = stringResource(R.string.calendar_server_example), enabled = enabled,
+        keyboardOptions = linkKeyboard.copy(imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { onDone() }),
+    )
+}
+
+@Composable
+private fun LinkField(value: String, onChange: (String) -> Unit, enabled: Boolean) {
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    FieldRow(
+        stringResource(R.string.calendar_link), value, onChange, divider = false, placeholder = stringResource(R.string.calendar_link_example), enabled = enabled,
+        keyboardOptions = linkKeyboard, fieldModifier = Modifier.focusRequester(focus),
+    )
+}
+
+@Composable
+private fun NameField(value: String, onChange: (String) -> Unit, divider: Boolean, enabled: Boolean, onDone: () -> Unit) {
+    FieldRow(
+        stringResource(R.string.calendar_calendar_name), value, onChange, divider, placeholder = stringResource(R.string.calendar_name_example), enabled = enabled,
+        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+        keyboardActions = KeyboardActions(onDone = { onDone() }),
+    )
+}
+
+// Name and colour
+
+/** The colours a calendar can have; [selection] may be one of its server's, which none of them is. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun CalendarSwatches(selection: UInt, onPick: (UInt) -> Unit) {
+    val colors = NimbraTheme.colors
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        for ((color, words) in calendarColors) {
+            val name = stringResource(words)
+            val isPicked = color == selection
+            Box(
+                Modifier
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .clickable(role = Role.RadioButton) { onPick(color) }
+                    .semantics {
+                        contentDescription = name
+                        selected = isPicked
+                    }
+                    .then(if (isPicked) Modifier.border(2.dp, colors.accent, CircleShape) else Modifier)
+                    .padding(6.dp)
+                    .background(calendarColor(color), CircleShape),
+                contentAlignment = Alignment.Center,
+            ) { if (isPicked) Icon(NimbraIcon.Check, size = 16.dp, tint = androidx.compose.ui.graphics.Color.White) }
+        }
+    }
+}
+
+/** A calendar's name and colour here. */
+@Composable
+internal fun LookDialog(calendar: EventCalendar, onSave: (String, UInt) -> Unit, onDismiss: () -> Unit) {
+    val colors = NimbraTheme.colors
+    var name by remember { mutableStateOf(calendar.name) }
+    var color by remember { mutableStateOf(calendar.color) }
+    val save = {
+        onSave(name, color)
+        onDismiss()
+    }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = colors.surfaceRaised,
+        title = { Text(stringResource(R.string.calendar_rename), style = NimbraTextStyle.Headline.style, color = colors.textPrimary) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                GroupCard { NameField(name, { name = it }, divider = false, enabled = true, onDone = { if (name.isNotBlank()) save() }) }
+                CalendarSwatches(color) { color = it }
+            }
+        },
+        confirmButton = {
+            TextButton(save, enabled = name.isNotBlank()) { Text(stringResource(R.string.save), style = NimbraTextStyle.BodyMedium.style, color = colors.accent) }
+        },
+        dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.cancel), style = NimbraTextStyle.Body.style, color = colors.accent) } },
+    )
+}

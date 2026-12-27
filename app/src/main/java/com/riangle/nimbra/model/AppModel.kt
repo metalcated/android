@@ -250,6 +250,8 @@ data class AppState(
      * never listed here (AppModelFirstSync). The card over the tab bar says so ([firstSync]).
      */
     val firstSyncing: Set<String> = emptySet(),
+    /** The calendar beside the mail (AppModelCalendar). */
+    val calendar: CalendarState = CalendarState(),
 ) {
     /**
      * The accounts that are on, in order. One turned off (Settings, its page) is nowhere but in
@@ -486,6 +488,13 @@ class AppModel(
     /** The accounts whose mail that came while the app was closed was filtered this run. */
     internal val filtersSwept = mutableSetOf<String>()
 
+    // The calendar (AppModelCalendar); read and written on the main thread.
+
+    /** How many times the events were read: an earlier read keeps nothing it brings. */
+    internal var calendarReads = 0
+    /** When the calendars last began to sync, in ms since 1970. */
+    internal var calendarSyncedAt = 0L
+
     internal var host: EngineHost? = null
     /** The sign-in waiting for its page to come back. */
     internal var pending: PendingSignIn? = null
@@ -535,6 +544,8 @@ class AppModel(
         val scheme: String,
         val accountId: String?,
         val opened: Boolean = false,
+        /** Its calendars only, not its mail (AppModelCalendars). */
+        val calendar: AddWay.Provider? = null,
     )
 
     internal val work: CoroutineScope get() = scope ?: viewModelScope

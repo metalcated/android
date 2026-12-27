@@ -120,7 +120,7 @@ fun ListColumn(
     val shown = when (list) {
         ListChoice.Inbox -> state.inboxKey
         is ListChoice.Listing -> list.key
-        is ListChoice.Gatekeeper, is ListChoice.Scheduled, ListChoice.Templates -> null
+        is ListChoice.Gatekeeper, is ListChoice.Scheduled, ListChoice.Templates, ListChoice.Calendar -> null
     }
     val selecting = state.isSelecting(shown)
     val bar = @Composable {
@@ -157,6 +157,8 @@ fun ListColumn(
                 // Its own bar, with Back.
                 is ListChoice.Gatekeeper -> GatekeeperScreen(model, state, list.accountId, bottomInset, onOpen = onSelect, onBack = onGatekeeperClosed, selection = selection)
                 ListChoice.Templates -> TemplatesScreen(model, state, bottomInset, onBack = onTemplatesClosed)
+                // In this column's place and the thread's (RegularSplitView).
+                ListChoice.Calendar -> Unit
                 is ListChoice.Scheduled -> ScheduledScreen(
                     model = model,
                     state = state,
@@ -243,11 +245,12 @@ private fun Bar(model: AppModel, state: AppState, list: ListChoice, isSidebarHid
         is ListChoice.Gatekeeper -> stringResource(R.string.gatekeeper)
         is ListChoice.Scheduled -> stringResource(R.string.mailbox_scheduled)
         ListChoice.Templates -> stringResource(R.string.template_title)
+        ListChoice.Calendar -> stringResource(R.string.calendar_name)
     }
     val subtitle = when (list) {
         ListChoice.Inbox -> connection ?: MailDate.today()
         is ListChoice.Listing -> listSubtitle(state, list.key).orEmpty()
-        is ListChoice.Gatekeeper, ListChoice.Templates -> ""
+        is ListChoice.Gatekeeper, ListChoice.Templates, ListChoice.Calendar -> ""
         is ListChoice.Scheduled -> list.accountId?.let { state.account(it)?.displayName.orEmpty() } ?: stringResource(R.string.all_accounts)
     }
     Row(
@@ -286,7 +289,7 @@ private fun More(model: AppModel, state: AppState, list: ListChoice, selecting: 
     val key = when (list) {
         ListChoice.Inbox -> state.inboxKey
         is ListChoice.Listing -> list.key
-        is ListChoice.Gatekeeper, is ListChoice.Scheduled, ListChoice.Templates -> null
+        is ListChoice.Gatekeeper, is ListChoice.Scheduled, ListChoice.Templates, ListChoice.Calendar -> null
     }
     val colors = NimbraTheme.colors
     var open by remember { mutableStateOf(false) }

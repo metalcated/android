@@ -48,6 +48,7 @@ import com.riangle.nimbra.design.engineColor
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.features.addaccount.AddAccountSheet
+import com.riangle.nimbra.features.calendar.CalendarSheets
 import com.riangle.nimbra.features.compose.ComposeScreen
 import com.riangle.nimbra.features.notifications.NotificationAskSheet
 import com.riangle.nimbra.features.filters.FilterSheet
@@ -63,6 +64,7 @@ import com.riangle.nimbra.model.addAccount
 import com.riangle.nimbra.model.closeAddAccount
 import com.riangle.nimbra.model.dismissAlert
 import com.riangle.nimbra.model.followNetwork
+import com.riangle.nimbra.model.keepCalendarCurrent
 import com.riangle.nimbra.model.keepSystemContactsCurrent
 import com.riangle.nimbra.model.learnContacts
 import com.riangle.nimbra.model.leaveHeldSend
@@ -140,6 +142,7 @@ fun NimbraApp(model: AppModel) {
             }
         }
         FilterSheet(model, state, centred = window.layout == AppLayout.Regular, width = window.width, height = window.height)
+        CalendarSheets(model, state, centred = window.layout == AppLayout.Regular, width = window.width, height = window.height)
         if (state.showsSettings) SettingsSheet(model, state, centred = window.layout == AppLayout.Regular, width = window.width, height = window.height)
     }
     state.addingAccount?.let { start -> AddAccount(model, start, state.isSigningIn) }
@@ -207,7 +210,8 @@ private fun KeepPictures(model: AppModel, state: AppState) {
 /**
  * While the app is in front: everything brought up to date and kept so (`stayCurrent`,
  * started over when another account is shown), snoozes, the outbox and send later on time
- * (`stayOnTime`), the snoozes' returns scheduled again whenever the snoozes change, and
+ * (`stayOnTime`), the calendars synced and their reminders set (`keepCalendarCurrent`), the
+ * snoozes' returns scheduled again whenever the snoozes change, and
  * address suggestions learnt from mail a page at a time (`learnContacts`). All end when the app
  * leaves the front.
  */
@@ -221,6 +225,10 @@ private fun StayCurrent(model: AppModel, phase: Phase, accountId: String?, snooz
     LaunchedEffect(phase) {
         if (phase != Phase.SignedIn) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { model.stayOnTime() }
+    }
+    LaunchedEffect(phase) {
+        if (phase != Phase.SignedIn) return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { model.keepCalendarCurrent() }
     }
     // Snoozed, unsnoozed or answered: the returns waiting for their time follow.
     LaunchedEffect(phase, snoozes) {

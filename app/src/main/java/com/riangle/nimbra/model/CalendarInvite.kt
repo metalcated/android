@@ -39,20 +39,17 @@ data class CalendarInvite(
         /** The most of a file read for its event: an invitation is a few kilobytes. */
         private const val MOST_BYTES = 1 shl 20
 
-        /**
-         * The event of a downloaded invitation, read off the main thread: its first megabyte, as
-         * UTF-8 or else Latin-1. Null when it has none, or cannot be read.
-         */
-        fun read(file: File): CalendarInvite? = read { file.inputStream() }
+        /** The event of an invitation's [bytes], as UTF-8 or else Latin-1. Null when it has none. */
+        fun of(bytes: ByteArray): CalendarInvite? = parse(decoded(bytes))
 
-        /** The same of an attachment as it was made ready to hand on. */
-        fun read(file: HandedFile): CalendarInvite? = when (file) {
-            is HandedFile.OnDisk -> read(file.file)
-            is HandedFile.InMemory -> read { file.bytes.inputStream() }
+        /** A downloaded invitation's first megabyte, read off the main thread; null when it cannot be read. */
+        fun bytes(file: HandedFile): ByteArray? = when (file) {
+            is HandedFile.OnDisk -> bytes { file.file.inputStream() }
+            is HandedFile.InMemory -> bytes { file.bytes.inputStream() }
         }
 
-        private fun read(open: () -> InputStream): CalendarInvite? {
-            val bytes = try {
+        private fun bytes(open: () -> InputStream): ByteArray? =
+            try {
                 open().use { stream ->
                     val out = ByteArrayOutputStream()
                     val buffer = ByteArray(8192)
@@ -64,10 +61,8 @@ data class CalendarInvite(
                     out.toByteArray()
                 }
             } catch (_: IOException) {
-                return null
+                null
             }
-            return parse(decoded(bytes))
-        }
 
         /** Text as UTF-8, or Latin-1 when it is not that. */
         fun decoded(bytes: ByteArray): String = try {

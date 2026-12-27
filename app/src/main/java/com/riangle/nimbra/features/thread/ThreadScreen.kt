@@ -80,6 +80,9 @@ import com.riangle.nimbra.design.ThreadActionBarMeasures
 import com.riangle.nimbra.design.engineColor
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.engine.MailError
+import com.riangle.nimbra.features.calendar.InvitationSheet
+import com.riangle.nimbra.features.calendar.OpenInvitation
+import com.riangle.nimbra.features.calendar.hasUse
 import com.riangle.nimbra.features.gatekeeper.GatekeeperQuestion
 import com.riangle.nimbra.features.labels.LabelsSheet
 import com.riangle.nimbra.features.mailboxes.SenderCategoryDialog
@@ -119,6 +122,7 @@ import com.riangle.nimbra.model.functions
 import com.riangle.nimbra.model.gmailUrl
 import com.riangle.nimbra.model.grantFullAccessThenDelete
 import com.riangle.nimbra.model.hasLabels
+import com.riangle.nimbra.model.invitationsIn
 import com.riangle.nimbra.model.id
 import com.riangle.nimbra.model.isBlocked
 import com.riangle.nimbra.model.isInDrafts
@@ -228,6 +232,8 @@ fun ThreadScreen(
     LaunchedEffect(key.accountId) { if (key.accountId !in state.categories) model.loadCategories(key.accountId) }
     // A calendar invitation's event, shown before it goes to the calendar app.
     var adding by remember { mutableStateOf<PendingInvite?>(null) }
+    // The same, where a calendar in Nimbra takes it; with what the phone's calendar app would be given.
+    var invited by remember { mutableStateOf<Pair<OpenInvitation, PendingInvite?>?>(null) }
 
     LaunchedEffect(key) { model.open(key) }
     // Opens on what is new, once: reading it does not fold it again.
@@ -367,14 +373,19 @@ fun ThreadScreen(
                     follow = ::follow,
                     openFile = { attachment -> file(attachment) { openFile(context, it, attachment.mime) } },
                     shareFile = { attachment -> file(attachment) { shareFile(context, it, attachment.mime) } },
-                    // A calendar invitation: its event in Add to Calendar first, then the calendar
-                    // app's new event, filled from it; a file with no event in it opens as any other.
+                    // A calendar invitation: in Nimbra's calendar where one takes it. Else its event in
+                    // Add to Calendar first, then the calendar app's new event, filled from it; a file
+                    // with no event in it opens as any other.
                     addToCalendar = { attachment ->
                         file(attachment) { written ->
                             scope.launch {
-                                val invite = withContext(Dispatchers.IO) { CalendarInvite.read(written) }
-                                if (invite == null) openFile(context, written, attachment.mime)
-                                else adding = PendingInvite(invite, written, attachment.mime)
+                                val bytes = withContext(Dispatchers.IO) { CalendarInvite.bytes(written) }
+                                val invite = bytes?.let { withContext(Dispatchers.Default) { CalendarInvite.of(it) } }
+                                val events = bytes?.let { model.invitationsIn(it) }.orEmpty()
+                                val pending = invite?.let { PendingInvite(it, written, attachment.mime) }
+                                if (bytes != null && events.hasUse()) invited = OpenInvitation(bytes, events, key.accountId) to pending
+                                else if (pending == null) openFile(context, written, attachment.mime)
+                                else adding = pending
                             }
                         }
                     },
@@ -414,6 +425,13 @@ fun ThreadScreen(
             copyLink = { copy(context, confirmation.url) },
             fullLink = { fullLink = confirmation.url },
             dismiss = { link = null },
+        )
+    }
+    invited?.let { (invitation, pending) ->
+        InvitationSheet(
+            model, state, invitation,
+            elsewhere = pending?.let { { adding = it } },
+            onDismiss = { invited = null },
         )
     }
     adding?.let { pending ->

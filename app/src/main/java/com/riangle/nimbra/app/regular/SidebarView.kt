@@ -82,7 +82,7 @@ import com.riangle.nimbra.model.switchSpaceBy
 
 /**
  * The kit's iPad/Sidebar (iOS: SidebarView), without its title: Search with the button that
- * hides it ([onHide]), the accounts (All inboxes first), Templates, the account's Split Inbox and
+ * hides it ([onHide]), the accounts (All inboxes first), Templates, the calendar, the account's Split Inbox and
  * mailboxes (or, with All inboxes, every account's), its labels, and Settings at the foot
  * ([onSettings]). Picking one shows it in the list ([onList]); a label held has its menu ([onEditLabel]).
  */
@@ -192,7 +192,7 @@ private fun LazyListScope.accounts(model: AppModel, state: AppState, list: ListC
     }
 }
 
-/** Templates, a little under the accounts: every account uses them. */
+/** Templates and the calendar, a little under the accounts: they are every account's. */
 private fun LazyListScope.templates(state: AppState, list: ListChoice, onList: (ListChoice) -> Unit) {
     item(key = "templates") {
         CompositionLocalProvider(LocalAccountTint provides null) {
@@ -203,6 +203,16 @@ private fun LazyListScope.templates(state: AppState, list: ListChoice, onList: (
                 modifier = Modifier.padding(top = 10.dp),
                 count = state.templates.saved?.size ?: 0,
                 isSelected = list == ListChoice.Templates,
+            )
+        }
+    }
+    item(key = "calendar") {
+        CompositionLocalProvider(LocalAccountTint provides null) {
+            SidebarRow(
+                NimbraIcon.Calendar,
+                stringResource(R.string.calendar_name),
+                onClick = { onList(ListChoice.Calendar) },
+                isSelected = list == ListChoice.Calendar,
             )
         }
     }

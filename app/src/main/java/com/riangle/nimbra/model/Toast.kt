@@ -41,6 +41,11 @@ data class Toast(
         /** "Always show in…": [name]'s mail goes to [category] (null: Automatic), which Gmail is only asked to do ([onGmail]). */
         data class SenderSorted(val name: String, val category: InboxCategory?, val onGmail: Boolean, val style: CategoryStyle?) : What
         data object MarkedDone : What
+        /** The calendar: an event of its own, or one from an invitation put in the calendar [name]. */
+        data object EventAdded : What
+        data object EventSaved : What
+        data object EventDeleted : What
+        data class AddedToCalendar(val name: String) : What
         data object MovedToTrash : What
         /** Reported as spam (Undo: Not spam). */
         data object ReportedSpam : What

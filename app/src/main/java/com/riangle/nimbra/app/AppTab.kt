@@ -8,4 +8,5 @@ import com.riangle.nimbra.design.NimbraIcon
 enum class AppTab(@StringRes val title: Int, val icon: NimbraIcon) {
     Inbox(R.string.inbox, NimbraIcon.Inbox),
     Mailboxes(R.string.tab_mailboxes, NimbraIcon.Sidebar),
+    Calendar(R.string.calendar_name, NimbraIcon.Calendar),
 }

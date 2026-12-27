@@ -16,6 +16,9 @@ import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.AvatarSource
 import com.riangle.nimbra.core.BackupReview
+import com.riangle.nimbra.core.CalendarList
+import com.riangle.nimbra.core.CalendarMailLogin
+import com.riangle.nimbra.core.CalendarProvider
 import com.riangle.nimbra.core.CatchUpResult
 import com.riangle.nimbra.core.CategoryStyle
 import com.riangle.nimbra.core.ChangeWatch
@@ -24,6 +27,15 @@ import com.riangle.nimbra.core.Discovery
 import com.riangle.nimbra.core.DraftMessage
 import com.riangle.nimbra.core.DraftStart
 import com.riangle.nimbra.core.DraftState
+import com.riangle.nimbra.core.EventAnswer
+import com.riangle.nimbra.core.EventDetails
+import com.riangle.nimbra.core.EventDraft
+import com.riangle.nimbra.core.EventInvitation
+import com.riangle.nimbra.core.EventKey
+import com.riangle.nimbra.core.EventReminder
+import com.riangle.nimbra.core.EventReply
+import com.riangle.nimbra.core.EventRow
+import com.riangle.nimbra.core.EventScope
 import com.riangle.nimbra.core.FilterProblem
 import com.riangle.nimbra.core.FolderRole
 import com.riangle.nimbra.core.FoundPerson
@@ -36,9 +48,9 @@ import com.riangle.nimbra.core.KnownOpenPgpKey
 import com.riangle.nimbra.core.Label
 import com.riangle.nimbra.core.LabelCount
 import com.riangle.nimbra.core.LinkedMessage
+import com.riangle.nimbra.core.MailFilter
 import com.riangle.nimbra.core.MailHeld
 import com.riangle.nimbra.core.MailMessage
-import com.riangle.nimbra.core.MailFilter
 import com.riangle.nimbra.core.MailServers
 import com.riangle.nimbra.core.MailTemplate
 import com.riangle.nimbra.core.MailThread
@@ -125,6 +137,8 @@ class SampleEngine(
     unanswered: List<SampleData.Item> = if (items.isEmpty()) emptyList() else SampleData.waiting(),
     /** Its templates: the demo's five. */
     private val templateKeeper: SampleTemplates = SampleTemplates(SampleTemplates.sample),
+    /** Its calendar: a few events around today. */
+    private val calendarKeeper: SampleCalendar = SampleCalendar(),
 ) : MailEngine by unsupportedEngine() {
     private val lock = Any()
     /** The accounts whose inbox was listed (all of them, but in the first-sync demo). */
@@ -1325,6 +1339,67 @@ class SampleEngine(
     override fun deleteTemplate(templateId: String): DeletedTemplate? = synchronized(lock) { templateKeeper.delete(templateId) }
 
     override fun restoreTemplate(deleted: DeletedTemplate) = synchronized(lock) { templateKeeper.restore(deleted) }
+
+    // Its calendar is nowhere but here: it syncs with no server, and reminds of nothing.
+
+    override fun setCalendarTimeZone(name: String): Boolean = true
+
+    override fun calendars(): CalendarList = synchronized(lock) { calendarKeeper.list() }
+
+    override fun seenRefusedEventChanges() = Unit
+
+    override fun calendarMailLogins(): List<CalendarMailLogin> = emptyList()
+
+    override fun calendarProviders(): List<CalendarProvider> = emptyList()
+
+    override fun calendarProviderOf(address: String): CalendarProvider? = null
+
+    override fun addDeviceCalendar(name: String, color: UInt): String = synchronized(lock) { calendarKeeper.addDevice(name, color) }
+
+    override fun removeCalendarSource(sourceId: String) = synchronized(lock) { calendarKeeper.removeSource(sourceId) }
+
+    override fun deleteDeviceCalendar(calendarId: String) = synchronized(lock) { calendarKeeper.deleteCalendar(calendarId) }
+
+    override fun showCalendar(calendarId: String, shown: Boolean) = synchronized(lock) { calendarKeeper.show(calendarId, shown) }
+
+    override fun setCalendarColor(calendarId: String, color: UInt) = synchronized(lock) { calendarKeeper.color(calendarId, color) }
+
+    override fun setCalendarName(calendarId: String, name: String) = synchronized(lock) { calendarKeeper.name(calendarId, name) }
+
+    override fun syncCalendars(sourceId: String?) = Unit
+
+    override fun eventChangesWait(): Boolean = false
+
+    override fun events(fromMs: Long, toMs: Long): List<EventRow> = synchronized(lock) { calendarKeeper.rows(fromMs, toMs) }
+
+    override fun searchEvents(query: String, most: UInt): List<EventRow> = synchronized(lock) { calendarKeeper.search(query, most.toInt()) }
+
+    override fun event(key: EventKey, occurrence: String?): EventDetails = synchronized(lock) { calendarKeeper.details(key, occurrence) }
+
+    override fun eventReminders(fromMs: Long, toMs: Long): List<EventReminder> = emptyList()
+
+    override fun calendarForNewEvent(chosen: String?): String? = synchronized(lock) { calendarKeeper.forNew(chosen) }
+
+    override fun newEventDraft(start: String, end: String, allDay: Boolean): EventDraft = calendarKeeper.newDraft(start, end, allDay)
+
+    override fun eventDraft(key: EventKey, occurrence: String?): EventDraft = synchronized(lock) { calendarKeeper.draft(key, occurrence) }
+
+    override fun addEvent(calendarId: String, draft: EventDraft): EventKey = synchronized(lock) { calendarKeeper.add(calendarId, draft) }
+
+    override fun changeEvent(key: EventKey, occurrence: String?, scope: EventScope, draft: EventDraft) = synchronized(lock) { calendarKeeper.change(key, draft) }
+
+    override fun moveEvent(key: EventKey, calendarId: String): EventKey = synchronized(lock) { calendarKeeper.move(key, calendarId) }
+
+    override fun deleteEvent(key: EventKey, occurrence: String?, scope: EventScope) = synchronized(lock) { calendarKeeper.delete(key) }
+
+    override fun answerEvent(key: EventKey, occurrence: String?, answer: EventAnswer): EventReply? {
+        synchronized(lock) { calendarKeeper.answer(key, answer) }
+        return null
+    }
+
+    override fun eventInvitations(file: ByteArray, chosen: String?): List<EventInvitation> = synchronized(lock) { calendarKeeper.invitations(file) }
+
+    override fun addFromInvitation(file: ByteArray, uid: String, calendarId: String): EventKey = synchronized(lock) { calendarKeeper.addInvitation(file, calendarId) }
 
     override fun keptAccountPhoto(accountId: String): ByteArray? {
         account(accountId)

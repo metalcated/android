@@ -55,6 +55,11 @@ class NotificationStore(private val preferences: SharedPreferences? = null) {
         put(PENDING, change(strings(PENDING)))
     }
 
+    /** The calendar reminders whose alarm is set ([EventAlarms]): opaque ids, nothing of the events. */
+    var eventAlarms: Set<String>
+        get() = strings(EVENT_ALARMS)
+        set(value) = put(EVENT_ALARMS, value)
+
     /**
      * The buttons new-mail notifications show (Settings › Notifications), Done and Mark as read
      * until chosen. Kept here: the engine's `Preferences` do not carry them.
@@ -132,6 +137,7 @@ class NotificationStore(private val preferences: SharedPreferences? = null) {
         private const val CURSOR = "cursor."
         private const val SCHEDULED = "scheduledReturns"
         private const val PENDING = "pendingReturns"
+        private const val EVENT_ALARMS = "eventAlarms"
         private const val HELD_TOLD = "heldSendsTold"
         private const val HELD_NOTIFIED = "heldSendsNotified"
         private const val BUTTONS = "buttons"

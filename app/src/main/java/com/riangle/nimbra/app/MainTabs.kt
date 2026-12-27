@@ -52,6 +52,7 @@ import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.TabBar
 import com.riangle.nimbra.design.TabBarItem
 import com.riangle.nimbra.design.TabBarMeasures
+import com.riangle.nimbra.features.calendar.CalendarScreen
 import com.riangle.nimbra.features.gatekeeper.GatekeeperScreen
 import com.riangle.nimbra.features.inbox.InboxScreen
 import com.riangle.nimbra.features.inbox.threadSwipes
@@ -103,8 +104,10 @@ import com.riangle.nimbra.model.showEveryAccountsMailboxes
 import com.riangle.nimbra.model.showInboxOf
 import com.riangle.nimbra.model.showListing
 import com.riangle.nimbra.model.showMailboxes
+import com.riangle.nimbra.model.showToday
 import com.riangle.nimbra.model.shownSpace
 import com.riangle.nimbra.model.startCompose
+import com.riangle.nimbra.model.startEvent
 import com.riangle.nimbra.model.switchSpaceBy
 import com.riangle.nimbra.model.undoToast
 import com.riangle.nimbra.model.waiting
@@ -129,9 +132,12 @@ import kotlinx.serialization.Serializable
 @Serializable private data object MailboxesSearchRoute
 @Serializable private data class MailboxesGatekeeperRoute(val accountId: String?)
 @Serializable private data class MailboxesGatekeeperThreadRoute(val accountId: String, val threadId: String, val listed: String?)
+@Serializable private data object CalendarTab
+@Serializable private data object CalendarRoute
 
 /**
- * Inbox and Mailboxes in the floating tab bar, and Compose beside it (iOS: MainTabView).
+ * Inbox, Mailboxes and Calendar in the floating tab bar, and Compose beside it, which is New event
+ * on the calendar (iOS: MainTabView).
  * Each tab keeps its own stack; the open tab tapped again goes back to its first page, or up
  * to its top. The bar slides away under a thread or Search and back as they close. With Spaces
  * it folds between the tabs and the Spaces ([SpacesBar]).
@@ -141,7 +147,11 @@ fun MainTabs(model: AppModel, state: AppState) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val destination = entry?.destination
-    val tab = if (destination?.hierarchy?.any { it.hasRoute(MailboxesTab::class) } == true) AppTab.Mailboxes else AppTab.Inbox
+    val tab = when {
+        destination?.hierarchy?.any { it.hasRoute(MailboxesTab::class) } == true -> AppTab.Mailboxes
+        destination?.hierarchy?.any { it.hasRoute(CalendarTab::class) } == true -> AppTab.Calendar
+        else -> AppTab.Inbox
+    }
     val reselections = remember { mutableStateMapOf<AppTab, Int>() }
     // Selecting in the list shown: the selection's actions take the tab bar's place.
     val shownList = when {
@@ -168,6 +178,7 @@ fun MainTabs(model: AppModel, state: AppState) {
     SideEffect {
         keys?.search = { nav.navigate(if (tab == AppTab.Inbox) InboxSearchRoute else MailboxesSearchRoute) }
         keys?.isSearching = destination?.isSearch() == true
+        keys?.showsCalendar = tab == AppTab.Calendar
     }
     DisposableEffect(keys) { onDispose { keys?.search = null } }
     // Find related: the open tab's Search with its search, back on its list of results when a
@@ -205,6 +216,14 @@ fun MainTabs(model: AppModel, state: AppState) {
         nav.popBackStack(InboxRoute, inclusive = false)
         nav.navigate(InboxThreadRoute(notified.accountId, notified.threadId))
         model.notifiedThreadShown()
+    }
+    // Something asked for the calendar: a tapped reminder, an event of an invitation. Once each,
+    // not again as the tabs are made anew.
+    var openingsSeen by rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(state.calendar.openings) {
+        val isNew = state.calendar.openings != 0 && state.calendar.openings != openingsSeen
+        openingsSeen = state.calendar.openings
+        if (isNew && tab != AppTab.Calendar) select(nav, AppTab.Calendar, tab, reselections)
     }
 
     Box(Modifier.fillMaxSize()) {
@@ -357,6 +376,9 @@ fun MainTabs(model: AppModel, state: AppState) {
                     SearchScreen(model, state, everyAccount = state.showsEveryAccount, onOpen = { nav.navigate(MailboxThreadRoute(it.accountId, it.threadId)) }, onBack = { nav.popBackStack() })
                 }
             }
+            navigation<CalendarTab>(startDestination = CalendarRoute) {
+                composable<CalendarRoute> { CalendarScreen(model, state, bottomInset, isWide = false) }
+            }
         }
 
         AnimatedVisibility(
@@ -366,7 +388,15 @@ fun MainTabs(model: AppModel, state: AppState) {
             exit = slideOutVertically(tween(350)) { it * 2 } + fadeOut(tween(250)),
         ) {
             val tabs = AppTab.entries.map { TabBarItem(it.icon, stringResource(it.title)) }
-            val onSelect: (Int) -> Unit = { index -> select(nav, AppTab.entries[index], tab, reselections) }
+            val onSelect: (Int) -> Unit = { index ->
+                val chosen = AppTab.entries[index]
+                // The calendar has one page: tapped again, it goes back to today.
+                if (chosen == AppTab.Calendar && tab == chosen) model.showToday() else select(nav, chosen, tab, reselections)
+            }
+            // Beside the calendar, a new event takes Compose's place.
+            val compose = if (tab == AppTab.Calendar) TabBarItem(NimbraIcon.Plus, stringResource(R.string.calendar_new_event))
+            else TabBarItem(NimbraIcon.Compose, stringResource(R.string.compose))
+            val onCompose = { if (tab == AppTab.Calendar) model.startEvent() else model.startCompose() }
             val place = Modifier.navigationBarsPadding().padding(bottom = TabBarMeasures.bottomGap)
             // Without Spaces (the first is made in Settings) the bar is the tabs and Compose alone.
             if (state.spaces.isEmpty()) {
@@ -374,9 +404,10 @@ fun MainTabs(model: AppModel, state: AppState) {
                     items = tabs,
                     selected = tab.ordinal,
                     onSelect = onSelect,
-                    composeLabel = stringResource(R.string.compose),
-                    onCompose = { model.startCompose() },
+                    composeLabel = compose.title,
+                    onCompose = onCompose,
                     modifier = place,
+                    composeIcon = compose.icon,
                 )
             } else {
                 SpacesBar(
@@ -386,8 +417,8 @@ fun MainTabs(model: AppModel, state: AppState) {
                     tabs = tabs,
                     selectedTab = tab.ordinal,
                     onSelectTab = onSelect,
-                    compose = TabBarItem(NimbraIcon.Compose, stringResource(R.string.compose)),
-                    onCompose = { model.startCompose() },
+                    compose = compose,
+                    onCompose = onCompose,
                     modifier = place,
                 )
             }
@@ -437,13 +468,21 @@ fun MainTabs(model: AppModel, state: AppState) {
  */
 private fun select(nav: NavHostController, chosen: AppTab, open: AppTab, reselections: MutableMap<AppTab, Int>) {
     if (chosen == open) {
-        val root: Any = if (chosen == AppTab.Inbox) InboxRoute else MailboxesRoute
+        val root: Any = when (chosen) {
+            AppTab.Inbox -> InboxRoute
+            AppTab.Mailboxes -> MailboxesRoute
+            AppTab.Calendar -> CalendarRoute
+        }
         if (!nav.popBackStack(root, inclusive = false)) {
             reselections[chosen] = (reselections[chosen] ?: 0) + 1
         }
         return
     }
-    val graph: Any = if (chosen == AppTab.Inbox) InboxTab else MailboxesTab
+    val graph: Any = when (chosen) {
+        AppTab.Inbox -> InboxTab
+        AppTab.Mailboxes -> MailboxesTab
+        AppTab.Calendar -> CalendarTab
+    }
     nav.navigate(graph) {
         popUpTo(nav.graph.findStartDestination().id) { saveState = true }
         launchSingleTop = true

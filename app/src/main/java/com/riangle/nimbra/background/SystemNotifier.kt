@@ -77,6 +77,11 @@ class SystemNotifier private constructor(private val context: Context, private v
     /** The snoozes' returns waiting for their time. */
     private val alarms = SnoozeAlarms(context, store)
 
+    /** The calendar's reminders waiting for their time. */
+    private val eventAlarms = EventAlarms(context, store)
+
+    override suspend fun setEventAlerts(alerts: List<EventAlert>) = eventAlarms.set(alerts)
+
     override suspend fun post(notification: MailNotification) {
         if (notification.fireAtMs != null) {
             alarms.schedule(notification)

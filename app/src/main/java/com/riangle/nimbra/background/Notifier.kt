@@ -53,6 +53,9 @@ interface Notifier {
     /** New mail and snoozes' returns play [sound] from now on (Settings › Notifications). */
     fun setSound(sound: NotificationSound) = Unit
 
+    /** The calendar's reminders ahead, in place of those set before: each shows at its time, also when Nimbra is closed. */
+    suspend fun setEventAlerts(alerts: List<EventAlert>) = Unit
+
     /** No notifications: previews, and the tests that are not about them. */
     object None : Notifier {
         override suspend fun permission() = NotificationPermission.Denied

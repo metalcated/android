@@ -20,6 +20,8 @@ sealed interface ListChoice {
     data class Scheduled(val accountId: String?) : ListChoice
     /** The templates, every account's. */
     data object Templates : ListChoice
+    /** The calendar, in the list's place and the thread's. */
+    data object Calendar : ListChoice
 }
 
 /** The threads a list column shows, in its order (the inbox as its filter lets through). */
@@ -27,7 +29,7 @@ fun AppState.threads(choice: ListChoice): List<ThreadRow> = when (choice) {
     ListChoice.Inbox -> inboxFilter.apply(inboxListing?.threads.orEmpty())
     is ListChoice.Listing -> listings[choice.key]?.threads.orEmpty()
     is ListChoice.Gatekeeper -> waiting(choice.accountId)
-    is ListChoice.Scheduled, ListChoice.Templates -> emptyList()
+    is ListChoice.Scheduled, ListChoice.Templates, ListChoice.Calendar -> emptyList()
 }
 
 /** The key of each thread a list column shows, in its order. */
@@ -35,7 +37,7 @@ fun AppState.threadKeys(choice: ListChoice): List<ThreadKey> {
     val listing = when (choice) {
         ListChoice.Inbox -> inboxKey
         is ListChoice.Listing -> choice.key
-        is ListChoice.Gatekeeper, is ListChoice.Scheduled, ListChoice.Templates -> null
+        is ListChoice.Gatekeeper, is ListChoice.Scheduled, ListChoice.Templates, ListChoice.Calendar -> null
     }
     return threads(choice).map { ThreadKey(it.accountId ?: listing?.accountId.orEmpty(), it.id) }
 }
@@ -44,7 +46,7 @@ fun AppState.threadKeys(choice: ListChoice): List<ThreadKey> {
 fun AppState.isLoading(choice: ListChoice): Boolean = when (choice) {
     ListChoice.Inbox -> inboxListing?.threads.isNullOrEmpty() && inboxListing?.isListed != true
     is ListChoice.Listing -> listings[choice.key]?.threads.isNullOrEmpty() && listings[choice.key]?.isListed != true
-    is ListChoice.Gatekeeper, is ListChoice.Scheduled, ListChoice.Templates -> false
+    is ListChoice.Gatekeeper, is ListChoice.Scheduled, ListChoice.Templates, ListChoice.Calendar -> false
 }
 
 /**
@@ -55,7 +57,7 @@ fun AppState.isInboxZero(choice: ListChoice): Boolean = when (choice) {
     ListChoice.Inbox -> inboxListing?.threads.isNullOrEmpty() && inboxListing?.isListed == true
     is ListChoice.Listing -> choice.key == ListingKey.allInboxes &&
         listings[choice.key]?.threads.isNullOrEmpty() && listings[choice.key]?.isListed == true
-    is ListChoice.Gatekeeper, is ListChoice.Scheduled, ListChoice.Templates -> false
+    is ListChoice.Gatekeeper, is ListChoice.Scheduled, ListChoice.Templates, ListChoice.Calendar -> false
 }
 
 /**
@@ -83,13 +85,14 @@ fun neighbours(keys: List<ThreadKey>, key: ThreadKey): Pair<ThreadKey?, ThreadKe
 }
 
 /**
- * Nothing covers the mail (Compose, [isSearching], Settings, adding an account, 16 · Ask, an alert):
+ * Nothing covers the mail (Compose, [isSearching], Settings, an event or the calendars, adding an
+ * account, 16 · Ask, an alert):
  * the keyboard's mail shortcuts apply. Under a sheet, its keys are its own. Search is a
  * screen of the layout's on Android, so the layout says whether it is up.
  */
 fun AppState.mailIsInFront(isSearching: Boolean): Boolean =
     phase == Phase.SignedIn && composer == null && !isSearching && !showsSettings && addingAccount == null &&
-        !notifications.isAsking && alert == null
+        !notifications.isAsking && alert == null && calendar.sheet == null
 
 /** Every unread thread a list column shows marked read (the list bar's More, Mark all as read). */
 fun AppModel.markAllRead(choice: ListChoice) {

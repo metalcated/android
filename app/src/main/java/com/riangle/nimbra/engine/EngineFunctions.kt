@@ -3,6 +3,8 @@ package com.riangle.nimbra.engine
 import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.DraftParts
 import com.riangle.nimbra.core.DraftQuote
+import com.riangle.nimbra.core.EventDraft
+import com.riangle.nimbra.core.EventRule
 import com.riangle.nimbra.core.KeptSignaturePicture
 import com.riangle.nimbra.core.MailtoDraft
 import com.riangle.nimbra.core.PaletteColor
@@ -124,8 +126,26 @@ interface EngineFunctions {
     /** Whether an attachment's type is an OpenPGP key someone sent. */
     fun isOpenpgpKeyFile(mime: String): Boolean = mime.trim().equals("application/pgp-keys", ignoreCase = true)
 
+    // The calendar's editor
+
+    /** The rules an event starting on [day] ("2026-12-27") is offered: daily, weekly, and so on. */
+    fun eventRuleChoices(day: String): List<EventRule> = emptyList()
+
+    /** A weekly rule with [weekday] (1 is Monday) taken in or out; the last one stays. */
+    fun eventRuleToggling(rule: EventRule, weekday: UByte, start: String): EventRule = rule
+
+    /** An event at another start ("2026-12-27T14:00"): its end keeps its distance, its rule its days. */
+    fun eventDraftStarting(draft: EventDraft, start: String): EventDraft = draft.copy(start = start)
+
+    fun eventEndsBeforeStart(draft: EventDraft): Boolean = draft.end < draft.start
+
     /** The engine's own. */
     object Live : EngineFunctions {
+        override fun eventRuleChoices(day: String) = com.riangle.nimbra.core.eventRuleChoices(day)
+        override fun eventRuleToggling(rule: EventRule, weekday: UByte, start: String) =
+            com.riangle.nimbra.core.eventRuleToggling(rule, weekday, start)
+        override fun eventDraftStarting(draft: EventDraft, start: String) = com.riangle.nimbra.core.eventDraftStarting(draft, start)
+        override fun eventEndsBeforeStart(draft: EventDraft) = com.riangle.nimbra.core.eventEndsBeforeStart(draft)
         override fun isOpenpgpKeyFile(mime: String) = com.riangle.nimbra.core.isOpenpgpKeyFile(mime)
         override fun undoAction(action: ThreadAction) = com.riangle.nimbra.core.undoAction(action)
         override fun imagesLoad(preferences: Preferences, address: String, authenticity: Authenticity) =

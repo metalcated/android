@@ -30,6 +30,7 @@ import com.riangle.nimbra.app.keyboard.LocalMailKeys
 import com.riangle.nimbra.app.keyboard.MailKeys
 import com.riangle.nimbra.app.keyboard.mailShortcutGroups
 import com.riangle.nimbra.background.BackgroundModel
+import com.riangle.nimbra.background.EventAlarms
 import com.riangle.nimbra.background.NotificationResponder
 import com.riangle.nimbra.background.SystemNotifier
 import com.riangle.nimbra.design.NimbraTheme
@@ -59,6 +60,7 @@ import com.riangle.nimbra.model.enteredBackground
 import com.riangle.nimbra.model.enteredForeground
 import com.riangle.nimbra.model.finishSignIn
 import com.riangle.nimbra.model.isNimbraLink
+import com.riangle.nimbra.model.openEvent
 import com.riangle.nimbra.model.openMailto
 import com.riangle.nimbra.model.openMessageLink
 import com.riangle.nimbra.model.openNotification
@@ -116,6 +118,7 @@ class MainActivity : ComponentActivity() {
             presentAtLaunch()?.let { model.addAccount(it) }
             presentSettingsAtLaunch()
             NotificationResponder.opened(intent)?.let { model.openNotification(it.id, it.subject) }
+            EventAlarms.opened(intent)?.let { (event, occurrence) -> model.openEvent(event, occurrence) }
             if (demo) model.notificationsDemo(intent.getStringExtra(PRESENT))
             composeAtLaunch()
         }
@@ -149,6 +152,7 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         take(intent)
         NotificationResponder.opened(intent)?.let { model.openNotification(it.id, it.subject) }
+        EventAlarms.opened(intent)?.let { (event, occurrence) -> model.openEvent(event, occurrence) }
     }
 
     /**
