@@ -199,7 +199,7 @@ abstract class NimbraCoreTask : DefaultTask() {
         }
         val zip = download.get().asFile.resolve("NimbraCoreAndroid-$version.zip")
         if (!zip.isFile || digest(zip) != expected) {
-            val url = "https://github.com/nimbra-mail/core/releases/download/v$version/NimbraCoreAndroid.zip"
+            val url = "https://github.com/metalcated/core/releases/download/v$version/NimbraCoreAndroid.zip"
             logger.lifecycle("Downloading the mail engine: $url")
             val part = zip.resolveSibling(zip.name + ".part")
             URI(url).toURL().openStream().use { input -> part.outputStream().use { input.copyTo(it) } }
