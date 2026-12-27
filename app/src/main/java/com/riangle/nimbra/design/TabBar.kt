@@ -102,8 +102,8 @@ private fun TabItem(item: TabBarItem, fit: TabBarFit, isSelected: Boolean, onCli
 }
 
 /**
- * The kit's Compose button beside the tab bar: the brand gradient (at 82%) on a 62 dp
- * circle, with the compose glyph.
+ * The kit's Compose button beside the tab bar: the brand's color on a 62 dp circle, with
+ * the compose glyph.
  */
 @Composable
 fun ComposeButton(
@@ -117,7 +117,7 @@ fun ComposeButton(
         modifier
             .size(size)
             .clip(CircleShape)
-            .background(Brand.button, alpha = ComposeOpacity)
+            .background(Brand.button)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
@@ -125,9 +125,6 @@ fun ComposeButton(
         Icon(icon, size = 24.dp, tint = NimbraTheme.colors.onAccent)
     }
 }
-
-/** How opaque the brand gradient is under Compose's glyph. */
-private const val ComposeOpacity = 0.82f
 
 /** The tab bar's measures, from the kit (iOS/Tab Bar). */
 object TabBarMeasures {

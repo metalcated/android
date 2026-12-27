@@ -2,7 +2,6 @@ package com.riangle.nimbra.features.inboxzero
 
 import java.time.LocalTime
 import kotlin.math.PI
-import kotlin.math.exp
 import kotlin.math.pow
 import kotlin.math.sin
 
@@ -40,25 +39,4 @@ object Daylight {
 
     /** How far up it is at [progress] (0 to 1 through its rise), 0 under the horizon to 1 in its place: quick at first, then slowing gently into place. */
     fun up(progress: Float): Float = 1 - (1 - progress.coerceIn(0f, 1f)).pow(5)
-
-    /** How bright its glow is at [progress]: it swells a little past full as it arrives, then settles. */
-    fun glow(progress: Float): Float {
-        val p = ((progress.coerceIn(0f, 1f) - 0.15f) / 0.85f).coerceIn(0f, 1f)
-        val ease = 1 - (1 - p).pow(3)
-        return ease * (1 + 0.35f * sin(PI.toFloat() * p))
-    }
-
-    /**
-     * How a disc of [radius] blurred by [blur] (a shadow's blur, twice its spread) fades from
-     * its middle: its strength at each distance, half at the rim, out to nothing three spreads
-     * past it (the normal curve, by its logistic likeness).
-     */
-    fun falloff(radius: Float, blur: Float): List<Pair<Float, Float>> {
-        val sigma = maxOf(blur / 2, 0.5f)
-        val distances = listOf(0f) + (-2..3).map { radius + it * sigma }.filter { it > 0 }
-        return distances.mapIndexed { index, distance ->
-            val strength = if (index == distances.lastIndex) 0f else (1 / (1 + exp(-1.702 * (radius - distance) / sigma))).toFloat()
-            distance to strength
-        }
-    }
 }

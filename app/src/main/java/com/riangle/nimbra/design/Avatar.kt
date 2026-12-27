@@ -28,10 +28,10 @@ import com.riangle.nimbra.model.initials
 import com.riangle.nimbra.model.show
 
 /**
- * A person's initials on their tone's gradient, as the desktop and iOS draw them, until their
+ * A person's initials on their tone's color, as the desktop and iOS draw them, until their
  * picture ([image]) arrives; then the picture alone, crossfading in (no fade when the system's
- * animations are off). The kit's hairline ring (white at 18%) over both. Decorative: the name
- * beside it is what is read. [initialsSize] keeps the initials at a size of their own (the
+ * animations are off), with the kit's hairline ring (white at 18%) over it. Decorative: the
+ * name beside it is what is read. [initialsSize] keeps the initials at a size of their own (the
  * header's account). The colour picked for [colorAddress], if one was, takes the tone's place.
  */
 @Composable
@@ -70,11 +70,11 @@ fun Avatar(
                         .border(size / 28, colors.onAccent.copy(alpha = 0.18f), CircleShape),
                 )
             } else {
+                val fill = color ?: Tone.of(key).color
                 Box(
                     Modifier
                         .size(size)
-                        .background(color?.let(::pickedGradient) ?: Tone.of(key).gradient, CircleShape)
-                        .border(size / 28, colors.onAccent.copy(alpha = 0.18f), CircleShape),
+                        .background(fill, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
@@ -82,7 +82,7 @@ fun Avatar(
                         style = NimbraTextStyle.Sender.style.merge(
                             (initialsSize ?: (size.value * 0.36f)).let { TextStyle(fontSize = it.sp, letterSpacing = 0.sp, lineHeight = it.sp) },
                         ),
-                        color = colors.onAccent,
+                        color = remember(fill) { inkOn(fill) },
                     )
                 }
             }

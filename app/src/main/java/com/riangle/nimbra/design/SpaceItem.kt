@@ -119,7 +119,7 @@ fun spaceInk(color: Color, base: Color, dark: Boolean): Color {
 }
 
 /** The contrast WCAG asks of icons and other marks that are not text. */
-private const val NonTextContrast = 3f
+internal const val NonTextContrast = 3f
 
 private fun channel(c: Float): Float = if (c <= 0.03928f) c / 12.92f else ((c + 0.055f) / 1.055f).toDouble().pow(2.4).toFloat()
 

@@ -33,25 +33,13 @@ class DaylightTest {
         assertTrue(Daylight.stars(Daylight.Body.Sun, 0.2) > 0.7)
     }
 
-    @Test fun aRiseEndsInPlaceWithItsGlowSettled() {
+    @Test fun aRiseEndsInPlace() {
         assertEquals(0f, Daylight.up(0f), 0f)
-        assertEquals(0f, Daylight.glow(0f), 0f)
         assertEquals(1f, Daylight.up(1f), 0f)
-        assertEquals(1f, Daylight.glow(1f), 1e-4f)
         assertEquals(0f, Daylight.up(-1f), 0f)
         assertEquals(1f, Daylight.up(2f), 0f)
-        // Rising all the way, and its glow swelling past full on the way.
-        val steps = (0..20).map { it / 20f }
-        val ups = steps.map(Daylight::up)
+        // Rising all the way.
+        val ups = (0..20).map { Daylight.up(it / 20f) }
         assertTrue(ups.zipWithNext().all { (a, b) -> b >= a })
-        assertTrue(steps.any { Daylight.glow(it) > 1.1f })
-    }
-
-    @Test fun theGlowFadesFromTheRimToNothing() {
-        val stops = Daylight.falloff(46f, 24f)
-        assertEquals(0f, stops.first().first, 0f)
-        assertEquals(0f, stops.last().second, 0f)
-        assertTrue(stops.zipWithNext().all { (a, b) -> b.first > a.first && b.second <= a.second })
-        assertTrue(stops.any { it.first == 46f && it.second == 0.5f })
     }
 }

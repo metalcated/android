@@ -230,10 +230,9 @@ class SettingsTest {
         // The selection is the accent at 13% in dark, 9% in light, as the Mac selects.
         assertEquals(0.13f, nord.surfaceSelected.alpha, 0.01f)
         assertEquals(0.09f, NimbraColors.of(ThemeColors.Nord, dark = false).surfaceSelected.alpha, 0.01f)
-        // The primary fill: the theme's two ends, the step between halfway.
-        assertEquals(0xFF5E81AC.toInt(), nord.brandViolet.toArgbInt())
-        assertEquals(0xFF81A1C1.toInt(), nord.brandRose.toArgbInt())
-        assertEquals(0xFF6F91B6.toInt(), nord.brandOrchid.toArgbInt())
+        // The brand's color, and the primary button's, deeper for its white words.
+        assertEquals(0xFF5E81AC.toInt(), nord.brand.toArgbInt())
+        assertEquals(0xFF5477A3.toInt(), nord.brandButton.toArgbInt())
         // Borders, glass and the scrim are the same in every theme.
         assertEquals(NimbraColors.Dark.borderSubtle, nord.borderSubtle)
         assertEquals(NimbraColors.Dark.scrim, nord.scrim)

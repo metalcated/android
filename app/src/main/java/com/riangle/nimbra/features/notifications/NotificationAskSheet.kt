@@ -46,7 +46,7 @@ import kotlinx.coroutines.launch
 
 /**
  * 16 · Notifications · Ask (iOS: `NotificationAskSheet`): shown at the first new mail, before
- * the system's prompt. The bell in the brand gradient, "Know when mail arrives", what the
+ * the system's prompt. The bell on the brand's color, "Know when mail arrives", what the
  * notifications are, Turn on notifications and Not now; a sheet from the bottom as tall as
  * what it says, or on a tablet ([centred]) a 480 dp card in the middle, fitted to it, with
  * nothing to drag. Dismissing it is Not now.
