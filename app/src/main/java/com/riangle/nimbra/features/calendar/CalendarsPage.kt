@@ -159,7 +159,7 @@ private fun SourceGroup(model: AppModel, source: CalendarSource, calendars: List
             if (source.origin != CalendarOrigin.Device && single == null) {
                 Options(title) { close ->
                     if (again is AddWay.Edit) {
-                        MenuItem(NimbraIcon.Key, stringResource(R.string.calendar_edit_account)) {
+                        MenuItem(NimbraIcon.Pencil, stringResource(R.string.calendar_edit_account)) {
                             close()
                             model.startAdding(again)
                         }
@@ -189,7 +189,7 @@ private fun SourceGroup(model: AppModel, source: CalendarSource, calendars: List
                 if (problem == CalendarProblem.SignIn && again != null) {
                     ListRow(
                         stringResource(if (again is AddWay.Edit) R.string.calendar_edit_account else R.string.calendar_sign_in_again),
-                        icon = NimbraIcon.Key, titleColor = colors.accent, onClick = { model.startAdding(again) },
+                        icon = if (again is AddWay.Edit) NimbraIcon.Pencil else NimbraIcon.Key, titleColor = colors.accent, onClick = { model.startAdding(again) },
                     )
                 }
             }

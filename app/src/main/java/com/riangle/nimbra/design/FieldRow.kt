@@ -1,5 +1,6 @@
 package com.riangle.nimbra.design
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,7 +31,8 @@ import androidx.compose.ui.unit.dp
  * with the font size, and up to 150 when a label in the same [GroupCard] needs it, so it stays
  * on one line and every row's field starts at the same place) in Subhead; the value is Body, its placeholder faint; an optional
  * accessory (the eye that shows a password) at the end. A hairline above every row but the
- * first.
+ * first. The label is over the value where beside it would leave no room: at the largest font
+ * sizes, or for a value that is always long ([stacked]).
  *
  * The label is drawn inside the field, so a tap on it types in the field and TalkBack reads
  * it with the field, as one element.
@@ -49,6 +51,7 @@ fun FieldRow(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None,
+    stacked: Boolean = false,
     accessory: (@Composable RowScope.() -> Unit)? = null,
 ) {
     val colors = NimbraTheme.colors
@@ -63,11 +66,12 @@ fun FieldRow(
     SideEffect { card?.report(label, oneLine.value + LABEL_GAP) }
     val labelWidth = (LABEL_WIDTH * density.fontScale).coerceAtLeast(card?.widest ?: 0f)
         .coerceAtMost(WIDEST_LABEL * density.fontScale).dp
+    val stacks = stacked || density.fontScale >= STACKING_SCALE
     Column(modifier.fillMaxWidth()) {
         if (divider) RowDivider()
         Row(
             Modifier.padding(horizontal = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = if (stacks) Alignment.Bottom else Alignment.CenterVertically,
         ) {
             BasicTextField(
                 value = value,
@@ -81,18 +85,24 @@ fun FieldRow(
                 visualTransformation = visualTransformation,
                 modifier = Modifier.weight(1f).then(fieldModifier),
                 decorationBox = { field ->
-                    Row(Modifier.padding(vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            label,
-                            style = labelStyle,
-                            color = colors.textTertiary,
-                            modifier = Modifier.width(labelWidth).padding(end = LABEL_GAP.dp),
-                        )
-                        Box(Modifier.weight(1f)) {
+                    val name = @Composable { width: Modifier -> Text(label, width, style = labelStyle, color = colors.textTertiary) }
+                    val typed = @Composable { width: Modifier ->
+                        Box(width) {
                             if (value.isEmpty()) {
                                 Text(placeholder, style = NimbraTextStyle.Body.style, color = colors.textFaint, maxLines = 1)
                             }
                             field()
+                        }
+                    }
+                    if (stacks) {
+                        Column(Modifier.padding(vertical = 13.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            name(Modifier)
+                            typed(Modifier.fillMaxWidth())
+                        }
+                    } else {
+                        Row(Modifier.padding(vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+                            name(Modifier.width(labelWidth).padding(end = LABEL_GAP.dp))
+                            typed(Modifier.weight(1f))
                         }
                     }
                 },
@@ -107,6 +117,9 @@ private const val LABEL_WIDTH = 108f
 
 /** The widest a label column grows to fit a longer label, before it wraps: 150 and the 12. */
 private const val WIDEST_LABEL = 162f
+
+/** The font size, against the usual, from which a label is over its value. */
+private const val STACKING_SCALE = 1.5f
 
 /** The space between the label and the value. */
 private const val LABEL_GAP = 12f
