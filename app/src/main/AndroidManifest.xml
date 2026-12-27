@@ -67,7 +67,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="msauth.com.riangle.nimbra" android:host="auth" />
+                <data android:scheme="msauth.${applicationId}" android:host="auth" />
             </intent-filter>
         </activity>
 
