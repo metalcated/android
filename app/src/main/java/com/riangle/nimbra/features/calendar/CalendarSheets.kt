@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -190,6 +191,8 @@ internal fun SheetBar(title: String, onClose: () -> Unit, closes: Boolean = true
             title,
             style = NimbraTextStyle.Headline.style, color = NimbraTheme.colors.textPrimary, textAlign = TextAlign.Center,
             maxLines = 1, overflow = TextOverflow.Ellipsis,
+            // A long title ("Microsoft 365 or Outlook.com") is a little smaller before it is cut.
+            autoSize = TextAutoSize.StepBased(minFontSize = NimbraTextStyle.Headline.style.fontSize * 0.75f, maxFontSize = NimbraTextStyle.Headline.style.fontSize),
             // Two buttons fit beside it, or only the one on the left.
             modifier = Modifier.padding(horizontal = if (trailing == null) 56.dp else 108.dp).semantics { heading() },
         )
