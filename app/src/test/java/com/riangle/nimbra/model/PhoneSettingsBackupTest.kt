@@ -198,6 +198,6 @@ class PhoneSettingsBackupTest {
         assertEquals(defaults, defaults.updated(JsonObject(emptyMap())))
         // Engine bytes that are not a JSON object go out as they came.
         val odd = "not json".encodeToByteArray()
-        assertTrue(odd.contentEquals(withPhoneSettings(odd, settings)))
+        assertTrue(odd.contentEquals(withPhoneSettings(odd, settings, JsonObject(emptyMap()))))
     }
 }

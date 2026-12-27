@@ -134,6 +134,8 @@
     <string name="show_original_formatting">Pokazuj oryginalne formatowanie</string>
     <string name="darken_emails">Przyciemniaj wiadomości w ciemnym motywie</string>
     <string name="load_remote_images">Wczytuj zdalne obrazy</string>
+    <string name="always_load_images_in">Zawsze wczytuj obrazy na kontach</string>
+    <string name="images_in_footnote">Zdalne obrazy w poczcie tych kont wczytują się nawet przy wyłączonych obrazach, z wyjątkiem Spamu i Kosza.</string>
     <string name="always_load_images_from">Zawsze wczytuj obrazy od</string>
     <string name="mark_as_read_setting">Oznaczaj jako przeczytane</string>
     <string name="show_images_in_reader_mode">Pokazuj obrazy w widoku czytnika</string>

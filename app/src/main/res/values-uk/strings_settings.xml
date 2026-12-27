@@ -134,6 +134,8 @@
     <string name="show_original_formatting">Показувати оригінальне форматування</string>
     <string name="darken_emails">Затемнювати листи в темній темі</string>
     <string name="load_remote_images">Завантажувати віддалені зображення</string>
+    <string name="always_load_images_in">Завжди завантажувати зображення в облікових записах</string>
+    <string name="images_in_footnote">Зовнішні зображення в пошті цих облікових записів завантажуються, навіть коли зображення вимкнено, крім спаму й кошика.</string>
     <string name="always_load_images_from">Завжди завантажувати зображення від</string>
     <string name="mark_as_read_setting">Позначити прочитаним</string>
     <string name="show_images_in_reader_mode">Показувати зображення в режимі читача</string>

@@ -120,6 +120,7 @@ internal suspend fun AppModel.removeAccountNow(id: String) {
     filtersSwept -= id
     putAwayAccount(id)
     device.settings.setAttachesOwnKey(id, false)
+    setLoadsImages(id, false)
     _state.update { state ->
         state.copy(
             accountKeys = state.accountKeys - id,

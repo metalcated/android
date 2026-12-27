@@ -156,6 +156,8 @@
     <string name="show_original_formatting">Show original formatting</string>
     <string name="darken_emails">Darken emails in dark theme</string>
     <string name="load_remote_images">Load remote images</string>
+    <string name="always_load_images_in">Always load images in</string>
+    <string name="images_in_footnote">Remote images in these accounts’ mail load even with Load remote images off, except in Spam and Trash.</string>
     <string name="always_load_images_from">Always load images from</string>
     <string name="mark_as_read_setting">Mark as read</string>
     <!-- Appearance › Reading: images in the reader (the native reader, not the original formatting). -->

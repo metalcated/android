@@ -12,8 +12,11 @@ import com.riangle.nimbra.core.TextSize
 data class ReadingOptions(
     /** Mail with HTML opens in its original formatting (the web view), else in the reader. */
     val originalView: Boolean = true,
-    /** Remote images load in the original view without asking. */
-    val loadImages: Boolean = true,
+    /**
+     * Remote images load in the original view without asking, in every account
+     * (`AppState.imagesIn` has the accounts whose do although it is off).
+     */
+    val loadImages: Boolean = false,
     /**
      * Senders and domains whose remote images load although [loadImages] is off, when their
      * message passed DMARC (`Preferences.imagesFrom`).
@@ -62,9 +65,12 @@ val TextSize.scale: Float
         TextSize.EXTRA_LARGE -> 19f / 15f
     }
 
-/** What the engine starts with (`nimbra-core`'s `settings.rs`), as on the Mac. */
+/**
+ * What the engine starts with (`nimbra-core`'s `settings.rs`), as on the Mac, with remote images
+ * held back as the app does ([heldBack]).
+ */
 val standardPreferences = Preferences(
-    notifications = true, originalView = true, loadImages = true, imagesFrom = emptyList(), darkEmails = true,
+    notifications = true, originalView = true, loadImages = false, imagesFrom = emptyList(), darkEmails = true,
     markRead = MarkReadChoice.OPEN, checkEverySeconds = 30u, undoSendSeconds = 6u, quoteReplies = true,
     doneAfterAnswer = false, badge = true, notificationSound = true, newestFirst = false, subjectOwnLine = true,
     textSize = TextSize.DEFAULT, secureDns = true,

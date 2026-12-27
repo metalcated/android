@@ -134,6 +134,8 @@
     <string name="show_original_formatting">Vis original formatering</string>
     <string name="darken_emails">Gjør e-poster mørke i mørkt tema</string>
     <string name="load_remote_images">Last inn eksterne bilder</string>
+    <string name="always_load_images_in">Last alltid inn bilder i</string>
+    <string name="images_in_footnote">Eksterne bilder i e-posten til disse kontoene lastes inn selv når bilder er slått av, unntatt i Søppelpost og Papirkurv.</string>
     <string name="always_load_images_from">Last alltid inn bilder fra</string>
     <string name="mark_as_read_setting">Marker som lest</string>
     <string name="show_images_in_reader_mode">Vis bilder i lesevisning</string>

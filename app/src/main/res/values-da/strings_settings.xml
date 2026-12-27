@@ -134,6 +134,8 @@
     <string name="show_original_formatting">Vis original formatering</string>
     <string name="darken_emails">Gør mails mørke i mørkt tema</string>
     <string name="load_remote_images">Indlæs eksterne billeder</string>
+    <string name="always_load_images_in">Indlæs altid billeder i</string>
+    <string name="images_in_footnote">Eksterne billeder i mails på disse konti indlæses, selv når billeder er slået fra, undtagen i Spam og Papirkurv.</string>
     <string name="always_load_images_from">Indlæs altid billeder fra</string>
     <string name="mark_as_read_setting">Marker som læst</string>
     <string name="show_images_in_reader_mode">Vis billeder i læsevisning</string>

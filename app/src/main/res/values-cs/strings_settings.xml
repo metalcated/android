@@ -134,6 +134,8 @@
     <string name="show_original_formatting">Zobrazit původní formátování</string>
     <string name="darken_emails">Ztmavit e-maily v tmavém motivu</string>
     <string name="load_remote_images">Načítat vzdálené obrázky</string>
+    <string name="always_load_images_in">Vždy načítat obrázky v účtech</string>
+    <string name="images_in_footnote">Vzdálené obrázky v poště těchto účtů se načtou i při vypnutých obrázcích, kromě Spamu a Koše.</string>
     <string name="always_load_images_from">Vždy načítat obrázky od</string>
     <string name="mark_as_read_setting">Označit jako přečtené</string>
     <string name="show_images_in_reader_mode">Zobrazit obrázky v zobrazení čtečky</string>

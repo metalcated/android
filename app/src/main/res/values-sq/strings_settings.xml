@@ -134,6 +134,8 @@
     <string name="show_original_formatting">Shfaq formatimin origjinal</string>
     <string name="darken_emails">Errëso mesazhet në temën e errët</string>
     <string name="load_remote_images">Ngarko imazhet në distancë</string>
+    <string name="always_load_images_in">Ngarko gjithmonë imazhet në</string>
+    <string name="images_in_footnote">Imazhet në distancë në postën e këtyre llogarive ngarkohen edhe kur imazhet janë të çaktivizuara, përveçse te Spam dhe te Koshi.</string>
     <string name="always_load_images_from">Ngarko gjithmonë imazhet nga</string>
     <string name="mark_as_read_setting">Shëno si të lexuar</string>
     <string name="show_images_in_reader_mode">Shfaq imazhet në pamjen e leximit</string>

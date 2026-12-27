@@ -134,6 +134,8 @@
     <string name="show_original_formatting">Afișează formatarea originală</string>
     <string name="darken_emails">Întunecă e-mailurile în tema întunecată</string>
     <string name="load_remote_images">Încarcă imaginile externe</string>
+    <string name="always_load_images_in">Încarcă mereu imaginile în</string>
+    <string name="images_in_footnote">Imaginile externe din mesajele acestor conturi se încarcă chiar și când imaginile sunt dezactivate, cu excepția Spamului și a Coșului de gunoi.</string>
     <string name="always_load_images_from">Încarcă mereu imaginile de la</string>
     <string name="mark_as_read_setting">Marchează ca citit</string>
     <string name="show_images_in_reader_mode">Afișează imaginile în vizualizarea cititor</string>

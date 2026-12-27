@@ -133,7 +133,8 @@ private fun AppModel.keepAhead(keys: List<ThreadKey>): Job? {
 /** Preferences as reading follows them. Disk. */
 internal suspend fun AppModel.loadReadingOptions() {
     val read = engine(null) { it.preferences() to it.markReadAfterMs() } ?: return
-    keepPreferences(read.first) { it.copy(readingOptions = ReadingOptions.of(read.first, read.second)) }
+    val preferences = heldBack(read.first)
+    keepPreferences(preferences) { it.copy(readingOptions = ReadingOptions.of(preferences, read.second)) }
 }
 
 /**
@@ -229,16 +230,17 @@ fun AppModel.switchView(message: MailMessage) = _state.update {
 
 /**
  * Whether a message's remote images load: the original view follows Preferences (Load remote
- * images, or a sender whose images always load and whose message passed DMARC: the engine's
- * `imagesLoad`), the reader asks every time, as on the Mac. The user's own copies follow the
- * plain setting. "Load images" allows them for the session: the only way in Spam and Trash
+ * images, its account's own switch, or a sender whose images always load and whose message passed
+ * DMARC: the engine's `imagesLoad`), the reader asks every time, as on the Mac. The user's own
+ * copies follow the switches alone. "Load images" allows them for the session: the only way in Spam and Trash
  * ([isBinned]), and in a conversation with a message S/MIME decrypted ([isChangeable]) unless
  * its sender is listed and passed DMARC.
  */
 fun AppState.loadsImages(message: MailMessage, thread: ThreadKey, functions: EngineFunctions): Boolean {
     if (message.id in imagesAllowed) return true
     if (!showsOriginal(message) || isBinned(message, thread)) return false
-    val loadImages = readingOptions.loadImages && conversation(message, thread).none { it.isChangeable }
+    val isOn = readingOptions.loadImages || thread.accountId in imagesIn
+    val loadImages = isOn && conversation(message, thread).none { it.isChangeable }
     if (message.ownCopy) return loadImages
     if (message.isChangeable && message.authenticity != Authenticity.PASS) return false
     val rule = (preferences ?: standardPreferences).copy(loadImages = loadImages, imagesFrom = readingOptions.imagesFrom)

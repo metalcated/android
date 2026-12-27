@@ -134,6 +134,8 @@
     <string name="show_original_formatting">Εμφάνιση αρχικής μορφοποίησης</string>
     <string name="darken_emails">Σκούρα email στο σκουρόχρωμο θέμα</string>
     <string name="load_remote_images">Φόρτωση απομακρυσμένων εικόνων</string>
+    <string name="always_load_images_in">Πάντα φόρτωση εικόνων σε</string>
+    <string name="images_in_footnote">Οι απομακρυσμένες εικόνες στα μηνύματα αυτών των λογαριασμών φορτώνουν ακόμη κι όταν οι εικόνες είναι απενεργοποιημένες, εκτός από τα Ανεπιθύμητα και τον Κάδο.</string>
     <string name="always_load_images_from">Πάντα φόρτωση εικόνων από</string>
     <string name="mark_as_read_setting">Σήμανση ως αναγνωσμένου</string>
     <string name="show_images_in_reader_mode">Εμφάνιση εικόνων στην προβολή ανάγνωσης</string>

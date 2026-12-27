@@ -147,6 +147,10 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
                 stringResource(R.string.show_images_in_reader_mode), preferences.readerImages,
                 { on -> model.setPreference { it.copy(readerImages = on) } }, icon = NimbraIcon.News,
             )
+            ListRow(stringResource(R.string.always_load_images_in), icon = NimbraIcon.Mail, onClick = { open(SettingsPage.ImagesIn) }) {
+                if (state.imagesIn.isNotEmpty()) ListRowValue("%,d".format(state.imagesIn.size))
+                ListRowChevron()
+            }
             ListRow(stringResource(R.string.always_load_images_from), icon = NimbraIcon.Users, onClick = { open(SettingsPage.ImagesFrom) }) {
                 if (preferences.imagesFrom.isNotEmpty()) ListRowValue("%,d".format(preferences.imagesFrom.size))
                 ListRowChevron()

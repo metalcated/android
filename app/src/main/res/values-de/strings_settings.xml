@@ -134,6 +134,8 @@
     <string name="show_original_formatting">Originalformatierung zeigen</string>
     <string name="darken_emails">E-Mails im dunklen Design abdunkeln</string>
     <string name="load_remote_images">Externe Bilder laden</string>
+    <string name="always_load_images_in">Bilder immer laden in</string>
+    <string name="images_in_footnote">Externe Bilder in E-Mails dieser Konten werden auch bei ausgeschalteten Bildern geladen, außer im Spam und im Papierkorb.</string>
     <string name="always_load_images_from">Bilder immer laden von</string>
     <string name="mark_as_read_setting">Als gelesen markieren</string>
     <string name="show_images_in_reader_mode">Bilder in der Leseansicht zeigen</string>

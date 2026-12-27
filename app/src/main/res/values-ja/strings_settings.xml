@@ -134,6 +134,8 @@
     <string name="show_original_formatting">オリジナルのフォーマットで表示</string>
     <string name="darken_emails">ダークテーマでメールを暗くする</string>
     <string name="load_remote_images">リモート画像を読み込む</string>
+    <string name="always_load_images_in">常に画像を読み込むアカウント</string>
+    <string name="images_in_footnote">画像をオフにしていても、これらのアカウントのメールでは、迷惑メールとゴミ箱を除いてリモート画像が読み込まれます。</string>
     <string name="always_load_images_from">常に画像を読み込む送信者</string>
     <string name="mark_as_read_setting">既読にする</string>
     <string name="show_images_in_reader_mode">リーダー表示で画像を表示</string>

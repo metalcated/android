@@ -134,6 +134,8 @@
     <string name="show_original_formatting">显示原始格式</string>
     <string name="darken_emails">在深色主题中调暗邮件</string>
     <string name="load_remote_images">载入远程图片</string>
+    <string name="always_load_images_in">始终载入图片的账户</string>
+    <string name="images_in_footnote">即使关闭了图片，这些账户邮件中的远程图片也会载入，垃圾邮件和废纸篓除外。</string>
     <string name="always_load_images_from">始终载入图片的发件人</string>
     <string name="mark_as_read_setting">标记为已读</string>
     <string name="show_images_in_reader_mode">在阅读器视图中显示图片</string>

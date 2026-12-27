@@ -134,6 +134,8 @@
     <string name="show_original_formatting">Toon originele opmaak</string>
     <string name="darken_emails">Maak e-mails donker in donker thema</string>
     <string name="load_remote_images">Laad externe afbeeldingen</string>
+    <string name="always_load_images_in">Afbeeldingen altijd laden in</string>
+    <string name="images_in_footnote">Externe afbeeldingen in de e-mail van deze accounts laden ook als afbeeldingen uit staan, behalve in Spam en Prullenmand.</string>
     <string name="always_load_images_from">Afbeeldingen altijd laden van</string>
     <string name="mark_as_read_setting">Markeer als gelezen</string>
     <string name="show_images_in_reader_mode">Toon afbeeldingen in de lezerweergave</string>
