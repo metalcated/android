@@ -14,6 +14,7 @@ import com.riangle.nimbra.core.ScheduledSend
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.Space
 import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.design.LabelIcons
 import com.riangle.nimbra.design.ThemeColors
 import com.riangle.nimbra.engine.EngineHost
 import com.riangle.nimbra.engine.MailError
@@ -220,6 +221,8 @@ data class AppState(
     val heldSends: List<HeldSend> = emptyList(),
     /** The colors picked in Settings › Appearance › Colors, on the side [appearance] picks. */
     val themeColors: ThemeColors = ThemeColors.Nimbra,
+    /** Settings › Appearance › Label icons: each in a color of its own, or all in the text's. */
+    val labelIcons: LabelIcons = LabelIcons.Theme,
     /** What a swipe on a thread's row does (Settings › Swipe Actions), kept on this phone. */
     val swipes: Swipes = Swipes.standard,
     /** Settings › Appearance › Inbox type: Starred first puts the starred threads above the rest. */
@@ -356,6 +359,7 @@ class AppModel(
         AppState(
             appearance = device.settings.appearance,
             themeColors = device.settings.themeColors,
+            labelIcons = device.settings.labelIcons,
             swipes = device.settings.swipes,
             inboxType = device.settings.inboxType,
             zeroLook = device.settings.zeroLook,

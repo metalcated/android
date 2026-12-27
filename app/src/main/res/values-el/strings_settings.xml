@@ -120,6 +120,10 @@
     <string name="theme_footnote">Το Σύστημα ακολουθεί το τηλέφωνό σας.</string>
     <string name="colors_header">ΧΡΩΜΑΤΑ</string>
     <string name="colors_footnote">Το καθένα έχει ανοιχτόχρωμη και σκουρόχρωμη εκδοχή, όπως ορίζει το Θέμα.</string>
+    <string name="label_icons">Εικονίδια ετικετών</string>
+    <string name="label_icons_multicolor">Πολύχρωμα</string>
+    <string name="label_icons_one_color">Ένα χρώμα</string>
+    <string name="label_icons_footnote">Κάθε ετικέτα στο δικό της χρώμα, ή όλες στο χρώμα του κειμένου. Το χρώμα που δώσατε σε μια ετικέτα μένει.</string>
     <string name="inbox_zero_header">INBOX ZERO</string>
     <string name="inbox_zero_sun_and_moon">Ήλιος και φεγγάρι</string>
     <string name="inbox_zero_classic">Κλασικό</string>

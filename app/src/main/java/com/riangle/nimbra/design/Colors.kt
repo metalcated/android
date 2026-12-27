@@ -40,6 +40,8 @@ data class NimbraColors(
     val brandButton: Color = Color(0xFF6E5CF6),
     /** The theme these colors are the light or dark side of. */
     val theme: ThemeColors = ThemeColors.Nimbra,
+    /** Whether labels' icons are in several colors or one (Settings › Appearance › Label icons). */
+    val labelIcons: LabelIcons = LabelIcons.Theme,
 ) {
     /**
      * A progress bar's fill (Undo send's countdown): the accent, or in Mono, whose accent is
@@ -55,14 +57,15 @@ data class NimbraColors(
     val working: Color get() = if (theme == ThemeColors.Mono) textPrimary else brand
 
     /**
-     * A label's tag tint, by place (violet, amber, rose, sky, mint). Mono tints every label
-     * with secondary text, as the Mac does.
+     * A label's tag tint, by place (violet, amber, rose, sky, mint), or secondary text for every
+     * label where they are in one color ([labelIcons]). Mono has no colors of its own to give, so
+     * its several are Nimbra's, as on the Mac.
      */
     val labelTints: List<Color>
-        get() = if (theme == ThemeColors.Mono) {
-            List(5) { textSecondary }
-        } else {
-            listOf(accent, accentAmber, accentRose, accentSky, accentMint)
+        get() {
+            if (labelIcons.plain(theme)) return List(5) { textSecondary }
+            val from = if (theme == ThemeColors.Mono) (if (isDark) Dark else Light) else this
+            return with(from) { listOf(accent, accentAmber, accentRose, accentSky, accentMint) }
         }
 
     companion object {
@@ -114,9 +117,9 @@ data class NimbraColors(
             isDark = true,
         )
 
-        /** [theme]'s colors on its light or [dark] side. */
-        fun of(theme: ThemeColors, dark: Boolean): NimbraColors {
-            val base = if (dark) Dark else Light
+        /** [theme]'s colors on its light or [dark] side, its labels' icons as [labelIcons] has them. */
+        fun of(theme: ThemeColors, dark: Boolean, labelIcons: LabelIcons = LabelIcons.Theme): NimbraColors {
+            val base = (if (dark) Dark else Light).copy(labelIcons = labelIcons)
             if (theme == ThemeColors.Nimbra) return base
             val values = theme.values(dark)
             fun color(rgb: Int, alpha: Float = 1f) = Color(0xFF000000.toInt() or rgb).copy(alpha = alpha)

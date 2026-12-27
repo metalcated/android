@@ -120,6 +120,10 @@
     <string name="theme_footnote">Systemowy dostosowuje się do telefonu.</string>
     <string name="colors_header">KOLORY</string>
     <string name="colors_footnote">Każdy ma wersję jasną i ciemną, zgodnie z wyborem motywu.</string>
+    <string name="label_icons">Ikony etykiet</string>
+    <string name="label_icons_multicolor">Wielobarwne</string>
+    <string name="label_icons_one_color">Jeden kolor</string>
+    <string name="label_icons_footnote">Każda etykieta we własnym kolorze lub wszystkie w kolorze tekstu. Kolor nadany etykiecie pozostaje.</string>
     <string name="inbox_zero_header">INBOX ZERO</string>
     <string name="inbox_zero_sun_and_moon">Słońce i księżyc</string>
     <string name="inbox_zero_classic">Klasyczny</string>

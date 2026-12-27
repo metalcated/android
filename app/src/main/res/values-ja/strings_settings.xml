@@ -120,6 +120,10 @@
     <string name="theme_footnote">「システム」はスマートフォンの設定に従います。</string>
     <string name="colors_header">カラー</string>
     <string name="colors_footnote">どれもテーマに合わせてライトとダークで表示されます。</string>
+    <string name="label_icons">ラベルのアイコン</string>
+    <string name="label_icons_multicolor">マルチカラー</string>
+    <string name="label_icons_one_color">単色</string>
+    <string name="label_icons_footnote">ラベルをそれぞれの色で、またはすべてテキストの色で表示します。ラベルに付けた色はそのままです。</string>
     <string name="inbox_zero_header">インボックスゼロ</string>
     <string name="inbox_zero_sun_and_moon">太陽と月</string>
     <string name="inbox_zero_classic">クラシック</string>

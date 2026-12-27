@@ -125,6 +125,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val appearance by model.state.map { it.appearance }.collectAsStateWithLifecycle(model.state.value.appearance)
             val themeColors by model.state.map { it.themeColors }.collectAsStateWithLifecycle(model.state.value.themeColors)
+            val labelIcons by model.state.map { it.labelIcons }.collectAsStateWithLifecycle(model.state.value.labelIcons)
             val dark = when (appearance) {
                 Appearance.System -> isSystemInDarkTheme()
                 Appearance.Light -> false
@@ -135,7 +136,7 @@ class MainActivity : ComponentActivity() {
                 val bars = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
             }
-            NimbraTheme(dark = dark, theme = themeColors) {
+            NimbraTheme(dark = dark, theme = themeColors, labelIcons = labelIcons) {
                 CompositionLocalProvider(LocalMailKeys provides mailKeys) { NimbraApp(model) }
             }
         }

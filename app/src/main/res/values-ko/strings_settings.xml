@@ -120,6 +120,10 @@
     <string name="theme_footnote">시스템은 휴대전화 설정을 따릅니다.</string>
     <string name="colors_header">색상</string>
     <string name="colors_footnote">각 색상은 테마에 따라 라이트와 다크로 표시됩니다.</string>
+    <string name="label_icons">라벨 아이콘</string>
+    <string name="label_icons_multicolor">멀티컬러</string>
+    <string name="label_icons_one_color">단색</string>
+    <string name="label_icons_footnote">라벨을 각자의 색상으로, 또는 모두 텍스트 색상으로 표시합니다. 라벨에 지정한 색상은 그대로 유지됩니다.</string>
     <string name="inbox_zero_header">받은 편지함 비움</string>
     <string name="inbox_zero_sun_and_moon">해와 달</string>
     <string name="inbox_zero_classic">클래식</string>

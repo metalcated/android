@@ -120,6 +120,10 @@
     <string name="theme_footnote">«Системна» відповідає налаштуванням телефону.</string>
     <string name="colors_header">КОЛЬОРИ</string>
     <string name="colors_footnote">Кожен має світлий і темний варіанти, як вибирає тема.</string>
+    <string name="label_icons">Значки міток</string>
+    <string name="label_icons_multicolor">Різнокольорові</string>
+    <string name="label_icons_one_color">Один колір</string>
+    <string name="label_icons_footnote">Кожна мітка своїм кольором або всі кольором тексту. Колір, який ви дали мітці, залишається.</string>
     <string name="inbox_zero_header">INBOX ZERO</string>
     <string name="inbox_zero_sun_and_moon">Сонце й місяць</string>
     <string name="inbox_zero_classic">Класичний</string>

@@ -120,6 +120,10 @@
     <string name="theme_footnote">System följer din telefon.</string>
     <string name="colors_header">FÄRGER</string>
     <string name="colors_footnote">Var och en finns i ljust och mörkt, som Tema väljer.</string>
+    <string name="label_icons">Etikettikoner</string>
+    <string name="label_icons_multicolor">Flerfärgad</string>
+    <string name="label_icons_one_color">En färg</string>
+    <string name="label_icons_footnote">Etiketter i var sin färg, eller alla i textens. En färg du har gett en etikett blir kvar.</string>
     <string name="inbox_zero_header">INBOX ZERO</string>
     <string name="inbox_zero_sun_and_moon">Sol och måne</string>
     <string name="inbox_zero_classic">Klassisk</string>

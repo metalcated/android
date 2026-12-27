@@ -120,6 +120,10 @@
     <string name="theme_footnote">System folgt deinem Smartphone.</string>
     <string name="colors_header">FARBEN</string>
     <string name="colors_footnote">Jede gibt es hell und dunkel, je nach Design.</string>
+    <string name="label_icons">Label-Symbole</string>
+    <string name="label_icons_multicolor">Mehrfarbig</string>
+    <string name="label_icons_one_color">Eine Farbe</string>
+    <string name="label_icons_footnote">Labels jeweils in eigener Farbe oder alle in der des Textes. Eine Farbe, die du einem Label gegeben hast, bleibt.</string>
     <string name="inbox_zero_header">INBOX ZERO</string>
     <string name="inbox_zero_sun_and_moon">Sonne und Mond</string>
     <string name="inbox_zero_classic">Klassisch</string>

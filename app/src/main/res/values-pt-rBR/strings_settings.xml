@@ -120,6 +120,10 @@
     <string name="theme_footnote">Sistema segue o seu celular.</string>
     <string name="colors_header">CORES</string>
     <string name="colors_footnote">Cada uma vem em claro e escuro, conforme o tema.</string>
+    <string name="label_icons">Ícones dos marcadores</string>
+    <string name="label_icons_multicolor">Multicolorido</string>
+    <string name="label_icons_one_color">Uma cor</string>
+    <string name="label_icons_footnote">Cada marcador na sua cor, ou todos na do texto. A cor que você deu a um marcador permanece.</string>
     <string name="inbox_zero_header">INBOX ZERO</string>
     <string name="inbox_zero_sun_and_moon">Sol e lua</string>
     <string name="inbox_zero_classic">Clássico</string>

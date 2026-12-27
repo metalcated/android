@@ -120,6 +120,10 @@
     <string name="theme_footnote">A Rendszer a telefon beállítását követi.</string>
     <string name="colors_header">SZÍNEK</string>
     <string name="colors_footnote">Mindegyiknek van világos és sötét változata, a témától függően.</string>
+    <string name="label_icons">Címkeikonok</string>
+    <string name="label_icons_multicolor">Többszínű</string>
+    <string name="label_icons_one_color">Egy szín</string>
+    <string name="label_icons_footnote">A címkék mind a saját színükben, vagy mind a szöveg színében. A címkének adott szín megmarad.</string>
     <string name="inbox_zero_header">INBOX ZERO</string>
     <string name="inbox_zero_sun_and_moon">Nap és hold</string>
     <string name="inbox_zero_classic">Klasszikus</string>

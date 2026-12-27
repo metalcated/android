@@ -120,6 +120,10 @@
     <string name="theme_footnote">Systeem volgt je telefoon.</string>
     <string name="colors_header">KLEUREN</string>
     <string name="colors_footnote">Elk in licht en donker, zoals Thema kiest.</string>
+    <string name="label_icons">Labelpictogrammen</string>
+    <string name="label_icons_multicolor">Meerkleurig</string>
+    <string name="label_icons_one_color">Eén kleur</string>
+    <string name="label_icons_footnote">Labels elk in hun eigen kleur, of allemaal in die van de tekst. Een kleur die je een label hebt gegeven, blijft.</string>
     <string name="inbox_zero_header">INBOX ZERO</string>
     <string name="inbox_zero_sun_and_moon">Zon en maan</string>
     <string name="inbox_zero_classic">Klassiek</string>

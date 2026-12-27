@@ -120,6 +120,10 @@
     <string name="theme_footnote">Système suit votre téléphone.</string>
     <string name="colors_header">COULEURS</string>
     <string name="colors_footnote">Chacune existe en clair et en sombre, selon le thème.</string>
+    <string name="label_icons">Icônes des libellés</string>
+    <string name="label_icons_multicolor">Multicolore</string>
+    <string name="label_icons_one_color">Une couleur</string>
+    <string name="label_icons_footnote">Chaque libellé dans sa couleur, ou tous dans celle du texte. La couleur donnée à un libellé reste.</string>
     <string name="inbox_zero_header">INBOX ZERO</string>
     <string name="inbox_zero_sun_and_moon">Soleil et lune</string>
     <string name="inbox_zero_classic">Classique</string>

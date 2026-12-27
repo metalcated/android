@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import com.riangle.nimbra.background.NotificationButton
 import com.riangle.nimbra.background.NotificationSound
 import com.riangle.nimbra.background.UsageCounts
+import com.riangle.nimbra.design.LabelIcons
 import com.riangle.nimbra.design.ThemeColors
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -41,6 +42,11 @@ class DeviceSettings(
     var themeColors: ThemeColors
         get() = ThemeColors.of(string(THEME_COLORS))
         set(value) = put(preferences, THEME_COLORS, value.key)
+
+    /** Settings › Appearance › Label icons. */
+    var labelIcons: LabelIcons
+        get() = LabelIcons.of(string(LABEL_ICONS))
+        set(value) = put(preferences, LABEL_ICONS, value.key)
 
     /** Settings › Swipe Actions, each place under its own key ([Swipes.read]). */
     var swipes: Swipes
@@ -179,6 +185,7 @@ class DeviceSettings(
     companion object {
         internal const val APPEARANCE = "appearance"
         internal const val THEME_COLORS = "themeColors"
+        internal const val LABEL_ICONS = "labelIcons"
         internal const val CONTACTS = "contacts"
         /** iOS's `@AppStorage` key. */
         private const val INBOX_TYPE = "InboxType"
@@ -227,6 +234,8 @@ class DeviceSettings(
 data class PhoneSettings(
     val appearance: Appearance,
     val themeColors: ThemeColors,
+    /** Settings › Appearance › Label icons. */
+    val labelIcons: LabelIcons,
     val swipes: Swipes,
     val inboxType: InboxType,
     val zeroLook: ZeroLook,
@@ -246,6 +255,7 @@ data class PhoneSettings(
     fun encoded(): JsonObject = buildJsonObject {
         put(Key.APPEARANCE, appearance.name)
         put(Key.THEME_COLORS, themeColors.key)
+        put(Key.LABEL_ICONS, labelIcons.key)
         put(Key.INBOX_TYPE, inboxType.key)
         put(Key.INBOX_ZERO, zeroLook.key)
         put(Key.ACCOUNT_COLORS, accountColors)
@@ -271,6 +281,7 @@ data class PhoneSettings(
         return PhoneSettings(
             appearance = backup.text(Key.APPEARANCE)?.let { name -> Appearance.entries.firstOrNull { it.name == name } } ?: appearance,
             themeColors = backup.text(Key.THEME_COLORS)?.let { key -> ThemeColors.entries.firstOrNull { it.key == key } } ?: themeColors,
+            labelIcons = backup.text(Key.LABEL_ICONS)?.let { key -> LabelIcons.entries.firstOrNull { it.key == key } } ?: labelIcons,
             swipes = Swipes(swipe(Key.SWIPE_RIGHT, swipes.right), swipe(Key.SWIPE_LEFT, swipes.left), swipe(Key.SWIPE_LEFT_FULL, swipes.leftFull)),
             inboxType = backup.text(Key.INBOX_TYPE)?.let { key -> InboxType.entries.firstOrNull { it.key == key } } ?: inboxType,
             zeroLook = backup.text(Key.INBOX_ZERO)?.let { key -> ZeroLook.entries.firstOrNull { it.key == key } } ?: zeroLook,
@@ -286,6 +297,7 @@ data class PhoneSettings(
     object Key {
         const val APPEARANCE = DeviceSettings.APPEARANCE
         const val THEME_COLORS = DeviceSettings.THEME_COLORS
+        const val LABEL_ICONS = DeviceSettings.LABEL_ICONS
         const val INBOX_TYPE = "inboxType"
         const val INBOX_ZERO = "inboxZero"
         const val ACCOUNT_COLORS = "accountColors"

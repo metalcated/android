@@ -1,6 +1,7 @@
 package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.Preferences
+import com.riangle.nimbra.design.LabelIcons
 import com.riangle.nimbra.design.ThemeColors
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -207,6 +208,12 @@ fun AppModel.setAppearance(appearance: Appearance) {
 fun AppModel.setThemeColors(colors: ThemeColors) {
     device.settings.themeColors = colors
     _state.update { it.copy(themeColors = colors) }
+}
+
+/** Labels' icons (Settings › Appearance › Label icons), kept on this phone: every list of labels follows. */
+fun AppModel.setLabelIcons(icons: LabelIcons) {
+    device.settings.labelIcons = icons
+    _state.update { it.copy(labelIcons = icons) }
 }
 
 /** Settings › Swipe Actions, kept on this phone: every list's rows swipe so at once. */
