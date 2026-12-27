@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_header">PROFILBILLEDER</string>
+    <string name="encrypted_dns">Krypteret DNS</string>
+    <string name="encrypted_dns_detail">Så kan dit netværk ikke se, hvis billeder der slås op.</string>
+</resources>

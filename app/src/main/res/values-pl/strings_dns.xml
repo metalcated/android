@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_header">ZDJĘCIA PROFILOWE</string>
+    <string name="encrypted_dns">Szyfrowany DNS</string>
+    <string name="encrypted_dns_detail">Dzięki temu Twoja sieć nie widzi, czyje zdjęcia są wyszukiwane.</string>
+</resources>

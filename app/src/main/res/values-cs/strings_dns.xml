@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_header">PROFILOVÉ OBRÁZKY</string>
+    <string name="encrypted_dns">Šifrované DNS</string>
+    <string name="encrypted_dns_detail">Vaše síť tak nevidí, čí obrázky se vyhledávají.</string>
+</resources>

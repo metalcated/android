@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_header">ЗОБРАЖЕННЯ ПРОФІЛІВ</string>
+    <string name="encrypted_dns">Зашифрований DNS</string>
+    <string name="encrypted_dns_detail">Ваша мережа не бачить, чиї зображення шукаються.</string>
+</resources>

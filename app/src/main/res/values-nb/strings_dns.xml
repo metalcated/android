@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_header">PROFILBILDER</string>
+    <string name="encrypted_dns">Kryptert DNS</string>
+    <string name="encrypted_dns_detail">Da ser ikke nettverket ditt hvem sine bilder som slås opp.</string>
+</resources>

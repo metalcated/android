@@ -24,6 +24,7 @@ import com.riangle.nimbra.core.CategoryStyle
 import com.riangle.nimbra.core.ChangeWatch
 import com.riangle.nimbra.core.DeletedTemplate
 import com.riangle.nimbra.core.Discovery
+import com.riangle.nimbra.core.DnsServerCheck
 import com.riangle.nimbra.core.DraftMessage
 import com.riangle.nimbra.core.DraftStart
 import com.riangle.nimbra.core.DraftState
@@ -1583,6 +1584,8 @@ class SampleEngine(
         /** The engine's free functions for the sample mail: its pictures are drawn here, never fetched. */
         val functions: EngineFunctions = object : EngineFunctions by EngineFunctions.Live {
             override fun fetchRemoteImage(url: String): ByteArray = SampleFiles.picture()
+            // Never the network: nothing is known of a server.
+            override fun checkDnsServer(address: String): DnsServerCheck? = null
         }
 
         private const val UNKNOWN_ACCOUNT = "There is no such account here."

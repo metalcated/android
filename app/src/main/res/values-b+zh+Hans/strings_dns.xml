@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_header">头像</string>
+    <string name="encrypted_dns">加密 DNS</string>
+    <string name="encrypted_dns_detail">让你的网络看不到正在查询谁的头像。</string>
+</resources>

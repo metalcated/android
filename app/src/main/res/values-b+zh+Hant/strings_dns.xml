@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_header">個人資料圖片</string>
+    <string name="encrypted_dns">加密 DNS</string>
+    <string name="encrypted_dns_detail">讓你的網路看不到正在查詢誰的圖片。</string>
+</resources>
