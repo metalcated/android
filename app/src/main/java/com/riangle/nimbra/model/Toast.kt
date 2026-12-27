@@ -46,6 +46,8 @@ data class Toast(
         data object EventSaved : What
         data object EventDeleted : What
         data class AddedToCalendar(val name: String) : What
+        /** The calendars of [emails] came with their mail. */
+        data class CalendarsCame(val emails: String) : What
         data object MovedToTrash : What
         /** Reported as spam (Undo: Not spam). */
         data object ReportedSpam : What

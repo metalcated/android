@@ -52,6 +52,7 @@ import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.model.CalendarState
 import com.riangle.nimbra.model.LongPlace
+import com.riangle.nimbra.model.days
 import com.riangle.nimbra.model.isLong
 import com.riangle.nimbra.model.longPlaces
 import java.time.LocalDate
@@ -198,7 +199,8 @@ internal fun WideMonth(
                                         Modifier
                                             .padding(start = dayWidth * index + 2.dp, top = head + (line + 2.dp) * free[at])
                                             .size(dayWidth - 4.dp, line),
-                                        time = if (dayWidth >= TIMED_DAY) clock.time(event.startsAtMs) else null,
+                                        // One that goes on past midnight starts on its first day only.
+                                        time = if (dayWidth >= TIMED_DAY && event.days().start == day) clock.time(event.startsAtMs) else null,
                                     ) { onOpen(event) }
                                 }
                             }

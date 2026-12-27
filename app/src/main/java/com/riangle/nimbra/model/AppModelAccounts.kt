@@ -3,6 +3,7 @@ package com.riangle.nimbra.model
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
+import com.riangle.nimbra.core.CalendarOrigin
 import com.riangle.nimbra.core.Discovery
 import com.riangle.nimbra.core.JmapDiscovery
 import com.riangle.nimbra.core.MailServers
@@ -138,6 +139,8 @@ internal suspend fun AppModel.removeAccountNow(id: String) {
     forgetHeldSends(id)
     forgetHeldDrafts(id)
     forgetFirstSync(id)
+    mailAlone -= id
+    calendarsWithoutMail(id)
     reloadAccounts()
     if (_state.value.allAccounts.isEmpty()) {
         // The engine forgot the cards with the last account: the switch goes off too.
@@ -187,9 +190,10 @@ val Account.isFastmail: Boolean get() = kind == AccountKind.JMAP && fastmail
  * signs [again] in again): asks the engine for the page, and hands it to the activity to
  * open in a Custom Tab. [finishSignIn] takes the page's answer, [signInPageClosed] the page
  * closed without one. A failure is in `alert`, and closing the page is not one. [fullAccess]
- * asks Google for full mail access too (deleting for good needs it).
+ * asks Google for full mail access too (deleting for good needs it). Microsoft is asked for
+ * the account's calendars too, which come with its mail, unless [mailAlone].
  */
-fun AppModel.signIn(provider: OAuthProvider, again: String? = null, fullAccess: Boolean = false) {
+fun AppModel.signIn(provider: OAuthProvider, again: String? = null, fullAccess: Boolean = false, mailAlone: Boolean = false) {
     val host = host ?: return
     val redirect = host.oauth.redirect(provider)
     if (redirect == null) {
@@ -202,20 +206,39 @@ fun AppModel.signIn(provider: OAuthProvider, again: String? = null, fullAccess: 
             engine(null) { it.cancelSignIn(old.requestId) }
         }
         pending = null
-        _state.update { it.copy(isSigningIn = true) }
+        _state.update { it.copy(isSigningIn = true, offersMailAlone = false) }
+        val withCalendars = provider == OAuthProvider.Microsoft && !mailAlone && (again == null || asksForCalendars(again))
         val request = engine(again, report = true) { engine ->
             when (provider) {
                 OAuthProvider.Google -> engine.beginGoogleSignIn(redirect.uri, again, fullAccess)
-                OAuthProvider.Microsoft -> engine.beginMicrosoftSignIn(redirect.uri, again, null)
+                OAuthProvider.Microsoft ->
+                    if (withCalendars) engine.beginMicrosoftSignInWithCalendars(redirect.uri, again, null)
+                    else engine.beginMicrosoftSignIn(redirect.uri, again, null)
             }
         }
         if (request == null) {
             _state.update { it.copy(isSigningIn = false) }
             return@launch
         }
-        pending = AppModel.PendingSignIn(provider, request.id, redirect.scheme, again)
+        pending = AppModel.PendingSignIn(provider, request.id, redirect.scheme, again, withCalendars = withCalendars)
         _pages.send(request.url)
     }
+}
+
+/**
+ * Whether an account signing in to Microsoft again is asked for its calendars too: when those
+ * here use its sign-in, unless it came back without it the last time.
+ */
+private fun AppModel.asksForCalendars(accountId: String): Boolean = accountId !in mailAlone && usesSignInOf(accountId)
+
+/** Calendars here use the sign-in of a mail account at Microsoft. */
+private fun AppModel.usesSignInOf(accountId: String): Boolean =
+    _state.value.calendar.sources.any { (it.origin as? CalendarOrigin.Microsoft)?.mailAccountId == accountId }
+
+/** A sign-in that asked for the calendars too came to nothing: the mail alone, offered or the next time. */
+private fun AppModel.notWithCalendars(waiting: AppModel.PendingSignIn) {
+    if (!waiting.withCalendars) return
+    if (waiting.accountId == null) _state.update { it.copy(offersMailAlone = true) } else mailAlone += waiting.accountId
 }
 
 /** The sign-in page is in front: the app coming back without an answer means it was closed. */
@@ -232,6 +255,7 @@ fun AppModel.signInPageClosed() {
     pending = null
     if (waiting.calendar != null) calendarSignInEnded()
     _state.update { it.copy(isSigningIn = false) }
+    notWithCalendars(waiting)
     work.launch { engine(null) { it.cancelSignIn(waiting.requestId) } }
 }
 
@@ -273,6 +297,13 @@ fun AppModel.finishSignIn(callback: String) {
             reached(added.id)
             _state.update { it.copy(addingAccount = null) }
             accountAdded(added)
+            if (waiting.provider == OAuthProvider.Microsoft) {
+                // Signed in again, and so are the calendars that use its sign-in.
+                if (usesSignInOf(added.id)) work.launch { syncCalendars() }
+                bringMailCalendars()
+            }
+        } else {
+            notWithCalendars(waiting)
         }
     }
 }

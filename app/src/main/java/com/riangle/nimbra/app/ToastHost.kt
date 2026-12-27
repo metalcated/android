@@ -45,6 +45,7 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier, o
         Toast.What.EventAdded -> NimbraIcon.Calendar to stringResource(R.string.calendar_event_added)
         Toast.What.EventSaved -> NimbraIcon.Calendar to stringResource(R.string.calendar_event_saved)
         Toast.What.EventDeleted -> NimbraIcon.Trash to stringResource(R.string.calendar_event_deleted)
+        is Toast.What.CalendarsCame -> NimbraIcon.Calendar to stringResource(R.string.calendar_came_with_mail, what.emails)
         is Toast.What.AddedToCalendar -> NimbraIcon.Calendar to stringResource(R.string.calendar_invite_added, what.name.ifEmpty { stringResource(R.string.calendar_unnamed) })
         Toast.What.MarkedDone -> NimbraIcon.Done to stringResource(R.string.marked_done)
         Toast.What.MovedToTrash -> NimbraIcon.Trash to stringResource(R.string.moved_to_trash)

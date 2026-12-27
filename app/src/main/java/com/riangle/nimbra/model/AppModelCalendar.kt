@@ -98,6 +98,7 @@ fun AppModel.calendarShown() {
             updateCalendar { it.copy(view = device.settings.calendarView, day = nowHere().toLocalDate()) }
         }
         readCalendar(report = true)
+        launch { bringMailCalendars() }
         syncCalendarsIfDue(CALENDAR_SHOWN_MS)
     }
 }
@@ -263,7 +264,7 @@ fun AppModel.saveEvent(form: EventForm, scope: EventScope) {
 /** Reminders need Android's leave to notify: the first event with one asks, as the first new mail does. */
 private suspend fun AppModel.askToRemind() {
     if (upkeep.store.asked || upkeep.notifier.permission() != NotificationPermission.NotAsked) return
-    updateNotifications { it.copy(isAsking = true) }
+    updateNotifications { it.copy(isAsking = true, asksForEvents = true) }
 }
 
 fun AppModel.deleteEvent(row: EventRow, scope: EventScope) {

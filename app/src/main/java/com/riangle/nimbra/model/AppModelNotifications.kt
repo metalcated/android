@@ -42,6 +42,8 @@ data class NotificationsState(
     val permission: NotificationPermission = NotificationPermission.NotAsked,
     /** 16 · Ask is up. */
     val isAsking: Boolean = false,
+    /** It asks for an event's reminder, rather than for new mail. */
+    val asksForEvents: Boolean = false,
     /** The thread a tapped notification opens; the Inbox opens it and clears it. */
     val notifiedThread: ThreadKey? = null,
     /** The buttons new-mail notifications show, as chosen in Settings. */
@@ -182,7 +184,7 @@ internal suspend fun AppModel.checkForNewMail(canAsk: Boolean) {
             if (notes.isNotEmpty()) when {
                 state.notifications.permission == NotificationPermission.Allowed -> for (note in withPictures(withholding(notes))) upkeep.notifier.post(note)
                 state.notifications.permission == NotificationPermission.NotAsked && canAsk && !store.asked ->
-                    updateNotifications { it.copy(isAsking = true) }
+                    updateNotifications { it.copy(isAsking = true, asksForEvents = false) }
                 else -> Unit
             }
             // Its filters ran in that check, after the inbox was listed: what they took out or marked is listed

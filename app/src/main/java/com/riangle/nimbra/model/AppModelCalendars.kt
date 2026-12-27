@@ -2,6 +2,7 @@ package com.riangle.nimbra.model
 
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.CalendarAccount
+import com.riangle.nimbra.core.CalendarMailLogin
 import com.riangle.nimbra.core.CalendarProblem
 import com.riangle.nimbra.core.CalendarProvider
 import com.riangle.nimbra.core.EventCalendar
@@ -97,9 +98,19 @@ fun AppModel.addCalendarAccount(server: String, user: String, password: String) 
     }
 }
 
-fun AppModel.changeCalendarPassword(sourceId: String, password: String) = add { engine ->
-    engine.setCalendarPassword(sourceId, password)
+/** An account's server, user or password changed; an empty [password] keeps the one there is. */
+fun AppModel.changeCalendarAccount(sourceId: String, server: String, user: String, password: String) = add { engine ->
+    engine.changeCalendarAccount(sourceId, CalendarAccount(server.trim(), user.trim(), password))
     sourceId
+}
+
+/** An account added by one calendar's address has all of its calendars from now on: tried on [way]'s page, which stays when it cannot. */
+fun AppModel.showWholeCalendarAccount(way: AddWay.Edit) {
+    startAdding(way)
+    add { engine ->
+        engine.showWholeCalendarAccount(way.sourceId)
+        way.sourceId
+    }
 }
 
 /** Runs what adds a source, saying in its page how it goes; once it is in, its page closes and it syncs. */
@@ -127,7 +138,75 @@ private fun AppModel.refuse(why: Words) = updateCalendar { it.copy(adding = it.a
 private suspend fun AppModel.calendarAdded(sourceId: String) {
     readCalendar()
     updateCalendar { it.copy(adding = null) }
+    // One of those offered may be the one that is here now.
+    if (_state.value.calendar.offers.isNotEmpty()) bringMailCalendars()
     syncCalendars(sourceId)
+}
+
+// With the mail of a Microsoft account
+
+/**
+ * The calendars of the Microsoft accounts whose mail is here come with it, each account's
+ * once, where its sign-in was for both; the others' are offered. Asks no server when there is
+ * nothing to look for.
+ */
+internal suspend fun AppModel.bringMailCalendars() {
+    val found = engine(null) { it.bringMailCalendars() } ?: return
+    // Only where this build can come back from Microsoft's page.
+    val offers = found.offers.takeIf { host?.oauth?.redirect(OAuthProvider.Microsoft) != null }.orEmpty()
+    updateCalendar { it.copy(offers = offers) }
+    if (found.added.isEmpty()) return
+    readCalendar()
+    show(Toast(Toast.What.CalendarsCame(found.added.joinToString())))
+    syncCalendars()
+}
+
+/** An offer taken: Microsoft's page, asked for the calendars. */
+fun AppModel.addOfferedCalendars(offer: CalendarMailLogin) {
+    val way = AddWay.Provider(CalendarProvider.MICROSOFT, hint = offer.email)
+    showCalendars()
+    startAdding(way)
+    signInToCalendars(way)
+}
+
+/** An offer turned down: not made again. They can still be added with the others. */
+fun AppModel.declineMailCalendars(offer: CalendarMailLogin) {
+    updateCalendar { state -> state.copy(offers = state.offers.filter { it.accountId != offer.accountId }) }
+    work.launch { engine(null, report = true) { it.declineMailCalendars(offer.accountId) } }
+}
+
+/** A mail account left Nimbra: the calendars that used its sign-in went with it. */
+internal suspend fun AppModel.calendarsWithoutMail(accountId: String) {
+    updateCalendar { state -> state.copy(offers = state.offers.filter { it.accountId != accountId }) }
+    if (_state.value.calendar.list == null) return
+    readCalendar()
+    scheduleEventAlerts()
+}
+
+/**
+ * The calendars of a mail account that is here: with its password, or on its provider's page.
+ * Microsoft's mail may be signed in for both, which is tried before its page.
+ */
+fun AppModel.addCalendarsOf(login: CalendarMailLogin) {
+    val provider = login.provider
+    if (provider == null) {
+        startAdding(AddWay.MailAccount(login.accountId, login.email))
+        return
+    }
+    val way = AddWay.Provider(provider, hint = login.email)
+    startAdding(way)
+    if (provider != CalendarProvider.MICROSOFT) return
+    updateCalendar { it.copy(adding = it.adding?.copy(isBusy = true)) }
+    work.launch {
+        val source = tried { it.addMailAccountCalendars(login.accountId, "") }.getOrElse { error ->
+            // Its page was closed meanwhile, or another opened.
+            if (_state.value.calendar.adding?.way != way) return@launch
+            val asksItsPage = (error as? MailError.Calendar)?.problem == CalendarProblem.SignIn
+            if (asksItsPage) updateCalendar { it.copy(adding = it.adding?.copy(isBusy = false)) } else refuse((error as MailError).words)
+            return@launch
+        }
+        calendarAdded(source)
+    }
 }
 
 // A provider's own page

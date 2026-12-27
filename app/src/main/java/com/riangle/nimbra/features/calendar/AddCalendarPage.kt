@@ -68,7 +68,7 @@ import com.riangle.nimbra.model.addCalendarAccount
 import com.riangle.nimbra.model.addCalendarLink
 import com.riangle.nimbra.model.addDeviceCalendar
 import com.riangle.nimbra.model.addMailAccountCalendars
-import com.riangle.nimbra.model.changeCalendarPassword
+import com.riangle.nimbra.model.changeCalendarAccount
 import com.riangle.nimbra.model.signInToCalendars
 import com.riangle.nimbra.model.startAdding
 
@@ -78,9 +78,9 @@ internal fun AddCalendarPage(model: AppModel, state: AppState, adding: AddingCal
     val colors = NimbraTheme.colors
     val way = adding.way
     // What is typed lasts as long as the page, and no longer: a password is never kept.
-    var user by remember(way) { mutableStateOf((way as? AddWay.Password)?.user.orEmpty()) }
+    var user by remember(way) { mutableStateOf((way as? AddWay.Edit)?.user.orEmpty()) }
     var password by remember(way) { mutableStateOf("") }
-    var server by remember(way) { mutableStateOf("") }
+    var server by remember(way) { mutableStateOf((way as? AddWay.Edit)?.server.orEmpty()) }
     var link by remember(way) { mutableStateOf("") }
     var name by remember(way) { mutableStateOf("") }
     val taken = state.calendar.calendars.map { it.color }
@@ -92,14 +92,14 @@ internal fun AddCalendarPage(model: AppModel, state: AppState, adding: AddingCal
         AddWay.Account -> model.addCalendarAccount(server, user, password)
         AddWay.Link -> model.addCalendarLink(link, name)
         AddWay.Device -> model.addDeviceCalendar(name, color)
-        is AddWay.Password -> model.changeCalendarPassword(way.sourceId, password)
+        is AddWay.Edit -> model.changeCalendarAccount(way.sourceId, server, user, password)
     }
     val canAdd = !adding.isBusy && when (way) {
         is AddWay.MailAccount, is AddWay.Provider -> true
         AddWay.Account -> user.isNotBlank() && password.isNotEmpty()
         AddWay.Link -> link.isNotBlank()
         AddWay.Device -> name.isNotBlank()
-        is AddWay.Password -> password.isNotEmpty()
+        is AddWay.Edit -> server.isNotBlank() && user.isNotBlank()
     }
     val go = { if (canAdd) add(server) }
 
@@ -134,9 +134,13 @@ internal fun AddCalendarPage(model: AppModel, state: AppState, adding: AddingCal
                     CalendarSwatches(color) { color = it }
                     GroupFootnote(stringResource(R.string.calendar_here_note))
                 }
-                is AddWay.Password -> Column {
-                    GroupCard { PasswordField(password, { password = it }, divider = false, enabled = !adding.isBusy, action = ImeAction.Done, onDone = go) }
-                    GroupFootnote(stringResource(R.string.calendar_sign_in_as, way.user), Modifier.padding(top = 4.dp))
+                is AddWay.Edit -> Column {
+                    GroupCard {
+                        AddressField(user, { user = it }, stringResource(R.string.calendar_user), stringResource(R.string.calendar_user_example), divider = false, enabled = !adding.isBusy, takesFocus = false)
+                        PasswordField(password, { password = it }, divider = true, enabled = !adding.isBusy, action = ImeAction.Next, placeholder = stringResource(R.string.calendar_password_unchanged)) {}
+                        ServerField(server, { server = it }, enabled = !adding.isBusy, placeholder = "", onDone = go)
+                    }
+                    GroupFootnote(stringResource(R.string.calendar_edit_account_note), Modifier.padding(top = 4.dp))
                 }
             }
             if (adding.isBusy) {
@@ -149,9 +153,10 @@ internal fun AddCalendarPage(model: AppModel, state: AppState, adding: AddingCal
             }
             // A mail account's sign-in is known: it is looked up at once, and again only once it failed.
             if (way !is AddWay.MailAccount || adding.refusal != null) {
-                val signsIn = way is AddWay.Provider || way is AddWay.Account || way is AddWay.Password
+                val signsIn = way is AddWay.Provider || way is AddWay.Account
                 val title = when {
                     way is AddWay.MailAccount -> R.string.try_again
+                    way is AddWay.Edit -> R.string.save
                     signsIn -> R.string.calendar_sign_in
                     else -> R.string.calendar_add_go
                 }
@@ -184,7 +189,7 @@ private fun AddWay.title(): String = when (this) {
     AddWay.Account -> stringResource(R.string.calendar_add_account)
     AddWay.Link -> stringResource(R.string.calendar_add_link)
     AddWay.Device -> stringResource(R.string.calendar_add_here)
-    is AddWay.Password -> stringResource(R.string.calendar_change_password)
+    is AddWay.Edit -> stringResource(R.string.calendar_edit_account)
 }
 
 @Composable
@@ -204,9 +209,9 @@ private val addressKeyboard = KeyboardOptions(capitalization = KeyboardCapitaliz
 private val linkKeyboard = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next)
 
 @Composable
-private fun AddressField(value: String, onChange: (String) -> Unit, label: String, example: String, divider: Boolean, enabled: Boolean) {
+private fun AddressField(value: String, onChange: (String) -> Unit, label: String, example: String, divider: Boolean, enabled: Boolean, takesFocus: Boolean = true) {
     val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focus.requestFocus() }
+    LaunchedEffect(Unit) { if (takesFocus) focus.requestFocus() }
     FieldRow(
         label, value, onChange, divider, placeholder = example, enabled = enabled, keyboardOptions = addressKeyboard,
         fieldModifier = Modifier.focusRequester(focus).semantics { contentType = ContentType.Username + ContentType.EmailAddress },
@@ -214,9 +219,9 @@ private fun AddressField(value: String, onChange: (String) -> Unit, label: Strin
 }
 
 @Composable
-private fun PasswordField(value: String, onChange: (String) -> Unit, divider: Boolean, enabled: Boolean, action: ImeAction, onDone: () -> Unit) {
+private fun PasswordField(value: String, onChange: (String) -> Unit, divider: Boolean, enabled: Boolean, action: ImeAction, placeholder: String = "", onDone: () -> Unit) {
     FieldRow(
-        stringResource(R.string.calendar_password), value, onChange, divider, enabled = enabled,
+        stringResource(R.string.calendar_password), value, onChange, divider, placeholder = placeholder, enabled = enabled,
         fieldModifier = Modifier.semantics { contentType = ContentType.Password },
         visualTransformation = PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Password, imeAction = action),
@@ -225,9 +230,9 @@ private fun PasswordField(value: String, onChange: (String) -> Unit, divider: Bo
 }
 
 @Composable
-private fun ServerField(value: String, onChange: (String) -> Unit, enabled: Boolean, onDone: () -> Unit) {
+private fun ServerField(value: String, onChange: (String) -> Unit, enabled: Boolean, placeholder: String = stringResource(R.string.calendar_server_example), onDone: () -> Unit) {
     FieldRow(
-        stringResource(R.string.calendar_server), value, onChange, divider = true, placeholder = stringResource(R.string.calendar_server_example), enabled = enabled,
+        stringResource(R.string.calendar_server), value, onChange, divider = true, placeholder = placeholder, enabled = enabled,
         keyboardOptions = linkKeyboard.copy(imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { onDone() }),
     )
 }

@@ -141,7 +141,7 @@ class SampleCalendar(
     }
 
     fun addDevice(name: String, color: UInt): String {
-        val source = CalendarSource("device", CalendarOrigin.Device, "", sendsInvitations = false, oneReminder = false, problem = null)
+        val source = CalendarSource("device", CalendarOrigin.Device, "", sendsInvitations = false, oneReminder = false, oneCalendar = false, problem = null)
         if (sources.none { it.id == source.id }) sources = listOf(source) + sources
         calendars = calendars + EventCalendar("here-${nextId++}", source.id, name, color, writable = true, shown = true)
         return source.id
@@ -232,9 +232,9 @@ class SampleCalendar(
         val sampleSources = listOf(
             CalendarSource(
                 "account", CalendarOrigin.Account("https://caldav.riangle.com", SampleData.work.email, SampleData.work.id), SampleData.work.email,
-                sendsInvitations = true, oneReminder = false, problem = null,
+                sendsInvitations = true, oneReminder = false, oneCalendar = false, problem = null,
             ),
-            CalendarSource("link", CalendarOrigin.Link("https://example.com/holidays.ics"), "", sendsInvitations = false, oneReminder = false, problem = null),
+            CalendarSource("link", CalendarOrigin.Link("https://example.com/holidays.ics"), "", sendsInvitations = false, oneReminder = false, oneCalendar = false, problem = null),
         )
 
         val sampleCalendars = listOf(

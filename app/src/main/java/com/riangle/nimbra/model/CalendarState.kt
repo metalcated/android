@@ -44,6 +44,8 @@ data class CalendarState(
     /** The mail accounts whose calendars can be added, and the providers with a sign-in of their own here. */
     val logins: List<CalendarMailLogin> = emptyList(),
     val providers: List<CalendarProvider> = emptyList(),
+    /** The Microsoft accounts that signed in for their mail alone: their calendars are offered, until they are here or not wanted. */
+    val offers: List<CalendarMailLogin> = emptyList(),
     /** How many times something asked for the calendar to be in front: the layouts follow each. */
     val openings: Int = 0,
 ) {
@@ -82,8 +84,8 @@ sealed interface AddWay {
     data object Account : AddWay
     data object Link : AddWay
     data object Device : AddWay
-    /** The password of one that is here again. */
-    data class Password(val sourceId: String, val user: String) : AddWay
+    /** The server, the user and the password of one that is here, changed. */
+    data class Edit(val sourceId: String, val server: String, val user: String) : AddWay
 }
 
 /** A calendar being added. */
