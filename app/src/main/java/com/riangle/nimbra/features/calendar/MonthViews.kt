@@ -18,8 +18,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,8 +39,11 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.EventAnswer
@@ -144,71 +149,81 @@ internal fun WideMonth(
     val line = with(LocalDensity.current) { NimbraTextStyle.Caption.style.lineHeight.toDp() } + 6.dp
     Column(Modifier.fillMaxSize().padding(horizontal = 12.dp).padding(top = 6.dp)) {
         Weekdays(clock, narrow = false)
-        for (week in weeksOf(month, clock)) {
-            HorizontalDivider(color = colors.borderSubtle)
-            BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
-                val dayWidth = maxWidth / 7
-                val head = 36.dp
-                // Lines of events under the number, one kept for "3 more".
-                val lines = ((maxHeight - head) / (line + 2.dp)).toInt().coerceAtLeast(1)
-                val long = longPlaces(week, calendar::on)
-                Row(Modifier.fillMaxSize()) {
-                    for ((index, day) in week.withIndex()) {
-                        val events = calendar.on(day)
-                        val spoken = pluralStringResource(R.plurals.calendar_day_events, events.size, clock.day(day), events.size)
-                        Column(
-                            Modifier
-                                .weight(1f)
-                                .fillMaxHeight()
-                                .then(if (index > 0) Modifier.border(0.dp, Color.Transparent) else Modifier)
-                                .combinedClickable(role = Role.Button, onLongClick = { onNew(day) }, onClick = { onDay(day) })
-                                .semantics { contentDescription = spoken }
-                                .padding(horizontal = 2.dp, vertical = 2.dp),
-                        ) {
-                            DayNumber(day, isToday = day == calendar.today, isPicked = false, isFaint = YearMonth.from(day) != month)
+        val weeks = weeksOf(month, clock)
+        BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
+            // A week keeps room for its number and two lines: in a low window (a phone on its side) the month scrolls.
+            val head = 36.dp
+            val height = maxOf(maxHeight / weeks.size, head + (line + 2.dp) * 2)
+            val start = if (height * weeks.size > maxHeight) with(LocalDensity.current) { (height * weeks.indexOfFirst { calendar.day in it }.coerceAtLeast(0)).roundToPx() } else 0
+            Column(Modifier.verticalScroll(rememberScrollState(start))) {
+                for (week in weeks) {
+                    BoxWithConstraints(Modifier.fillMaxWidth().height(height)) {
+                        HorizontalDivider(color = colors.borderSubtle)
+                        val dayWidth = maxWidth / 7
+                        // Lines of events under the number, one kept for "3 more".
+                        val lines = ((maxHeight - head) / (line + 2.dp)).toInt().coerceAtLeast(1)
+                        val long = longPlaces(week, calendar::on)
+                        Row(Modifier.fillMaxSize()) {
+                            for ((index, day) in week.withIndex()) {
+                                val events = calendar.on(day)
+                                val spoken = pluralStringResource(R.plurals.calendar_day_events, events.size, clock.day(day), events.size)
+                                Column(
+                                    Modifier
+                                        .weight(1f)
+                                        .fillMaxHeight()
+                                        .combinedClickable(role = Role.Button, onLongClick = { onNew(day) }, onClick = { onDay(day) })
+                                        .semantics { contentDescription = spoken }
+                                        .padding(horizontal = 2.dp, vertical = 2.dp),
+                                ) {
+                                    DayNumber(day, isToday = day == calendar.today, isPicked = false, isFaint = YearMonth.from(day) != month)
+                                }
+                            }
                         }
+                        for ((index, day) in week.withIndex()) {
+                            val here = long.filter { index in it.from until it.from + it.days }
+                            val taken = here.associateBy { it.line }
+                            val short = calendar.on(day).filterNot { it.isLong }
+                            // The lines the long ones leave free, in order.
+                            val free = generateSequence(0) { it + 1 }.filter { it !in taken }.take(short.size).toList()
+                            val total = here.size + short.size
+                            val last = maxOf(here.maxOfOrNull { it.line } ?: -1, free.lastOrNull() ?: -1)
+                            val fits = if (last < lines) lines else lines - 1
+                            var hidden = here.count { it.line >= fits }
+                            short.forEachIndexed { at, event ->
+                                if (free[at] >= fits) {
+                                    hidden++
+                                } else {
+                                    EventBar(
+                                        event, day, clock,
+                                        Modifier
+                                            .padding(start = dayWidth * index + 2.dp, top = head + (line + 2.dp) * free[at])
+                                            .size(dayWidth - 4.dp, line),
+                                        time = if (dayWidth >= TIMED_DAY) clock.time(event.startsAtMs) else null,
+                                    ) { onOpen(event) }
+                                }
+                            }
+                            if (hidden > 0 && total > 0) {
+                                Text(
+                                    stringResource(R.string.calendar_more, hidden),
+                                    style = NimbraTextStyle.Caption.style, color = colors.textTertiary, maxLines = 1,
+                                    modifier = Modifier
+                                        .padding(start = dayWidth * index + 2.dp, top = head + (line + 2.dp) * fits)
+                                        .size(dayWidth - 4.dp, line)
+                                        .clickable(role = Role.Button) { onDay(day) }
+                                        .padding(horizontal = 6.dp),
+                                )
+                            }
+                        }
+                        LongEvents(long, week, line, dayWidth, clock, top = head, fits = { place -> longFits(place, week, long, calendar, lines) }, onOpen = onOpen)
                     }
                 }
-                for ((index, day) in week.withIndex()) {
-                    val here = long.filter { index in it.from until it.from + it.days }
-                    val taken = here.associateBy { it.line }
-                    val short = calendar.on(day).filterNot { it.isLong }
-                    // The lines the long ones leave free, in order.
-                    val free = generateSequence(0) { it + 1 }.filter { it !in taken }.take(short.size).toList()
-                    val total = here.size + short.size
-                    val last = maxOf(here.maxOfOrNull { it.line } ?: -1, free.lastOrNull() ?: -1)
-                    val fits = if (last < lines) lines else lines - 1
-                    var hidden = here.count { it.line >= fits }
-                    short.forEachIndexed { at, event ->
-                        if (free[at] >= fits) {
-                            hidden++
-                        } else {
-                            EventBar(
-                                event, day, clock,
-                                Modifier
-                                    .padding(start = dayWidth * index + 2.dp, top = head + (line + 2.dp) * free[at])
-                                    .size(dayWidth - 4.dp, line),
-                                time = clock.time(event.startsAtMs),
-                            ) { onOpen(event) }
-                        }
-                    }
-                    if (hidden > 0 && total > 0) {
-                        Text(
-                            stringResource(R.string.calendar_more, hidden),
-                            style = NimbraTextStyle.Caption.style, color = colors.textTertiary, maxLines = 1,
-                            modifier = Modifier
-                                .padding(start = dayWidth * index + 2.dp, top = head + (line + 2.dp) * fits)
-                                .size(dayWidth - 4.dp, line)
-                                .clickable(role = Role.Button) { onDay(day) }
-                                .padding(horizontal = 6.dp),
-                        )
-                    }
-                }
-                LongEvents(long, week, line, dayWidth, clock, top = head, fits = { place -> longFits(place, week, long, calendar, lines) }, onOpen = onOpen)
             }
         }
     }
 }
+
+/** The narrowest day that has room for an event's time after its title. */
+private val TIMED_DAY = 124.dp
 
 /** Whether a long event's line shows: every day it is on keeps a line for what does not fit. */
 private fun longFits(place: LongPlace, week: List<LocalDate>, long: List<LongPlace>, calendar: CalendarState, lines: Int): Boolean =
@@ -225,10 +240,10 @@ private fun longFits(place: LongPlace, week: List<LocalDate>, long: List<LongPla
 internal fun LongEvents(
     places: List<LongPlace>,
     days: List<LocalDate>,
-    line: androidx.compose.ui.unit.Dp,
-    dayWidth: androidx.compose.ui.unit.Dp,
+    line: Dp,
+    dayWidth: Dp,
     clock: CalendarClock,
-    top: androidx.compose.ui.unit.Dp = 0.dp,
+    top: Dp = 0.dp,
     fits: (LongPlace) -> Boolean = { true },
     onOpen: (EventRow) -> Unit,
 ) {
@@ -288,8 +303,8 @@ internal fun EventBar(
 /** Not happening for the person: called off, or declined. */
 internal val EventRow.isDim: Boolean get() = cancelled || answer == EventAnswer.NO
 
-internal fun androidx.compose.ui.text.TextStyle.struck(event: EventRow) =
-    if (event.isDim) copy(textDecoration = androidx.compose.ui.text.style.TextDecoration.LineThrough) else this
+internal fun TextStyle.struck(event: EventRow) =
+    if (event.isDim) copy(textDecoration = TextDecoration.LineThrough) else this
 
 /** An event's ground: its colour, light enough for the text over it; only its outline while it waits for an answer. */
 @Composable

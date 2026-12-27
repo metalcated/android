@@ -15,11 +15,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,6 +34,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -252,10 +255,10 @@ internal fun AnswerNote(organizer: EventPerson, serverTells: Boolean) =
 private fun RowScope.AnswerButton(icon: NimbraIcon, title: String, isPicked: Boolean, onClick: () -> Unit) {
     val colors = NimbraTheme.colors
     val tint = if (isPicked) colors.onAccent else colors.textPrimary
-    androidx.compose.material3.Surface(
+    Surface(
         onClick = onClick,
-        modifier = Modifier.weight(1f).semantics { this[androidx.compose.ui.semantics.SemanticsProperties.Selected] = isPicked },
-        shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
+        modifier = Modifier.weight(1f).semantics { this[SemanticsProperties.Selected] = isPicked },
+        shape = RoundedCornerShape(14.dp),
         color = if (isPicked) colors.accent else colors.surfaceHover,
         contentColor = tint,
     ) {

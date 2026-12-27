@@ -14,7 +14,6 @@ import com.riangle.nimbra.core.EventPerson
 import com.riangle.nimbra.core.EventPrivacy
 import com.riangle.nimbra.core.EventRow
 import com.riangle.nimbra.core.EventRule
-import com.riangle.nimbra.core.EventScope
 import com.riangle.nimbra.core.InvitationStand
 import com.riangle.nimbra.core.NimbraException
 import com.riangle.nimbra.core.RuleFrequency

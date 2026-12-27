@@ -2,17 +2,17 @@ package com.riangle.nimbra.features.calendar
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -24,6 +24,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -44,8 +45,8 @@ import com.riangle.nimbra.design.GlassIconButton
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
-import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.design.text
+import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.CalendarSheet
@@ -74,7 +75,7 @@ fun CalendarSheets(model: AppModel, state: AppState, centred: Boolean, width: Fl
         SheetPage(open != null, centred, width, height, holds = { form?.isChanged == true }, onDismiss = close, onGone = { shown = null }) {
             when (sheet) {
                 is CalendarSheet.Event -> EventPage(model, state, sheet, clock, close)
-                is CalendarSheet.Edit -> androidx.compose.runtime.key(sheet.form.id) { EventEditor(model, state, sheet.form, clock, close) }
+                is CalendarSheet.Edit -> key(sheet.form.id) { EventEditor(model, state, sheet.form, clock, close) }
                 CalendarSheet.Calendars -> CalendarsPage(model, state, close)
             }
         }
@@ -175,13 +176,14 @@ internal fun SheetPage(
 
 /** A calendar sheet's bar: Close, the title in the middle, and what it can do on the right. */
 @Composable
-internal fun SheetBar(title: String, onClose: () -> Unit, closes: Boolean = true, trailing: @Composable () -> Unit = {}) {
+internal fun SheetBar(title: String, onClose: () -> Unit, closes: Boolean = true, trailing: (@Composable () -> Unit)? = null) {
     Box(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 12.dp), contentAlignment = Alignment.Center) {
         Text(
             title,
             style = NimbraTextStyle.Headline.style, color = NimbraTheme.colors.textPrimary, textAlign = TextAlign.Center,
             maxLines = 1, overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(horizontal = 108.dp).semantics { heading() },
+            // Two buttons fit beside it, or only the one on the left.
+            modifier = Modifier.padding(horizontal = if (trailing == null) 56.dp else 108.dp).semantics { heading() },
         )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             GlassIconButton(
@@ -189,7 +191,7 @@ internal fun SheetBar(title: String, onClose: () -> Unit, closes: Boolean = true
                 stringResource(if (closes) R.string.close else R.string.back),
                 onClose,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) { trailing() }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) { trailing?.invoke() }
         }
     }
 }

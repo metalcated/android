@@ -1,12 +1,14 @@
 package com.riangle.nimbra.design
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.sp
 
 /**
  * The kit's Segmented: a choice of a few (Theme). The system's segmented buttons, in Nimbra's
@@ -31,7 +33,9 @@ fun <T> SegmentedControl(options: List<Pair<T, String>>, selection: T, onSelect:
                 ),
                 icon = {},
             ) {
-                Text(title, style = NimbraTextStyle.SubheadMedium.style, maxLines = 1)
+                // Large text gets as small as it must to show the whole word.
+                val style = NimbraTextStyle.SubheadMedium.style
+                Text(title, style = style, maxLines = 1, softWrap = false, autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = style.fontSize, stepSize = 0.5.sp))
             }
         }
     }

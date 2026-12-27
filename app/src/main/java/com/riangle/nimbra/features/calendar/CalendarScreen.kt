@@ -2,8 +2,10 @@ package com.riangle.nimbra.features.calendar
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -15,7 +17,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
@@ -24,23 +25,27 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
@@ -48,7 +53,6 @@ import com.riangle.nimbra.core.EventRow
 import com.riangle.nimbra.design.FloatingChrome
 import com.riangle.nimbra.design.GlassIconButton
 import com.riangle.nimbra.design.Icon
-import com.riangle.nimbra.design.NavTitle
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
@@ -56,7 +60,6 @@ import com.riangle.nimbra.design.PrimaryButton
 import com.riangle.nimbra.design.SearchField
 import com.riangle.nimbra.design.SegmentedControl
 import com.riangle.nimbra.design.glass
-import com.riangle.nimbra.features.inbox.ChromeRow
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.CalendarState
@@ -74,10 +77,10 @@ import com.riangle.nimbra.model.showLaterEvents
 import com.riangle.nimbra.model.showToday
 import com.riangle.nimbra.model.startEvent
 import com.riangle.nimbra.model.weekStart
-import kotlinx.coroutines.flow.drop
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.temporal.ChronoUnit
+import kotlinx.coroutines.flow.drop
 
 /**
  * The calendar (desktop: `pane.rs`): the months, days or a list of what is planned, a swipe from
@@ -106,86 +109,81 @@ fun CalendarScreen(
     }
     BackHandler(searching) { closeSearch() }
 
-    Column(Modifier.fillMaxSize().background(colors.bgList).statusBarsPadding()) {
-        val title = titleOf(calendar, isWide, clock)
-        val status = when {
-            calendar.isSyncing && calendar.syncs -> stringResource(R.string.calendar_syncing)
-            isWide && calendar.syncs -> calendar.list?.updatedMs?.let { stringResource(R.string.calendar_updated, clock.time(it)) }
-            else -> null
-        }
-        val search = @Composable {
-            GlassIconButton(
-                if (searching) NimbraIcon.X else NimbraIcon.Search,
-                stringResource(if (searching) R.string.search_clear else R.string.calendar_find),
-                { if (searching) closeSearch() else searching = true },
-            )
-        }
-        val today = @Composable { TodayButton(calendar.today, clock) { model.showToday() } }
-        val calendars = @Composable { GlassIconButton(NimbraIcon.Layers, stringResource(R.string.calendar_calendars), { model.showCalendars() }) }
-        val views = CalendarView.entries.map { it to it.title(isWide) }
-        if (isWide) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(colors.bgList).statusBarsPadding()) {
+        // The views fit beside the title, or go under it: always on a phone, and on an opened foldable.
+        val isOneBar = isWide && maxWidth >= ONE_BAR
+        Column(Modifier.fillMaxSize()) {
+            val title = titleOf(calendar, isWide, clock)
+            val status = when {
+                calendar.isSyncing && calendar.syncs -> stringResource(R.string.calendar_syncing)
+                isWide && calendar.syncs -> calendar.list?.updatedMs?.let { stringResource(R.string.calendar_updated, clock.time(it)) }
+                else -> null
+            }
+            val search = @Composable {
+                GlassIconButton(
+                    if (searching) NimbraIcon.X else NimbraIcon.Search,
+                    stringResource(if (searching) R.string.search_clear else R.string.calendar_find),
+                    { if (searching) closeSearch() else searching = true },
+                )
+            }
+            val today = @Composable { TodayButton(calendar.today, clock) { model.showToday() } }
+            val calendars = @Composable { GlassIconButton(NimbraIcon.Layers, stringResource(R.string.calendar_calendars), { model.showCalendars() }) }
+            val views = CalendarView.entries.map { it to it.title(isWide) }
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = FloatingChrome.margin, vertical = 6.dp),
+                Modifier.fillMaxWidth().padding(horizontal = FloatingChrome.margin).padding(top = 6.dp, bottom = if (isOneBar) 6.dp else 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(FloatingChrome.itemGap),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 leading?.invoke()
-                calendars()
+                // Centred, a month would be cut: the phone's three buttons are all after it.
                 Column(Modifier.weight(1f).semantics(mergeDescendants = true) { heading() }) {
-                    Text(title, style = NimbraTextStyle.Headline.style, color = colors.textPrimary, maxLines = 1)
-                    if (status != null) Text(status.uppercase(), style = NimbraTextStyle.Overline.style, color = colors.textTertiary, maxLines = 1)
+                    Text(title, style = NimbraTextStyle.Headline.style, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (status != null) Text(status.uppercase(), style = NimbraTextStyle.Overline.style, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                SegmentedControl(views, calendar.view, { model.setCalendarView(it) }, Modifier.widthIn(max = 380.dp))
-                today()
+                if (isOneBar) SegmentedControl(views, calendar.view, { model.setCalendarView(it) }, Modifier.widthIn(max = 380.dp))
                 search()
+                calendars()
+                today()
                 if (hasNewEvent) GlassIconButton(NimbraIcon.Plus, stringResource(R.string.calendar_new_event), { model.startEvent() }, tint = colors.accent)
             }
-        } else {
-            ChromeRow(
-                Modifier.padding(top = 6.dp, bottom = 10.dp),
-                leading = { calendars() },
-                title = { NavTitle(title, subtitle = status) },
-                trailing = {
-                    Row(horizontalArrangement = Arrangement.spacedBy(FloatingChrome.itemGap)) {
-                        search()
-                        today()
-                    }
-                },
-            )
-            if (!searching) {
+            if (!isOneBar && !searching) {
                 SegmentedControl(views, calendar.view, { model.setCalendarView(it) }, Modifier.padding(horizontal = FloatingChrome.margin).padding(bottom = 10.dp))
             }
-        }
-        if (searching) {
-            Search(model, calendar, clock, bottomInset)
-            return@Column
-        }
-        if (calendar.isEmpty) {
-            NoCalendars(Modifier.weight(1f).padding(bottom = bottomInset)) { model.showCalendars() }
-            return@Column
-        }
-        when (calendar.view) {
-            CalendarView.Month -> Months(model, calendar, clock, isWide, bottomInset)
-            CalendarView.Week -> Days(model, calendar, clock, if (isWide) 7 else 3, bottomInset)
-            CalendarView.Day -> Days(model, calendar, clock, 1, bottomInset)
-            CalendarView.Agenda -> AgendaView(
-                calendar, clock, bottomInset,
-                onOpen = { model.openEvent(it) },
-                onLater = { model.showLaterEvents() },
-            )
+            if (searching) {
+                Search(model, calendar, clock, bottomInset)
+                return@Column
+            }
+            if (calendar.isEmpty) {
+                NoCalendars(Modifier.weight(1f).padding(bottom = bottomInset)) { model.showCalendars() }
+                return@Column
+            }
+            when (calendar.view) {
+                CalendarView.Month -> Months(model, calendar, clock, isWide, bottomInset)
+                CalendarView.Week -> Days(model, calendar, clock, if (isWide) 7 else 3, bottomInset)
+                CalendarView.Day -> Days(model, calendar, clock, 1, bottomInset)
+                CalendarView.Agenda -> AgendaView(
+                    calendar, clock, bottomInset,
+                    onOpen = { model.openEvent(it) },
+                    onLater = { model.showLaterEvents() },
+                )
+            }
         }
     }
 }
 
+/** The narrowest window with the views beside the title. */
+private val ONE_BAR = 740.dp
+
 @Composable
-private fun titleOf(calendar: CalendarState, isWide: Boolean, clock: CalendarClock): String = when (calendar.view) {
-    CalendarView.Month -> clock.month(YearMonth.from(calendar.day))
-    CalendarView.Week -> {
-        val days = if (isWide) 7L else 3L
-        val first = if (isWide) weekStart(calendar.day, clock.firstWeekday) else calendar.day
-        monthsTitle(first, first.plusDays(days - 1), clock)
+private fun titleOf(calendar: CalendarState, isWide: Boolean, clock: CalendarClock): String {
+    // "Dec 2026" where large text would cut the full name.
+    val isShort = !isWide && LocalDensity.current.fontScale > 1.15f
+    val first = if (isWide && calendar.view == CalendarView.Week) weekStart(calendar.day, clock.firstWeekday) else calendar.day
+    return when {
+        isShort -> clock.shortMonthYear(first)
+        calendar.view == CalendarView.Week -> monthsTitle(first, first.plusDays(if (isWide) 6 else 2), clock)
+        else -> clock.month(YearMonth.from(first))
     }
-    CalendarView.Day, CalendarView.Agenda -> clock.month(YearMonth.from(calendar.day))
 }
 
 /** Back to today, its number on it. */
@@ -256,7 +254,7 @@ private fun rememberDayPager(day: LocalDate, pageOf: (LocalDate) -> Int, dayOf: 
         }
     }
     LaunchedEffect(pager) {
-        androidx.compose.runtime.snapshotFlow { pager.settledPage }.drop(1).collect { settled ->
+        snapshotFlow { pager.settledPage }.drop(1).collect { settled ->
             if (page(shown) != settled) onDay(first(settled))
         }
     }
@@ -296,7 +294,7 @@ private fun Months(model: AppModel, calendar: CalendarState, clock: CalendarCloc
 @Composable
 private fun Days(model: AppModel, calendar: CalendarState, clock: CalendarClock, count: Int, bottomInset: Dp) {
     // Another count is another set of pages, from the day in front.
-    androidx.compose.runtime.key(count) {
+    key(count) {
         val anchor = remember { if (count == 7) weekStart(calendar.day, clock.firstWeekday) else calendar.day }
         fun first(page: Int): LocalDate = anchor.plusDays((page - MIDDLE).toLong() * count)
         val pager = rememberDayPager(

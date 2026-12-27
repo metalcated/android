@@ -67,7 +67,7 @@ private val HoursWidth = 52.dp
 /** The most lines of whole-day events before they scroll. */
 private const val LONG_LINES = 4
 
-/** The hours open where the day is: an hour before now, or at seven. Once, then they stay as they are left. */
+/** The hours open where the day is: an hour before now, or at seven, with the whole of that hour's name. Once, then they stay as they are left. */
 @Composable
 internal fun HoursScroll(scroll: ScrollState, calendar: CalendarState) {
     var opened by rememberSaveable { mutableStateOf(false) }
@@ -76,7 +76,7 @@ internal fun HoursScroll(scroll: ScrollState, calendar: CalendarState) {
         if (opened || scroll.maxValue == 0 || scroll.maxValue == Int.MAX_VALUE) return@LaunchedEffect
         opened = true
         val at = if (calendar.day == calendar.today) (LocalTime.now().hour - 1).coerceIn(0, 23) else 7
-        scroll.scrollTo((at * hour).toInt())
+        scroll.scrollTo(((at - 0.2f) * hour).toInt().coerceAtLeast(0))
     }
 }
 

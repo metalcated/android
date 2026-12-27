@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -49,6 +50,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.CalendarOrigin
@@ -141,7 +143,7 @@ internal fun EventEditor(model: AppModel, state: AppState, form: EventForm, cloc
                 MenuRow(
                     stringResource(R.string.calendar_shows_as), draft.free,
                     listOf(false to stringResource(R.string.calendar_busy), true to stringResource(R.string.calendar_free)),
-                    { free -> form.change { it.copy(free = free) } }, icon = NimbraIcon.Clock, divider = false,
+                    { free -> form.change { it.copy(free = free) } }, icon = NimbraIcon.Briefcase, divider = false,
                 )
                 if (source?.origin != CalendarOrigin.Device) {
                     MenuRow(
@@ -189,15 +191,15 @@ private fun Times(form: EventForm, clock: CalendarClock) {
     GroupCard {
         ToggleRow(stringResource(R.string.calendar_all_day), draft.allDay, { form.setAllDay(it) }, icon = NimbraIcon.Sun, divider = false)
         MomentRow(starts) {
-            PickButton(clock.dayInYear(form.startDay), starts) { picking = Picking.StartDay }
+            PickButton(clock.shortDay(form.startDay), starts) { picking = Picking.StartDay }
             if (!draft.allDay) PickButton(clock.time(form.start.toLocalTime()), starts) { picking = Picking.StartTime }
         }
         MomentRow(ends) {
-            PickButton(clock.dayInYear(form.end.toLocalDate()), ends, isWrong) { picking = Picking.EndDay }
+            PickButton(clock.shortDay(form.end.toLocalDate()), ends, isWrong) { picking = Picking.EndDay }
             if (!draft.allDay) PickButton(clock.time(form.end.toLocalTime()), ends, isWrong) { picking = Picking.EndTime }
         }
         if (!draft.allDay) {
-            ListRow(stringResource(R.string.calendar_zone), icon = NimbraIcon.Activity, onClick = { picking = Picking.Zone }) {
+            ListRow(stringResource(R.string.calendar_zone), icon = NimbraIcon.Clock, onClick = { picking = Picking.Zone }) {
                 ListRowValue(draft.zone?.let(::zoneCity) ?: stringResource(R.string.calendar_zone_floating))
             }
         }
@@ -247,7 +249,8 @@ private fun Repeats(form: EventForm, clock: CalendarClock) {
             ListRow(stringResource(R.string.calendar_repeat), icon = NimbraIcon.Reload, divider = false, onClick = { open = true }) {
                 Text(
                     if (rule == null) stringResource(R.string.calendar_repeat_never) else ruleText(rule, start, clock),
-                    style = NimbraTextStyle.Subhead.style, color = NimbraTheme.colors.textTertiary, modifier = Modifier.padding(start = 12.dp).weight(1f, fill = false),
+                    style = NimbraTextStyle.Subhead.style, color = NimbraTheme.colors.textTertiary, textAlign = TextAlign.End,
+                    modifier = Modifier.padding(start = 12.dp).weight(1f),
                 )
             }
             Box(Modifier.align(Alignment.BottomEnd)) {
@@ -296,12 +299,11 @@ private fun CustomRule(form: EventForm, rule: EventRule, clock: CalendarClock) {
         RuleFrequency.MONTHLY -> R.plurals.calendar_unit_months
         RuleFrequency.YEARLY -> R.plurals.calendar_unit_years
     }
-    Counter(stringResource(R.string.calendar_every), every, 1..99, pluralStringResource(units(rule.frequency), every)) { n -> form.repeats(rule.copy(interval = n.toUInt(), text = "")) }
-    MenuRow(
-        stringResource(R.string.calendar_repeat), rule.frequency,
-        RuleFrequency.entries.map { it to pluralStringResource(units(it), every) },
-        { frequency -> if (frequency != rule.frequency) form.repeats(rule.copy(frequency = frequency, weekdays = emptyList(), text = "")) },
-    )
+    Counter(stringResource(R.string.calendar_every), every, 1..99, { n -> form.repeats(rule.copy(interval = n.toUInt(), text = "")) }) {
+        UnitMenu(rule.frequency, RuleFrequency.entries.map { it to pluralStringResource(units(it), every) }) { frequency ->
+            if (frequency != rule.frequency) form.repeats(rule.copy(frequency = frequency, weekdays = emptyList(), text = ""))
+        }
+    }
     when (rule.frequency) {
         RuleFrequency.WEEKLY -> Weekdays(form, rule, clock)
         RuleFrequency.MONTHLY -> {
@@ -378,12 +380,12 @@ private fun RuleEnd(form: EventForm, rule: EventRule, clock: CalendarClock) {
         }
         if (picking) DayDialog(until, { form.repeats(rule.copy(until = it.toString())) }) { picking = false }
     }
-    if (count != null) Counter(stringResource(R.string.calendar_ends_times), count, 1..999, null) { form.repeats(rule.copy(count = it.toUInt())) }
+    if (count != null) Counter(stringResource(R.string.calendar_ends_times), count, 1..999, { form.repeats(rule.copy(count = it.toUInt())) })
 }
 
 /** A number typed, or changed by one. */
 @Composable
-private fun Counter(title: String, value: Int, range: IntRange, unit: String?, onChange: (Int) -> Unit) {
+private fun Counter(title: String, value: Int, range: IntRange, onChange: (Int) -> Unit, unit: (@Composable () -> Unit)? = null) {
     val colors = NimbraTheme.colors
     HorizontalDivider(color = colors.borderSubtle)
     Row(
@@ -399,14 +401,36 @@ private fun Counter(title: String, value: Int, range: IntRange, unit: String?, o
                 typed.toIntOrNull()?.takeIf { it in range }?.let(onChange)
             },
             singleLine = true,
-            textStyle = NimbraTextStyle.BodyMedium.style.copy(color = colors.textPrimary, textAlign = androidx.compose.ui.text.style.TextAlign.End),
+            textStyle = NimbraTextStyle.BodyMedium.style.copy(color = colors.textPrimary, textAlign = TextAlign.End),
             cursorBrush = SolidColor(colors.accent),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
             modifier = Modifier.size(48.dp, 28.dp).semantics { contentDescription = title },
         )
-        if (unit != null) Text(unit, style = NimbraTextStyle.Body.style, color = colors.textSecondary, modifier = Modifier.padding(horizontal = 6.dp))
+        unit?.invoke()
         Step(NimbraIcon.Down, stringResource(R.string.calendar_less), value > range.first) { onChange(value - 1) }
         Step(NimbraIcon.Up, stringResource(R.string.calendar_more_times), value < range.last) { onChange(value + 1) }
+    }
+}
+
+/** What a custom rule counts in, in its own row: "week", picked from a menu under it. */
+@Composable
+private fun UnitMenu(frequency: RuleFrequency, units: List<Pair<RuleFrequency, String>>, onSelect: (RuleFrequency) -> Unit) {
+    val colors = NimbraTheme.colors
+    var open by remember { mutableStateOf(false) }
+    Box {
+        Row(
+            Modifier.clip(RoundedCornerShape(10.dp)).clickable(role = Role.DropdownList) { open = true }.rowHeight().padding(horizontal = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(units.first { it.first == frequency }.second, style = NimbraTextStyle.Body.style, color = colors.textSecondary)
+            Icon(NimbraIcon.UpDown, size = 16.dp, tint = colors.textFaint)
+        }
+        DropdownMenu(open, { open = false }, containerColor = colors.surfaceRaised) {
+            for ((unit, name) in units) PickItem(name, unit == frequency) {
+                open = false
+                onSelect(unit)
+            }
+        }
     }
 }
 

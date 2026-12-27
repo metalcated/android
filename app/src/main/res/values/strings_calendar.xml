@@ -10,8 +10,6 @@
     <string name="calendar_view_agenda">Agenda</string>
     <!-- Buttons over the calendar. -->
     <string name="calendar_calendars">Calendars</string>
-    <string name="calendar_earlier">Earlier</string>
-    <string name="calendar_later">Later</string>
     <string name="calendar_today">Today</string>
     <string name="calendar_tomorrow">Tomorrow</string>
     <string name="calendar_find">Find an event</string>
@@ -45,7 +43,6 @@
     <!-- When an event is. -->
     <string name="calendar_no_title">(No title)</string>
     <!-- %1$s a day, %2$s a time. -->
-    <string name="calendar_day_and_time">%1$s, %2$s</string>
     <!-- Of an event over several days, on its first and last: "from 9:00 AM". -->
     <string name="calendar_from">from %1$s</string>
     <string name="calendar_until">until %1$s</string>
@@ -202,7 +199,6 @@
         <item quantity="one">year</item>
         <item quantity="other">years</item>
     </plurals>
-    <string name="calendar_weekdays">Days of the week</string>
     <string name="calendar_monthly">Day of the month</string>
     <string name="calendar_monthly_day">On day %1$s</string>
     <!-- %1$s: such as "first Thursday". -->
@@ -222,7 +218,6 @@
     <string name="calendar_guest_hint">Add a guest by email address</string>
     <string name="calendar_guests_sent">Your calendar’s server sends them the invitation.</string>
     <string name="calendar_guests_not_sent">This calendar sends no invitations: they are only listed.</string>
-    <string name="calendar_reminder">Reminder</string>
     <string name="calendar_add_reminder">Add a reminder</string>
     <string name="calendar_change_reminder">Change the reminder</string>
     <string name="calendar_notes">Notes</string>
@@ -236,7 +231,6 @@
     <string name="calendar_public">As the calendar</string>
     <string name="calendar_private">Private</string>
     <string name="calendar_confidential">Confidential</string>
-    <string name="calendar_more_choices">More choices</string>
     <!-- %1$s: a guest or a reminder. -->
     <string name="calendar_take_away">Remove %1$s</string>
     <string name="calendar_guest_wrong">One of the guests has no whole email address.</string>
@@ -254,7 +248,6 @@
     <string name="calendar_options_for">Options for %1$s</string>
     <string name="calendar_show_only">Show only this one</string>
     <string name="calendar_rename">Name and color</string>
-    <string name="calendar_color">Color</string>
     <string name="calendar_color_violet">Violet</string>
     <string name="calendar_color_blue">Blue</string>
     <string name="calendar_color_green">Green</string>
@@ -291,7 +284,7 @@
     <string name="calendar_user_example">you@example.com</string>
     <string name="calendar_password">Password</string>
     <string name="calendar_server">Server</string>
-    <string name="calendar_server_example">If it is not found by itself</string>
+    <string name="calendar_server_example">Optional</string>
     <string name="calendar_account_note">Many providers want an app password here, made in your account’s security settings.</string>
     <string name="calendar_link">Link</string>
     <string name="calendar_link_example">https://example.com/team.ics</string>

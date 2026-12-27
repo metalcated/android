@@ -133,7 +133,7 @@ internal fun EventLine(event: EventRow, day: LocalDate, clock: CalendarClock, sh
                 style = NimbraTextStyle.BodyMedium.style.struck(event), color = if (event.isDim) colors.textTertiary else colors.textPrimary,
                 maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
-            val time = if (showsDay) whenText(clock.context, event.startsAtMs, event.endsAtMs, event.firstDay != null) else event.timeOn(day, clock)
+            val time = if (showsDay) whenText(clock.context, event.startsAtMs, event.endsAtMs, event.firstDay != null, short = true) else event.timeOn(day, clock)
             Text(
                 listOf(time, event.place).filter { it.isNotEmpty() }.joinToString(" · "),
                 style = NimbraTextStyle.Subhead.style, color = colors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis,

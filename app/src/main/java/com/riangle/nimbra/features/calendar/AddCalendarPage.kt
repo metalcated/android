@@ -1,6 +1,7 @@
 package com.riangle.nimbra.features.calendar
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -14,7 +15,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -35,6 +35,7 @@ import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -274,7 +275,7 @@ internal fun CalendarSwatches(selection: UInt, onPick: (UInt) -> Unit) {
                     .padding(6.dp)
                     .background(calendarColor(color), CircleShape),
                 contentAlignment = Alignment.Center,
-            ) { if (isPicked) Icon(NimbraIcon.Check, size = 16.dp, tint = androidx.compose.ui.graphics.Color.White) }
+            ) { if (isPicked) Icon(NimbraIcon.Check, size = 16.dp, tint = Color.White) }
         }
     }
 }

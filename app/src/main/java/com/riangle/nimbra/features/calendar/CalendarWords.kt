@@ -4,6 +4,7 @@ import android.content.Context
 import android.text.format.DateFormat
 import android.text.format.DateUtils
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -49,6 +50,7 @@ class CalendarClock(val context: Context, val locale: Locale) {
     private val shortMonth = DateTimeFormatter.ofPattern("LLL", locale)
     private val shortMonthYear = pattern("LLLyyyy")
     private val weekdayMonthDay = pattern("EEEEMMMMd")
+    private val weekdayMonthDayShort = pattern("EEEMMMd")
     private val dayMonthYear = pattern("EEEMMMdyyyy")
     private val monthDay = pattern("MMMd")
     private val monthDayYear = pattern("MMMdyyyy")
@@ -61,6 +63,8 @@ class CalendarClock(val context: Context, val locale: Locale) {
     fun day(day: LocalDate): String = weekdayMonthDay.format(day).replaceFirstChar { it.titlecase(locale) }
     /** "Thu, Nov 5, 2026". */
     fun dayInYear(day: LocalDate): String = dayMonthYear.format(day)
+    /** "Thu, Nov 5", with its year only when that is not this one: a day and its time fit beside each other. */
+    fun shortDay(day: LocalDate): String = if (day.year == LocalDate.now().year) weekdayMonthDayShort.format(day) else dayInYear(day)
     fun monthDay(day: LocalDate): String = monthDay.format(day)
     fun monthDayYear(day: LocalDate): String = monthDayYear.format(day)
     fun shortMonth(day: LocalDate): String = shortMonth.format(day)
@@ -77,7 +81,7 @@ class CalendarClock(val context: Context, val locale: Locale) {
 fun rememberCalendarClock(): CalendarClock {
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
-    return androidx.compose.runtime.remember(configuration, context) { CalendarClock(context, configuration.locales[0]) }
+    return remember(configuration, context) { CalendarClock(context, configuration.locales[0]) }
 }
 
 /** An event's colour: its calendar's. */
@@ -118,9 +122,9 @@ fun monthsTitle(from: LocalDate, to: LocalDate, clock: CalendarClock): String = 
     else -> stringResource(R.string.calendar_from_to, clock.shortMonthYear(from), clock.shortMonthYear(to))
 }
 
-/** An event's day and times in full: "Thu, Nov 5, 9:00 – 10:00 AM", its days for whole days. */
-fun whenText(context: Context, startsAtMs: Long, endsAtMs: Long, isAllDay: Boolean): String {
-    val days = DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_WEEKDAY
+/** An event's day and times in full: "Thursday, November 5, 9:00 – 10:00 AM", its days for whole days. [short] is for one line of a row. */
+fun whenText(context: Context, startsAtMs: Long, endsAtMs: Long, isAllDay: Boolean, short: Boolean = false): String {
+    val days = DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_WEEKDAY or if (short) DateUtils.FORMAT_ABBREV_ALL else 0
     // An event of whole days ends at the midnight after its last.
     return if (isAllDay) DateUtils.formatDateRange(context, startsAtMs, maxOf(startsAtMs, endsAtMs - 1), days)
     else DateUtils.formatDateRange(context, startsAtMs, endsAtMs, days or DateUtils.FORMAT_SHOW_TIME)
