@@ -52,6 +52,8 @@ class MailKeys {
     /** Opens Search in the layout on screen. */
     var search: (() -> Unit)? = null
     var isSearching: Boolean = false
+    /** The calendar is in front, not the mail: its shortcuts wait. */
+    var showsCalendar: Boolean = false
 }
 
 /** The layout's [MailKeys]; null outside the signed-in app. */
@@ -155,7 +157,7 @@ enum class MailCommand(val menu: MailMenu, val keys: List<MailKey>, val isPriori
 object MailCommands {
     /** Whether [command] can run now: what iOS's menu items are enabled for. */
     fun isEnabled(command: MailCommand, state: AppState, keys: MailKeys): Boolean {
-        val inFront = state.mailIsInFront(keys.isSearching)
+        val inFront = state.mailIsInFront(keys.isSearching || keys.showsCalendar)
         val shown = if (inFront) keys.thread else null
         return when (command) {
             MailCommand.NewMessage -> inFront && state.defaultFrom != null

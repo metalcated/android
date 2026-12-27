@@ -1,6 +1,7 @@
 package com.riangle.nimbra.model
 
 import com.riangle.nimbra.background.DeliveredNotification
+import com.riangle.nimbra.background.EventAlert
 import com.riangle.nimbra.background.MailNotification
 import com.riangle.nimbra.background.NotificationPermission
 import com.riangle.nimbra.background.NotificationStore
@@ -199,6 +200,13 @@ class FakeNotifier : Notifier {
 
     override suspend fun setBadge(count: Int) {
         badge = count
+    }
+
+    /** The calendar's reminders, as last handed over. */
+    var eventAlerts = listOf<EventAlert>()
+
+    override suspend fun setEventAlerts(alerts: List<EventAlert>) {
+        eventAlerts = alerts
     }
 }
 

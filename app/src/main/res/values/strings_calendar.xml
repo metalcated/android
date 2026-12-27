@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The calendar: its tab, its views, its events, and adding calendars (desktop: calendar.ftl). -->
+    <string name="calendar_name">Calendar</string>
+    <!-- The calendar's views. -->
+    <string name="calendar_view_month">Month</string>
+    <string name="calendar_view_week">Week</string>
+    <string name="calendar_view_three_days">3 days</string>
+    <string name="calendar_view_day">Day</string>
+    <string name="calendar_view_agenda">Agenda</string>
+    <!-- Buttons over the calendar. -->
+    <string name="calendar_calendars">Calendars</string>
+    <string name="calendar_today">Today</string>
+    <string name="calendar_tomorrow">Tomorrow</string>
+    <string name="calendar_find">Find an event</string>
+    <!-- %1$s: what was searched for. -->
+    <string name="calendar_found_nothing">No event matches “%1$s”.</string>
+    <string name="calendar_new_event">New event</string>
+    <string name="calendar_sync">Sync the calendars</string>
+    <string name="calendar_syncing">Syncing the calendars</string>
+    <!-- %1$s: when, such as "9:30 AM". -->
+    <string name="calendar_updated">Synced at %1$s</string>
+    <!-- No calendar yet. -->
+    <string name="calendar_empty_title">Your calendar, beside your mail</string>
+    <string name="calendar_empty_body">Add the calendars of an account, one shared by link, or one kept only on this device.</string>
+    <!-- The months a view of several weeks starts and ends in, such as "Nov – Dec 2026". -->
+    <string name="calendar_from_to">%1$s – %2$s</string>
+    <!-- Events of a day that do not fit. -->
+    <string name="calendar_more">%1$d more</string>
+    <string name="calendar_all_day">All day</string>
+    <!-- Narrow: beside the events that last all day. -->
+    <string name="calendar_all_day_short">all day</string>
+    <!-- %1$s: a day, such as "November 5". -->
+    <string name="calendar_agenda_empty">Nothing planned from %1$s on</string>
+    <string name="calendar_day_empty">Nothing planned</string>
+    <string name="calendar_later_events">Show later events</string>
+    <!-- For TalkBack, a day of the month: %1$s the day, %2$d how many events. -->
+    <plurals name="calendar_day_events">
+        <item quantity="one">%1$s, %2$d event</item>
+        <item quantity="other">%1$s, %2$d events</item>
+    </plurals>
+
+    <!-- When an event is. -->
+    <string name="calendar_no_title">(No title)</string>
+    <!-- %1$s a day, %2$s a time. -->
+    <!-- Of an event over several days, on its first and last: "from 9:00 AM". -->
+    <string name="calendar_from">from %1$s</string>
+    <string name="calendar_until">until %1$s</string>
+    <!-- The clock an event is on, when it is not the one here. -->
+    <string name="calendar_other_zone">Set in %1$s time</string>
+    <string name="calendar_repeats">Repeats</string>
+    <plurals name="calendar_every_days">
+        <item quantity="one">Every day</item>
+        <item quantity="other">Every %1$d days</item>
+    </plurals>
+    <string name="calendar_every_weekday">Every weekday</string>
+    <!-- %2$s: days, such as "Monday and Wednesday". -->
+    <plurals name="calendar_every_weeks">
+        <item quantity="one">Every week on %2$s</item>
+        <item quantity="other">Every %1$d weeks on %2$s</item>
+    </plurals>
+    <!-- %2$s: the day of the month, a number. -->
+    <plurals name="calendar_every_months">
+        <item quantity="one">Every month on day %2$s</item>
+        <item quantity="other">Every %1$d months on day %2$s</item>
+    </plurals>
+    <!-- %2$s: which one, such as "first Thursday". -->
+    <plurals name="calendar_every_months_on">
+        <item quantity="one">Every month on the %2$s</item>
+        <item quantity="other">Every %1$d months on the %2$s</item>
+    </plurals>
+    <!-- %2$s: a day, such as "Nov 5". -->
+    <plurals name="calendar_every_years">
+        <item quantity="one">Every year on %2$s</item>
+        <item quantity="other">Every %1$d years on %2$s</item>
+    </plurals>
+    <!-- A rule (one of the above) and how it ends. -->
+    <plurals name="calendar_rule_times">
+        <item quantity="one">%2$s, once</item>
+        <item quantity="other">%2$s, %1$d times</item>
+    </plurals>
+    <string name="calendar_rule_until">%1$s, until %2$s</string>
+    <!-- "first Thursday": %1$s the weekday. -->
+    <string name="calendar_which_1">first %1$s</string>
+    <string name="calendar_which_2">second %1$s</string>
+    <string name="calendar_which_3">third %1$s</string>
+    <string name="calendar_which_4">fourth %1$s</string>
+    <string name="calendar_which_last">last %1$s</string>
+
+    <!-- Reminders. -->
+    <string name="calendar_alarm_at_start">When it starts</string>
+    <plurals name="calendar_alarm_minutes">
+        <item quantity="one">%1$d minute before</item>
+        <item quantity="other">%1$d minutes before</item>
+    </plurals>
+    <plurals name="calendar_alarm_hours">
+        <item quantity="one">%1$d hour before</item>
+        <item quantity="other">%1$d hours before</item>
+    </plurals>
+    <plurals name="calendar_alarm_days">
+        <item quantity="one">%1$d day before</item>
+        <item quantity="other">%1$d days before</item>
+    </plurals>
+    <plurals name="calendar_alarm_weeks">
+        <item quantity="one">%1$d week before</item>
+        <item quantity="other">%1$d weeks before</item>
+    </plurals>
+    <!-- Of an event that lasts all day: %1$s, and in the plural %2$s, is a time. -->
+    <string name="calendar_alarm_same_day">That day at %1$s</string>
+    <plurals name="calendar_alarm_day_before">
+        <item quantity="one">The day before at %2$s</item>
+        <item quantity="other">%1$d days before at %2$s</item>
+    </plurals>
+    <!-- The notifications' channel, in Android's settings. -->
+    <string name="calendar_channel">Calendar reminders</string>
+    <string name="calendar_channel_about">When an event in your calendar is about to start</string>
+
+    <!-- An event. -->
+    <string name="calendar_event">Event</string>
+    <string name="calendar_edit">Edit</string>
+    <string name="calendar_delete">Delete</string>
+    <string name="calendar_join">Join meeting</string>
+    <string name="calendar_duplicate">Duplicate</string>
+    <string name="calendar_write_guests">Write to the guests</string>
+    <string name="calendar_cancelled">Cancelled</string>
+    <string name="calendar_organizer">Organizer</string>
+    <string name="calendar_optional">Optional</string>
+    <string name="calendar_waits">Saved here, and waiting to sync</string>
+    <string name="calendar_accept">Accept</string>
+    <string name="calendar_maybe">Maybe</string>
+    <string name="calendar_decline">Decline</string>
+    <!-- Under Accept, Maybe and Decline. %1$s sent the invitation. -->
+    <string name="calendar_answer_told">Your calendar tells %1$s your answer.</string>
+    <string name="calendar_answer_email">Your answer opens as an email to %1$s, for you to send.</string>
+    <!-- The subject of the email that answers an invitation. %1$s is the event's title. -->
+    <string name="calendar_reply_yes">Accepted: %1$s</string>
+    <string name="calendar_reply_maybe">Maybe: %1$s</string>
+    <string name="calendar_reply_no">Declined: %1$s</string>
+    <!-- An invitation in an email. -->
+    <string name="calendar_invitation">Invitation</string>
+    <string name="calendar_invite_open">Open in Calendar</string>
+    <string name="calendar_invite_add">Add to %1$s</string>
+    <string name="calendar_invite_update">Update in Calendar</string>
+    <string name="calendar_invite_remove">Remove from Calendar</string>
+    <string name="calendar_invite_newer">This email has a newer copy than your calendar.</string>
+    <string name="calendar_invite_off">This event was called off.</string>
+    <string name="calendar_invite_there">It is in your calendar.</string>
+    <string name="calendar_invite_elsewhere">Use another calendar app</string>
+    <!-- A toast: %1$s is the calendar's name. -->
+    <string name="calendar_invite_added">Added to %1$s.</string>
+    <string name="calendar_answer_none">No answer</string>
+    <string name="calendar_answer_yes">Coming</string>
+    <string name="calendar_answer_no">Not coming</string>
+    <!-- %1$s: the event's title. -->
+    <string name="calendar_delete_title">Delete “%1$s”?</string>
+    <string name="calendar_guests_cancelled">Its guests are told that it is cancelled.</string>
+    <string name="calendar_series_delete">Delete a repeating event</string>
+    <string name="calendar_series_edit">Change a repeating event</string>
+    <string name="calendar_series_answer">Answer a repeating event</string>
+    <string name="calendar_scope_one">Only this event</string>
+    <string name="calendar_scope_following">This and following events</string>
+    <string name="calendar_scope_all">All events</string>
+    <string name="calendar_guests_title">Tell the guests?</string>
+    <string name="calendar_guests_told">The guests are told of the change.</string>
+    <string name="calendar_guests_save">Save and tell them</string>
+    <!-- Toasts. -->
+    <string name="calendar_event_added">Event added</string>
+    <string name="calendar_event_saved">Event saved</string>
+    <string name="calendar_event_deleted">Event deleted</string>
+
+    <!-- The editor. -->
+    <string name="calendar_edit_event">Edit event</string>
+    <string name="calendar_title">Title</string>
+    <string name="calendar_title_hint">What is it?</string>
+    <string name="calendar_starts">Starts</string>
+    <string name="calendar_ends">Ends</string>
+    <string name="calendar_zone">Time zone</string>
+    <!-- A time that is the same on every clock, wherever one is. -->
+    <string name="calendar_zone_floating">The local time, anywhere</string>
+    <string name="calendar_zone_find">Find a city or a time zone</string>
+    <string name="calendar_repeat">Repeat</string>
+    <string name="calendar_repeat_never">Does not repeat</string>
+    <string name="calendar_repeat_custom">Custom…</string>
+    <!-- How often it repeats: a number and a unit. -->
+    <string name="calendar_every">Every</string>
+    <plurals name="calendar_unit_days">
+        <item quantity="one">day</item>
+        <item quantity="other">days</item>
+    </plurals>
+    <plurals name="calendar_unit_weeks">
+        <item quantity="one">week</item>
+        <item quantity="other">weeks</item>
+    </plurals>
+    <plurals name="calendar_unit_months">
+        <item quantity="one">month</item>
+        <item quantity="other">months</item>
+    </plurals>
+    <plurals name="calendar_unit_years">
+        <item quantity="one">year</item>
+        <item quantity="other">years</item>
+    </plurals>
+    <string name="calendar_monthly">Day of the month</string>
+    <string name="calendar_monthly_day">On day %1$s</string>
+    <!-- %1$s: such as "first Thursday". -->
+    <string name="calendar_monthly_on">On the %1$s</string>
+    <string name="calendar_series_ends">Ends</string>
+    <string name="calendar_ends_never">Never</string>
+    <string name="calendar_ends_on">On a day</string>
+    <string name="calendar_ends_after">After a number of times</string>
+    <string name="calendar_ends_day">Last day</string>
+    <string name="calendar_ends_times">Times</string>
+    <string name="calendar_less">Fewer</string>
+    <string name="calendar_more_times">More</string>
+    <string name="calendar_calendar">Calendar</string>
+    <string name="calendar_place">Place</string>
+    <string name="calendar_place_hint">Add a place</string>
+    <string name="calendar_guests">Guests</string>
+    <string name="calendar_guest_hint">Add a guest by email address</string>
+    <string name="calendar_guests_sent">Your calendar’s server sends them the invitation.</string>
+    <string name="calendar_guests_not_sent">This calendar sends no invitations: they are only listed.</string>
+    <string name="calendar_add_reminder">Add a reminder</string>
+    <string name="calendar_change_reminder">Change the reminder</string>
+    <string name="calendar_notes">Notes</string>
+    <string name="calendar_notes_hint">Add notes</string>
+    <string name="calendar_event_link">Link</string>
+    <string name="calendar_link_hint">Add a link</string>
+    <string name="calendar_shows_as">Show as</string>
+    <string name="calendar_busy">Busy</string>
+    <string name="calendar_free">Free</string>
+    <string name="calendar_privacy">Who sees it</string>
+    <string name="calendar_public">As the calendar</string>
+    <string name="calendar_private">Private</string>
+    <string name="calendar_confidential">Confidential</string>
+    <!-- %1$s: a guest or a reminder. -->
+    <string name="calendar_take_away">Remove %1$s</string>
+    <string name="calendar_guest_wrong">One of the guests has no whole email address.</string>
+    <string name="calendar_ends_before">It ends before it starts.</string>
+    <string name="calendar_discard_title">Discard your changes?</string>
+    <string name="calendar_discard_body">What you wrote in this event is not saved.</string>
+    <string name="calendar_discard">Discard</string>
+    <string name="calendar_keep_editing">Keep editing</string>
+
+    <!-- The calendars. -->
+    <string name="calendar_on_device">On this device</string>
+    <string name="calendar_by_link">By link</string>
+    <string name="calendar_unnamed">Calendar</string>
+    <!-- %1$s: a calendar or an account. -->
+    <string name="calendar_options_for">Options for %1$s</string>
+    <string name="calendar_show_only">Show only this one</string>
+    <string name="calendar_rename">Name and color</string>
+    <string name="calendar_color_violet">Violet</string>
+    <string name="calendar_color_blue">Blue</string>
+    <string name="calendar_color_green">Green</string>
+    <string name="calendar_color_orange">Orange</string>
+    <string name="calendar_color_red">Red</string>
+    <string name="calendar_color_purple">Purple</string>
+    <string name="calendar_color_olive">Olive</string>
+    <string name="calendar_color_brown">Brown</string>
+    <string name="calendar_delete_calendar">Delete calendar</string>
+    <string name="calendar_delete_calendar_title">Delete “%1$s”?</string>
+    <string name="calendar_delete_calendar_body">It is only on this device, so its events are gone for good.</string>
+    <string name="calendar_change_password">Change the password</string>
+    <string name="calendar_sign_in_again">Sign in again</string>
+    <string name="calendar_remove_source">Remove from Nimbra</string>
+    <string name="calendar_remove_title">Remove %1$s?</string>
+    <string name="calendar_remove_body">Its calendars leave Nimbra. Nothing changes on the server, but changes that have not synced yet are lost.</string>
+    <string name="calendar_remove">Remove</string>
+    <string name="calendar_read_only">Read only</string>
+
+    <!-- Adding calendars. -->
+    <string name="calendar_add">Add a calendar</string>
+    <string name="calendar_use_login">The calendars of this mail account</string>
+    <string name="calendar_add_microsoft">Microsoft 365 or Outlook.com</string>
+    <string name="calendar_add_microsoft_about">Work, school and personal accounts</string>
+    <string name="calendar_add_google">Google Calendar</string>
+    <string name="calendar_add_google_about">Gmail and Google Workspace</string>
+    <string name="calendar_add_account">Another account</string>
+    <string name="calendar_add_account_about">iCloud, Fastmail, Nextcloud and any other CalDAV server</string>
+    <string name="calendar_add_link">By link</string>
+    <string name="calendar_add_link_about">A calendar someone shares, to read</string>
+    <string name="calendar_add_here">On this device</string>
+    <string name="calendar_add_here_about">A calendar that is only here</string>
+    <string name="calendar_user">Account</string>
+    <string name="calendar_user_example">you@example.com</string>
+    <string name="calendar_password">Password</string>
+    <string name="calendar_server">Server</string>
+    <string name="calendar_server_example">Optional</string>
+    <string name="calendar_account_note">Many providers want an app password here, made in your account’s security settings.</string>
+    <string name="calendar_link">Link</string>
+    <string name="calendar_link_example">https://example.com/team.ics</string>
+    <string name="calendar_link_note">A link to an .ics file, or one that starts with webcal.</string>
+    <string name="calendar_calendar_name">Name</string>
+    <string name="calendar_name_example">Family</string>
+    <string name="calendar_here_note">It is kept on this device, and is not on any other.</string>
+    <string name="calendar_add_go">Add</string>
+    <string name="calendar_looking">Looking for the calendars</string>
+    <string name="calendar_sign_in">Sign in</string>
+    <!-- %1$s: the account's address. -->
+    <string name="calendar_sign_in_as">Sign in again as %1$s.</string>
+    <!-- %1$s: a server's name. -->
+    <string name="calendar_elsewhere_title">Sign in at %1$s?</string>
+    <string name="calendar_elsewhere_body">The calendars are on another server than the one you entered. Your password is sent to %1$s only if you agree.</string>
+    <!-- %1$s: Microsoft or Google. -->
+    <string name="calendar_browser_body">Your browser opens %1$s’s own page. Choose your account there and let Nimbra use its calendars. This sign-in is for your calendars only, not your mail.</string>
+    <string name="calendar_browser_waiting">Waiting for your browser</string>
+    <string name="calendar_google">Google opens its calendars only to apps it has approved, so a password does not work. You can add one by link: in Google Calendar’s settings, copy its secret address in iCal format.</string>
+    <string name="calendar_microsoft">Microsoft opens its calendars only to apps it has approved, so a password does not work. You can add one by link: in Outlook’s calendar settings, publish it and copy the ICS link.</string>
+
+    <!-- What went wrong. -->
+    <string name="calendar_failure_offline">The server cannot be reached.</string>
+    <string name="calendar_failure_later">The server is busy. Nimbra tries again soon.</string>
+    <string name="calendar_failure_sign_in">The server did not take the sign-in.</string>
+    <string name="calendar_failure_gone">The calendar is not there any more.</string>
+    <string name="calendar_failure_changed">It was changed somewhere else in the meantime.</string>
+    <!-- %1$s: the server's own words or number. -->
+    <string name="calendar_failure_refused">The server refused it: %1$s</string>
+    <string name="calendar_failure_repeat">This account’s calendars cannot repeat an event that way.</string>
+    <string name="calendar_failure_elsewhere">The calendars are on another server.</string>
+    <string name="calendar_failure_none">There are no calendars there.</string>
+    <!-- %1$s: the event's title; %2$s: why, one of the above. -->
+    <string name="calendar_refused_title">Not saved on the server</string>
+    <string name="calendar_refused">“%1$s” was not saved on the server. %2$s</string>
+</resources>

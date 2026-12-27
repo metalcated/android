@@ -68,6 +68,15 @@ class DeviceSettings(
         get() = flag(preferences, ACCOUNT_COLORS, false)
         set(value) = put(preferences, ACCOUNT_COLORS, value)
 
+    /** The calendar's view last used, and the calendar the last new event went in: what the app remembers, not settings. */
+    var calendarView: CalendarView
+        get() = CalendarView.entries.firstOrNull { it.name == string(CALENDAR_VIEW) } ?: CalendarView.Month
+        set(value) = put(preferences, CALENDAR_VIEW, value.name)
+
+    var calendarForEvents: String?
+        get() = string(CALENDAR_FOR_EVENTS)
+        set(value) = put(preferences, CALENDAR_FOR_EVENTS, value)
+
     /** Settings › Privacy & Security › Contacts: off until turned on. */
     var contactsOn: Boolean
         get() = flag(preferences, CONTACTS, false)
@@ -176,6 +185,8 @@ class DeviceSettings(
         private const val ZERO_LOOK = "InboxZeroLook"
         /** iOS's `@AppStorage` key. */
         private const val ACCOUNT_COLORS = "AccountColors"
+        private const val CALENDAR_VIEW = "calendar.view"
+        private const val CALENDAR_FOR_EVENTS = "calendar.forEvents"
         private const val PLACE_ACCOUNT = "place.account"
         private const val PLACE_SPLIT = "place.split"
         private const val PLACE_ALL_INBOXES = "place.allInboxes"
@@ -208,7 +219,8 @@ class DeviceSettings(
  * Left out on purpose, as they are not settings but what the app remembers: where the inbox
  * was left (`place.*`, and each Space's, `spacePlace.*`) and which inboxes were listed once (`loadedOnce.*`), which only mean
  * something for this phone's accounts and run; the notifications' cursors, the scheduled
- * returns and whether Ask or Android's prompt was shown; the label folds; the day of the last
+ * returns and whether Ask or Android's prompt was shown; the calendar's view and the calendar
+ * last used (`calendar.*`, ids of this phone's); the label folds; the day of the last
  * open counted; and what Snooze remembers from its last use (Only if nobody replies and the
  * time last picked), which the snooze sheet sets on every use rather than Settings.
  */

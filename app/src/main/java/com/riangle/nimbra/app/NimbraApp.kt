@@ -8,12 +8,11 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -23,10 +22,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import androidx.lifecycle.Lifecycle
@@ -48,6 +45,7 @@ import com.riangle.nimbra.design.engineColor
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.features.addaccount.AddAccountSheet
+import com.riangle.nimbra.features.calendar.CalendarSheets
 import com.riangle.nimbra.features.compose.ComposeScreen
 import com.riangle.nimbra.features.notifications.NotificationAskSheet
 import com.riangle.nimbra.features.filters.FilterSheet
@@ -63,6 +61,7 @@ import com.riangle.nimbra.model.addAccount
 import com.riangle.nimbra.model.closeAddAccount
 import com.riangle.nimbra.model.dismissAlert
 import com.riangle.nimbra.model.followNetwork
+import com.riangle.nimbra.model.keepCalendarCurrent
 import com.riangle.nimbra.model.keepSystemContactsCurrent
 import com.riangle.nimbra.model.learnContacts
 import com.riangle.nimbra.model.leaveHeldSend
@@ -140,6 +139,7 @@ fun NimbraApp(model: AppModel) {
             }
         }
         FilterSheet(model, state, centred = window.layout == AppLayout.Regular, width = window.width, height = window.height)
+        CalendarSheets(model, state, centred = window.layout == AppLayout.Regular, width = window.width, height = window.height)
         if (state.showsSettings) SettingsSheet(model, state, centred = window.layout == AppLayout.Regular, width = window.width, height = window.height)
     }
     state.addingAccount?.let { start -> AddAccount(model, start, state.isSigningIn) }
@@ -207,7 +207,8 @@ private fun KeepPictures(model: AppModel, state: AppState) {
 /**
  * While the app is in front: everything brought up to date and kept so (`stayCurrent`,
  * started over when another account is shown), snoozes, the outbox and send later on time
- * (`stayOnTime`), the snoozes' returns scheduled again whenever the snoozes change, and
+ * (`stayOnTime`), the calendars synced and their reminders set (`keepCalendarCurrent`), the
+ * snoozes' returns scheduled again whenever the snoozes change, and
  * address suggestions learnt from mail a page at a time (`learnContacts`). All end when the app
  * leaves the front.
  */
@@ -222,6 +223,10 @@ private fun StayCurrent(model: AppModel, phase: Phase, accountId: String?, snooz
         if (phase != Phase.SignedIn) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { model.stayOnTime() }
     }
+    LaunchedEffect(phase) {
+        if (phase != Phase.SignedIn) return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { model.keepCalendarCurrent() }
+    }
     // Snoozed, unsnoozed or answered: the returns waiting for their time follow.
     LaunchedEffect(phase, snoozes) {
         if (phase == Phase.SignedIn) model.scheduleSnoozeReturns()
@@ -233,8 +238,8 @@ private fun StayCurrent(model: AppModel, phase: Phase, accountId: String?, snooz
 }
 
 /**
- * The add-account sheet: Material's, full height, as the iOS app's large sheet. Its handle
- * sits over the page, as iOS's drag indicator does, so the page's glow reaches the top.
+ * The add-account sheet: Material's, full height, as the iOS app's large sheet. Its own Close and
+ * the system's Back leave it: what is typed is not lost to a tap beside it or a pull.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -247,17 +252,13 @@ private fun AddAccount(model: AppModel, start: AddAccountStart, isSigningIn: Boo
     ModalBottomSheet(
         onDismissRequest = { model.closeAddAccount() },
         sheetState = sheet,
+        sheetGesturesEnabled = false,
         containerColor = NimbraTheme.colors.surfaceRaised,
         contentColor = NimbraTheme.colors.textPrimary,
         dragHandle = null,
+        properties = ModalBottomSheetProperties(shouldDismissOnClickOutside = false),
     ) {
-        Box(Modifier.fillMaxSize().statusBarsPadding()) {
-            AddAccountSheet(model, start, isSigningIn, close)
-            BottomSheetDefaults.DragHandle(
-                Modifier.align(Alignment.TopCenter).offset(y = (-16).dp),
-                color = NimbraTheme.colors.textFaint,
-            )
-        }
+        Box(Modifier.fillMaxSize().statusBarsPadding()) { AddAccountSheet(model, start, isSigningIn, close) }
     }
 }
 

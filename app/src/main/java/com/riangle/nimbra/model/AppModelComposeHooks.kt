@@ -84,7 +84,7 @@ fun AppModel.startAnswer(answer: Answer, to: ThreadKey) {
 }
 
 /** Reads what the account's new messages ask for; one it cannot be read for says so, and is not saved or sent until it is. */
-private suspend fun AppModel.startProtected(composer: Composer) {
+internal suspend fun AppModel.startProtected(composer: Composer) {
     ensureProtection(composer)?.let { composer.notice = refusal(it, composer.from) }
 }
 

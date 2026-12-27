@@ -12,8 +12,11 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -24,6 +27,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -49,6 +53,7 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.TabBar
 import com.riangle.nimbra.design.TabBarItem
 import com.riangle.nimbra.design.TabBarMeasures
+import com.riangle.nimbra.features.calendar.CalendarScreen
 import com.riangle.nimbra.features.gatekeeper.GatekeeperScreen
 import com.riangle.nimbra.features.inbox.InboxScreen
 import com.riangle.nimbra.features.inbox.LocalListInset
@@ -105,8 +110,10 @@ import com.riangle.nimbra.model.showEveryAccountsMailboxes
 import com.riangle.nimbra.model.showInboxOf
 import com.riangle.nimbra.model.showListing
 import com.riangle.nimbra.model.showMailboxes
+import com.riangle.nimbra.model.showToday
 import com.riangle.nimbra.model.shownSpace
 import com.riangle.nimbra.model.startCompose
+import com.riangle.nimbra.model.startEvent
 import com.riangle.nimbra.model.switchSpaceBy
 import com.riangle.nimbra.model.undoToast
 import com.riangle.nimbra.model.waiting
@@ -122,7 +129,8 @@ import com.riangle.nimbra.model.waiting
  *
  * The Sidebar button over the thread hides the list (and the tab bar with it) for the thread
  * alone, its text in a 560 dp column centred on the screen. On Mailboxes, the thread's side
- * lists the account's inbox, or the mailbox chosen, whose threads open over it.
+ * lists the account's inbox, or the mailbox chosen, whose threads open over it. The calendar has
+ * the whole screen, with the tab bar where it is on the others.
  */
 @Composable
 fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
@@ -170,9 +178,20 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
         selection = notified
         model.notifiedThreadShown()
     }
+    // Something asked for the calendar: a tapped reminder, an event of an invitation.
+    var openingsSeen by rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(state.calendar.openings) {
+        val isNew = state.calendar.openings != 0 && state.calendar.openings != openingsSeen
+        openingsSeen = state.calendar.openings
+        if (!isNew) return@LaunchedEffect
+        tab = AppTab.Calendar
+        showsList = true
+        searching = false
+    }
     SideEffect {
         keys?.search = { searching = true }
         keys?.isSearching = searching
+        keys?.showsCalendar = tab == AppTab.Calendar
     }
     DisposableEffect(keys) { onDispose { keys?.search = null } }
     // Find related: Search opens with its search, over the thread it came from.
@@ -212,12 +231,20 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
         GlassIconButton(NimbraIcon.Sidebar, stringResource(if (showsList) R.string.hide_list else R.string.show_list), { showsList = !showsList })
     }
     val bottomInset = TabBarMeasures.height + TabBarMeasures.bottomGap + 16.dp
+    val navigationBar = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
     Box(Modifier.fillMaxSize().background(colors.bgList)) {
         if (isInboxZero) {
             InboxZeroView(state.zeroLook, layout = if (posture == DuoPosture.Landscape) InboxZeroLayout.DuoLandscape(listWidth.value) else InboxZeroLayout.DuoPortrait)
         }
-        if (!showsList) {
+        if (tab == AppTab.Calendar) {
+            // Its months and weeks need the width: both sides are the calendar's.
+            CalendarScreen(model, state, bottomInset + navigationBar, isWide = true, hasNewEvent = false)
+            Box(Modifier.width(listWidth).fillMaxHeight()) {
+                Toasts(model, state, Modifier.align(Alignment.BottomCenter), above = TabBarMeasures.height + TabBarMeasures.bottomGap + 12.dp)
+                Tabs(model, tab, Modifier.align(Alignment.BottomCenter)) { tab = it }
+            }
+        } else if (!showsList) {
             // The thread alone: its text in a 560 dp column centred on the screen.
             CompositionLocalProvider(LocalThreadLayout provides ThreadLayout(maxWidth = ReadingWidth + 40.dp)) {
                 Detail(model, state, tab, selection, mailbox, scheduled, templates, pushed, swipes, sidebarButton, isInboxZero,
@@ -253,14 +280,7 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
                     // Selecting in the Inbox: the selection's actions take the tab bar's place.
                     val selectingInbox = tab == AppTab.Inbox && state.isSelecting(state.inboxKey)
                     SlidingBar(!selectingInbox, Modifier.align(Alignment.BottomCenter)) {
-                        TabBar(
-                            items = AppTab.entries.map { TabBarItem(it.icon, stringResource(it.title)) },
-                            selected = tab.ordinal,
-                            onSelect = { tab = AppTab.entries[it] },
-                            composeLabel = stringResource(R.string.compose),
-                            onCompose = { model.startCompose() },
-                            modifier = Modifier.navigationBarsPadding().padding(bottom = TabBarMeasures.bottomGap),
-                        )
+                        Tabs(model, tab) { tab = it }
                     }
                     SlidingBar(selectingInbox, Modifier.align(Alignment.BottomCenter)) {
                         SelectionActionBar(
@@ -296,6 +316,24 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
             }
         }
     }
+}
+
+/** The tab bar under the list, Compose beside it: a new event on the calendar, whose tab tapped again goes back to today. */
+@Composable
+private fun Tabs(model: AppModel, tab: AppTab, modifier: Modifier = Modifier, onSelect: (AppTab) -> Unit) {
+    val isCalendar = tab == AppTab.Calendar
+    TabBar(
+        items = AppTab.entries.map { TabBarItem(it.icon, stringResource(it.title)) },
+        selected = tab.ordinal,
+        onSelect = { index ->
+            val chosen = AppTab.entries[index]
+            if (isCalendar && chosen == tab) model.showToday() else onSelect(chosen)
+        },
+        composeLabel = stringResource(if (isCalendar) R.string.calendar_new_event else R.string.compose),
+        onCompose = { if (isCalendar) model.startEvent() else model.startCompose() },
+        modifier = modifier.navigationBarsPadding().padding(bottom = TabBarMeasures.bottomGap),
+        composeIcon = if (isCalendar) NimbraIcon.Plus else NimbraIcon.Compose,
+    )
 }
 
 /** The list's side of a tab: the Inbox, its rows picking the thread beside it, or Mailboxes. */
@@ -379,6 +417,8 @@ private fun ListSide(
                 moveHere = { id -> state.shownSpace?.let { model.setAccountSpace(id, it.id) } },
             ),
         )
+        // On both sides at once.
+        AppTab.Calendar -> Unit
     }
 }
 

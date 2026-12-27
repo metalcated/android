@@ -8,6 +8,10 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Snoozes' returns at their exact time where Android allows it (never asked for: inexact otherwise). -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- The calendar's reminders at their exact time (Android 13 and later give it to calendars at install). -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <!-- The calendar's reminders set again after a restart, which clears them. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Contacts, only once turned on in Settings › Privacy & Security: read, never written. -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
 
@@ -91,6 +95,21 @@
         <receiver
             android:name=".background.SnoozeReturnReceiver"
             android:exported="false" />
+        <!-- An event's reminder whose time came. -->
+        <receiver
+            android:name=".background.EventReminderReceiver"
+            android:exported="false" />
+        <!-- The reminders set again after a restart, an update or another time zone. -->
+        <receiver
+            android:name=".background.EventClockReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+        </receiver>
 
         <!-- Push: FCM's data messages, in a build with Firebase set up (PushConfig). -->
         <service

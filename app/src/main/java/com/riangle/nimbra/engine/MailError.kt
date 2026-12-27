@@ -3,6 +3,7 @@ package com.riangle.nimbra.engine
 import androidx.annotation.StringRes
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.AppPasswordProvider
+import com.riangle.nimbra.core.CalendarProblem
 import com.riangle.nimbra.core.KeyImportProblem
 import com.riangle.nimbra.core.NimbraException
 import com.riangle.nimbra.core.ProtectionProblem
@@ -94,6 +95,9 @@ sealed class MailError : Exception() {
     /** A key or certificate file that cannot be used, and why. Nothing was kept. */
     data class KeyImport(val problem: KeyImportProblem) : MailError()
 
+    /** What a calendar's server, or its sign-in, said. */
+    data class Calendar(val problem: CalendarProblem) : MailError()
+
     /** The alert's title. */
     @get:StringRes
     val title: Int
@@ -123,6 +127,7 @@ sealed class MailError : Exception() {
             is CertificateName -> certificateMessage(incoming, host, names, suggested)
             is Protection -> protectionMessage(problem)
             is KeyImport -> keyImportMessage(problem, SecurityScheme.OPEN_PGP)
+            is Calendar -> calendarMessage(problem)
             is NotConfigured -> when (provider) {
                 OAuthProvider.Google -> Words.Resource(R.string.sign_in_google_not_set_up)
                 OAuthProvider.Microsoft -> Words.Resource(R.string.sign_in_microsoft_not_set_up)
@@ -155,7 +160,21 @@ sealed class MailError : Exception() {
             is NimbraException.CertificateName -> CertificateName(error.incoming, error.host, error.names, error.suggested)
             is NimbraException.Protection -> Protection(error.problem)
             is NimbraException.KeyImport -> KeyImport(error.problem)
+            is NimbraException.Calendar -> Calendar(error.problem)
             else -> Worded(R.string.error_failed)
+        }
+
+        /** Why a calendar could not be synced, changed or added. */
+        fun calendarMessage(problem: CalendarProblem): Words = when (problem) {
+            CalendarProblem.Offline -> Words.Resource(R.string.calendar_failure_offline)
+            CalendarProblem.Later -> Words.Resource(R.string.calendar_failure_later)
+            CalendarProblem.SignIn -> Words.Resource(R.string.calendar_failure_sign_in)
+            CalendarProblem.Gone -> Words.Resource(R.string.calendar_failure_gone)
+            CalendarProblem.Changed -> Words.Resource(R.string.calendar_failure_changed)
+            is CalendarProblem.Refused -> Words.Resource(R.string.calendar_failure_refused, listOf(problem.said))
+            is CalendarProblem.Elsewhere -> Words.Resource(R.string.calendar_failure_elsewhere)
+            CalendarProblem.NoCalendars -> Words.Resource(R.string.calendar_failure_none)
+            CalendarProblem.Repeat -> Words.Resource(R.string.calendar_failure_repeat)
         }
 
         /** Why a message cannot be signed or encrypted as it asks, with who it is about and what to do. */
