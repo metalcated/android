@@ -81,8 +81,8 @@ import com.riangle.nimbra.model.splits
 import com.riangle.nimbra.model.switchSpaceBy
 
 /**
- * The kit's iPad/Sidebar (iOS: SidebarView): Mailboxes with the button that hides it
- * ([onHide]), Search, the accounts (All inboxes first), Templates, the account's Split Inbox and
+ * The kit's iPad/Sidebar (iOS: SidebarView), without its title: Search with the button that
+ * hides it ([onHide]), the accounts (All inboxes first), Templates, the account's Split Inbox and
  * mailboxes (or, with All inboxes, every account's), its labels, and Settings at the foot
  * ([onSettings]). Picking one shows it in the list ([onList]); a label held has its menu ([onEditLabel]).
  */
@@ -104,16 +104,10 @@ fun SidebarView(
     LaunchedEffect(state.showsEveryAccount) { if (state.showsEveryAccount) model.showEveryAccountsMailboxes() }
 
     Column(modifier.fillMaxHeight().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Row(Modifier.padding(start = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                stringResource(R.string.mailboxes),
-                style = NimbraTextStyle.Title.style,
-                color = colors.textPrimary,
-                modifier = Modifier.weight(1f).semantics { heading() },
-            )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            SidebarSearchField(onSearch, Modifier.weight(1f))
             GlassIconButton(NimbraIcon.Sidebar, stringResource(R.string.hide_sidebar), onHide)
         }
-        SidebarSearchField(onSearch)
         // The list runs down to Settings' line, and scrolls its last row clear of it.
         // What is selected takes the shown account's colour, as on the Mac.
         CompositionLocalProvider(LocalAccountTint provides if (state.showsEveryAccount) null else state.account?.tint) {
