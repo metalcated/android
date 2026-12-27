@@ -17,6 +17,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -69,10 +70,14 @@ fun CalendarSheets(model: AppModel, state: AppState, centred: Boolean, width: Fl
     val clock = rememberCalendarClock()
     var discards by remember { mutableStateOf(false) }
     val form = (sheet as? CalendarSheet.Edit)?.form
+    // Only its own button and the system's Back leave a calendar being added, as an account's.
+    val adding = sheet == CalendarSheet.Calendars && state.calendar.adding != null
     val close: () -> Unit = { if (form?.isChanged == true) discards = true else model.closeCalendarSheet() }
     if (sheet != null) {
         // One sheet for what follows on another: from an event to its editor, only the page changes.
-        SheetPage(open != null, centred, width, height, holds = { form?.isChanged == true }, onDismiss = close, onGone = { shown = null }) {
+        SheetPage(
+            open != null, centred, width, height, holds = { form?.isChanged == true }, staysOpen = adding, onDismiss = close, onGone = { shown = null },
+        ) {
             when (sheet) {
                 is CalendarSheet.Event -> EventPage(model, state, sheet, clock, close)
                 is CalendarSheet.Edit -> key(sheet.form.id) { EventEditor(model, state, sheet.form, clock, close) }
@@ -112,8 +117,8 @@ fun CalendarSheets(model: AppModel, state: AppState, centred: Boolean, width: Fl
 
 /**
  * [content] in a bottom sheet of its full height, or a tablet's centred page. While it [holds]
- * something not saved, pulling it down asks ([onDismiss]) instead of closing it. [onGone] once it
- * is off the screen.
+ * something not saved, pulling it down asks ([onDismiss]) instead of closing it; one that
+ * [staysOpen] is closed neither by that nor by a tap beside it. [onGone] once it is off the screen.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -123,6 +128,7 @@ internal fun SheetPage(
     width: Float,
     height: Float,
     holds: () -> Boolean = { false },
+    staysOpen: Boolean = false,
     onDismiss: () -> Unit,
     onGone: () -> Unit,
     content: @Composable () -> Unit,
@@ -162,14 +168,16 @@ internal fun SheetPage(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheet,
+        sheetGesturesEnabled = !staysOpen,
         containerColor = NimbraTheme.colors.surfaceRaised,
         contentColor = NimbraTheme.colors.textPrimary,
         scrimColor = NimbraTheme.colors.scrim,
         dragHandle = null,
+        properties = ModalBottomSheetProperties(shouldDismissOnClickOutside = !staysOpen),
     ) {
         Box(Modifier.fillMaxSize().statusBarsPadding()) {
             content()
-            BottomSheetDefaults.DragHandle(Modifier.align(Alignment.TopCenter).offset(y = (-16).dp), color = NimbraTheme.colors.textFaint)
+            if (!staysOpen) BottomSheetDefaults.DragHandle(Modifier.align(Alignment.TopCenter).offset(y = (-16).dp), color = NimbraTheme.colors.textFaint)
         }
     }
 }
