@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicTextField
@@ -107,7 +108,13 @@ fun FieldRow(
                     }
                 },
             )
-            accessory?.invoke(this)
+            if (stacks && accessory != null) {
+                // As tall as the value's line with the space around it, so it is beside the value.
+                val line = with(density) { NimbraTextStyle.Body.style.lineHeight.toDp() }
+                Row(Modifier.heightIn(min = line + 26.dp), verticalAlignment = Alignment.CenterVertically, content = accessory)
+            } else {
+                accessory?.invoke(this)
+            }
         }
     }
 }
