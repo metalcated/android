@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_header">FOTOT E PROFILIT</string>
+    <string name="encrypted_dns">DNS e enkriptuar</string>
+    <string name="encrypted_dns_detail">Rrjeti yt nuk sheh se fotot e kujt kërkohen.</string>
+</resources>

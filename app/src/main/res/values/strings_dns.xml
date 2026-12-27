@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Settings, Privacy & Security, Profile Pictures: who answers the lookups behind senders' pictures.
+  The words are the Mac's (settings.ftl). Those it has in English alone are here in English alone.
+-->
+<resources>
+    <string name="dns_header">PROFILE PICTURES</string>
+    <string name="encrypted_dns">Encrypted DNS</string>
+    <string name="encrypted_dns_detail">Keeps your network from seeing whose pictures are looked up.</string>
+    <!-- Which server answers those lookups: a list of companies by name, and Custom. -->
+    <string name="dns_server">DNS server</string>
+    <string name="dns_server_detail">The DNS server answers these lookups in place of your network’s.</string>
+    <string name="dns_custom">Custom</string>
+    <string name="dns_address">Address</string>
+    <string name="dns_address_example" translatable="false">https://dns.example.com</string>
+    <string name="dns_address_detail">Use an address that starts with https:// for DNS over HTTPS, or tls:// for DNS over TLS.</string>
+    <!-- Under the list. %1$s: the server's name ("Quad9") or its host ("dns.example.com"). -->
+    <string name="dns_not_saved">%1$s is asked until you save an address.</string>
+    <string name="dns_asking">Checking %1$s…</string>
+    <string name="dns_answers">%1$s answers.</string>
+    <string name="dns_unreachable">%1$s can’t be reached. Until it can, new pictures don’t load.</string>
+    <string name="dns_certificate">%1$s has no valid certificate, so nothing is asked there. New pictures don’t load.</string>
+    <string name="dns_no_answer">%1$s gave no DNS answer. Until it does, new pictures don’t load.</string>
+    <!-- HTTP/2: a version of HTTP some servers insist on. -->
+    <string name="dns_no_answer_https">%1$s gave no DNS answer. Check the address, or try tls:// in case it takes only HTTP/2.</string>
+    <!-- Under the address, when it can't be saved. -->
+    <string name="dns_address_empty">Enter the server’s address.</string>
+    <string name="dns_address_plain">That address isn’t encrypted. Use https:// or tls://.</string>
+    <string name="dns_address_unsupported">Only https:// and tls:// addresses work here.</string>
+    <string name="dns_address_invalid">That isn’t a server’s address.</string>
+</resources>

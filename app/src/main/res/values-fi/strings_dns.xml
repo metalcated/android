@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_header">PROFIILIKUVAT</string>
+    <string name="encrypted_dns">Salattu DNS</string>
+    <string name="encrypted_dns_detail">Verkkosi ei näe, kenen kuvia haetaan.</string>
+</resources>

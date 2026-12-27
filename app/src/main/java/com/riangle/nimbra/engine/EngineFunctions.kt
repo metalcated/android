@@ -1,6 +1,8 @@
 package com.riangle.nimbra.engine
 
 import com.riangle.nimbra.core.Authenticity
+import com.riangle.nimbra.core.DnsServer
+import com.riangle.nimbra.core.DnsServerCheck
 import com.riangle.nimbra.core.DraftParts
 import com.riangle.nimbra.core.DraftQuote
 import com.riangle.nimbra.core.EventDraft
@@ -111,6 +113,15 @@ interface EngineFunctions {
     /** A signature's HTML with its kept pictures as `data:` images. To show, never to save. Disk. */
     fun signatureHtmlShown(html: String): String
 
+    /** The public servers encrypted DNS can ask, in the order to list them. */
+    fun dnsServers(): List<DnsServer> = emptyList()
+
+    /** The address typed for a server of one's own, as it is kept. Throws `DnsAddressException` when it cannot be used. */
+    fun dnsServerAddress(typed: String): String = typed
+
+    /** Whether the encrypted DNS server at [address] answers from here; null when it is not known. Network, up to fifteen seconds. */
+    fun checkDnsServer(address: String): DnsServerCheck? = null
+
     /** The engine's version, for Settings › About; empty where there is no engine. */
     fun coreVersion(): String = ""
 
@@ -184,6 +195,10 @@ interface EngineFunctions {
         ) = com.riangle.nimbra.core.signaturePictureHtml(text, picture, alt, placement, size)
         override fun signaturePictureDataUri(src: String) = com.riangle.nimbra.core.signaturePictureDataUri(src)
         override fun signatureHtmlShown(html: String) = com.riangle.nimbra.core.signatureHtmlShown(html)
+        private val dns by lazy { com.riangle.nimbra.core.dnsServers() }
+        override fun dnsServers() = dns
+        override fun dnsServerAddress(typed: String) = com.riangle.nimbra.core.dnsServerAddress(typed)
+        override fun checkDnsServer(address: String): DnsServerCheck? = com.riangle.nimbra.core.checkDnsServer(address)
         override fun coreVersion() = com.riangle.nimbra.core.coreVersion()
         private val palette by lazy { com.riangle.nimbra.core.colorPalette() }
         override fun colorPalette() = palette

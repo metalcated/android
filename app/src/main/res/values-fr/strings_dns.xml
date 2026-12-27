@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_header">PHOTOS DE PROFIL</string>
+    <string name="encrypted_dns">DNS chiffré</string>
+    <string name="encrypted_dns_detail">Votre réseau ne voit pas de qui les photos sont recherchées.</string>
+</resources>

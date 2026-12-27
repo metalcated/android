@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_header">PROFIELFOTO’S</string>
+    <string name="encrypted_dns">Versleutelde DNS</string>
+    <string name="encrypted_dns_detail">Zo ziet je netwerk niet van wie er afbeeldingen worden opgezocht.</string>
+</resources>

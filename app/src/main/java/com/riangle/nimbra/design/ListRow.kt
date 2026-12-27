@@ -185,16 +185,18 @@ fun <T> MenuRow(
     divider: Boolean = true,
     iconSlot: Dp? = null,
     enabled: Boolean = true,
+    /** The value on the right, where the menu says more of each. */
+    value: String? = null,
 ) {
     val colors = NimbraTheme.colors
     var open by remember { mutableStateOf(false) }
-    val value = options.firstOrNull { it.first == selection }?.second.orEmpty()
+    val shown = value ?: options.firstOrNull { it.first == selection }?.second.orEmpty()
     Box(modifier) {
         ListRow(
             title = title, icon = icon, divider = divider, iconSlot = iconSlot, enabled = enabled,
             role = Role.DropdownList, onClick = { open = true },
         ) {
-            ListRowValue(value)
+            ListRowValue(shown)
             Icon(NimbraIcon.UpDown, size = 16.dp, tint = colors.textFaint)
         }
         Box(Modifier.align(Alignment.BottomEnd).padding(end = 16.dp)) {

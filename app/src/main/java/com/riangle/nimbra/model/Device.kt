@@ -39,6 +39,8 @@ data class SettingsState(
     val clearingAccounts: Set<String> = emptySet(),
     /** A settings backup is being made, read or imported (Settings › Backup). */
     val isBackingUp: Boolean = false,
+    /** The server picture lookups ask, while one is picked and checked (AppModelDns). */
+    val dns: DnsState = DnsState(),
 )
 
 /** The accounts' pictures (iOS: `accountPhotos`, `chosenPictures`, `photosNotAllowed`, `isChangingPicture`). */

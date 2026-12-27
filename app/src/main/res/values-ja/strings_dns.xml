@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_header">プロフィール画像</string>
+    <string name="encrypted_dns">暗号化DNS</string>
+    <string name="encrypted_dns_detail">誰の画像を検索しているかがネットワークから見えなくなります。</string>
+</resources>

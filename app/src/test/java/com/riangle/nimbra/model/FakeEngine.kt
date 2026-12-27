@@ -13,6 +13,9 @@ import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.CategoryStyle
 import com.riangle.nimbra.core.Discovery
+import com.riangle.nimbra.core.DnsAddressException
+import com.riangle.nimbra.core.DnsServer
+import com.riangle.nimbra.core.DnsServerCheck
 import com.riangle.nimbra.core.DraftParts
 import com.riangle.nimbra.core.DraftQuote
 import com.riangle.nimbra.core.FolderRole
@@ -750,6 +753,34 @@ class FakeFunctions : EngineFunctions {
     override fun sendLaterTimes(): List<SendLaterTime> = sendLaterTimes
 
     override fun contactScanPauseSeconds(): UInt = 30u
+
+    // Encrypted DNS: the engine's first servers, its address rules roughly, and what a check says.
+
+    val dnsChecked = mutableListOf<String>()
+    var dnsCheck = DnsServerCheck.ANSWERS
+
+    override fun dnsServers() = listOf(
+        DnsServer("cloudflare", "Cloudflare", "1.1.1.1", "https://cloudflare-dns.com/dns-query"),
+        DnsServer("google", "Google", "8.8.8.8", "https://dns.google/dns-query"),
+        DnsServer("quad9", "Quad9", "9.9.9.9", "tls://dns.quad9.net"),
+    )
+
+    override fun dnsServerAddress(typed: String): String {
+        val address = typed.trim()
+        return when {
+            address.isEmpty() -> throw DnsAddressException.Empty()
+            address.startsWith("http://") -> throw DnsAddressException.NotEncrypted()
+            "://" !in address -> "https://$address"
+            !address.startsWith("https://") && !address.startsWith("tls://") -> throw DnsAddressException.NotSupported()
+            address.endsWith("//") -> throw DnsAddressException.Invalid()
+            else -> address
+        }
+    }
+
+    override fun checkDnsServer(address: String): DnsServerCheck {
+        dnsChecked += address
+        return dnsCheck
+    }
 
     /** The signature pictures kept: `nimbra-sig:` addresses and their `data:` images. */
     val signaturePictures = mutableMapOf<String, String>()

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_header">프로필 사진</string>
+    <string name="encrypted_dns">암호화된 DNS</string>
+    <string name="encrypted_dns_detail">누구의 사진을 조회하는지 네트워크에서 볼 수 없습니다.</string>
+</resources>

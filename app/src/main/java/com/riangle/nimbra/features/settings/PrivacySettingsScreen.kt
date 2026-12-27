@@ -58,8 +58,8 @@ import com.riangle.nimbra.model.showContactsSettings
 /**
  * 08 · Settings · Privacy & Security (iOS: PrivacySettingsView), as on the Mac: Gatekeeper, the mail kept on
  * this phone and clearing it (a dialog asks first, and says what goes with it), Contacts with
- * its switch and, under it, what keeps it from working with the way to fix it, Anonymous usage
- * counts, then what Nimbra keeps and how.
+ * its switch and, under it, what keeps it from working with the way to fix it, who answers the
+ * lookups behind senders' pictures, Anonymous usage counts, then what Nimbra keeps and how.
  */
 @Composable
 fun PrivacySettingsScreen(model: AppModel, state: AppState, open: (SettingsPage) -> Unit, onBack: () -> Unit) {
@@ -119,6 +119,8 @@ fun PrivacySettingsScreen(model: AppModel, state: AppState, open: (SettingsPage)
                 }
             }
         }
+
+        EncryptedDnsSettings(model, state)
 
         SettingsHeader(stringResource(R.string.usage_header))
         GroupCard {

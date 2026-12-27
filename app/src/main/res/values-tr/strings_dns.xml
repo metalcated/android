@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dns_header">PROFİL RESİMLERİ</string>
+    <string name="encrypted_dns">Şifreli DNS</string>
+    <string name="encrypted_dns_detail">Ağınız, kimin resimlerinin arandığını görmez.</string>
+</resources>
