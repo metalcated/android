@@ -86,7 +86,7 @@ class Sky {
         /** How long a star glints, in seconds. */
         const val GLINT = 1.4
 
-        /** The artwork's stars (`aurora`), as shares of its width and height. */
+        /** The artwork's stars (`aurora_stars`), as shares of its width and height. */
         val stars: List<Pair<Double, Double>> = listOf(
             0.4407 to 0.0031, 0.8186 to 0.0031, 0.3633 to 0.0109, 0.5045 to 0.0271, 0.3957 to 0.0279,
             0.1772 to 0.0287, 0.7661 to 0.0295, 0.4590 to 0.0310, 0.5424 to 0.0403, 0.4454 to 0.0419,

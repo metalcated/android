@@ -284,7 +284,7 @@ private fun Actions(state: AppState, form: FilterForm, pickPlaces: () -> Unit) {
 @Composable
 private fun Foot(form: FilterForm, save: () -> Unit) {
     val colors = NimbraTheme.colors
-    // Only what comes and goes is animated: animating a size clips, and would cut the button's glow.
+    // Only what comes and goes is animated: animating a size clips.
     Column {
         Column(Modifier.fillMaxWidth().animateContentSize()) {
             Refusal(form, FilterRefusal.TooMany, FilterRefusal.NotSaved, modifier = Modifier.padding(bottom = 8.dp))

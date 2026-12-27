@@ -22,10 +22,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -36,7 +32,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.app.AppLayout
@@ -67,33 +62,9 @@ fun WelcomeScreen(
     val colors = NimbraTheme.colors
     val isTablet = window != null && window.isTablet && window.layout != AppLayout.Compact
     val posture = window?.takeIf { !isTablet }?.posture
-    val density = LocalDensity.current
     BoxWithConstraints(Modifier.fillMaxSize().background(colors.bgList)) {
         val width = maxWidth
         val height = maxHeight
-        // Where the glow sits: over the icon (Figma: the Glow ellipse's centre).
-        val glow = when {
-            isTablet -> Offset(0.5f, 0.48f)
-            posture == DuoPosture.Landscape -> Offset(0.25f, 273f / 626)
-            posture == DuoPosture.Portrait -> Offset(0.5f, 270f / 890)
-            else -> null
-        }
-        val size = with(density) { Offset(width.toPx(), height.toPx()) }
-        // A soft sky behind the icon, like the desktop's first screen.
-        Box(
-            Modifier
-                .fillMaxSize()
-                .blur(40.dp)
-                .background(
-                    Brush.radialGradient(
-                        0f to colors.accent.copy(alpha = 0.34f),
-                        0.5f to colors.accentRose.copy(alpha = 0.08f),
-                        1f to Color.Transparent,
-                        center = glow?.let { Offset(it.x * size.x, it.y * size.y) } ?: Offset.Unspecified,
-                        radius = if (glow == null) 780f else with(density) { (if (isTablet) 420.dp else 260.dp).toPx() },
-                    ),
-                ),
-        )
         val buttons = @Composable { Buttons(isSigningIn, onSignIn, onOtherAddress, onGmail) }
         when {
             isTablet -> Column(

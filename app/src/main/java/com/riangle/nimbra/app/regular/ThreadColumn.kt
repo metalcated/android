@@ -204,7 +204,7 @@ private fun PreviousNext(previous: ThreadKey?, next: ThreadKey?, onSelect: (Thre
 
 /**
  * The quick reply under a thread shown on its own (03 · Thread): the account's avatar, "Reply
- * to" the sender, and Send in the brand gradient. It opens the reply.
+ * to" the sender, and Send in the brand's color. It opens the reply.
  */
 @Composable
 private fun QuickReply(model: AppModel, state: AppState, key: ThreadKey) {

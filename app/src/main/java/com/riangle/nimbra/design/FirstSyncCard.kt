@@ -76,7 +76,7 @@ fun FirstSyncCard(text: String, modifier: Modifier = Modifier) {
 }
 
 /**
- * A 4 dp track in surface/hover with a piece 30% of it wide, in the brand's fill, going from
+ * A 4 dp track in surface/hover with a piece 30% of it wide, in the brand's color, going from
  * the start to the end and back every 1.1 s, easing at each end.
  */
 @Composable
@@ -108,7 +108,7 @@ private fun SlidingBar() {
             .drawBehind {
                 val piece = Size(size.width * BarPiece, size.height)
                 translate(left = size.width * (1f - BarPiece) * at()) {
-                    drawRoundRect(Brand.barFill(colors, piece.width), size = piece, cornerRadius = CornerRadius(size.height / 2))
+                    drawRoundRect(colors.working, size = piece, cornerRadius = CornerRadius(size.height / 2))
                 }
             },
     )

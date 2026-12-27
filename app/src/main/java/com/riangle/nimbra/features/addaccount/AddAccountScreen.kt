@@ -39,15 +39,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.dropShadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.shadow.Shadow
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -58,7 +54,6 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
@@ -74,7 +69,7 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.engine.OAuthProvider
 
 /**
- * 09 · Add account: a welcome in Welcome's voice (its glow, the serif title), then Google,
+ * 09 · Add account: a welcome in Welcome's voice (the fan of providers, the serif title), then Google,
  * Microsoft and another address as cards, each saying what it covers.
  */
 @Composable
@@ -101,7 +96,7 @@ fun AddAccountScreen(
         onSignIn(provider)
     }
 
-    // The close button sits over the page, which scrolls (and its glow shows) under it.
+    // The close button sits over the page, which scrolls under it.
     Box(Modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val visible = maxHeight
@@ -173,15 +168,12 @@ fun AddAccountScreen(
     }
 }
 
-/** The providers fanned out over the glow, the title and the line on privacy. */
+/** The providers fanned out, the title and the line on privacy. */
 @Composable
 private fun Hero(arrived: Boolean) {
     val colors = NimbraTheme.colors
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Box(Modifier.padding(bottom = 10.dp), contentAlignment = Alignment.Center) {
-            Glow(arrived)
-            ProviderFan(arrived)
-        }
+        Box(Modifier.padding(bottom = 10.dp)) { ProviderFan(arrived) }
         val title = stringResource(R.string.add_account_title)
         val word = stringResource(R.string.add_account_title_word)
         Text(
@@ -210,34 +202,6 @@ private fun Hero(arrived: Boolean) {
     }
 }
 
-/** Welcome's sky: violet into rose behind the fan, fading before the cards. */
-@Composable
-private fun Glow(arrived: Boolean) {
-    val colors = NimbraTheme.colors
-    val shown by animateFloatAsState(if (arrived) 1f else 0f, tween(600), label = "glow")
-    Box(
-        Modifier
-            // Takes no room: drawn around the fan's center, past its edges.
-            .layout { measurable, _ ->
-                val placeable = measurable.measure(Constraints.fixed(520.dp.roundToPx(), 420.dp.roundToPx()))
-                layout(0, 0) { placeable.place(-placeable.width / 2, -placeable.height / 2) }
-            }
-            .alpha(shown)
-            .blur(36.dp)
-            .clearAndSetSemantics {}
-            .drawBehind {
-                drawRect(
-                    Brush.radialGradient(
-                        0f to colors.accent.copy(alpha = 0.32f),
-                        0.5f to colors.accentRose.copy(alpha = 0.10f),
-                        1f to Color.Transparent,
-                        radius = 220.dp.toPx(),
-                    ),
-                )
-            },
-    )
-}
-
 /**
  * Google, Microsoft and a mail glyph on raised tiles, fanned out and overlapping: what can be
  * added, at a glance. They rise into place as the sheet comes up.
@@ -264,7 +228,7 @@ private fun FanTile(
     lift: Dp,
     order: Int,
     modifier: Modifier = Modifier,
-    fill: Brush? = null,
+    fill: Color? = null,
     logo: @Composable () -> Unit,
 ) {
     val colors = NimbraTheme.colors

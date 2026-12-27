@@ -43,7 +43,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -216,7 +215,7 @@ private fun PullIndicator(phase: CheckPhase, fraction: Float, armed: Boolean, mo
     }
 }
 
-/** The ring in the brand's colors, drawn [length] of the way round; spinning while checking. */
+/** The ring in the brand's color, drawn [length] of the way round; spinning while checking. */
 @Composable
 private fun Ring(length: Float, spins: Boolean) {
     val colors = NimbraTheme.colors
@@ -226,9 +225,8 @@ private fun Ring(length: Float, spins: Boolean) {
     } else {
         0f
     }
-    val brush = Brush.sweepGradient(listOf(colors.brandViolet, colors.brandOrchid, colors.brandRose, colors.brandViolet))
     Canvas(Modifier.size(PullToCheck.Circle - 6.dp).rotate(turn - 90f)) {
-        drawArc(brush, startAngle = 0f, sweepAngle = 360f * length, useCenter = false, style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round))
+        drawArc(colors.working, startAngle = 0f, sweepAngle = 360f * length, useCenter = false, style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round))
     }
 }
 

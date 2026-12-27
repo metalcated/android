@@ -202,7 +202,7 @@ fun ImapSetupScreen(
                     .fillMaxSize()
                     .imePadding()
                     .verticalScroll(rememberScrollState())
-                    // Outside the padding: its clip would cut the button's glow.
+                    // Outside the padding, so nothing in it is clipped at its edge.
                     .animateContentSize()
                     .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 40.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),

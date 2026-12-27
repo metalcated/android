@@ -2,9 +2,6 @@ package com.riangle.nimbra.model
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.LinearGradient
-import android.graphics.Paint
-import android.graphics.Shader
 import androidx.compose.ui.graphics.toArgb
 import com.riangle.nimbra.design.NimbraColors
 import java.io.ByteArrayOutputStream
@@ -59,18 +56,12 @@ object SampleFiles {
         return (lines.joinToString("\r\n") + "\r\n").toByteArray(Charsets.UTF_8)
     }
 
-    /** A wide picture in the brand's colours, as a PNG. */
+    /** A wide picture in one flat colour, as a PNG. */
     fun picture(): ByteArray {
         val width = 520
         val height = 120
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-        val paint = Paint().apply {
-            shader = LinearGradient(
-                0f, 0f, width.toFloat(), height.toFloat(),
-                NimbraColors.Light.accentRose.toArgb(), NimbraColors.Light.accentSky.toArgb(), Shader.TileMode.CLAMP,
-            )
-        }
-        Canvas(bitmap).drawRect(0f, 0f, width.toFloat(), height.toFloat(), paint)
+        Canvas(bitmap).drawColor(NimbraColors.Light.accentSky.toArgb())
         return ByteArrayOutputStream().use { out ->
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
             bitmap.recycle()

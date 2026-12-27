@@ -10,7 +10,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -24,7 +23,7 @@ import androidx.compose.runtime.withFrameNanos
 
 /**
  * What moves in Inbox zero's night ([Sky]), as iOS's `NightSky`: a falling star now and then,
- * and the artwork's stars glinting one at a time, drawn over the aurora at [artwork] (its
+ * and the artwork's stars glinting one at a time, drawn over the artwork at [artwork] (its
  * frame on screen, in px). Still with animations off, and started over each time the app is
  * back in front, as the Mac rests its sky while the window is not in front. Its light is the
  * artwork's own white, as on iOS. [night]: how much of the night shows ([Daylight.stars]); the
@@ -60,7 +59,7 @@ internal fun rememberAnimationsOff(): Boolean {
 
 private fun DrawScope.drawFall(sky: Sky, time: Double, artwork: Rect) {
     val (fall, streak) = sky.streak(time) ?: return
-    // The night a star falls in: the band of stars above the glow, the width of the screen.
+    // The night a star falls in: the band of stars, the width of the screen.
     val top = artwork.top - 140.dp.toPx()
     val height = artwork.top + artwork.height * 0.34f - top
     val origin = Offset((fall.x * size.width).toFloat(), (top + fall.y * height).toFloat())
@@ -68,11 +67,8 @@ private fun DrawScope.drawFall(sky: Sky, time: Double, artwork: Rect) {
     val head = origin + Offset((streak.headX * unit).toFloat(), (streak.headY * unit).toFloat())
     val tailEnd = origin + Offset((streak.tailX * unit).toFloat(), (streak.tailY * unit).toFloat())
     val opacity = streak.opacity.toFloat()
-    // Faint along the tail, bright at the head.
-    drawLine(
-        Brush.linearGradient(listOf(Color.White.copy(alpha = 0f), Color.White.copy(alpha = 0.55f * opacity)), tailEnd, head),
-        tailEnd, head, strokeWidth = 1.6.dp.toPx(), cap = StrokeCap.Round,
-    )
+    // A thin tail, bright at the head.
+    drawLine(Color.White.copy(alpha = 0.3f * opacity), tailEnd, head, strokeWidth = 1.2.dp.toPx(), cap = StrokeCap.Round)
     drawCircle(Color.White.copy(alpha = opacity), radius = 2.5.dp.toPx(), center = head)
 }
 
@@ -82,14 +78,8 @@ private fun DrawScope.drawGlints(sky: Sky, time: Double, artwork: Rect, night: F
         val (x, y) = Sky.stars[glint.star]
         val center = Offset(artwork.left + (x * artwork.width).toFloat(), artwork.top + (y * artwork.height).toFloat())
         val strength = glint.strength.toFloat() * night
-        // A soft halo, and a four-pointed sparkle across it.
-        val halo = 3.5.dp.toPx() * strength
-        if (halo > 0f) {
-            drawCircle(
-                Brush.radialGradient(listOf(Color.White.copy(alpha = 0.9f * strength), Color.White.copy(alpha = 0f)), center, halo),
-                radius = halo, center = center,
-            )
-        }
+        // The star, and a four-pointed sparkle across it.
+        drawCircle(Color.White.copy(alpha = 0.9f * strength), radius = 1.5.dp.toPx() * strength, center = center)
         val reach = 7.dp.toPx() * strength
         val line = Color.White.copy(alpha = 0.7f * strength)
         val width = 0.8.dp.toPx()

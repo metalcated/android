@@ -34,10 +34,10 @@ data class NimbraColors(
     val textSecondary: Color,
     val textTertiary: Color,
     val isDark: Boolean,
-    /** The kit's primary Button: violet, orchid at 55%, rose (or the theme's two ends and the step between). */
-    val brandViolet: Color = Color(0xFF8B7CFF),
-    val brandOrchid: Color = Color(0xFFC06BE0),
-    val brandRose: Color = Color(0xFFFF7AB6),
+    /** The brand's color, for what carries it without words (a ring, a progress bar). */
+    val brand: Color = Color(0xFF8B7CFF),
+    /** The kit's primary Button: deeper, for its white words. */
+    val brandButton: Color = Color(0xFF6E5CF6),
     /** The theme these colors are the light or dark side of. */
     val theme: ThemeColors = ThemeColors.Nimbra,
 ) {
@@ -46,6 +46,13 @@ data class NimbraColors(
      * grey in dark mode, the text color, so the bar shows as on the Mac (`bar_fill`).
      */
     val progress: Color get() = if (theme == ThemeColors.Mono) textPrimary else accent
+
+    /**
+     * What turns or slides while Nimbra works (the first-sync card's bar, the ring of pull to
+     * refresh): the brand's color, or in Mono, where that is dark grey, the text color, as the
+     * Mac's `bar_fill`.
+     */
+    val working: Color get() = if (theme == ThemeColors.Mono) textPrimary else brand
 
     /**
      * A label's tag tint, by place (violet, amber, rose, sky, mint). Mono tints every label
@@ -69,7 +76,7 @@ data class NimbraColors(
             bgList = Color(0xFFFFFFFF),
             borderStrong = Color(0x1F000000),
             borderSubtle = Color(0x12000000),
-            horizon = Color(0x59FFFFFF),
+            horizon = Color(0x24000000),
             onAccent = Color(0xFFFFFFFF),
             scrim = Color(0x80000000),
             surfaceGlass = Color(0x0617161C),
@@ -93,7 +100,7 @@ data class NimbraColors(
             bgList = Color(0xFF0E0E14),
             borderStrong = Color(0x21FFFFFF),
             borderSubtle = Color(0x12FFFFFF),
-            horizon = Color(0x59FFFFFF),
+            horizon = Color(0x2EFFFFFF),
             onAccent = Color(0xFFFFFFFF),
             scrim = Color(0x80000000),
             surfaceGlass = Color(0x09FFFFFF),
@@ -128,9 +135,8 @@ data class NimbraColors(
                 textPrimary = color(values.text.primary),
                 textSecondary = color(values.text.secondary),
                 textTertiary = color(values.text.tertiary),
-                brandViolet = color(values.brandFrom),
-                brandOrchid = color(mix(values.brandFrom, values.brandTo)),
-                brandRose = color(values.brandTo),
+                brand = color(values.brand),
+                brandButton = color(values.button),
                 theme = theme,
             )
         }
