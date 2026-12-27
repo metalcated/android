@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.design.GroupCard
 import com.riangle.nimbra.design.GroupFootnote
+import com.riangle.nimbra.design.LabelIcons
 import com.riangle.nimbra.design.ListRow
 import com.riangle.nimbra.design.ListRowChevron
 import com.riangle.nimbra.design.ListRowValue
@@ -33,6 +34,7 @@ import com.riangle.nimbra.model.setAccountColors
 import com.riangle.nimbra.model.setAppearance
 import com.riangle.nimbra.model.InboxType
 import com.riangle.nimbra.model.setInboxType
+import com.riangle.nimbra.model.setLabelIcons
 import com.riangle.nimbra.model.setPreference
 import com.riangle.nimbra.model.ZeroLook
 import com.riangle.nimbra.model.setZeroLook
@@ -41,7 +43,7 @@ import com.riangle.nimbra.model.standardPreferences
 
 /**
  * 08 · Settings · Appearance (iOS: AppearanceSettingsView): the theme (the phone's, light or
- * dark, for the whole app) and its colors, what Inbox zero shows (the sun and the moon, or
+ * dark, for the whole app), its colors and those of labels' icons, what Inbox zero shows (the sun and the moon, or
  * Classic), the layout (the size of mail text, Inbox type, the order of a conversation, the
  * subject's line in a list, account colors, senders' pictures) and how mail is shown: its
  * original formatting, dark emails, remote images, and when a thread counts as read.
@@ -76,6 +78,17 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
             }
         }
         GroupFootnote(stringResource(R.string.colors_footnote))
+        GroupCard {
+            MenuRow(
+                stringResource(R.string.label_icons),
+                selection = state.labelIcons.plain(state.themeColors),
+                options = listOf(false to stringResource(R.string.label_icons_multicolor), true to stringResource(R.string.label_icons_one_color)),
+                onSelect = { plain -> model.setLabelIcons(LabelIcons.picked(plain, state.themeColors)) },
+                icon = NimbraIcon.Tag,
+                divider = false,
+            )
+        }
+        GroupFootnote(stringResource(R.string.label_icons_footnote))
 
         SettingsHeader(stringResource(R.string.inbox_zero_header))
         Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {

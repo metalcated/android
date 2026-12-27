@@ -120,6 +120,10 @@
     <string name="theme_footnote">Sistema segue il tuo telefono.</string>
     <string name="colors_header">COLORI</string>
     <string name="colors_footnote">Ognuno è disponibile chiaro e scuro, secondo il tema.</string>
+    <string name="label_icons">Icone delle etichette</string>
+    <string name="label_icons_multicolor">Multicolore</string>
+    <string name="label_icons_one_color">Un colore</string>
+    <string name="label_icons_footnote">Ogni etichetta nel proprio colore, o tutte in quello del testo. Il colore dato a un’etichetta resta.</string>
     <string name="inbox_zero_header">INBOX ZERO</string>
     <string name="inbox_zero_sun_and_moon">Sole e luna</string>
     <string name="inbox_zero_classic">Classico</string>

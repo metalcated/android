@@ -120,6 +120,10 @@
     <string name="theme_footnote">「系統」會跟隨手機的設定。</string>
     <string name="colors_header">顏色</string>
     <string name="colors_footnote">每種顏色都有淺色和深色版本，由主題決定。</string>
+    <string name="label_icons">標籤圖示</string>
+    <string name="label_icons_multicolor">多色</string>
+    <string name="label_icons_one_color">單色</string>
+    <string name="label_icons_footnote">標籤各用自己的顏色，或全部使用文字的顏色。您為標籤選的顏色會保留。</string>
     <string name="inbox_zero_header">收件匣清空</string>
     <string name="inbox_zero_sun_and_moon">太陽和月亮</string>
     <string name="inbox_zero_classic">經典</string>

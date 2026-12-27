@@ -120,6 +120,10 @@
     <string name="theme_footnote">Sistemi ndjek telefonin tuaj.</string>
     <string name="colors_header">NGJYRAT</string>
     <string name="colors_footnote">Secila vjen në version të çelët dhe të errët, sipas Temës.</string>
+    <string name="label_icons">Ikonat e etiketave</string>
+    <string name="label_icons_multicolor">Shumëngjyrëshe</string>
+    <string name="label_icons_one_color">Një ngjyrë</string>
+    <string name="label_icons_footnote">Etiketat secila me ngjyrën e vet, ose të gjitha me atë të tekstit. Ngjyra që i keni dhënë një etikete mbetet.</string>
     <string name="inbox_zero_header">INBOX ZERO</string>
     <string name="inbox_zero_sun_and_moon">Dielli dhe hëna</string>
     <string name="inbox_zero_classic">Klasik</string>

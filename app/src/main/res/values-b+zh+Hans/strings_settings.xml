@@ -120,6 +120,10 @@
     <string name="theme_footnote">“跟随系统”与手机的设置一致。</string>
     <string name="colors_header">颜色</string>
     <string name="colors_footnote">每种颜色都有浅色和深色版本，由主题决定。</string>
+    <string name="label_icons">标签图标</string>
+    <string name="label_icons_multicolor">多色</string>
+    <string name="label_icons_one_color">单色</string>
+    <string name="label_icons_footnote">标签各用自己的颜色，或全部使用文字的颜色。您为标签选的颜色会保留。</string>
     <string name="inbox_zero_header">收件箱清空</string>
     <string name="inbox_zero_sun_and_moon">太阳和月亮</string>
     <string name="inbox_zero_classic">经典</string>

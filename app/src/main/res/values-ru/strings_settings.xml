@@ -120,6 +120,10 @@
     <string name="theme_footnote">«Как в системе» следует настройкам телефона.</string>
     <string name="colors_header">ЦВЕТА</string>
     <string name="colors_footnote">Каждый есть в светлом и тёмном вариантах, в зависимости от темы.</string>
+    <string name="label_icons">Значки ярлыков</string>
+    <string name="label_icons_multicolor">Разноцветные</string>
+    <string name="label_icons_one_color">Один цвет</string>
+    <string name="label_icons_footnote">Каждый ярлык своим цветом или все цветом текста. Цвет, который вы дали ярлыку, остаётся.</string>
     <string name="inbox_zero_header">ПУСТЫЕ ВХОДЯЩИЕ</string>
     <string name="inbox_zero_sun_and_moon">Солнце и луна</string>
     <string name="inbox_zero_classic">Классический</string>

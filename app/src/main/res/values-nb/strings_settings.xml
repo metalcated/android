@@ -120,6 +120,10 @@
     <string name="theme_footnote">System følger telefonen din.</string>
     <string name="colors_header">FARGER</string>
     <string name="colors_footnote">Hver finnes i lys og mørk, slik Tema velger.</string>
+    <string name="label_icons">Etikettikoner</string>
+    <string name="label_icons_multicolor">Flerfarget</string>
+    <string name="label_icons_one_color">Én farge</string>
+    <string name="label_icons_footnote">Etiketter i hver sin farge, eller alle i tekstens. En farge du har gitt en etikett, blir.</string>
     <string name="inbox_zero_header">TOM INNBOKS</string>
     <string name="inbox_zero_sun_and_moon">Sol og måne</string>
     <string name="inbox_zero_classic">Klassisk</string>

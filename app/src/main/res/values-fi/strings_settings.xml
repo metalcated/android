@@ -120,6 +120,10 @@
     <string name="theme_footnote">Järjestelmä seuraa puhelintasi.</string>
     <string name="colors_header">VÄRIT</string>
     <string name="colors_footnote">Jokainen on vaaleana ja tummana, kuten Teema valitsee.</string>
+    <string name="label_icons">Tunnisteiden kuvakkeet</string>
+    <string name="label_icons_multicolor">Monivärinen</string>
+    <string name="label_icons_one_color">Yksi väri</string>
+    <string name="label_icons_footnote">Tunnisteet kukin omalla värillään, tai kaikki tekstin värillä. Tunnisteelle antamasi väri säilyy.</string>
     <string name="inbox_zero_header">INBOX ZERO</string>
     <string name="inbox_zero_sun_and_moon">Aurinko ja kuu</string>
     <string name="inbox_zero_classic">Klassinen</string>

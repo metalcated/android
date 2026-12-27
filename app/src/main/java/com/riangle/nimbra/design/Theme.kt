@@ -10,12 +10,17 @@ import androidx.compose.runtime.ReadOnlyComposable
 
 /**
  * Nimbra's colors for the system's light or dark mode, in the [theme] picked in Settings ›
- * Appearance › Colors, and a Material scheme made from them for the system pieces Material
+ * Appearance › Colors with its labels' icons as [labelIcons] has them, and a Material scheme made from them for the system pieces Material
  * draws (sheets, menus, switches, the progress indicator).
  */
 @Composable
-fun NimbraTheme(dark: Boolean = isSystemInDarkTheme(), theme: ThemeColors = ThemeColors.Nimbra, content: @Composable () -> Unit) {
-    val colors = NimbraColors.of(theme, dark)
+fun NimbraTheme(
+    dark: Boolean = isSystemInDarkTheme(),
+    theme: ThemeColors = ThemeColors.Nimbra,
+    labelIcons: LabelIcons = LabelIcons.Theme,
+    content: @Composable () -> Unit,
+) {
+    val colors = NimbraColors.of(theme, dark, labelIcons)
     val scheme = if (dark) {
         darkColorScheme(
             primary = colors.accent,

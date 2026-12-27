@@ -5,6 +5,7 @@ import com.riangle.nimbra.core.NimbraException
 import com.riangle.nimbra.core.ScheduledSend
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.TextSize
+import com.riangle.nimbra.design.LabelIcons
 import com.riangle.nimbra.design.NimbraColors
 import com.riangle.nimbra.design.ThemeColors
 import kotlinx.coroutines.test.runTest
@@ -199,15 +200,18 @@ class SettingsTest {
         val app = settingsModel(FakeEngine(), this, settings = settings)
         assertEquals(Appearance.System, app.state.value.appearance)
         assertEquals(ThemeColors.Nimbra, app.state.value.themeColors)
+        assertEquals(LabelIcons.Theme, app.state.value.labelIcons)
         assertTrue(app.state.value.settings.usageCounts)
 
         app.setAppearance(Appearance.Dark)
         app.setThemeColors(ThemeColors.Nord)
+        app.setLabelIcons(LabelIcons.OneColor)
         app.setUsageCounts(false)
 
         val again = settingsModel(FakeEngine(), this, settings = settings)
         assertEquals(Appearance.Dark, again.state.value.appearance)
         assertEquals(ThemeColors.Nord, again.state.value.themeColors)
+        assertEquals(LabelIcons.OneColor, again.state.value.labelIcons)
         assertFalse(again.state.value.settings.usageCounts)
     }
 
@@ -243,6 +247,34 @@ class SettingsTest {
         assertTrue(mono.labelTints.all { it == mono.textSecondary })
         val nimbra = NimbraColors.Light
         assertEquals(listOf(nimbra.accent, nimbra.accentAmber, nimbra.accentRose, nimbra.accentSky, nimbra.accentMint), nimbra.labelTints)
+    }
+
+    @Test fun labelIconsAreInOneColorOrSeveralInEveryTheme() {
+        for (theme in ThemeColors.entries) for (dark in listOf(false, true)) {
+            val one = NimbraColors.of(theme, dark, LabelIcons.OneColor)
+            assertEquals(List(5) { one.textSecondary }, one.labelTints)
+            // Mono has none of its own to give: Nimbra's.
+            val several = NimbraColors.of(theme, dark, LabelIcons.Multicolor)
+            val from = if (theme == ThemeColors.Mono) NimbraColors.of(ThemeColors.Nimbra, dark) else several
+            assertEquals(listOf(from.accent, from.accentAmber, from.accentRose, from.accentSky, from.accentMint), several.labelTints)
+            // Nothing else follows the choice, and until one is made each theme is as it comes.
+            assertEquals(NimbraColors.of(theme, dark), one.copy(labelIcons = LabelIcons.Theme))
+            assertEquals(theme == ThemeColors.Mono, NimbraColors.of(theme, dark).labelTints == one.labelTints)
+        }
+    }
+
+    @Test fun pickingWhatTheThemeComesWithLeavesTheOthersAsTheyCome() {
+        assertEquals(LabelIcons.Theme, LabelIcons.picked(plain = true, ThemeColors.Mono))
+        assertEquals(LabelIcons.Multicolor, LabelIcons.picked(plain = false, ThemeColors.Mono))
+        assertEquals(LabelIcons.Theme, LabelIcons.picked(plain = false, ThemeColors.Nord))
+        assertEquals(LabelIcons.OneColor, LabelIcons.picked(plain = true, ThemeColors.Nord))
+        // What the row shows is what was picked, in every theme.
+        for (theme in ThemeColors.entries) for (plain in listOf(false, true)) {
+            assertEquals(plain, LabelIcons.picked(plain, theme).plain(theme))
+        }
+        assertEquals(LabelIcons.Theme, LabelIcons.of(null))
+        assertEquals(LabelIcons.Theme, LabelIcons.of("plaid"))
+        assertEquals(LabelIcons.OneColor, LabelIcons.of("one_color"))
     }
 
     // Privacy

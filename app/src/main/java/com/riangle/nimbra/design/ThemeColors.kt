@@ -68,6 +68,41 @@ enum class ThemeColors(val key: String) {
     }
 }
 
+/**
+ * The icons of labels in Mailboxes, the sidebar and lists of labels (Settings › Appearance ›
+ * Label icons), as the Mac's Sidebar icons (`SidebarIcons`): in every theme each in a color of
+ * its own, or all in the text's. A label that was given a color keeps it. Kept on this device
+ * by its [key].
+ */
+enum class LabelIcons(val key: String) {
+    /** As the theme has them: one color in Mono, several in the others. */
+    Theme("theme"),
+    Multicolor("multicolor"),
+    OneColor("one_color");
+
+    /** Whether they are all in one color under [theme]. */
+    fun plain(theme: ThemeColors): Boolean = when (this) {
+        Theme -> theme == ThemeColors.Mono
+        Multicolor -> false
+        OneColor -> true
+    }
+
+    companion object {
+        /** The choice kept under [key]; the theme's for none, or one this version does not know. */
+        fun of(key: String?): LabelIcons = entries.firstOrNull { it.key == key } ?: Theme
+
+        /**
+         * What picking one color ([plain]) or several keeps under [theme]: the theme's own where
+         * it comes so, so Mono stays in one color for the next theme's sake, as on the Mac.
+         */
+        fun picked(plain: Boolean, theme: ThemeColors): LabelIcons = when {
+            Theme.plain(theme) == plain -> Theme
+            plain -> OneColor
+            else -> Multicolor
+        }
+    }
+}
+
 /** One side of a theme's colors, as `0xRRGGBB`. */
 data class ThemeValues(
     /** `bg/list`. */
