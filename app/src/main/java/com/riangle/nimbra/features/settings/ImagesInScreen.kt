@@ -7,6 +7,7 @@ import com.riangle.nimbra.design.GroupCard
 import com.riangle.nimbra.design.GroupFootnote
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.SheetLeading
+import com.riangle.nimbra.design.ToggleRow
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.setLoadsImages
