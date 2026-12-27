@@ -4,6 +4,7 @@ How to build and run the app, sign in with Google and Microsoft in your own buil
 
 - [Getting started](#getting-started)
 - [Sign-in](#sign-in)
+- [An app id of your own](#an-app-id-of-your-own)
 - [Working on the engine](#working-on-the-engine)
 - [Tests](#tests)
 - [Layout](#layout)
@@ -39,7 +40,7 @@ nimbra.microsoftClientId=00000000-0000-0000-0000-000000000000
 ```
 
 - **Google** sends the page back to the client id reversed, `com.googleusercontent.apps.1234-abc:/oauth2redirect`, which the manifest catches. Use a Google OAuth client that allows that custom-scheme redirect for the package `com.riangle.nimbra`.
-- **Microsoft** sends it back to `msauth.com.riangle.nimbra://auth`, the redirect the iOS app registers too: Azure portal › App registrations › Nimbra › Authentication › Mobile and desktop applications.
+- **Microsoft** sends it back to `msauth.com.riangle.nimbra://auth` (`msauth.<app id>://auth`), the redirect the iOS app registers too: Azure portal › App registrations › Nimbra › Authentication › Mobile and desktop applications.
 
 Build again after changing them. A value left empty, or of the wrong shape, keeps that button, which then says sign-in isn't set up in this build. A redirect counts only while a sign-in started in the app waits for it, and only once.
 
@@ -62,6 +63,16 @@ The relay must have FCM turned on (`FCM_*` in its README) and the Android Google
 ### Usage counts
 
 Release builds count opens anonymously (README, "Telemetry") when they are made with the PostHog key: `NIMBRA_POSTHOG_KEY` from the environment or a Gradle property, else the line `NIMBRA_POSTHOG_KEY=phc_…` in `~/.config/nimbra/build.env`, as the iOS and Mac releases get it. Debug builds never send anything.
+
+## An app id of your own
+
+A phone keeps one app per id and only updates it from the same signer, so a build of yours can't replace the Nimbra from Nimbra's releases. To have both, give yours an id of its own in the gitignored `local.properties`:
+
+```properties
+nimbra.applicationId=com.example.nimbra
+```
+
+Its accounts and mail are its own. Microsoft's redirect follows the id, `msauth.<app id>://auth`, so the registration behind `nimbra.microsoftClientId` needs that one (Authentication › Add a platform › iOS / macOS makes it from the id, and it serves an iPhone build under the same id too). Push needs a Firebase app for the id and a relay that pushes to it; without them new mail comes with the background check. An id of the wrong shape stops the build.
 
 ## Working on the engine
 

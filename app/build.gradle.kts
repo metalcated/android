@@ -11,6 +11,7 @@ plugins {
 
 // Local settings, never committed (local.properties is gitignored):
 //   nimbra.core=local                  the engine from ../core (scripts/local-core.sh on)
+//   nimbra.applicationId=…             an id of your own, to run beside Nimbra (docs/development.md)
 //   nimbra.googleClientId=…            Google sign-in (docs/development.md)
 //   nimbra.microsoftClientId=…         Microsoft sign-in
 //   nimbra.gmailTopic=projects/<id>/topics/gmail-push   Gmail's push topic (not a secret)
@@ -19,6 +20,15 @@ plugins {
 val local = Properties().apply {
     rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
 }
+
+/**
+ * The app's id: Nimbra's, or one of your own from local.properties, for a build that is
+ * installed beside Nimbra's. Microsoft's redirect (msauth.<id>://auth) follows it, as on iOS.
+ * One of the wrong shape stops the build: it must not end up as Nimbra's.
+ */
+val nimbraId: String = local.getProperty("nimbra.applicationId")?.trim()?.takeIf { it.isNotEmpty() }
+    ?.also { require(Regex("^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$").matches(it)) { "nimbra.applicationId in local.properties is not an app id: $it" } }
+    ?: "com.riangle.nimbra"
 
 /** A client id from local.properties, or empty: then that sign-in says it isn't set up. */
 fun clientId(key: String): String =
@@ -40,7 +50,7 @@ fun posthogKey(): String {
 
 /**
  * The Firebase app push (FCM) runs on: from local.properties' nimbra.firebase.*, else the
- * gitignored app/google-services.json (its first client for com.riangle.nimbra). Not secrets
+ * gitignored app/google-services.json (its first client for the app's id). Not secrets
  * (they ship in the app), but kept out of the repo with the rest of a build's own setup. All
  * four of the right shape, or none: then the build has no push and the app checks in the
  * background, as for IMAP. No Google Services plugin: the app sets Firebase up itself.
@@ -56,7 +66,7 @@ fun firebaseSetup(): FirebaseSetup? {
         val root = groovy.json.JsonSlurper().parse(json) as Map<String, Any?>
         val info = root["project_info"] as? Map<String, Any?> ?: emptyMap()
         val client = (root["client"] as? List<Map<String, Any?>>).orEmpty().firstOrNull { client ->
-            ((client["client_info"] as? Map<*, *>)?.get("android_client_info") as? Map<*, *>)?.get("package_name") == "com.riangle.nimbra"
+            ((client["client_info"] as? Map<*, *>)?.get("android_client_info") as? Map<*, *>)?.get("package_name") == nimbraId
         }
         setup = FirebaseSetup(
             projectId = info["project_id"]?.toString().orEmpty(),
@@ -93,7 +103,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.riangle.nimbra"
+        applicationId = nimbraId
         // Android 10: android.net.DnsResolver, which discovery's MX lookups go through.
         minSdk = 29
         targetSdk = 36

@@ -56,7 +56,8 @@ data class OAuthConfig(
     }
 
     companion object {
-        const val MICROSOFT_SCHEME = "msauth.com.riangle.nimbra"
+        /** `msauth.<app id>`, as the manifest catches it. */
+        const val MICROSOFT_SCHEME = "msauth.${BuildConfig.APPLICATION_ID}"
         private const val GOOGLE_SUFFIX = ".apps.googleusercontent.com"
         private val microsoftId = Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
 

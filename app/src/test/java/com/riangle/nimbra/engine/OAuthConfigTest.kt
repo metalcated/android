@@ -1,5 +1,6 @@
 package com.riangle.nimbra.engine
 
+import com.riangle.nimbra.BuildConfig
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -10,7 +11,7 @@ class OAuthConfigTest {
     @Test fun redirectsWhenSetUp() {
         val config = OAuthConfig.make("123-abc.apps.googleusercontent.com", "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0", scheme)
         assertEquals("$scheme:/oauth2redirect", config.redirect(OAuthProvider.Google)?.uri)
-        assertEquals("msauth.com.riangle.nimbra://auth", config.redirect(OAuthProvider.Microsoft)?.uri)
+        assertEquals("msauth.${BuildConfig.APPLICATION_ID}://auth", config.redirect(OAuthProvider.Microsoft)?.uri)
     }
 
     @Test fun refusesIdsOfTheWrongShape() {
