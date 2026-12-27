@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Scan code from computer: the QR code Nimbra shows on a computer, and what came from there (iOS: ComputerScanView). -->
+    <string name="computer_scan">Scan code from computer</string>
+    <string name="computer_scan_detail">The accounts Nimbra has on your Mac or PC</string>
+    <!-- The camera's page. -->
+    <string name="computer_camera">Camera</string>
+    <string name="computer_how">In Nimbra on your computer, open Settings › Accounts and choose Show QR code under Set up your phone. Then point the camera at the code.</string>
+    <string name="computer_same_network">Both must be on the same network.</string>
+    <string name="computer_camera_denied">Nimbra needs the camera to read the code.</string>
+    <string name="computer_camera_none">This device has no camera Nimbra can use.</string>
+    <string name="computer_camera_allow">Allow camera</string>
+    <!-- While the computer asks its user. -->
+    <string name="computer_connecting">Connecting to your computer…</string>
+    <string name="computer_number_title">Does your computer show this number?</string>
+    <string name="computer_number_help">If it does, choose Send there. If it shows another number, choose Don’t send.</string>
+    <!-- What went wrong. -->
+    <string name="computer_failed">Your accounts did not come over</string>
+    <string name="computer_scan_again">Scan again</string>
+    <string name="computer_not_a_code">That is not a code from Nimbra on a computer.</string>
+    <string name="computer_newer">The computer has a newer version of Nimbra. Update Nimbra here, then scan again.</string>
+    <string name="computer_not_found">The computer did not answer. Connect both to the same Wi-Fi, then scan a new code.</string>
+    <string name="computer_interrupted">The computer sent nothing: someone chose Don’t send there, the code was used already, or the connection was lost. Scan a new code to try again.</string>
+    <string name="computer_cancelled">The scan was cancelled.</string>
+    <!-- What came, before and after it is added. -->
+    <string name="computer_accounts">Accounts</string>
+    <string name="computer_calendars">Calendars</string>
+    <string name="computer_sign_in_after">You sign in to it here after this</string>
+    <string name="computer_calendar_signed_out">Its sign-in can’t come along</string>
+    <string name="computer_preferences">Nimbra’s preferences on your computer come too, in place of the ones here.</string>
+    <string name="computer_preferences_and_signatures">Nimbra’s preferences on your computer come too, in place of the ones here, and so do the signatures of the accounts you have here already.</string>
+    <string name="computer_stays">This version of Nimbra has no way to sign in to %1$s, so it stays on the computer.</string>
+    <string name="computer_add">Add</string>
+    <string name="computer_adding">Adding…</string>
+    <string name="computer_signed_in">Signed in</string>
+    <string name="computer_sign_in">Sign in</string>
+    <string name="computer_needs_google">Google asks for an app password here</string>
+    <string name="computer_needs_app_password">It needs its app password</string>
+    <string name="computer_needs_password">It needs its password</string>
+    <string name="computer_needs_page">Sign in again on its own page</string>
+    <string name="computer_calendar_again">Sign in again in Calendar, under Calendars</string>
+    <string name="computer_calendar_left_out">Not added: Google’s calendars need a link here</string>
+    <string name="computer_nothing">The computer had no accounts to give.</string>
+    <!-- Sign in again, for a Google account whose sign-in could not come from the computer. -->
+    <string name="sign_in_again_google">Google opens this account here with an app password, not its own. Make one in your Google Account, with 2-Step Verification on, and paste it above.</string>
+    <string name="sign_in_again_google_footnote">The app password is kept in secure storage on this phone.</string>
+</resources>

@@ -8,6 +8,7 @@ import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.AccountSecurity
 import com.riangle.nimbra.core.ActionOutcome
 import com.riangle.nimbra.core.AllInboxesPage
+import com.riangle.nimbra.core.AppPasswordProvider
 import com.riangle.nimbra.core.AttachmentFacts
 import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.Authenticity
@@ -138,6 +139,10 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
     override fun scheduledSends(accountId: String): List<ScheduledSend> = emptyList()
 
     override fun accounts(): List<Account> = accountList
+
+    /** Whose app password an account signs in with, by its id. */
+    var appPasswords = mapOf<String, AppPasswordProvider>()
+    override fun appPasswordProvider(accountId: String): AppPasswordProvider? = appPasswords[accountId]
 
     // An account's own settings, kept as the engine keeps them
 

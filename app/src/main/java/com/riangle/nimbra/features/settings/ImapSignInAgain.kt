@@ -58,10 +58,11 @@ import kotlinx.coroutines.launch
  * stopped working: a new password, checked with both servers (`updateImapPassword`), as
  * 10 · IMAP setup asks for it. A Fastmail account whose API token was revoked or expired takes
  * a new token instead, and another JMAP account its password or an API key (`updateJmapToken`
- * for both). A refused password or token keeps the old one and says so here.
+ * for both). A Google account, whose own sign-in this phone does not have ([wantsGoogle]), takes
+ * an app password. A refused password or token keeps the old one and says so here.
  */
 @Composable
-fun ImapSignInAgain(account: Account, model: AppModel, modifier: Modifier = Modifier) {
+fun ImapSignInAgain(account: Account, model: AppModel, wantsGoogle: Boolean, modifier: Modifier = Modifier) {
     val colors = NimbraTheme.colors
     val scope = rememberCoroutineScope()
     val focus = LocalFocusManager.current
@@ -100,7 +101,13 @@ fun ImapSignInAgain(account: Account, model: AppModel, modifier: Modifier = Modi
         SectionHeader(stringResource(R.string.sign_in_again), Modifier.fillMaxWidth().padding(start = 4.dp, top = 10.dp, bottom = 8.dp))
         GroupCard(Modifier.alpha(if (isChecking) 0.5f else 1f)) {
             FieldRow(
-                label = stringResource(if (isToken) R.string.imap_api_token else R.string.imap_password),
+                label = stringResource(
+                    when {
+                        isToken -> R.string.imap_api_token
+                        wantsGoogle -> R.string.imap_app_password
+                        else -> R.string.imap_password
+                    },
+                ),
                 value = password,
                 onValueChange = { password = it },
                 divider = false,
@@ -141,6 +148,19 @@ fun ImapSignInAgain(account: Account, model: AppModel, modifier: Modifier = Modi
                         )
                     }
                     GroupFootnote(stringResource(R.string.imap_token_footnote), Modifier.padding(top = 8.dp))
+                }
+                wantsGoogle -> {
+                    val make = stringResource(R.string.imap_make_app_password)
+                    GroupCard {
+                        NoticeRow(
+                            icon = NimbraIcon.Key,
+                            iconColor = colors.accent,
+                            text = stringResource(R.string.sign_in_again_google),
+                            textColor = colors.textSecondary,
+                            link = NoticeLink(make, make, ImapSetup.GOOGLE_APP_PASSWORDS),
+                        )
+                    }
+                    GroupFootnote(stringResource(R.string.sign_in_again_google_footnote), Modifier.padding(top = 8.dp))
                 }
                 account.kind == AccountKind.JMAP -> GroupFootnote(stringResource(R.string.sign_in_again_jmap_footnote))
                 else -> GroupFootnote(stringResource(R.string.sign_in_again_footnote))

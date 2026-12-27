@@ -10,6 +10,7 @@ import com.riangle.nimbra.core.EventRule
 import com.riangle.nimbra.core.KeptSignaturePicture
 import com.riangle.nimbra.core.MailtoDraft
 import com.riangle.nimbra.core.PaletteColor
+import com.riangle.nimbra.core.PhoneSetup
 import com.riangle.nimbra.core.Preferences
 import com.riangle.nimbra.core.SendLaterTime
 import com.riangle.nimbra.core.SignaturePicturePlacement
@@ -134,6 +135,12 @@ interface EngineFunctions {
     /** The name a settings backup is offered under ("Nimbra Settings.json"). */
     fun settingsBackupFileName(): String
 
+    /** Whether a scanned code is one Nimbra shows on a computer, to set a phone up from it. */
+    fun isPhoneSetupCode(text: String): Boolean = false
+
+    /** One scan of a computer's code: what fetches its accounts (`receive`, the local network). */
+    fun phoneSetup(): PhoneSetup = PhoneSetup()
+
     /** Whether an attachment's type is an OpenPGP key someone sent. */
     fun isOpenpgpKeyFile(mime: String): Boolean = mime.trim().equals("application/pgp-keys", ignoreCase = true)
 
@@ -204,5 +211,6 @@ interface EngineFunctions {
         override fun colorPalette() = palette
         override fun spaceNameChars() = com.riangle.nimbra.core.spaceNameChars()
         override fun settingsBackupFileName() = com.riangle.nimbra.core.settingsBackupFileName()
+        override fun isPhoneSetupCode(text: String) = com.riangle.nimbra.core.isPhoneSetupCode(text)
     }
 }

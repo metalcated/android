@@ -3,12 +3,14 @@ package com.riangle.nimbra.model
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.riangle.nimbra.core.Account
+import com.riangle.nimbra.core.AppPasswordProvider
 import com.riangle.nimbra.core.KnownOpenPgpKey
 import com.riangle.nimbra.core.InboxCategories
 import com.riangle.nimbra.core.MailFilter
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.MailboxSection
+import com.riangle.nimbra.core.PhoneSetup
 import com.riangle.nimbra.core.Preferences
 import com.riangle.nimbra.core.ScheduledSend
 import com.riangle.nimbra.core.SnoozedThread
@@ -176,6 +178,10 @@ data class AppState(
     val lastShown: ListingKey? = null,
     /** Accounts whose sign-in is gone. */
     val signedOut: Set<String> = emptySet(),
+    /** Whose app password an account with its own servers signs in with, where they take no other. */
+    val appPasswords: Map<String, AppPasswordProvider> = emptyMap(),
+    /** Scan code from computer, while its page is up: how far it is (AppModelComputer). */
+    val computerScan: ComputerScan = ComputerScan.Looking,
     /** A sign-in is under way (the provider's page, then the engine finishing it). */
     val isSigningIn: Boolean = false,
     /**
@@ -507,6 +513,8 @@ class AppModel(
     internal var host: EngineHost? = null
     /** The sign-in waiting for its page to come back. */
     internal var pending: PendingSignIn? = null
+    /** The scan of a computer's code under way ([sawCode]); another one's answer is passed over. */
+    internal var phoneSetup: PhoneSetup? = null
     /**
      * The Microsoft accounts that did not come back signed in when they were asked for their
      * calendars too: the next time for their mail alone, so that it is not lost over them.

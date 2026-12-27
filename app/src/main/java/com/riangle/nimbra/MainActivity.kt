@@ -65,6 +65,7 @@ import com.riangle.nimbra.model.openMailto
 import com.riangle.nimbra.model.openMessageLink
 import com.riangle.nimbra.model.openNotification
 import com.riangle.nimbra.model.openSettings
+import com.riangle.nimbra.model.showComputerScan
 import com.riangle.nimbra.model.signInPageClosed
 import com.riangle.nimbra.model.signInPageFailed
 import com.riangle.nimbra.model.signInPageOpened
@@ -262,7 +263,8 @@ class MainActivity : ComponentActivity() {
     /**
      * Debug builds open a sheet straight away, for screenshots: `--es present add-account`
      * (09 · Add account), `--es present other-address` (10 · IMAP setup) or `--es present gmail`
-     * (the Gmail form, with an app password); the notifications' are `notificationsDemo`'s.
+     * (the Gmail form, with an app password), or `--es present computer` (Scan code from computer);
+     * the notifications' are `notificationsDemo`'s.
      */
     private fun presentAtLaunch(): AddAccountStart? {
         if (!BuildConfig.DEBUG) return null
@@ -275,6 +277,8 @@ class MainActivity : ComponentActivity() {
             "add-account" -> AddAccountStart.Providers
             "other-address" -> AddAccountStart.OtherAddress
             "gmail" -> AddAccountStart.Gmail
+            // `--es scanDemo number|failed|review|added` (with the sample mail): a step of it.
+            "computer" -> AddAccountStart.Computer.also { if (demo) model.showComputerScan(intent.getStringExtra(SCAN_DEMO)) }
             else -> null
         }
     }
@@ -394,6 +398,9 @@ class MainActivity : ComponentActivity() {
          * offer; `--es imapDemo signing-in`: the page shown while it signs in.
          */
         const val IMAP_DEMO = "imapDemo"
+
+        /** `--es scanDemo number|failed|review|added`: a step of `--es present computer`, on the sample mail. */
+        const val SCAN_DEMO = "scanDemo"
 
         /** `--ez emptyBin true`: the first Trash or Spam opened asks to be emptied. */
         const val EMPTY_BIN = "emptyBin"

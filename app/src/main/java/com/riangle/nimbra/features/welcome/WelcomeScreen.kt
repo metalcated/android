@@ -58,6 +58,8 @@ fun WelcomeScreen(
     onOtherAddress: () -> Unit,
     /** The Gmail form, with an app password: Google's button while its sign-in is closed to new accounts. */
     onGmail: () -> Unit,
+    /** The accounts of Nimbra on a computer, from the code it shows. */
+    onComputer: () -> Unit,
     window: WindowShape? = null,
     /** Microsoft's sign-in once more, for the mail alone; null when it is not offered. */
     onMailAlone: (() -> Unit)? = null,
@@ -68,7 +70,7 @@ fun WelcomeScreen(
     BoxWithConstraints(Modifier.fillMaxSize().background(colors.bgList)) {
         val width = maxWidth
         val height = maxHeight
-        val buttons = @Composable { Buttons(isSigningIn, onSignIn, onOtherAddress, onGmail, onMailAlone) }
+        val buttons = @Composable { Buttons(isSigningIn, onSignIn, onOtherAddress, onGmail, onComputer, onMailAlone) }
         when {
             isTablet -> Column(
                 Modifier.fillMaxSize().safeDrawingPadding().offset(y = 18.dp),
@@ -108,9 +110,16 @@ fun WelcomeScreen(
 /** The kit's 354 dp buttons' width. */
 private val ActionsWidth = 354.dp
 
-/** The sign-ins: Google, Microsoft, another address, and the promise under them. */
+/** The sign-ins: Google, Microsoft, another address, a computer's accounts, and the promise under them. */
 @Composable
-private fun Buttons(isSigningIn: Boolean, onSignIn: (OAuthProvider) -> Unit, onOtherAddress: () -> Unit, onGmail: () -> Unit, onMailAlone: (() -> Unit)?) {
+private fun Buttons(
+    isSigningIn: Boolean,
+    onSignIn: (OAuthProvider) -> Unit,
+    onOtherAddress: () -> Unit,
+    onGmail: () -> Unit,
+    onComputer: () -> Unit,
+    onMailAlone: (() -> Unit)?,
+) {
     val colors = NimbraTheme.colors
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -126,18 +135,25 @@ private fun Buttons(isSigningIn: Boolean, onSignIn: (OAuthProvider) -> Unit, onO
             MicrosoftLogo()
         }
         if (onMailAlone != null && !isSigningIn) MailAloneOffer(onMailAlone = onMailAlone)
-        Text(
-            stringResource(R.string.use_another_address),
-            style = NimbraTextStyle.BodyMedium.style,
-            color = colors.accent,
-            modifier = Modifier
-                .padding(top = 2.dp)
-                .clickable(enabled = !isSigningIn, role = Role.Button, onClick = onOtherAddress)
-                .padding(8.dp),
-        )
+        Column(Modifier.padding(top = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            TextAction(stringResource(R.string.use_another_address), !isSigningIn, onOtherAddress)
+            TextAction(stringResource(R.string.computer_scan), !isSigningIn, onComputer)
+        }
         // Centred like the lines above when a language takes two lines to say it (Russian).
         Text(stringResource(R.string.private_by_default), style = NimbraTextStyle.Footnote.style, color = colors.textTertiary, textAlign = TextAlign.Center)
     }
+}
+
+/** One of the ways in under the providers' buttons. */
+@Composable
+private fun TextAction(title: String, enabled: Boolean, onClick: () -> Unit) {
+    Text(
+        title,
+        style = NimbraTextStyle.BodyMedium.style,
+        color = NimbraTheme.colors.accent,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick).padding(8.dp),
+    )
 }
 
 /** The icon, "Connect your inbox", and where the mail stays ([subtitle], wrapped at [subtitleWidth]). */
