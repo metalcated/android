@@ -83,6 +83,8 @@ fun AddAccountScreen(
      * closed to new accounts (`OAuthProvider.GOOGLE_SIGN_IN_FOR_NEW`).
      */
     onGmail: () -> Unit,
+    /** Microsoft's sign-in once more, for the mail alone, after one that asked for the calendars too; null when it is not offered. */
+    onMailAlone: (() -> Unit)? = null,
 ) {
     val colors = NimbraTheme.colors
     // Off until the sheet is up, then each part comes in after the one above it.
@@ -147,6 +149,12 @@ fun AddAccountScreen(
                         ) {
                             Icon(NimbraIcon.Mail, tint = colors.accent)
                         }
+                        if (onMailAlone != null && !isSigningIn) {
+                            MailAloneOffer(Modifier.padding(top = 4.dp)) {
+                                signingIn = OAuthProvider.Microsoft
+                                onMailAlone()
+                            }
+                        }
                     }
                     Row(
                         Modifier
@@ -165,6 +173,26 @@ fun AddAccountScreen(
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
             GlassIconButton(NimbraIcon.X, stringResource(R.string.close), onClose)
         }
+    }
+}
+
+/**
+ * After a sign-in at Microsoft that asked for the calendars too and came to nothing: the mail
+ * alone, as an organization may allow only that.
+ */
+@Composable
+internal fun MailAloneOffer(modifier: Modifier = Modifier, onMailAlone: () -> Unit) {
+    val colors = NimbraTheme.colors
+    Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            stringResource(R.string.calendar_mail_alone_about),
+            style = NimbraTextStyle.Footnote.style, color = colors.textTertiary, textAlign = TextAlign.Center,
+        )
+        Text(
+            stringResource(R.string.calendar_mail_alone),
+            style = NimbraTextStyle.BodyMedium.style, color = colors.accent, textAlign = TextAlign.Center,
+            modifier = Modifier.clickable(role = Role.Button, onClick = onMailAlone).padding(12.dp),
+        )
     }
 }
 

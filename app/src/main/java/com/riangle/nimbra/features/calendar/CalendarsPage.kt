@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.CalendarOrigin
+import com.riangle.nimbra.core.CalendarMailLogin
 import com.riangle.nimbra.core.CalendarProblem
 import com.riangle.nimbra.core.CalendarProvider
 import com.riangle.nimbra.core.CalendarSource
@@ -58,12 +59,16 @@ import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.model.AddWay
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.addCalendarsOf
+import com.riangle.nimbra.model.addOfferedCalendars
+import com.riangle.nimbra.model.declineMailCalendars
 import com.riangle.nimbra.model.deleteCalendar
 import com.riangle.nimbra.model.loadCalendarOffers
 import com.riangle.nimbra.model.removeCalendarSource
 import com.riangle.nimbra.model.setCalendarLook
 import com.riangle.nimbra.model.showCalendar
 import com.riangle.nimbra.model.showOnly
+import com.riangle.nimbra.model.showWholeCalendarAccount
 import com.riangle.nimbra.model.startAdding
 import com.riangle.nimbra.model.stopAdding
 import com.riangle.nimbra.model.syncCalendarsNow
@@ -95,6 +100,7 @@ internal fun CalendarsPage(model: AppModel, state: AppState, close: () -> Unit) 
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            for (offer in calendar.offers) OfferCard(model, offer, Modifier.padding(top = 8.dp))
             for (source in calendar.sources) {
                 val calendars = calendar.calendarsOf(source.id)
                 if (calendars.isEmpty() && source.origin == CalendarOrigin.Device) continue
@@ -152,8 +158,19 @@ private fun SourceGroup(model: AppModel, source: CalendarSource, calendars: List
             SectionHeader(title, Modifier.weight(1f).padding(start = 4.dp))
             if (source.origin != CalendarOrigin.Device && single == null) {
                 Options(title) { close ->
-                    if (again != null) {
-                        MenuItem(NimbraIcon.Key, stringResource(if (again is AddWay.Password) R.string.calendar_change_password else R.string.calendar_sign_in_again)) {
+                    if (again is AddWay.Edit) {
+                        MenuItem(NimbraIcon.Pencil, stringResource(R.string.calendar_edit_account)) {
+                            close()
+                            model.startAdding(again)
+                        }
+                        if (source.oneCalendar) {
+                            MenuItem(NimbraIcon.Calendar, stringResource(R.string.calendar_show_whole)) {
+                                close()
+                                model.showWholeCalendarAccount(again)
+                            }
+                        }
+                    } else if (again != null) {
+                        MenuItem(NimbraIcon.Key, stringResource(R.string.calendar_sign_in_again)) {
                             close()
                             model.startAdding(again)
                         }
@@ -171,8 +188,8 @@ private fun SourceGroup(model: AppModel, source: CalendarSource, calendars: List
                 NoticeRow(if (problem == CalendarProblem.Offline) NimbraIcon.WifiOff else NimbraIcon.Alert, colors.accentAmber, MailError.calendarMessage(problem).text())
                 if (problem == CalendarProblem.SignIn && again != null) {
                     ListRow(
-                        stringResource(if (again is AddWay.Password) R.string.calendar_change_password else R.string.calendar_sign_in_again),
-                        icon = NimbraIcon.Key, titleColor = colors.accent, onClick = { model.startAdding(again) },
+                        stringResource(if (again is AddWay.Edit) R.string.calendar_edit_account else R.string.calendar_sign_in_again),
+                        icon = if (again is AddWay.Edit) NimbraIcon.Pencil else NimbraIcon.Key, titleColor = colors.accent, onClick = { model.startAdding(again) },
                     )
                 }
             }
@@ -191,12 +208,26 @@ private fun SourceGroup(model: AppModel, source: CalendarSource, calendars: List
     }
 }
 
-/** How a source is signed in to again: on its provider's page, or with a password of its own. A mail account's is the mail's. */
+/** How a source is signed in to again: on its provider's page, or with what is changed of its account. */
 private fun CalendarSource.again(): AddWay? = when (val from = origin) {
     CalendarOrigin.Device, is CalendarOrigin.Link -> null
     is CalendarOrigin.Microsoft -> AddWay.Provider(CalendarProvider.MICROSOFT, id, from.user)
     is CalendarOrigin.Google -> AddWay.Provider(CalendarProvider.GOOGLE, id, from.user)
-    is CalendarOrigin.Account -> if (from.mailAccountId == null) AddWay.Password(id, from.user) else null
+    is CalendarOrigin.Account -> AddWay.Edit(id, from.address, from.user)
+}
+
+/** A Microsoft account whose mail is here without its calendars: Microsoft's page adds them, or they are not wanted. */
+@Composable
+internal fun OfferCard(model: AppModel, offer: CalendarMailLogin, modifier: Modifier = Modifier) {
+    val colors = NimbraTheme.colors
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        SectionHeader(offer.email, Modifier.padding(start = 4.dp))
+        GroupCard {
+            NoticeRow(NimbraIcon.Calendar, colors.accent, stringResource(R.string.calendar_offer))
+            ListRow(stringResource(R.string.calendar_offer_add), icon = NimbraIcon.Plus, titleColor = colors.accent, onClick = { model.addOfferedCalendars(offer) })
+            ListRow(stringResource(R.string.calendar_offer_no), icon = NimbraIcon.X, onClick = { model.declineMailCalendars(offer) })
+        }
+    }
 }
 
 /** A calendar: a tick in its colour while it is shown, its name, and its menu. */
@@ -254,10 +285,7 @@ private fun AddRows(model: AppModel, state: AppState) {
             WayRow(icon, title, about, divider, onClick)
         }
         for (login in logins) {
-            way(NimbraIcon.Mail, login.email, stringResource(R.string.calendar_use_login)) {
-                val provider = login.provider
-                model.startAdding(if (provider == null) AddWay.MailAccount(login.accountId, login.email) else AddWay.Provider(provider, hint = login.email))
-            }
+            way(NimbraIcon.Mail, login.email, stringResource(R.string.calendar_use_login)) { model.addCalendarsOf(login) }
         }
         for (provider in calendar.providers) {
             val (title, about) = when (provider) {

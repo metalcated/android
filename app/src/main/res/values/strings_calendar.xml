@@ -115,6 +115,11 @@
     <string name="calendar_channel">Calendar reminders</string>
     <string name="calendar_channel_about">When an event in your calendar is about to start</string>
 
+    <!-- Asked at the first event with a reminder, before Android's own question. The title, its last words set in italic. -->
+    <string name="calendar_ask_title">Know when an event starts</string>
+    <string name="calendar_ask_title_words">an event starts</string>
+    <string name="calendar_ask_body">A reminder before an event, at the time you choose for it. New mail notifies too, with the sender and subject. Blocked senders never notify.</string>
+
     <!-- An event. -->
     <string name="calendar_event">Event</string>
     <string name="calendar_edit">Edit</string>
@@ -259,7 +264,9 @@
     <string name="calendar_delete_calendar">Delete calendar</string>
     <string name="calendar_delete_calendar_title">Delete “%1$s”?</string>
     <string name="calendar_delete_calendar_body">It is only on this device, so its events are gone for good.</string>
-    <string name="calendar_change_password">Change the password</string>
+    <string name="calendar_edit_account">Edit the account</string>
+    <!-- Of an account whose address is that of one calendar. -->
+    <string name="calendar_show_whole">Show all of its calendars</string>
     <string name="calendar_sign_in_again">Sign in again</string>
     <string name="calendar_remove_source">Remove from Nimbra</string>
     <string name="calendar_remove_title">Remove %1$s?</string>
@@ -269,6 +276,15 @@
 
     <!-- Adding calendars. -->
     <string name="calendar_add">Add a calendar</string>
+    <!-- %1$s: a Microsoft account, or several, just added for its mail. -->
+    <string name="calendar_came_with_mail">The calendars of %1$s are in Calendar.</string>
+    <!-- Under the address of a mail account, with the two buttons after it. -->
+    <string name="calendar_offer">Its mail is in Nimbra, but not its calendars. Microsoft asks you to allow them once.</string>
+    <string name="calendar_offer_add">Add them</string>
+    <string name="calendar_offer_no">No thanks</string>
+    <!-- After a sign-in at Microsoft that did not work out, and the button after it. -->
+    <string name="calendar_mail_alone_about">Nimbra asked for your calendars too. Your organization may allow only the mail.</string>
+    <string name="calendar_mail_alone">Add the mail alone</string>
     <string name="calendar_use_login">The calendars of this mail account</string>
     <string name="calendar_add_microsoft">Microsoft 365 or Outlook.com</string>
     <string name="calendar_add_microsoft_about">Work, school and personal accounts</string>
@@ -283,9 +299,12 @@
     <string name="calendar_user">Account</string>
     <string name="calendar_user_example">you@example.com</string>
     <string name="calendar_password">Password</string>
+    <!-- In the password's field while an account is changed: nothing typed keeps it. -->
+    <string name="calendar_password_unchanged">Unchanged</string>
     <string name="calendar_server">Server</string>
     <string name="calendar_server_example">Optional</string>
     <string name="calendar_account_note">Many providers want an app password here, made in your account’s security settings.</string>
+    <string name="calendar_edit_account_note">The server’s address shows all of the account’s calendars. One calendar’s address shows only that one.</string>
     <string name="calendar_link">Link</string>
     <string name="calendar_link_example">https://example.com/team.ics</string>
     <string name="calendar_link_note">A link to an .ics file, or one that starts with webcal.</string>
@@ -317,6 +336,9 @@
     <string name="calendar_failure_repeat">This account’s calendars cannot repeat an event that way.</string>
     <string name="calendar_failure_elsewhere">The calendars are on another server.</string>
     <string name="calendar_failure_none">There are no calendars there.</string>
+    <string name="calendar_failure_already_here">That account is here already.</string>
+    <string name="calendar_failure_changes_wait">Some changes have not reached this server yet. Sync first, then change the server.</string>
+    <string name="calendar_failure_needs_password">Enter the password for that server.</string>
     <!-- %1$s: the event's title; %2$s: why, one of the above. -->
     <string name="calendar_refused_title">Not saved on the server</string>
     <string name="calendar_refused">“%1$s” was not saved on the server. %2$s</string>

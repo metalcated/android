@@ -175,6 +175,9 @@ sealed class MailError : Exception() {
             is CalendarProblem.Elsewhere -> Words.Resource(R.string.calendar_failure_elsewhere)
             CalendarProblem.NoCalendars -> Words.Resource(R.string.calendar_failure_none)
             CalendarProblem.Repeat -> Words.Resource(R.string.calendar_failure_repeat)
+            CalendarProblem.AlreadyHere -> Words.Resource(R.string.calendar_failure_already_here)
+            CalendarProblem.ChangesWait -> Words.Resource(R.string.calendar_failure_changes_wait)
+            CalendarProblem.NeedsPassword -> Words.Resource(R.string.calendar_failure_needs_password)
         }
 
         /** Why a message cannot be signed or encrypted as it asks, with who it is about and what to do. */

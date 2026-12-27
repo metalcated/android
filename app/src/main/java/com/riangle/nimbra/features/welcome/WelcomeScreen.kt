@@ -43,6 +43,7 @@ import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.ProviderButton
 import com.riangle.nimbra.engine.OAuthProvider
+import com.riangle.nimbra.features.addaccount.MailAloneOffer
 
 /**
  * 01 · Welcome: connect the first account. Laid out for the [window] (iOS: WelcomeView): the
@@ -58,6 +59,8 @@ fun WelcomeScreen(
     /** The Gmail form, with an app password: Google's button while its sign-in is closed to new accounts. */
     onGmail: () -> Unit,
     window: WindowShape? = null,
+    /** Microsoft's sign-in once more, for the mail alone; null when it is not offered. */
+    onMailAlone: (() -> Unit)? = null,
 ) {
     val colors = NimbraTheme.colors
     val isTablet = window != null && window.isTablet && window.layout != AppLayout.Compact
@@ -65,7 +68,7 @@ fun WelcomeScreen(
     BoxWithConstraints(Modifier.fillMaxSize().background(colors.bgList)) {
         val width = maxWidth
         val height = maxHeight
-        val buttons = @Composable { Buttons(isSigningIn, onSignIn, onOtherAddress, onGmail) }
+        val buttons = @Composable { Buttons(isSigningIn, onSignIn, onOtherAddress, onGmail, onMailAlone) }
         when {
             isTablet -> Column(
                 Modifier.fillMaxSize().safeDrawingPadding().offset(y = 18.dp),
@@ -107,7 +110,7 @@ private val ActionsWidth = 354.dp
 
 /** The sign-ins: Google, Microsoft, another address, and the promise under them. */
 @Composable
-private fun Buttons(isSigningIn: Boolean, onSignIn: (OAuthProvider) -> Unit, onOtherAddress: () -> Unit, onGmail: () -> Unit) {
+private fun Buttons(isSigningIn: Boolean, onSignIn: (OAuthProvider) -> Unit, onOtherAddress: () -> Unit, onGmail: () -> Unit, onMailAlone: (() -> Unit)?) {
     val colors = NimbraTheme.colors
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -122,6 +125,7 @@ private fun Buttons(isSigningIn: Boolean, onSignIn: (OAuthProvider) -> Unit, onO
         ProviderButton(stringResource(R.string.continue_with_microsoft), { onSignIn(OAuthProvider.Microsoft) }, enabled = !isSigningIn) {
             MicrosoftLogo()
         }
+        if (onMailAlone != null && !isSigningIn) MailAloneOffer(onMailAlone = onMailAlone)
         Text(
             stringResource(R.string.use_another_address),
             style = NimbraTextStyle.BodyMedium.style,

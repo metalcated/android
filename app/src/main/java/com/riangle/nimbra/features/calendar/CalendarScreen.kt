@@ -21,6 +21,7 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -49,6 +50,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
+import com.riangle.nimbra.core.CalendarMailLogin
 import com.riangle.nimbra.core.EventRow
 import com.riangle.nimbra.design.FloatingChrome
 import com.riangle.nimbra.design.GlassIconButton
@@ -154,7 +156,7 @@ fun CalendarScreen(
                 return@Column
             }
             if (calendar.isEmpty) {
-                NoCalendars(Modifier.weight(1f).padding(bottom = bottomInset)) { model.showCalendars() }
+                NoCalendars(model, calendar.offers, Modifier.weight(1f).padding(bottom = bottomInset)) { model.showCalendars() }
                 return@Column
             }
             when (calendar.view) {
@@ -208,13 +210,14 @@ private fun TodayButton(today: LocalDate, clock: CalendarClock, onClick: () -> U
 
 /** No calendar yet: what the calendar is for, and the way to add one. */
 @Composable
-private fun NoCalendars(modifier: Modifier, onAdd: () -> Unit) {
+private fun NoCalendars(model: AppModel, offers: List<CalendarMailLogin>, modifier: Modifier, onAdd: () -> Unit) {
     val colors = NimbraTheme.colors
     Column(
-        modifier.fillMaxWidth().padding(horizontal = 32.dp),
+        modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
+        for (offer in offers) OfferCard(model, offer, Modifier.widthIn(max = 420.dp).padding(bottom = 28.dp))
         Icon(NimbraIcon.Calendar, size = 40.dp, tint = colors.accent)
         Text(
             stringResource(R.string.calendar_empty_title),

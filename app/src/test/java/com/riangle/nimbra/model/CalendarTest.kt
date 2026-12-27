@@ -151,6 +151,7 @@ class CalendarTest {
         // The next one is offered the same calendar, and a reminder asks for notifications once.
         assertEquals(SampleCalendar.PERSONAL, model.device.settings.calendarForEvents)
         assertTrue(model.state.value.notifications.isAsking)
+        assertTrue(model.state.value.notifications.asksForEvents)
     }
 
     @Test fun oneThatCannotBeSavedStaysOpenAndSaysWhy() = runTest {
@@ -305,9 +306,9 @@ class CalendarTest {
     @Test fun aWrongPasswordSaysSoOnItsPage() = runTest {
         val engine = engine()
         val model = shown(engine, this)
-        model.startAdding(AddWay.Password("account", "ana@example.org"))
+        model.startAdding(AddWay.Edit("account", "dav.example.org", "ana@example.org"))
         engine.fail(CalendarProblem.SignIn)
-        model.changeCalendarPassword("account", "wrong")
+        model.changeCalendarAccount("account", "dav.example.org", "ana@example.org", "wrong")
         assertEquals(Words.Resource(R.string.calendar_failure_sign_in), model.calendar.adding?.refusal)
         assertFalse(model.calendar.adding!!.isBusy)
         assertNull(model.state.value.alert)

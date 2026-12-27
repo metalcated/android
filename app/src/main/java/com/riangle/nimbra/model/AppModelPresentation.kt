@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.update
 enum class AddAccountStart { Providers, OtherAddress, Gmail }
 
 /** Opens the add-account sheet at [start]. */
-fun AppModel.addAccount(start: AddAccountStart) = _state.update { it.copy(addingAccount = start) }
+fun AppModel.addAccount(start: AddAccountStart) = _state.update { it.copy(addingAccount = start, offersMailAlone = false) }
 
 /** Closes the add-account sheet. */
 fun AppModel.closeAddAccount() = _state.update { it.copy(addingAccount = null) }

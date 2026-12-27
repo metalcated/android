@@ -178,6 +178,11 @@ data class AppState(
     val signedOut: Set<String> = emptySet(),
     /** A sign-in is under way (the provider's page, then the engine finishing it). */
     val isSigningIn: Boolean = false,
+    /**
+     * The last sign-in at Microsoft for a new account asked for its calendars too, and did not
+     * come back or was not allowed: the mail alone is offered, as an organization may allow only that.
+     */
+    val offersMailAlone: Boolean = false,
     /** The alert, while it is up (what the person did that failed). Dismissing it clears it. */
     val alert: MailError? = null,
     /** The add-account sheet, while it is up, and where it starts. */
@@ -503,6 +508,11 @@ class AppModel(
     /** The sign-in waiting for its page to come back. */
     internal var pending: PendingSignIn? = null
     /**
+     * The Microsoft accounts that did not come back signed in when they were asked for their
+     * calendars too: the next time for their mail alone, so that it is not lost over them.
+     */
+    internal val mailAlone = mutableSetOf<String>()
+    /**
      * How many of each account's threads an every-account listing holds (All inboxes,
      * Starred, Sent…), growing a page at a time. Read and written on the main thread.
      */
@@ -550,6 +560,8 @@ class AppModel(
         val opened: Boolean = false,
         /** Its calendars only, not its mail (AppModelCalendars). */
         val calendar: AddWay.Provider? = null,
+        /** Its mail, and its calendars with it. */
+        val withCalendars: Boolean = false,
     )
 
     internal val work: CoroutineScope get() = scope ?: viewModelScope

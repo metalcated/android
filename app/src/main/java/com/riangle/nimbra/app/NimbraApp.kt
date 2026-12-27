@@ -44,6 +44,7 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.engineColor
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.engine.MailError
+import com.riangle.nimbra.engine.OAuthProvider
 import com.riangle.nimbra.features.addaccount.AddAccountSheet
 import com.riangle.nimbra.features.calendar.CalendarSheets
 import com.riangle.nimbra.features.compose.ComposeScreen
@@ -117,6 +118,7 @@ fun NimbraApp(model: AppModel) {
                     onSignIn = { model.signIn(it) },
                     onOtherAddress = { model.addAccount(AddAccountStart.OtherAddress) },
                     onGmail = { model.addAccount(AddAccountStart.Gmail) },
+                    onMailAlone = if (state.offersMailAlone) ({ model.signIn(OAuthProvider.Microsoft, mailAlone = true) }) else null,
                     window = window,
                 )
                 // The tabs, or the foldable's and the tablet's columns, by the window's width.
@@ -142,11 +144,12 @@ fun NimbraApp(model: AppModel) {
         CalendarSheets(model, state, centred = window.layout == AppLayout.Regular, width = window.width, height = window.height)
         if (state.showsSettings) SettingsSheet(model, state, centred = window.layout == AppLayout.Regular, width = window.width, height = window.height)
     }
-    state.addingAccount?.let { start -> AddAccount(model, start, state.isSigningIn) }
+    state.addingAccount?.let { start -> AddAccount(model, start, state.isSigningIn, state.offersMailAlone) }
     if (state.notifications.isAsking) {
         NotificationAskSheet(
             onTurnOn = { model.turnOnNotifications() },
             onNotNow = { model.notNowNotifications() },
+            forEvents = state.notifications.asksForEvents,
             centred = window.layout == AppLayout.Regular,
         )
     }
@@ -243,7 +246,7 @@ private fun StayCurrent(model: AppModel, phase: Phase, accountId: String?, snooz
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun AddAccount(model: AppModel, start: AddAccountStart, isSigningIn: Boolean) {
+private fun AddAccount(model: AppModel, start: AddAccountStart, isSigningIn: Boolean, offersMailAlone: Boolean) {
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
     val close: () -> Unit = {
@@ -258,7 +261,7 @@ private fun AddAccount(model: AppModel, start: AddAccountStart, isSigningIn: Boo
         dragHandle = null,
         properties = ModalBottomSheetProperties(shouldDismissOnClickOutside = false),
     ) {
-        Box(Modifier.fillMaxSize().statusBarsPadding()) { AddAccountSheet(model, start, isSigningIn, close) }
+        Box(Modifier.fillMaxSize().statusBarsPadding()) { AddAccountSheet(model, start, isSigningIn, offersMailAlone, close) }
     }
 }
 

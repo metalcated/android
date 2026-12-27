@@ -1,5 +1,6 @@
 package com.riangle.nimbra.model
 
+import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.CalendarAccount
 import com.riangle.nimbra.core.CalendarList
 import com.riangle.nimbra.core.CalendarMailLogin
@@ -14,6 +15,7 @@ import com.riangle.nimbra.core.EventReminder
 import com.riangle.nimbra.core.EventReply
 import com.riangle.nimbra.core.EventRow
 import com.riangle.nimbra.core.EventScope
+import com.riangle.nimbra.core.MailCalendars
 import com.riangle.nimbra.core.NimbraException
 import com.riangle.nimbra.core.RefusedEventChange
 import com.riangle.nimbra.core.SignInRequest
@@ -27,6 +29,8 @@ class CalendarEngine(val base: FakeEngine, var keeper: SampleCalendar) : MailEng
     var waits = false
     var providers = listOf<CalendarProvider>()
     var logins = listOf<CalendarMailLogin>()
+    /** What the next look for the calendars of the Microsoft accounts of the mail finds. */
+    var brought = MailCalendars(emptyList(), emptyList())
     /** What an answer has to tell by email; null where the server does. */
     var reply: EventReply? = null
     private var failing: NimbraException? = null
@@ -54,7 +58,14 @@ class CalendarEngine(val base: FakeEngine, var keeper: SampleCalendar) : MailEng
     override fun addDeviceCalendar(name: String, color: UInt): String = called("device", name).let { keeper.addDevice(name, color) }
     override fun addCalendarLink(link: String, name: String): String = called("link", link, name).let { "link" }
     override fun addCalendarAccount(account: CalendarAccount): String = called("account", account.server, account.user, account.password).let { "account" }
-    override fun setCalendarPassword(sourceId: String, password: String) = called("password", sourceId, password)
+    override fun addMailAccountCalendars(accountId: String, server: String): String = called("mail", accountId, server).let { "account" }
+    override fun changeCalendarAccount(sourceId: String, account: CalendarAccount) = called("change", sourceId, account.server, account.user, account.password)
+    override fun showWholeCalendarAccount(sourceId: String) = called("whole", sourceId)
+    override fun bringMailCalendars(): MailCalendars = brought.also { brought = it.copy(added = emptyList()) }
+    override fun declineMailCalendars(accountId: String) = called("decline", accountId).also { brought = brought.copy(offers = brought.offers.filter { it.accountId != accountId }) }
+    override fun beginMicrosoftSignIn(redirectUri: String, accountId: String?, hint: String?): SignInRequest = called("mail alone", accountId).let { SignInRequest("m1", "https://login.example.com/mail") }
+    override fun beginMicrosoftSignInWithCalendars(redirectUri: String, accountId: String?, hint: String?): SignInRequest = called("both", accountId).let { SignInRequest("m2", "https://login.example.com/both") }
+    override fun finishMicrosoftSignIn(requestId: String, callbackUrl: String): Account = called("finish", requestId).let { base.accounts().first() }
     override fun beginCalendarSignIn(provider: CalendarProvider, redirectUri: String, sourceId: String?, hint: String?): SignInRequest {
         called("begin", provider, sourceId, hint)
         return SignInRequest("r1", "https://accounts.example.com/sign-in")

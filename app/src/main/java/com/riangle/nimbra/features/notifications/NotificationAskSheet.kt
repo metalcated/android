@@ -48,12 +48,12 @@ import kotlinx.coroutines.launch
  * 16 · Notifications · Ask (iOS: `NotificationAskSheet`): shown at the first new mail, before
  * the system's prompt. The bell on the brand's color, "Know when mail arrives", what the
  * notifications are, Turn on notifications and Not now; a sheet from the bottom as tall as
- * what it says, or on a tablet ([centred]) a 480 dp card in the middle, fitted to it, with
+ * what it says ([forEvents]: what an event's reminder is, at the first event with one), or on a tablet ([centred]) a 480 dp card in the middle, fitted to it, with
  * nothing to drag. Dismissing it is Not now.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun NotificationAskSheet(onTurnOn: () -> Unit, onNotNow: () -> Unit, centred: Boolean = false) {
+fun NotificationAskSheet(onTurnOn: () -> Unit, onNotNow: () -> Unit, forEvents: Boolean = false, centred: Boolean = false) {
     val colors = NimbraTheme.colors
     if (centred) {
         Dialog(onDismissRequest = onNotNow, properties = DialogProperties(usePlatformDefaultWidth = false)) {
@@ -64,7 +64,7 @@ fun NotificationAskSheet(onTurnOn: () -> Unit, onNotNow: () -> Unit, centred: Bo
                     .background(colors.surfaceRaised)
                     .padding(start = 24.dp, end = 24.dp, top = 38.dp, bottom = 24.dp),
             ) {
-                Ask(turnOn = onTurnOn, notNow = onNotNow)
+                Ask(forEvents, turnOn = onTurnOn, notNow = onNotNow)
             }
         }
         return
@@ -80,14 +80,14 @@ fun NotificationAskSheet(onTurnOn: () -> Unit, onNotNow: () -> Unit, centred: Bo
         dragHandle = { BottomSheetDefaults.DragHandle(color = colors.textFaint) },
     ) {
         Box(Modifier.navigationBarsPadding().padding(start = 24.dp, end = 24.dp, bottom = 12.dp)) {
-            Ask(turnOn = { close(onTurnOn) }, notNow = { close(onNotNow) })
+            Ask(forEvents, turnOn = { close(onTurnOn) }, notNow = { close(onNotNow) })
         }
     }
 }
 
 /** What the ask says, and its two buttons. */
 @Composable
-private fun Ask(turnOn: () -> Unit, notNow: () -> Unit) {
+private fun Ask(forEvents: Boolean, turnOn: () -> Unit, notNow: () -> Unit) {
     val colors = NimbraTheme.colors
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -99,8 +99,8 @@ private fun Ask(turnOn: () -> Unit, notNow: () -> Unit) {
         ) {
             Icon(NimbraIcon.Bell, contentDescription = null, size = 28.dp, tint = colors.onAccent)
         }
-        val title = stringResource(R.string.notifications_ask_title)
-        val words = stringResource(R.string.notifications_ask_title_words)
+        val title = stringResource(if (forEvents) R.string.calendar_ask_title else R.string.notifications_ask_title)
+        val words = stringResource(if (forEvents) R.string.calendar_ask_title_words else R.string.notifications_ask_title_words)
         Text(
             text = buildAnnotatedString {
                 val at = title.indexOf(words)
@@ -118,7 +118,7 @@ private fun Ask(turnOn: () -> Unit, notNow: () -> Unit) {
             modifier = Modifier.semantics { heading() },
         )
         Text(
-            stringResource(R.string.notifications_ask_body),
+            stringResource(if (forEvents) R.string.calendar_ask_body else R.string.notifications_ask_body),
             style = NimbraTextStyle.Subhead.style,
             color = colors.textSecondary,
             textAlign = TextAlign.Center,
