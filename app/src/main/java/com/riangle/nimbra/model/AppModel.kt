@@ -139,6 +139,11 @@ data class AppState(
     val unreadableReasons: Map<ThreadKey, Words> = emptyMap(),
     /** The engine's preferences as last read; null until they are. */
     val preferences: Preferences? = null,
+    /**
+     * The accounts whose mail loads its remote images although Load remote images is off
+     * (`setLoadsImages`), as this phone keeps them.
+     */
+    val imagesIn: Set<String> = emptySet(),
     /** The preferences reading follows (the original view, images, when a thread is read). */
     val readingOptions: ReadingOptions = ReadingOptions(),
     /** Messages shown in the other view than Preferences say, by message id. */
@@ -557,6 +562,8 @@ class AppModel(
             loadPreferences()
             loadTemplates()
             val signedIn = _state.value.allAccounts.isNotEmpty()
+            // No account: a new install, or settings that could not be read, left as they are.
+            if (signedIn) holdImagesBack()
             _state.update { it.copy(phase = if (signedIn) Phase.SignedIn else Phase.Welcome) }
             // Gmail's Send mail as addresses and JMAP identities, for From, while the inbox comes up.
             work.launch { refreshListedAliases() }

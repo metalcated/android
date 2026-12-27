@@ -134,6 +134,8 @@
     <string name="show_original_formatting">Näytä alkuperäinen muotoilu</string>
     <string name="darken_emails">Tummenna viestit tummassa teemassa</string>
     <string name="load_remote_images">Lataa etäkuvat</string>
+    <string name="always_load_images_in">Lataa kuvat aina tileillä</string>
+    <string name="images_in_footnote">Näiden tilien viestien etäkuvat latautuvat, vaikka kuvat olisi poistettu käytöstä, paitsi roskapostissa ja roskakorissa.</string>
     <string name="always_load_images_from">Lataa kuvat aina lähettäjiltä</string>
     <string name="mark_as_read_setting">Merkitse luetuksi</string>
     <string name="show_images_in_reader_mode">Näytä kuvat lukunäkymässä</string>

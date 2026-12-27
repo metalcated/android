@@ -134,6 +134,8 @@
     <string name="show_original_formatting">Özgün biçimi göster</string>
     <string name="darken_emails">Koyu temada e-postaları koyulaştır</string>
     <string name="load_remote_images">Uzak resimleri yükle</string>
+    <string name="always_load_images_in">Resimleri her zaman yükleyen hesaplar</string>
+    <string name="images_in_footnote">Resimler kapalı olsa bile, Spam ve Çöp Kutusu dışında bu hesapların postalarındaki uzak resimler yüklenir.</string>
     <string name="always_load_images_from">Resimleri her zaman yükle</string>
     <string name="mark_as_read_setting">Okundu olarak işaretle</string>
     <string name="show_images_in_reader_mode">Okuyucu görünümünde resimleri göster</string>

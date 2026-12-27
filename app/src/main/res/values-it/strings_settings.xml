@@ -134,6 +134,8 @@
     <string name="show_original_formatting">Mostra formattazione originale</string>
     <string name="darken_emails">Scurisci le email con il tema scuro</string>
     <string name="load_remote_images">Carica immagini remote</string>
+    <string name="always_load_images_in">Carica sempre le immagini in</string>
+    <string name="images_in_footnote">Le immagini remote nella posta di questi account si caricano anche con le immagini disattivate, tranne che nello spam e nel cestino.</string>
     <string name="always_load_images_from">Carica sempre le immagini da</string>
     <string name="mark_as_read_setting">Segna come letto</string>
     <string name="show_images_in_reader_mode">Mostra le immagini nella vista lettura</string>

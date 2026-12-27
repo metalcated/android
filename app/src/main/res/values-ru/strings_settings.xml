@@ -134,6 +134,8 @@
     <string name="show_original_formatting">Показывать исходное форматирование</string>
     <string name="darken_emails">Затемнять письма в тёмной теме</string>
     <string name="load_remote_images">Загружать внешние изображения</string>
+    <string name="always_load_images_in">Всегда загружать изображения в аккаунтах</string>
+    <string name="images_in_footnote">Внешние изображения в почте этих аккаунтов загружаются, даже когда изображения выключены, кроме спама и корзины.</string>
     <string name="always_load_images_from">Всегда загружать изображения от</string>
     <string name="mark_as_read_setting">Отметить как прочитанное</string>
     <string name="show_images_in_reader_mode">Показывать изображения в режиме чтения</string>

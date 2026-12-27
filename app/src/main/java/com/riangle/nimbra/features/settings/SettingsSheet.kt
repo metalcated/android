@@ -81,6 +81,8 @@ sealed interface SettingsPage {
     @Serializable data object BlockedSenders : SettingsPage
     @Serializable data object Appearance : SettingsPage
     @Serializable data object ProfilePictures : SettingsPage
+    /** The accounts whose mail always loads its remote images. */
+    @Serializable data object ImagesIn : SettingsPage
     /** The senders and domains whose remote images always load. */
     @Serializable data object ImagesFrom : SettingsPage
     @Serializable data object Privacy : SettingsPage
@@ -121,6 +123,7 @@ sealed interface SettingsPage {
             "blocked" -> listOf(BlockedSenders)
             "appearance" -> listOf(Appearance)
             "profile-pictures" -> listOf(Appearance, ProfilePictures)
+            "images-in" -> listOf(Appearance, ImagesIn)
             "images-from" -> listOf(Appearance, ImagesFrom)
             "privacy" -> listOf(Privacy)
             "gatekeeper" -> listOf(Privacy, Gatekeeper)
@@ -268,6 +271,7 @@ private fun SettingsNav(model: AppModel, state: AppState, nav: NavHostController
         }
         composable<SettingsPage.Appearance> { AppearanceSettingsScreen(model, state, open, back) }
         composable<SettingsPage.ProfilePictures> { ProfilePicturesScreen(model, state, back) }
+        composable<SettingsPage.ImagesIn> { ImagesInScreen(model, state, back) }
         composable<SettingsPage.ImagesFrom> { ImagesFromScreen(model, state, back) }
         composable<SettingsPage.Privacy> { PrivacySettingsScreen(model, state, open, back) }
         composable<SettingsPage.Gatekeeper> { GatekeeperSettingsScreen(model, state, back) }

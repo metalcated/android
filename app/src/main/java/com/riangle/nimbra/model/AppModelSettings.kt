@@ -9,17 +9,26 @@ import kotlinx.coroutines.launch
 // preferences, Settings opening and closing, removing an account from it, and what Settings
 // keeps on this phone (the theme and its colors, usage counts).
 
-/** Reads the engine's preferences. Disk. Null when they could not be read. */
+/**
+ * Reads the engine's preferences, Load remote images on only once someone turned it on here
+ * ([heldBack]). Disk. Null when they could not be read.
+ */
 internal suspend fun AppModel.loadPreferences(): Preferences? {
-    val read = engine(null) { it.preferences() } ?: return null
+    val read = heldBack(engine(null) { it.preferences() } ?: return null)
     keepPreferences(read)
     return read
 }
 
-/** The preferences as the engine has them (with [also]); lists follow when they group otherwise than shown. */
+/**
+ * The preferences as the engine has them (with [also]), and the accounts whose images load as
+ * this phone has them; lists follow when they group otherwise than shown.
+ */
 internal fun AppModel.keepPreferences(read: Preferences, also: (AppState) -> AppState = { it }) {
     val before = _state.value.preferences
-    _state.update { also(it.copy(preferences = read)) }
+    _state.update { state ->
+        val imagesIn = state.allAccounts.map { it.id }.filter(device.settings::loadsImages).toSet()
+        also(state.copy(preferences = read, imagesIn = imagesIn))
+    }
     if (before != null && before.conversations != read.conversations) work.launch { rowsChanged() }
 }
 
@@ -31,11 +40,12 @@ internal suspend fun AppModel.setPreferences(changed: Preferences): Preferences?
     val before = _state.value.preferences
     if (before == changed) return changed
     _state.update { it.copy(preferences = changed) }
-    if (engine(null, report = true) { it.setPreferences(changed) } == null) {
-        _state.update { it.copy(preferences = before) }
-        return null
-    }
-    return changed
+    // Before the engine keeps it, so its on is never read as one nobody chose.
+    if (changed.loadImages) device.settings.imagesAsked = true
+    val kept = engine(null, report = true) { it.setPreferences(changed) } != null
+    if (!kept) _state.update { it.copy(preferences = before) }
+    device.settings.imagesAsked = _state.value.preferences?.loadImages == true
+    return if (kept) changed else null
 }
 
 /**

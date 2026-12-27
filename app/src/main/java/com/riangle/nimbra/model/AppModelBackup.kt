@@ -35,8 +35,9 @@ fun AppModel.settingsBackupFileName(): String = host?.functions?.settingsBackupF
 
 /** The backup's bytes and name, or null (the alert says why): the engine's, with this phone's own settings. Memory only. */
 suspend fun AppModel.makeSettingsBackup(): SettingsBackup? = backingUp {
+    holdImagesBack()
     val bytes = engine(null, report = true) { it.exportSettings() } ?: return@backingUp null
-    SettingsBackup(withPhoneSettings(bytes, phoneSettings()), settingsBackupFileName())
+    SettingsBackup(withPhoneSettings(bytes, phoneSettings(), imagesForBackup()), settingsBackupFileName())
 }
 
 /**
@@ -60,7 +61,7 @@ suspend fun AppModel.reviewSettingsBackup(name: String, open: () -> InputStream)
 suspend fun AppModel.importSettingsBackup(pending: PendingBackupImport): BackupReview? = backingUp {
     val done = engine(null, report = true) { it.importSettingsBackup(pending.bytes) } ?: return@backingUp null
     reloadAccounts()
-    loadPreferences()
+    importImageChoices(pending.bytes)
     loadTemplates()
     val added = done.added.map { it.lowercase() }.toSet()
     for (account in _state.value.accounts) {
@@ -121,17 +122,18 @@ internal fun AppModel.applyPhoneSettings(settings: PhoneSettings) {
     if (settings.contacts != now.contacts) setSystemContactsOn(settings.contacts)
 }
 
-/** The backup's JSON, written back as the engine wrote it, with [settings] as `app.android`. */
+/** The backup's JSON, written back as the engine wrote it. */
 private val backupJson = Json { prettyPrint = true }
 
 /**
- * The engine's backup [bytes] with [settings] under `app.android`, the other apps' parts kept
- * as they are. Bytes that are not a JSON object (never the engine's) go out as they came.
+ * The engine's backup [bytes] with [settings] under `app.android` and the accounts whose images
+ * load ([images], `imagesForBackup`) under `app.images`, the other apps' parts kept as they are.
+ * Bytes that are not a JSON object (never the engine's) go out as they came.
  */
-internal fun withPhoneSettings(bytes: ByteArray, settings: PhoneSettings): ByteArray {
+internal fun withPhoneSettings(bytes: ByteArray, settings: PhoneSettings, images: JsonObject): ByteArray {
     val backup = runCatching { Json.parseToJsonElement(bytes.decodeToString()) as? JsonObject }.getOrNull() ?: return bytes
     val app = backup[APP] as? JsonObject ?: JsonObject(emptyMap())
-    val written = JsonObject(backup + (APP to JsonObject(app + (ANDROID to settings.encoded()))))
+    val written = JsonObject(backup + (APP to JsonObject(app + (ANDROID to settings.encoded()) + (IMAGES to images))))
     return backupJson.encodeToString(JsonObject.serializer(), written).encodeToByteArray()
 }
 

@@ -134,6 +134,8 @@
     <string name="show_original_formatting">Visa originalformat</string>
     <string name="darken_emails">Gör mejl mörka i mörkt tema</string>
     <string name="load_remote_images">Läs in fjärrbilder</string>
+    <string name="always_load_images_in">Läs alltid in bilder i</string>
+    <string name="images_in_footnote">Externa bilder i de här kontonas e-post läses in även när bilder är avstängda, utom i Skräppost och Papperskorgen.</string>
     <string name="always_load_images_from">Läs alltid in bilder från</string>
     <string name="mark_as_read_setting">Markera som läst</string>
     <string name="show_images_in_reader_mode">Visa bilder i läsläge</string>

@@ -134,6 +134,8 @@
     <string name="show_original_formatting">Eredeti formázás mutatása</string>
     <string name="darken_emails">E-mailek sötétítése sötét témában</string>
     <string name="load_remote_images">Távoli képek betöltése</string>
+    <string name="always_load_images_in">Képek betöltése mindig ezekben a fiókokban</string>
+    <string name="images_in_footnote">Ezeknek a fiókoknak a leveleiben a távoli képek akkor is betöltődnek, ha a képek ki vannak kapcsolva, kivéve a Spamet és a Kukát.</string>
     <string name="always_load_images_from">Képek betöltése mindig ezektől</string>
     <string name="mark_as_read_setting">Megjelölés olvasottként</string>
     <string name="show_images_in_reader_mode">Képek mutatása olvasónézetben</string>

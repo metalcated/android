@@ -22,7 +22,8 @@ import kotlinx.serialization.json.putJsonObject
  * inbox was left (an account id and a category), and which accounts' inboxes were listed once. Nothing about mail. [preferences] null keeps it all in memory (the tests and previews).
  *
  * Every setting a person changes in Settings goes in Settings › Backup too: a new one here is
- * added to [PhoneSettings] (and its test), or left out there with the reason.
+ * added to [PhoneSettings] (and its test), or left out there with the reason. The choices about
+ * remote images are in the backup too, in a part every device reads ([imagesInBackup]).
  */
 class DeviceSettings(
     private val preferences: SharedPreferences? = null,
@@ -76,6 +77,22 @@ class DeviceSettings(
     var usageCounts: Boolean
         get() = flag(usage, UsageCounts.ON_KEY, true)
         set(value) = put(usage, UsageCounts.ON_KEY, value)
+
+    /**
+     * Settings › Appearance › Load remote images was turned on here, and not off since: the
+     * engine's switch, which starts on, counts only then ([heldBack]).
+     */
+    var imagesAsked: Boolean
+        get() = flag(preferences, IMAGES_ASKED, false)
+        set(value) = put(preferences, IMAGES_ASKED, if (value) true else null)
+
+    /**
+     * Settings › Appearance › Always load images in: the account's mail loads its remote images
+     * although Load remote images is off. Off until turned on, and forgotten with the account.
+     */
+    fun loadsImages(accountId: String): Boolean = flag(preferences, LOADS_IMAGES + accountId, false)
+
+    fun setLoadsImages(accountId: String, on: Boolean) = put(preferences, LOADS_IMAGES + accountId, if (on) true else null)
 
     /**
      * Where the inbox was left: the account shown, its Split Inbox category and whether All
@@ -165,6 +182,9 @@ class DeviceSettings(
         /** Followed by the account id. */
         private const val LOADED_ONCE = "loadedOnce."
         private const val ATTACHES_KEY = "attachesOwnKey."
+        private const val IMAGES_ASKED = "images.asked"
+        /** Followed by the account id. */
+        private const val LOADS_IMAGES = "loadsImages."
         /** Followed by the Space's id and the part of its place. */
         private const val SPACE_PLACE = "spacePlace."
 
