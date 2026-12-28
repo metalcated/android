@@ -240,6 +240,26 @@ fun AppModel.setAccountColors(on: Boolean) {
     _state.update { it.copy(accountColors = on) }
 }
 
+/**
+ * Settings › Appearance › Navigation, kept on this phone: the phone's layout follows at once.
+ * From the bottom bar, the sidebar opens on what the Inbox listed: every account, or one.
+ */
+fun AppModel.setPhoneNavigation(navigation: PhoneNavigation) {
+    val before = _state.value
+    device.settings.phoneNavigation = navigation
+    _state.update { it.copy(phoneNavigation = navigation) }
+    if (navigation.hasSidebar && !before.phoneNavigation.hasSidebar && before.accountId != null) {
+        if (before.spaceAccounts.size > 1) device.settings.hasOpenedSidebar = true
+        setShowsEveryAccount(before.isInboxMerged)
+    }
+}
+
+/** Settings › Appearance › Accounts in the sidebar, kept on this phone. */
+fun AppModel.setSidebarAccounts(on: Boolean) {
+    device.settings.sidebarAccounts = on
+    _state.update { it.copy(sidebarAccounts = on) }
+}
+
 /** Settings › Privacy & Security › Anonymous usage counts. */
 fun AppModel.setUsageCounts(on: Boolean) {
     device.settings.usageCounts = on

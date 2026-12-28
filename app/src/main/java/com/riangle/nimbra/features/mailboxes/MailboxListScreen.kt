@@ -89,6 +89,9 @@ import kotlinx.coroutines.delay
  * With [swipes], the list can select (More's Select, a row's Select): Cancel takes Back's
  * place, with how many are picked and Select all (where [bar] does not draw its own), and rows
  * pick instead of opening.
+ *
+ * With a phone's sidebar the list is one of its rows, not a page over them: [sidebarButton] takes
+ * Back's place (and draws nothing where the slim sidebar has it).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -113,6 +116,7 @@ fun MailboxListScreen(
     list: LazyListState = rememberLazyListState(),
     /** Gatekeeper's list, of the account listed or (null) of every one, from its line over an inbox. */
     onGatekeeper: ((accountId: String?) -> Unit)? = null,
+    sidebarButton: (@Composable () -> Unit)? = null,
 ) {
     val colors = NimbraTheme.colors
     val listing = state.listings[key]
@@ -158,8 +162,11 @@ fun MailboxListScreen(
                 } else {
                     ChromeRow(
                         modifier = Modifier.padding(top = 6.dp),
-                        leading = { GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack) },
-                        title = { NavTitle(title, subtitle = listSubtitle(state, key)) },
+                        titleLeads = sidebarButton != null,
+                        leading = sidebarButton ?: { GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack) },
+                        title = {
+                            NavTitle(title, subtitle = listSubtitle(state, key), alignment = if (sidebarButton != null) Alignment.Start else Alignment.CenterHorizontally)
+                        },
                         trailing = {
                             GlassIconButton(NimbraIcon.Search, stringResource(R.string.search), onSearch)
                             val onSelect = if (selecting != null && threads.isNotEmpty()) ({ selecting.begin(key, null) }) else null

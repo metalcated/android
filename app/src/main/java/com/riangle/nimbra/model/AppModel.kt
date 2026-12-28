@@ -242,6 +242,10 @@ data class AppState(
     val zeroLook: ZeroLook = ZeroLook.SunAndMoon,
     /** Settings › Appearance › Account colors: rows of a list of several accounts wear their account's colour. */
     val accountColors: Boolean = false,
+    /** Settings › Appearance › Navigation: the slim sidebar, the sidebar alone or the bottom bar, on a phone. */
+    val phoneNavigation: PhoneNavigation = PhoneNavigation.SlimSidebar,
+    /** Settings › Appearance › Accounts in the sidebar: also while the slim sidebar has them. */
+    val sidebarAccounts: Boolean = true,
     /** 08 · Settings is up (the account menu or Mailboxes opened it), and where it opened. */
     val showsSettings: Boolean = false,
     val settingsOpening: SettingsOpening = SettingsOpening.Home,
@@ -375,6 +379,8 @@ class AppModel(
             inboxType = device.settings.inboxType,
             zeroLook = device.settings.zeroLook,
             accountColors = device.settings.accountColors,
+            phoneNavigation = device.settings.phoneNavigation,
+            sidebarAccounts = device.settings.sidebarAccounts,
             settings = SettingsState(usageCounts = device.settings.usageCounts),
         ),
     )

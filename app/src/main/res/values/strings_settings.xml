@@ -150,6 +150,16 @@
     <string name="inbox_zero_header">INBOX ZERO</string>
     <string name="inbox_zero_sun_and_moon">Sun and moon</string>
     <string name="inbox_zero_classic">Classic</string>
+    <!-- How a phone gets around: a strip of icons at the left, a sidebar that slides out, or tabs at the bottom. -->
+    <string name="navigation_header">NAVIGATION</string>
+    <string name="navigation_slim_sidebar">Slim sidebar</string>
+    <string name="navigation_sidebar">Sidebar</string>
+    <string name="navigation_bottom_bar">Bottom bar</string>
+    <string name="navigation_slim_sidebar_footnote">Your accounts, mail and calendar as icons at the left. The button over them slides out your mailboxes.</string>
+    <string name="navigation_sidebar_footnote">The button at the top left slides out your accounts, mailboxes and calendar.</string>
+    <string name="navigation_bottom_bar_footnote">Your inbox, mailboxes and calendar at the bottom, with a button for new mail beside them.</string>
+    <string name="sidebar_accounts">Accounts in the sidebar</string>
+    <string name="sidebar_accounts_footnote">Off, only the slim sidebar has them.</string>
     <string name="layout_header">LAYOUT</string>
     <string name="mail_text_size">Mail text size</string>
     <string name="newest_message_first">Newest message first</string>

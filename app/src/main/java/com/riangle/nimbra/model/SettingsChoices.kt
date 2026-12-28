@@ -54,6 +54,28 @@ enum class FoldersChoice {
 }
 
 /**
+ * How a phone gets around its mailboxes, accounts and calendar (Settings › Appearance ›
+ * Navigation; iOS: `PhoneNavigation`), kept on this phone. The tablet and the foldable's open
+ * screen have layouts of their own.
+ */
+enum class PhoneNavigation(val key: String) {
+    /** The desktop's slim sidebar at the left: accounts, mail and the calendar as icons. The sidebar slides out beside it. */
+    SlimSidebar("slim-sidebar"),
+    /** The sidebar alone, out only while a mailbox is picked. */
+    Sidebar("sidebar"),
+    /** The tabs at the bottom: Inbox, Mailboxes and Calendar. */
+    BottomBar("bottom-bar");
+
+    /** Whether the mailboxes are in a sidebar, not in a tab. */
+    val hasSidebar: Boolean get() = this != BottomBar
+
+    companion object {
+        /** The choice kept as [key]; the slim sidebar for nothing kept or a value this version does not know. */
+        fun of(key: String?): PhoneNavigation = entries.firstOrNull { it.key == key } ?: SlimSidebar
+    }
+}
+
+/**
  * What Inbox zero shows (Settings › Appearance › Inbox Zero), as on the Mac (`ZeroLook`): the
  * sun or the moon where the clock puts it, or the Classic "Inbox zero." headline in the serif
  * under the starry sky, with the line of the day in its italic. Kept on this phone.

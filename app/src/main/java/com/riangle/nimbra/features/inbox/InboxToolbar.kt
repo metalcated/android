@@ -42,12 +42,16 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.InboxFilter
 import com.riangle.nimbra.model.MailDate
+import com.riangle.nimbra.model.displayName
 
 /**
  * The Inbox's top bar (02 · Inbox), as iOS's InboxToolbar: the account on the left (its
  * menu picks All inboxes or an account), "Inbox" over today's date in the middle (OFFLINE,
  * in amber, while offline), Search and More (All or Unread, Select, Mark all as read) on the
  * right. [onSelect] starts selecting in the list, where it can.
+ *
+ * With a phone's sidebar, which has the accounts, [sidebarButton] takes their menu's place (and
+ * draws nothing where the slim sidebar has it), and the title says whose inbox this is.
  */
 @Composable
 fun InboxToolbar(
@@ -61,19 +65,24 @@ fun InboxToolbar(
     titleLeads: Boolean = false,
     onMarkAllRead: (() -> Unit)? = null,
     onSelect: (() -> Unit)? = null,
+    sidebarButton: (@Composable () -> Unit)? = null,
 ) {
     val colors = NimbraTheme.colors
     ChromeRow(
         modifier = modifier,
-        titleLeads = titleLeads,
-        leading = { AccountMenu(state, onShowInbox, onAddAccount, onSettings) },
+        titleLeads = titleLeads || sidebarButton != null,
+        leading = sidebarButton ?: { AccountMenu(state, onShowInbox, onAddAccount, onSettings) },
         title = {
             val connection = connectionOverline(state)
-            if (connection != null) {
-                NavTitle(stringResource(R.string.inbox), subtitle = connection, subtitleColor = colors.accentAmber)
-            } else {
-                NavTitle(stringResource(R.string.inbox), subtitle = MailDate.today())
-            }
+            val name = stringResource(if (sidebarButton != null && state.isInboxMerged) R.string.all_inboxes else R.string.inbox)
+            // One of several accounts, by its name, as its other mailboxes have it.
+            val account = state.account?.takeIf { sidebarButton != null && !state.isInboxMerged && state.spaceAccounts.size > 1 }
+            NavTitle(
+                name,
+                subtitle = connection ?: account?.displayName ?: MailDate.today(),
+                subtitleColor = if (connection != null) colors.accentAmber else colors.textTertiary,
+                alignment = if (sidebarButton != null) Alignment.Start else Alignment.CenterHorizontally,
+            )
         },
         trailing = {
             GlassIconButton(NimbraIcon.Search, stringResource(R.string.search), onSearch)

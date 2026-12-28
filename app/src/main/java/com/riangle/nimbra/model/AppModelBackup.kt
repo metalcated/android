@@ -96,6 +96,8 @@ internal fun AppModel.phoneSettings(): PhoneSettings = PhoneSettings(
     inboxType = device.settings.inboxType,
     zeroLook = device.settings.zeroLook,
     accountColors = device.settings.accountColors,
+    phoneNavigation = device.settings.phoneNavigation,
+    sidebarAccounts = device.settings.sidebarAccounts,
     contacts = device.settings.contactsOn,
     usageCounts = device.settings.usageCounts,
     notificationButtons = upkeep.store.buttons,
@@ -115,6 +117,8 @@ internal fun AppModel.applyPhoneSettings(settings: PhoneSettings) {
     if (settings.inboxType != now.inboxType) setInboxType(settings.inboxType)
     if (settings.zeroLook != now.zeroLook) setZeroLook(settings.zeroLook)
     if (settings.accountColors != now.accountColors) setAccountColors(settings.accountColors)
+    if (settings.phoneNavigation != now.phoneNavigation) setPhoneNavigation(settings.phoneNavigation)
+    if (settings.sidebarAccounts != now.sidebarAccounts) setSidebarAccounts(settings.sidebarAccounts)
     if (settings.usageCounts != now.usageCounts) setUsageCounts(settings.usageCounts)
     for (button in NotificationButton.entries) {
         val on = button in settings.notificationButtons

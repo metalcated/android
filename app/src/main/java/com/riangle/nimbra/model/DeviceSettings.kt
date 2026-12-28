@@ -65,6 +65,24 @@ class DeviceSettings(
         get() = ZeroLook.of(string(ZERO_LOOK))
         set(value) = put(preferences, ZERO_LOOK, value.key)
 
+    /** Settings › Appearance › Navigation: what gets around the mailboxes on a phone. */
+    var phoneNavigation: PhoneNavigation
+        get() = PhoneNavigation.of(string(PHONE_NAVIGATION))
+        set(value) = put(preferences, PHONE_NAVIGATION, value.key)
+
+    /**
+     * Settings › Appearance › Accounts in the sidebar: a phone's sidebar lists the accounts too
+     * while the slim sidebar beside it has them, as on the desktop. On until turned off.
+     */
+    var sidebarAccounts: Boolean
+        get() = flag(preferences, SIDEBAR_ACCOUNTS, true)
+        set(value) = put(preferences, SIDEBAR_ACCOUNTS, value)
+
+    /** Whether the phone's sidebar has been in use before (`openPhoneSidebar`). */
+    var hasOpenedSidebar: Boolean
+        get() = flag(preferences, SIDEBAR_OPENED, false)
+        set(value) = put(preferences, SIDEBAR_OPENED, value)
+
     /**
      * Settings › Appearance › Account colors: a bar in its account's colour at the left of
      * each row of a list of several accounts. Off until turned on, so the calm list stays the
@@ -192,6 +210,10 @@ class DeviceSettings(
         private const val ZERO_LOOK = "InboxZeroLook"
         /** iOS's `@AppStorage` key. */
         private const val ACCOUNT_COLORS = "AccountColors"
+        /** iOS's `@AppStorage` keys. */
+        private const val PHONE_NAVIGATION = "PhoneNavigation"
+        private const val SIDEBAR_ACCOUNTS = "SidebarAccounts"
+        private const val SIDEBAR_OPENED = "sidebar.opened"
         private const val CALENDAR_VIEW = "calendar.view"
         private const val CALENDAR_FOR_EVENTS = "calendar.forEvents"
         private const val PLACE_ACCOUNT = "place.account"
@@ -228,7 +250,7 @@ class DeviceSettings(
  * something for this phone's accounts and run; the notifications' cursors, the scheduled
  * returns and whether Ask or Android's prompt was shown; the calendar's view and the calendar
  * last used (`calendar.*`, ids of this phone's); the label folds; the day of the last
- * open counted; and what Snooze remembers from its last use (Only if nobody replies and the
+ * open counted; whether the sidebar was in use before; and what Snooze remembers from its last use (Only if nobody replies and the
  * time last picked), which the snooze sheet sets on every use rather than Settings.
  */
 data class PhoneSettings(
@@ -240,6 +262,9 @@ data class PhoneSettings(
     val inboxType: InboxType,
     val zeroLook: ZeroLook,
     val accountColors: Boolean,
+    /** Settings › Appearance › Navigation. */
+    val phoneNavigation: PhoneNavigation,
+    val sidebarAccounts: Boolean,
     /**
      * Settings › Privacy & Security › Contacts. Imported on, it goes through the switch's own
      * way: Android is asked when it never was, and it stays off when access is refused.
@@ -259,6 +284,8 @@ data class PhoneSettings(
         put(Key.INBOX_TYPE, inboxType.key)
         put(Key.INBOX_ZERO, zeroLook.key)
         put(Key.ACCOUNT_COLORS, accountColors)
+        put(Key.PHONE_NAVIGATION, phoneNavigation.key)
+        put(Key.SIDEBAR_ACCOUNTS, sidebarAccounts)
         putJsonObject(Key.SWIPES) {
             put(Key.SWIPE_RIGHT, swipes.right.key)
             put(Key.SWIPE_LEFT, swipes.left.key)
@@ -286,6 +313,8 @@ data class PhoneSettings(
             inboxType = backup.text(Key.INBOX_TYPE)?.let { key -> InboxType.entries.firstOrNull { it.key == key } } ?: inboxType,
             zeroLook = backup.text(Key.INBOX_ZERO)?.let { key -> ZeroLook.entries.firstOrNull { it.key == key } } ?: zeroLook,
             accountColors = backup.flag(Key.ACCOUNT_COLORS) ?: accountColors,
+            phoneNavigation = backup.text(Key.PHONE_NAVIGATION)?.let { key -> PhoneNavigation.entries.firstOrNull { it.key == key } } ?: phoneNavigation,
+            sidebarAccounts = backup.flag(Key.SIDEBAR_ACCOUNTS) ?: sidebarAccounts,
             contacts = backup.flag(Key.CONTACTS) ?: contacts,
             usageCounts = backup.flag(Key.USAGE_COUNTS) ?: usageCounts,
             notificationButtons = buttons(backup[Key.NOTIFICATION_BUTTONS]) ?: notificationButtons,
@@ -301,6 +330,8 @@ data class PhoneSettings(
         const val INBOX_TYPE = "inboxType"
         const val INBOX_ZERO = "inboxZero"
         const val ACCOUNT_COLORS = "accountColors"
+        const val PHONE_NAVIGATION = "phoneNavigation"
+        const val SIDEBAR_ACCOUNTS = "sidebarAccounts"
         const val SWIPES = "swipes"
         const val SWIPE_RIGHT = "right"
         const val SWIPE_LEFT = "left"

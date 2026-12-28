@@ -13,6 +13,7 @@ import com.riangle.nimbra.model.Appearance
 import com.riangle.nimbra.model.CheckInterval
 import com.riangle.nimbra.model.FoldersChoice
 import com.riangle.nimbra.model.InboxType
+import com.riangle.nimbra.model.PhoneNavigation
 import com.riangle.nimbra.model.SwipeChoice
 import com.riangle.nimbra.model.UndoSendDelay
 import com.riangle.nimbra.model.ZeroLook
@@ -56,6 +57,23 @@ val InboxType.label: Int
     get() = when (this) {
         InboxType.Standard -> R.string.inbox_type_default
         InboxType.StarredFirst -> R.string.inbox_type_starred_first
+    }
+
+@get:StringRes
+val PhoneNavigation.label: Int
+    get() = when (this) {
+        PhoneNavigation.SlimSidebar -> R.string.navigation_slim_sidebar
+        PhoneNavigation.Sidebar -> R.string.navigation_sidebar
+        PhoneNavigation.BottomBar -> R.string.navigation_bottom_bar
+    }
+
+/** What the choice picked does, under it. */
+@get:StringRes
+val PhoneNavigation.footnote: Int
+    get() = when (this) {
+        PhoneNavigation.SlimSidebar -> R.string.navigation_slim_sidebar_footnote
+        PhoneNavigation.Sidebar -> R.string.navigation_sidebar_footnote
+        PhoneNavigation.BottomBar -> R.string.navigation_bottom_bar_footnote
     }
 
 @get:StringRes

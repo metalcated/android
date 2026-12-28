@@ -62,7 +62,8 @@ import kotlinx.coroutines.launch
  * Scheduled: what waits for its time in an account, or in every one of the Space ([accountId]
  * null), soonest first under the day it goes. A tap opens the message in Compose; held, a row
  * has Send now, Change time and Cancel schedule, which TalkBack has too. No swipes, as on the
- * Mac. In a column beside the thread (tablet), [bar] takes the top bar's place.
+ * Mac. In a column beside the thread (tablet), [bar] takes the top bar's place. With a phone's
+ * sidebar, [sidebarButton] takes Back's place (and draws nothing where the slim sidebar has it).
  */
 @Composable
 fun ScheduledScreen(
@@ -73,6 +74,7 @@ fun ScheduledScreen(
     onSearch: (() -> Unit)?,
     onBack: () -> Unit,
     bar: (@Composable () -> Unit)? = null,
+    sidebarButton: (@Composable () -> Unit)? = null,
 ) {
     val items = state.scheduled(accountId)
     var isListed by remember(accountId) { mutableStateOf(false) }
@@ -91,7 +93,8 @@ fun ScheduledScreen(
         } else {
             ChromeRow(
                 modifier = Modifier.padding(top = 6.dp),
-                leading = { GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack) },
+                titleLeads = sidebarButton != null,
+                leading = sidebarButton ?: { GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack) },
                 title = { NavTitle(stringResource(R.string.mailbox_scheduled)) },
                 trailing = { if (onSearch != null) GlassIconButton(NimbraIcon.Search, stringResource(R.string.search), onSearch) },
             )

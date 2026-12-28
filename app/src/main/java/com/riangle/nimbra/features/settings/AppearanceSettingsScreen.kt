@@ -12,6 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
+import com.riangle.nimbra.app.AppLayout
+import com.riangle.nimbra.app.rememberWindowShape
 import com.riangle.nimbra.design.GroupCard
 import com.riangle.nimbra.design.GroupFootnote
 import com.riangle.nimbra.design.LabelIcons
@@ -30,12 +32,15 @@ import com.riangle.nimbra.features.inboxzero.InboxZeroPicture
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.Appearance
+import com.riangle.nimbra.model.PhoneNavigation
 import com.riangle.nimbra.model.setAccountColors
 import com.riangle.nimbra.model.setAppearance
 import com.riangle.nimbra.model.InboxType
 import com.riangle.nimbra.model.setInboxType
 import com.riangle.nimbra.model.setLabelIcons
+import com.riangle.nimbra.model.setPhoneNavigation
 import com.riangle.nimbra.model.setPreference
+import com.riangle.nimbra.model.setSidebarAccounts
 import com.riangle.nimbra.model.ZeroLook
 import com.riangle.nimbra.model.setZeroLook
 import com.riangle.nimbra.model.setThemeColors
@@ -44,7 +49,7 @@ import com.riangle.nimbra.model.standardPreferences
 /**
  * 08 · Settings · Appearance (iOS: AppearanceSettingsView): the theme (the phone's, light or
  * dark, for the whole app), its colors and those of labels' icons, what Inbox zero shows (the sun and the moon, or
- * Classic), the layout (the size of mail text, Inbox type, the order of a conversation, the
+ * Classic), on a phone what gets around the mailboxes, the layout (the size of mail text, Inbox type, the order of a conversation, the
  * subject's line in a list, account colors, senders' pictures) and how mail is shown: its
  * original formatting, dark emails, remote images, and when a thread counts as read.
  */
@@ -98,6 +103,10 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
                 }
             }
         }
+
+        // A tablet has a sidebar of its own, unless its window is as narrow as a phone's.
+        val window = rememberWindowShape()
+        if (!window.isTablet || window.layout == AppLayout.Compact) NavigationSettings(model, state)
 
         SettingsHeader(stringResource(R.string.layout_header))
         GroupCard {
@@ -184,5 +193,24 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
             )
         }
         GroupFootnote(stringResource(R.string.reading_footnote))
+    }
+}
+
+/** NAVIGATION: the slim sidebar, the sidebar alone or the bottom bar, and whether the accounts are in the sidebar too. */
+@Composable
+private fun NavigationSettings(model: AppModel, state: AppState) {
+    SettingsHeader(stringResource(R.string.navigation_header))
+    SegmentedControl(
+        options = PhoneNavigation.entries.map { it to stringResource(it.label) },
+        selection = state.phoneNavigation,
+        onSelect = { model.setPhoneNavigation(it) },
+    )
+    GroupFootnote(stringResource(state.phoneNavigation.footnote))
+    // Only beside the slim sidebar, which has them too.
+    if (state.phoneNavigation == PhoneNavigation.SlimSidebar) {
+        GroupCard {
+            ToggleRow(stringResource(R.string.sidebar_accounts), state.sidebarAccounts, { model.setSidebarAccounts(it) }, icon = NimbraIcon.Users, divider = false)
+        }
+        GroupFootnote(stringResource(R.string.sidebar_accounts_footnote))
     }
 }

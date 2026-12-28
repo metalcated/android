@@ -6,9 +6,12 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -31,8 +34,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -46,9 +55,19 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.riangle.nimbra.R
 import com.riangle.nimbra.app.keyboard.LocalMailKeys
+import com.riangle.nimbra.app.phone.PhoneSidebarHost
+import com.riangle.nimbra.app.phone.SlimSidebar
+import com.riangle.nimbra.app.phone.SlimSidebarActions
+import com.riangle.nimbra.app.phone.SlimSidebarMeasures
+import com.riangle.nimbra.app.phone.rememberPhoneSidebarState
+import com.riangle.nimbra.app.phone.slidesSidebar
+import com.riangle.nimbra.app.regular.SidebarView
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.design.ComposeButton
+import com.riangle.nimbra.design.GlassIconButton
 import com.riangle.nimbra.design.NimbraIcon
+import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.TabBar
 import com.riangle.nimbra.design.TabBarItem
 import com.riangle.nimbra.design.TabBarMeasures
@@ -65,6 +84,7 @@ import com.riangle.nimbra.features.scheduled.ScheduledScreen
 import com.riangle.nimbra.features.search.SearchScreen
 import com.riangle.nimbra.features.selection.SelectionActionBar
 import com.riangle.nimbra.features.selection.SelectionActionBarHeight
+import com.riangle.nimbra.features.selection.SelectionActionBarWidth
 import com.riangle.nimbra.features.spaces.SpacesBar
 import com.riangle.nimbra.features.spaces.foldsSpaces
 import com.riangle.nimbra.features.spaces.rememberSpacesBarState
@@ -73,8 +93,10 @@ import com.riangle.nimbra.features.thread.ThreadScreen
 import com.riangle.nimbra.model.AddAccountStart
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.LabelEdit
 import com.riangle.nimbra.model.ListChoice
 import com.riangle.nimbra.model.ListingKey
+import com.riangle.nimbra.model.PhoneNavigation
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.addAccount
 import com.riangle.nimbra.model.answerSender
@@ -88,7 +110,9 @@ import com.riangle.nimbra.model.markAllRead
 import com.riangle.nimbra.model.moveListedAccount
 import com.riangle.nimbra.model.notifiedThreadShown
 import com.riangle.nimbra.model.openDraft
+import com.riangle.nimbra.model.openPhoneSidebar
 import com.riangle.nimbra.model.openSettings
+import com.riangle.nimbra.model.pickInSidebar
 import com.riangle.nimbra.model.refreshCountingNew
 import com.riangle.nimbra.model.refreshInboxCountingNew
 import com.riangle.nimbra.model.refreshMailboxesShown
@@ -141,6 +165,11 @@ import kotlinx.serialization.Serializable
  * Each tab keeps its own stack; the open tab tapped again goes back to its first page, or up
  * to its top. The bar slides away under a thread or Search and back as they close. With Spaces
  * it folds between the tabs and the Spaces ([SpacesBar]).
+ *
+ * With a sidebar instead (Settings › Appearance › Navigation), Compose alone is at the foot. The
+ * mailboxes slide out from the left ([PhoneSidebarHost]), from the slim sidebar ([SlimSidebar])
+ * or from a button in each list's bar. A mailbox picked is over the Inbox, where Back goes, and
+ * the calendar over what was listed.
  */
 @Composable
 fun MainTabs(model: AppModel, state: AppState) {
@@ -166,12 +195,37 @@ fun MainTabs(model: AppModel, state: AppState) {
     val bottomInset = TabBarMeasures.height + TabBarMeasures.bottomGap + 16.dp +
         WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
+    // Settings › Appearance › Navigation: a sidebar in the tabs' place, beside the slim one or alone.
+    val hasSidebar = state.phoneNavigation.hasSidebar
+    val hasSlimSidebar = state.phoneNavigation == PhoneNavigation.SlimSidebar
+    val sidebar = rememberPhoneSidebarState()
+    var labelEdit by remember { mutableStateOf<LabelEdit?>(null) }
+    // The slim sidebar stays beside a list that is selecting: its rows keep their places.
+    val showsSlimSidebar = hasSlimSidebar && (destination == null || !destination.coversTabBar())
+    val besidePage = if (hasSlimSidebar) SlimSidebarMeasures.width else 0.dp
+    val besideNotices = if (showsSlimSidebar) besidePage else 0.dp
+    // It never waits behind a thread, Search or the bottom bar.
+    val hidesSidebar = !hasSidebar || destination?.coversTabBar() == true
+    LaunchedEffect(hidesSidebar) { if (hidesSidebar) sidebar.hide() }
+
     // The Spaces, beside the tabs; folded whenever the bar goes.
     val spacesBar = rememberSpacesBarState()
     LaunchedEffect(showsBar) { if (!showsBar) spacesBar.fold() }
 
-    // The phone's Inbox is every account's, as the iPhone's is.
-    LaunchedEffect(Unit) { model.setInboxMergesAccounts(true) }
+    // The tabs' Inbox is every account's, as the iPhone's is; a sidebar's, what is picked in it.
+    // With a second account there are All inboxes, and it opens on them, once.
+    LaunchedEffect(hasSidebar, state.showsEveryAccount.takeIf { hasSidebar }, state.spaceAccounts.size > 1) {
+        if (hasSidebar) model.openPhoneSidebar() else model.setInboxMergesAccounts(true)
+    }
+    // Changed in Settings: nothing the other way left open or kept is in this one's reach.
+    var hadSidebar by rememberSaveable { mutableStateOf(hasSidebar) }
+    LaunchedEffect(hasSidebar) {
+        if (hadSidebar == hasSidebar) return@LaunchedEffect
+        hadSidebar = hasSidebar
+        nav.popBackStack(InboxRoute, inclusive = false)
+        nav.clearBackStack(MailboxesTab)
+        nav.clearBackStack(CalendarTab)
+    }
     val swipes = threadSwipes(model, state)
     // The keyboard's Search (Ctrl+F) opens the open tab's.
     val keys = LocalMailKeys.current
@@ -203,7 +257,8 @@ fun MainTabs(model: AppModel, state: AppState) {
         val isAnother = spaceSeen.isNotEmpty()
         spaceSeen = state.activeSpace
         if (isAnother) {
-            nav.emptyMailboxes()
+            // With a sidebar, the Space opens on its own Inbox, or All inboxes.
+            if (hasSidebar) nav.popBackStack(InboxRoute, inclusive = false) else nav.emptyMailboxes()
             // Who waits in the Space before is not this one's.
             nav.popBackStack<GatekeeperRoute>(inclusive = true)
             spaceChanges++
@@ -212,7 +267,7 @@ fun MainTabs(model: AppModel, state: AppState) {
     // A tapped notification's thread opens in the Inbox, as a tap on its row does.
     LaunchedEffect(state.notifications.notifiedThread) {
         val notified = state.notifications.notifiedThread ?: return@LaunchedEffect
-        if (tab != AppTab.Inbox) select(nav, AppTab.Inbox, tab, reselections)
+        if (tab != AppTab.Inbox && !hasSidebar) select(nav, AppTab.Inbox, tab, reselections)
         nav.popBackStack(InboxRoute, inclusive = false)
         nav.navigate(InboxThreadRoute(notified.accountId, notified.threadId))
         model.notifiedThreadShown()
@@ -223,40 +278,92 @@ fun MainTabs(model: AppModel, state: AppState) {
     LaunchedEffect(state.calendar.openings) {
         val isNew = state.calendar.openings != 0 && state.calendar.openings != openingsSeen
         openingsSeen = state.calendar.openings
-        if (isNew && tab != AppTab.Calendar) select(nav, AppTab.Calendar, tab, reselections)
+        if (!isNew || tab == AppTab.Calendar) return@LaunchedEffect
+        if (hasSidebar) nav.navigate(CalendarRoute) else select(nav, AppTab.Calendar, tab, reselections)
     }
 
+    // What the sidebar has selected, and what picking in it shows.
+    val listed: ListChoice = when {
+        tab == AppTab.Calendar -> ListChoice.Calendar
+        destination?.hasRoute(MailboxRoute::class) == true && shownList != null -> ListChoice.Listing(shownList)
+        destination?.hasRoute(ScheduledRoute::class) == true -> ListChoice.Scheduled(entry?.toRoute<ScheduledRoute>()?.accountId)
+        destination?.hasRoute(TemplatesRoute::class) == true -> ListChoice.Templates
+        state.isInboxMerged -> ListChoice.Listing(ListingKey.allInboxes)
+        else -> ListChoice.Inbox
+    }
+    fun showInboxPage() {
+        if (!nav.popBackStack(InboxRoute, inclusive = false)) reselections[AppTab.Inbox] = (reselections[AppTab.Inbox] ?: 0) + 1
+    }
+    fun showOverInbox(route: Any) = nav.navigate(route) { popUpTo(InboxRoute) }
+    fun choose(choice: ListChoice) {
+        sidebar.hide()
+        when (choice) {
+            ListChoice.Listing(ListingKey.allInboxes) -> {
+                model.pickInSidebar(null)
+                showInboxPage()
+            }
+            // Which account's, or which of its categories, the sidebar says itself.
+            ListChoice.Inbox -> {
+                model.setInboxMergesAccounts(false)
+                showInboxPage()
+            }
+            listed -> Unit
+            is ListChoice.Listing -> showOverInbox(MailboxRoute(choice.key.accountId, choice.key.mailbox.routeId))
+            is ListChoice.Scheduled -> showOverInbox(ScheduledRoute(choice.accountId))
+            ListChoice.Templates -> showOverInbox(TemplatesRoute)
+            ListChoice.Calendar -> nav.navigate(CalendarRoute)
+            // Its line in the Inbox opens it.
+            is ListChoice.Gatekeeper -> Unit
+        }
+    }
+    val openSidebar = @Composable { GlassIconButton(NimbraIcon.Sidebar, stringResource(R.string.show_sidebar), { sidebar.show() }) }
+    // In each list's bar; nothing there beside the slim sidebar, which has it.
+    val sidebarButton: (@Composable () -> Unit)? = when (state.phoneNavigation) {
+        PhoneNavigation.SlimSidebar -> ({})
+        PhoneNavigation.Sidebar -> openSidebar
+        PhoneNavigation.BottomBar -> null
+    }
+
+    val pageWidth = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() } - besidePage
+
     Box(Modifier.fillMaxSize()) {
-        NavHost(nav, startDestination = InboxTab, modifier = Modifier.foldsSpaces(spacesBar)) {
+        // A swipe the page has no use for brings the sidebar out.
+        val swipesSidebar = hasSidebar && !selecting && destination?.coversTabBar() == false
+        NavHost(nav, startDestination = InboxTab, modifier = Modifier.foldsSpaces(spacesBar).slidesSidebar(sidebar, enabled = swipesSidebar)) {
             navigation<InboxTab>(startDestination = InboxRoute) {
                 composable<InboxRoute> {
-                    InboxScreen(
-                        state = state,
-                        bottomInset = bottomInset,
-                        reselections = reselections[AppTab.Inbox] ?: 0,
-                        onShowInbox = { model.showInboxOf(it) },
-                        onSearch = { nav.navigate(InboxSearchRoute) },
-                        onFilter = { model.setInboxFilter(it) },
-                        onSplit = { model.selectSplit(it) },
-                        onRefresh = { model.refreshInboxCountingNew() },
-                        onLoadMore = { model.loadMoreInbox() },
-                        onOpen = { row -> nav.navigate(InboxThreadRoute(row.accountOf(state.inboxKey), row.id)) },
-                        onMarkAllRead = { model.markAllRead(ListChoice.Inbox) },
-                        onAddAccount = { model.addAccount(AddAccountStart.Providers) },
-                        onSettings = { model.openSettings() },
-                        // At its top once another Space is shown, also when it was changed on Mailboxes.
-                        list = key(spaceChanges) { rememberLazyListState() },
-                        swipes = swipes,
-                        onGatekeeper = { nav.navigate(GatekeeperRoute(it)) },
-                    )
+                    Page(besidePage) {
+                        InboxScreen(
+                            state = state,
+                            bottomInset = bottomInset,
+                            reselections = reselections[AppTab.Inbox] ?: 0,
+                            onShowInbox = { model.showInboxOf(it) },
+                            onSearch = { nav.navigate(InboxSearchRoute) },
+                            onFilter = { model.setInboxFilter(it) },
+                            onSplit = { model.selectSplit(it) },
+                            onRefresh = { model.refreshInboxCountingNew() },
+                            onLoadMore = { model.loadMoreInbox() },
+                            onOpen = { row -> nav.navigate(InboxThreadRoute(row.accountOf(state.inboxKey), row.id)) },
+                            onMarkAllRead = { model.markAllRead(ListChoice.Inbox) },
+                            onAddAccount = { model.addAccount(AddAccountStart.Providers) },
+                            onSettings = { model.openSettings() },
+                            // At its top once another Space is shown, also when it was changed on Mailboxes.
+                            list = key(spaceChanges) { rememberLazyListState() },
+                            swipes = swipes,
+                            onGatekeeper = { nav.navigate(GatekeeperRoute(it)) },
+                            sidebarButton = sidebarButton,
+                        )
+                    }
                 }
                 composable<GatekeeperRoute> { back ->
                     val listed = back.toRoute<GatekeeperRoute>().accountId
-                    GatekeeperScreen(
-                        model, state, listed, bottomInset,
-                        onOpen = { nav.navigate(GatekeeperThreadRoute(it.accountId, it.threadId, listed)) },
-                        onBack = { nav.popBackStack<GatekeeperRoute>(inclusive = true) },
-                    )
+                    Page(besidePage) {
+                        GatekeeperScreen(
+                            model, state, listed, bottomInset,
+                            onOpen = { nav.navigate(GatekeeperThreadRoute(it.accountId, it.threadId, listed)) },
+                            onBack = { nav.popBackStack<GatekeeperRoute>(inclusive = true) },
+                        )
+                    }
                 }
                 composable<GatekeeperThreadRoute> { back ->
                     val route = back.toRoute<GatekeeperThreadRoute>()
@@ -280,68 +387,75 @@ fun MainTabs(model: AppModel, state: AppState) {
             }
             navigation<MailboxesTab>(startDestination = MailboxesRoute) {
                 composable<MailboxesRoute> {
-                    MailboxesScreen(
-                        state = state,
-                        bottomInset = bottomInset,
-                        reselections = reselections[AppTab.Mailboxes] ?: 0,
-                        actions = MailboxesActions(
-                            showMailboxes = { every ->
-                                if (every) model.showEveryAccountsMailboxes() else state.accountId?.let { model.showMailboxes(it) }
-                            },
-                            refresh = { every -> model.refreshMailboxesShown(every) },
-                            selectEveryAccount = { model.setShowsEveryAccount(true) },
-                            selectAccount = { id ->
-                                model.setShowsEveryAccount(false)
-                                model.selectAccount(id)
-                            },
-                            open = { key -> nav.navigate(MailboxRoute(key.accountId, key.mailbox.routeId)) },
-                            openScheduled = { nav.navigate(ScheduledRoute(it)) },
-                            openTemplates = { nav.navigate(TemplatesRoute) },
-                            moveAccount = { from, to -> model.moveListedAccount(from, to) },
-                            setAppearance = { model.setAppearance(it) },
-                            addAccount = { model.addAccount(AddAccountStart.Providers) },
-                            settings = { model.openSettings() },
-                            editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
-                            switchSpaceBy = { model.switchSpaceBy(it) },
-                            moveHere = { id -> state.shownSpace?.let { model.setAccountSpace(id, it.id) } },
-                        ),
-                    )
+                    Page(besidePage) {
+                        MailboxesScreen(
+                            state = state,
+                            bottomInset = bottomInset,
+                            reselections = reselections[AppTab.Mailboxes] ?: 0,
+                            actions = MailboxesActions(
+                                showMailboxes = { every ->
+                                    if (every) model.showEveryAccountsMailboxes() else state.accountId?.let { model.showMailboxes(it) }
+                                },
+                                refresh = { every -> model.refreshMailboxesShown(every) },
+                                selectEveryAccount = { model.setShowsEveryAccount(true) },
+                                selectAccount = { id ->
+                                    model.setShowsEveryAccount(false)
+                                    model.selectAccount(id)
+                                },
+                                open = { key -> nav.navigate(MailboxRoute(key.accountId, key.mailbox.routeId)) },
+                                openScheduled = { nav.navigate(ScheduledRoute(it)) },
+                                openTemplates = { nav.navigate(TemplatesRoute) },
+                                moveAccount = { from, to -> model.moveListedAccount(from, to) },
+                                setAppearance = { model.setAppearance(it) },
+                                addAccount = { model.addAccount(AddAccountStart.Providers) },
+                                settings = { model.openSettings() },
+                                editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
+                                switchSpaceBy = { model.switchSpaceBy(it) },
+                                moveHere = { id -> state.shownSpace?.let { model.setAccountSpace(id, it.id) } },
+                            ),
+                        )
+                    }
                 }
                 composable<MailboxRoute> { back ->
                     val route = back.toRoute<MailboxRoute>()
                     val mailbox = mailboxOf(route.mailbox) ?: return@composable
                     val key = ListingKey(route.accountId, mailbox)
-                    MailboxListScreen(
-                        state = state,
-                        key = key,
-                        bottomInset = bottomInset,
-                        onShow = { model.showListing(key) },
-                        onRefresh = { model.refreshCountingNew(key) },
-                        onLoadMore = { model.loadMoreMailbox(key) },
-                        onOpen = { row ->
-                            // A draft opens in the composer (Compose's `openDraft`).
-                            if (key.mailbox == Mailbox.Drafts) {
-                                model.openDraft(ThreadKey(row.accountOf(key), row.id))
-                            } else {
-                                nav.navigate(MailboxThreadRoute(row.accountOf(key), row.id))
-                            }
-                        },
-                        onSearch = { nav.navigate(MailboxesSearchRoute) },
-                        onBack = { nav.popBackStack() },
-                        onMarkAllRead = { model.markAllRead(ListChoice.Listing(key)) },
-                        editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
-                        emptyBin = { emptying, done -> EmptyBinDialogs(model, state, emptying, done) },
-                        swipes = swipes,
-                        onGatekeeper = { nav.navigate(MailboxesGatekeeperRoute(it)) },
-                    )
+                    Page(besidePage) {
+                        MailboxListScreen(
+                            state = state,
+                            key = key,
+                            bottomInset = bottomInset,
+                            onShow = { model.showListing(key) },
+                            onRefresh = { model.refreshCountingNew(key) },
+                            onLoadMore = { model.loadMoreMailbox(key) },
+                            onOpen = { row ->
+                                // A draft opens in the composer (Compose's `openDraft`).
+                                if (key.mailbox == Mailbox.Drafts) {
+                                    model.openDraft(ThreadKey(row.accountOf(key), row.id))
+                                } else {
+                                    nav.navigate(MailboxThreadRoute(row.accountOf(key), row.id))
+                                }
+                            },
+                            onSearch = { nav.navigate(MailboxesSearchRoute) },
+                            onBack = { nav.popBackStack() },
+                            onMarkAllRead = { model.markAllRead(ListChoice.Listing(key)) },
+                            editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
+                            emptyBin = { emptying, done -> EmptyBinDialogs(model, state, emptying, done) },
+                            swipes = swipes,
+                            onGatekeeper = { nav.navigate(MailboxesGatekeeperRoute(it)) },
+                            sidebarButton = sidebarButton,
+                        )
+                    }
                 }
                 composable<MailboxesGatekeeperRoute> { back ->
                     val listed = back.toRoute<MailboxesGatekeeperRoute>().accountId
-                    GatekeeperScreen(
-                        model, state, listed, bottomInset,
-                        onOpen = { nav.navigate(MailboxesGatekeeperThreadRoute(it.accountId, it.threadId, listed)) },
-                        onBack = { nav.popBackStack<MailboxesGatekeeperRoute>(inclusive = true) },
-                    )
+                    Page(besidePage) {
+                        GatekeeperScreen(
+                            model, state, listed, bottomInset,
+                            onOpen = { nav.navigate(MailboxesGatekeeperThreadRoute(it.accountId, it.threadId, listed)) },
+                            onBack = { nav.popBackStack<MailboxesGatekeeperRoute>(inclusive = true) },
+                        )
+                    }
                 }
                 composable<MailboxesGatekeeperThreadRoute> { back ->
                     val route = back.toRoute<MailboxesGatekeeperThreadRoute>()
@@ -356,17 +470,20 @@ fun MainTabs(model: AppModel, state: AppState) {
                     ) { nav.popBackStack(route, inclusive = true) }
                 }
                 composable<ScheduledRoute> { back ->
-                    ScheduledScreen(
-                        model = model,
-                        state = state,
-                        accountId = back.toRoute<ScheduledRoute>().accountId,
-                        bottomInset = bottomInset,
-                        onSearch = { nav.navigate(MailboxesSearchRoute) },
-                        onBack = { nav.popBackStack() },
-                    )
+                    Page(besidePage) {
+                        ScheduledScreen(
+                            model = model,
+                            state = state,
+                            accountId = back.toRoute<ScheduledRoute>().accountId,
+                            bottomInset = bottomInset,
+                            onSearch = { nav.navigate(MailboxesSearchRoute) },
+                            onBack = { nav.popBackStack() },
+                            sidebarButton = sidebarButton,
+                        )
+                    }
                 }
                 composable<TemplatesRoute> {
-                    TemplatesScreen(model, state, bottomInset) { nav.popBackStack<TemplatesRoute>(inclusive = true) }
+                    Page(besidePage) { TemplatesScreen(model, state, bottomInset, sidebarButton) { nav.popBackStack<TemplatesRoute>(inclusive = true) } }
                 }
                 composable<MailboxThreadRoute> { back ->
                     val route = back.toRoute<MailboxThreadRoute>()
@@ -377,12 +494,66 @@ fun MainTabs(model: AppModel, state: AppState) {
                 }
             }
             navigation<CalendarTab>(startDestination = CalendarRoute) {
-                composable<CalendarRoute> { CalendarScreen(model, state, bottomInset, isWide = false) }
+                composable<CalendarRoute> {
+                    Page(besidePage) { CalendarScreen(model, state, bottomInset, isWide = false, leading = openSidebar.takeIf { state.phoneNavigation == PhoneNavigation.Sidebar }) }
+                }
             }
         }
 
+        // Another direction's slides come from its own side.
+        val away = if (LocalLayoutDirection.current == LayoutDirection.Rtl) 1 else -1
         AnimatedVisibility(
-            visible = showsBar,
+            visible = showsSlimSidebar,
+            // Over the scrim of the sidebar beside it.
+            modifier = Modifier.zIndex(1f),
+            enter = slideInHorizontally(spring(dampingRatio = 1f, stiffness = 400f)) { it * away } + fadeIn(tween(250)),
+            exit = slideOutHorizontally(tween(250)) { it * away } + fadeOut(tween(250)),
+        ) {
+            SlimSidebar(
+                state = state,
+                showsCalendar = tab == AppTab.Calendar,
+                isSidebarOut = sidebar.isOut,
+                actions = SlimSidebarActions(
+                    toggleSidebar = { sidebar.toggle() },
+                    // The sidebar, when out, stays: the mailboxes in it are now this account's.
+                    pick = {
+                        model.pickInSidebar(it)
+                        showInboxPage()
+                    },
+                    addAccount = { model.addAccount(AddAccountStart.Providers) },
+                    // Back to what was listed before the calendar; from a mailbox, to the Inbox.
+                    showMail = {
+                        sidebar.hide()
+                        if (tab == AppTab.Calendar) nav.popBackStack<CalendarRoute>(inclusive = true) else showInboxPage()
+                    },
+                    showCalendar = {
+                        sidebar.hide()
+                        if (tab == AppTab.Calendar) model.showToday() else nav.navigate(CalendarRoute)
+                    },
+                    settings = {
+                        sidebar.hide()
+                        model.openSettings()
+                    },
+                ),
+                modifier = Modifier.slidesSidebar(sidebar, enabled = !selecting),
+            )
+        }
+
+        // Beside the calendar, a new event takes Compose's place.
+        val compose = if (tab == AppTab.Calendar) TabBarItem(NimbraIcon.Plus, stringResource(R.string.calendar_new_event))
+        else TabBarItem(NimbraIcon.Compose, stringResource(R.string.compose))
+        val onCompose = { if (tab == AppTab.Calendar) model.startEvent() else model.startCompose() }
+        val place = Modifier.navigationBarsPadding().padding(bottom = TabBarMeasures.bottomGap)
+        AnimatedVisibility(
+            visible = showsBar && hasSidebar,
+            modifier = Modifier.align(Alignment.BottomEnd),
+            enter = slideInVertically(spring(dampingRatio = 1f, stiffness = 400f)) { it * 2 } + fadeIn(tween(250)),
+            exit = slideOutVertically(tween(350)) { it * 2 } + fadeOut(tween(250)),
+        ) {
+            ComposeButton(compose.title, onCompose, place.padding(end = TabBarMeasures.margin), icon = compose.icon)
+        }
+        AnimatedVisibility(
+            visible = showsBar && !hasSidebar,
             modifier = Modifier.align(Alignment.BottomCenter),
             enter = slideInVertically(spring(dampingRatio = 1f, stiffness = 400f)) { it * 2 } + fadeIn(tween(250)),
             exit = slideOutVertically(tween(350)) { it * 2 } + fadeOut(tween(250)),
@@ -393,11 +564,6 @@ fun MainTabs(model: AppModel, state: AppState) {
                 // The calendar has one page: tapped again, it goes back to today.
                 if (chosen == AppTab.Calendar && tab == chosen) model.showToday() else select(nav, chosen, tab, reselections)
             }
-            // Beside the calendar, a new event takes Compose's place.
-            val compose = if (tab == AppTab.Calendar) TabBarItem(NimbraIcon.Plus, stringResource(R.string.calendar_new_event))
-            else TabBarItem(NimbraIcon.Compose, stringResource(R.string.compose))
-            val onCompose = { if (tab == AppTab.Calendar) model.startEvent() else model.startCompose() }
-            val place = Modifier.navigationBarsPadding().padding(bottom = TabBarMeasures.bottomGap)
             // Without Spaces (the first is made in Settings) the bar is the tabs and Compose alone.
             if (state.spaces.isEmpty()) {
                 TabBar(
@@ -426,13 +592,14 @@ fun MainTabs(model: AppModel, state: AppState) {
 
         AnimatedVisibility(
             visible = selecting,
-            modifier = Modifier.align(Alignment.BottomCenter),
+            modifier = Modifier.align(Alignment.BottomCenter).padding(start = besideNotices),
             enter = slideInVertically(spring(dampingRatio = 1f, stiffness = 400f)) { it * 2 } + fadeIn(tween(250)),
             exit = slideOutVertically(tween(350)) { it * 2 } + fadeOut(tween(250)),
         ) {
             SelectionActionBar(
                 state = state,
                 selecting = swipes.selecting,
+                isCompact = pageWidth < SelectionActionBarWidth + 16.dp,
                 modifier = Modifier
                     .navigationBarsPadding()
                     .padding(bottom = TabBarMeasures.bottomGap + (TabBarMeasures.height - SelectionActionBarHeight) / 2),
@@ -444,13 +611,13 @@ fun MainTabs(model: AppModel, state: AppState) {
         val overBar = showsBar || selecting || destination?.isThread() == true
         val noticeBottom = if (overBar) TabBarMeasures.bottomGap + TabBarMeasures.height + 12.dp else ToastGap
         // The first sync's card where the toast floats, giving it the place while it shows.
-        FirstSyncHost(state, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = noticeBottom))
+        FirstSyncHost(state, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = besideNotices, bottom = noticeBottom))
         AnimatedContent(
             targetState = state.toast,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
-                .padding(bottom = noticeBottom),
+                .padding(start = besideNotices, bottom = noticeBottom),
             transitionSpec = {
                 (slideInVertically { it } + fadeIn(tween(250))) togetherWith (slideOutVertically { it } + fadeOut(tween(200)))
             },
@@ -459,7 +626,36 @@ fun MainTabs(model: AppModel, state: AppState) {
         ) { toast ->
             if (toast != null) ToastHost(toast = toast, onUndo = { model.undoToast() }, onCancel = { model.cancelToast() })
         }
+
+        if (hasSidebar) {
+            PhoneSidebarHost(sidebar, start = besidePage) { panel ->
+                SidebarView(
+                    model = model,
+                    state = state,
+                    list = listed,
+                    onList = ::choose,
+                    // The slim sidebar's own button puts it away, and has Settings under it.
+                    onHide = if (hasSlimSidebar) null else ({ sidebar.hide() }),
+                    onSearch = { nav.navigate(if (tab == AppTab.Inbox) InboxSearchRoute else MailboxesSearchRoute) },
+                    onSettings = if (hasSlimSidebar) null else ({
+                        sidebar.hide()
+                        model.openSettings()
+                    }),
+                    onEditLabel = { labelEdit = it },
+                    modifier = panel,
+                    listsAccounts = !hasSlimSidebar || state.sidebarAccounts,
+                    listsCalendar = !hasSlimSidebar,
+                )
+            }
+        }
     }
+    LabelEditing(model, state, labelEdit) { labelEdit = null }
+}
+
+/** A page with the slim sidebar's room at its side ([beside]; none without one). */
+@Composable
+private fun Page(beside: Dp, content: @Composable () -> Unit) {
+    Box(Modifier.fillMaxSize().background(NimbraTheme.colors.bgList).padding(start = beside)) { content() }
 }
 
 /**
