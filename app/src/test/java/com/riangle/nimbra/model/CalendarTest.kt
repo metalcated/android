@@ -314,15 +314,34 @@ class CalendarTest {
         assertNull(model.state.value.alert)
     }
 
-    @Test fun aGmailAddressNeedsGooglesPage() = runTest {
+    @Test fun aGmailAddressIsAskedAtGoogle() = runTest {
         val engine = engine()
         val model = shown(engine, this)
         model.startAdding(AddWay.Account)
         engine.calls.clear()
-        // Without a sign-in in this build, it says why a password is no use.
+        // Without a sign-in on Google's page in this build, an app password opens them.
+        engine.fail(CalendarProblem.SignIn)
+        model.addCalendarAccount("", "ana@gmail.com", "its password")
+        assertEquals(Words.Resource(R.string.calendar_google_refused), model.calendar.adding?.refusal)
+        assertEquals(AddWay.Account, model.calendar.adding?.way)
+        model.addCalendarAccount("", "ana@gmail.com ", "abcd efgh ijkl mnop")
+        assertEquals(
+            listOf("account google.com ana@gmail.com its password", "account google.com ana@gmail.com abcd efgh ijkl mnop", "sync account"),
+            engine.calls,
+        )
+        assertNull(model.calendar.adding)
+    }
+
+    @Test fun aGmailAddressGoesToGooglesPageWhereThereIsOne() = runTest {
+        val engine = engine()
+        engine.providers = listOf(CalendarProvider.GOOGLE)
+        val model = shown(engine, this, google)
+        model.loadCalendarOffers()
+        model.startAdding(AddWay.Account)
+        engine.calls.clear()
         model.addCalendarAccount("", "ana@gmail.com", "secret")
-        assertEquals(Words.Resource(R.string.calendar_google), model.calendar.adding?.refusal)
-        assertEquals(emptyList<String>(), engine.calls)
+        assertEquals(AddWay.Provider(CalendarProvider.GOOGLE, hint = "ana@gmail.com"), model.calendar.adding?.way)
+        assertEquals(listOf("begin GOOGLE null ana@gmail.com"), engine.calls)
     }
 
     @Test fun googlesPageAddsItsCalendars() = runTest {
