@@ -131,6 +131,27 @@ class FilterSearchTest {
         assertTrue(FilterSearch.match(FilterAsk(listOf(line(From), without(Words)))).isEmpty)
     }
 
+    @Test fun whatMailMustNotHaveIsARuleAndReadsBackTheSame() {
+        for (field in FilterField.entries) for (how in field.hows.filter { it.isNot }) {
+            val line = FilterLine(field, if (field == Attachment) emptyList() else listOf("tea", "milk"), how)
+            val match = FilterSearch.match(FilterAsk(listOf(line(From, "ana"), line)))
+            assertEquals("$field $how", rule(wanted = arrayOf(condition(RuleField.FROM, RuleHow.HAS, "ana"), RuleCondition(field.rule, how, line.values))), match.rule)
+            assertEquals(listOf(line(From, "ana"), line), FilterSearch.ask(MailFilter("", "", match.rule)).lines)
+        }
+        // Two things it must not have at once stay one line: apart, either would be enough.
+        val both = condition(RuleField.WORDS, RuleHow.HAS_NOT, "red blue")
+        assertEquals(listOf(FilterLine(Words, listOf("red AND blue"), RuleHow.HAS_NOT)), FilterSearch.ask(MailFilter("", "", rule(wanted = arrayOf(both)))).lines)
+        // Each way has its opposite right after it, and a pattern is one whichever way around.
+        for (how in RuleHow.entries) {
+            assertEquals(how, how.opposite.opposite)
+            assertEquals(how.plain, how.opposite.plain)
+            assertTrue(how.isNot != how.opposite.isNot)
+        }
+        assertEquals(listOf(RuleHow.HAS, RuleHow.HAS_NOT, RuleHow.PATTERN, RuleHow.PATTERN_NOT), Body.hows)
+        assertEquals(listOf("a, b OR c"), FilterSearch.values(Subject, "a, b OR c", RuleHow.PATTERN_NOT))
+        assertFalse(FilterSearch.endsValue("a,", RuleHow.PATTERN_NOT))
+    }
+
     @Test fun aRulesWordsAreReadAsTheEngineMeansThem() {
         fun lines(rule: MailRule) = FilterSearch.ask(MailFilter("", "", rule)).lines
         val pattern = condition(RuleField.BODY, RuleHow.PATTERN, "x+")

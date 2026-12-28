@@ -37,14 +37,14 @@ internal class SampleFilters(accounts: Collection<String>) {
     fun problem(accountId: String, filter: MailFilter): FilterProblem? {
         val lines = FilterSearch.ask(filter).lines
         val words = lines.filter { it.field == FilterField.Words }
-        val unread = lines.filter { it.how == RuleHow.PATTERN }.flatMap { it.values }.firstOrNull { pattern(it) == null }
+        val unread = lines.filter { it.how.plain == RuleHow.PATTERN }.flatMap { it.values }.firstOrNull { pattern(it) == null }
         val acts = filter.archive || filter.markRead || filter.star || filter.trash || filter.moveTo != null || filter.labelIds.isNotEmpty()
         return when {
             lines.isEmpty() || FilterSearch.isTooLong(filter.query) -> FilterProblem.NotASearch
             unread != null -> FilterProblem.BadPattern(unread, "it is not closed")
             words.any { line -> line.values.any { it.removePrefix("-").substringBefore(':').lowercase() in gmailOnly } } -> FilterProblem.OnlyGmailKnows
             // Words left out, dates and flags alone tell no new mail from the rest.
-            lines.all { line -> line.isException || (line.field == FilterField.Words && line.values.any(::isWeak)) } ->
+            lines.all { line -> line.isException || (line.field == FilterField.Words && !line.how.isNot && line.values.any(::isWeak)) } ->
                 FilterProblem.MatchesEverything
             !acts -> FilterProblem.NoAction
             list(accountId).size >= MOST && list(accountId).none { it.id == filter.id } -> FilterProblem.TooMany
@@ -63,6 +63,13 @@ internal class SampleFilters(accounts: Collection<String>) {
         )
         kept[accountId] = if (list.any { it.id == saved.id }) list.map { if (it.id == saved.id) saved else it } else list + saved
         return saved
+    }
+
+    /** The places filters name follow a rename ([ids], each old id's new one), as the engine's do. */
+    fun follow(accountId: String, ids: Map<String, String>) {
+        kept[accountId] = list(accountId).map { filter ->
+            filter.copy(labelIds = filter.labelIds.map { ids[it] ?: it }, moveTo = filter.moveTo?.let { ids[it] ?: it })
+        }
     }
 
     fun delete(accountId: String, id: String) {
@@ -111,13 +118,13 @@ internal class SampleFilters(accounts: Collection<String>) {
                 Regex((if (value.startsWith("@")) "" else "(?<![\\p{L}\\p{N}])") + Regex.escape(value), RegexOption.IGNORE_CASE).containsMatchIn(text)
             fun isIn(texts: List<String>, line: FilterLine): Boolean = line.values.any { value ->
                 texts.any { text ->
-                    when (line.how) {
+                    when (line.how.plain) {
                         RuleHow.HAS -> has(text, value)
                         RuleHow.IS -> text.equals(value, ignoreCase = true)
                         RuleHow.AT -> text.substringAfterLast('@').trimEnd('>').let { it.equals(value, ignoreCase = true) || it.endsWith(".$value", ignoreCase = true) }
                         RuleHow.STARTS -> text.startsWith(value, ignoreCase = true)
                         RuleHow.ENDS -> text.endsWith(value, ignoreCase = true)
-                        RuleHow.PATTERN -> pattern(value)?.containsMatchIn(text) == true
+                        else -> pattern(value)?.containsMatchIn(text) == true
                     }
                 }
             }
@@ -144,7 +151,8 @@ internal class SampleFilters(accounts: Collection<String>) {
             }
             val ask = FilterSearch.ask(filter)
             val (exceptions, wanted) = ask.lines.partition { it.isException }
-            return (if (ask.any) wanted.any(::isSo) else wanted.all(::isSo)) && exceptions.none(::isSo)
+            fun catches(line: FilterLine) = isSo(line) != line.how.isNot
+            return (if (ask.any) wanted.any(::catches) else wanted.all(::catches)) && exceptions.none(::catches)
         }
     }
 }

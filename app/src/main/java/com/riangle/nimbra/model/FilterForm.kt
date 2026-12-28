@@ -239,13 +239,13 @@ class FilterForm(
     /** Compares [line]'s values as [how] says. One value that becomes a pattern, or was one, goes back in the field, to be written on. */
     fun compare(line: FilterFormLine, how: RuleHow) {
         if (line.how == how) return
-        val rewrites = (how == RuleHow.PATTERN || line.how == RuleHow.PATTERN) && line.typed.isBlank() && line.values.size == 1
+        val rewrites = (how.plain == RuleHow.PATTERN) != (line.how.plain == RuleHow.PATTERN) && line.typed.isBlank() && line.values.size == 1
         line.how = how
         if (rewrites) {
             line.typed = line.values.single()
             line.values = emptyList()
         }
-        focus = line.id
+        if (line.field != FilterField.Attachment) focus = line.id
         change()
     }
 
