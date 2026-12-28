@@ -10,6 +10,7 @@ import com.riangle.nimbra.core.MailFilter
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.MailboxSection
+import com.riangle.nimbra.core.PhoneComputer
 import com.riangle.nimbra.core.PhoneSetup
 import com.riangle.nimbra.core.Preferences
 import com.riangle.nimbra.core.ScheduledSend
@@ -182,6 +183,10 @@ data class AppState(
     val appPasswords: Map<String, AppPasswordProvider> = emptyMap(),
     /** Scan code from computer, while its page is up: how far it is (AppModelComputer). */
     val computerScan: ComputerScan = ComputerScan.Looking,
+    /** The computers this phone was set up from, which can send it accounts added there later. */
+    val pairedComputers: List<PhoneComputer> = emptyList(),
+    /** They are being asked now. */
+    val isAskingComputers: Boolean = false,
     /** A sign-in is under way (the provider's page, then the engine finishing it). */
     val isSigningIn: Boolean = false,
     /**

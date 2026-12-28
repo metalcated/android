@@ -2,19 +2,24 @@ package com.riangle.nimbra.model
 
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.BackupReview
+import com.riangle.nimbra.core.FromComputer
 import com.riangle.nimbra.core.PhoneCalendar
+import com.riangle.nimbra.core.PhoneComputer
 import com.riangle.nimbra.core.PhoneSetup
 import com.riangle.nimbra.core.PhoneSetupException
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 // Setting this phone up from a computer (iOS: ComputerScan.swift, AppModel+ComputerScan.swift):
 // the QR code Nimbra shows there (Settings › Accounts › Set up your phone) read with the camera,
 // what the computer gives over the local network once its user says yes, and its accounts added
 // here: its settings go in as a backup's do, then its sign-ins. Nothing changes here before
-// `addFromComputer`. The scan is the model's, so turning the phone does not end it.
+// `addFromComputer`. The scan is the model's, so turning the phone does not end it. This phone
+// stays paired with the computer, and gets what its user sends here later (`followComputers`).
 
 /** How far a scan is, step by step. */
 sealed interface ComputerScan {
@@ -40,15 +45,26 @@ class ComputerOffer(
     val signedIn: List<String>,
     /** Its calendar accounts and links. */
     val calendars: List<PhoneCalendar>,
+    /** The computer this phone stays paired with once they are added; null when it does not pair (an older Nimbra). */
+    val computer: PhoneComputer? = null,
+    /** There are accounts here already: only those that are not are added, and this phone's settings stay. */
+    val isInUse: Boolean = false,
+    /** What the computer knows this phone as. */
+    val deviceName: String = "",
 ) {
     val review: BackupReview get() = settings.review
+
+    /** All it had for this phone is here: there is only the pairing to keep. */
+    val hasNothingNew: Boolean
+        get() = isInUse && computer != null && calendars.isEmpty() &&
+            review.accounts.isEmpty() && review.added.isEmpty() && review.missing.isEmpty()
 
     fun isSignedIn(email: String): Boolean = signedIn.any { it.equals(email, ignoreCase = true) }
 }
 
 /** What was added from a computer, and what still needs something. */
 data class ComputerAccounts(
-    /** The accounts that came, by id, as they are listed here. `AppState.signedOut` has those that need signing in to. */
+    /** The accounts that came or were signed in to, by id, as they are listed here. `AppState.signedOut` has those that need signing in to. */
     val accounts: List<String> = emptyList(),
     /** The mail accounts that came signed in. */
     val signedIn: List<String> = emptyList(),
@@ -59,6 +75,10 @@ data class ComputerAccounts(
     val calendarsToSignIn: List<String> = emptyList(),
     /** Google accounts whose calendars can't come to this build, by address. */
     val calendarsLeftOut: List<String> = emptyList(),
+    /** The computer this phone is paired with now. */
+    val computer: PhoneComputer? = null,
+    /** There were accounts here before. */
+    val wasInUse: Boolean = false,
 )
 
 /** What to say of a scan that failed, and what helps. */
@@ -86,6 +106,9 @@ fun AppModel.sawCode(text: String, deviceName: String) {
     phoneSetup = setup
     scanIs(ComputerScan.Asking())
     work.launch {
+        // It hears first what is here, to offer the rest.
+        engine(null) { it.tellPhoneSetup(setup) }
+        if (setup !== phoneSetup) return@launch
         val number = launch { showNumberOf(setup) }
         val received = host.call { runCatching { setup.receive(text, deviceName) } }
         number.cancel()
@@ -95,15 +118,19 @@ fun AppModel.sawCode(text: String, deviceName: String) {
             return@launch
         }
         // Refused, the alert says why.
-        val review = engine(null, report = true) { it.reviewSettingsBackup(settings) }
+        val review = engine(null, report = true) { it.reviewComputerSettings(settings) }
         if (setup !== phoneSetup) return@launch
-        scanIs(
-            if (review == null) {
-                ComputerScan.Failed(PhoneSetupException.Interrupted().help)
-            } else {
-                ComputerScan.Review(ComputerOffer(PendingBackupImport("", settings, review), setup.signedIn(), setup.calendars()))
-            },
+        if (review == null) {
+            scanIs(ComputerScan.Failed(PhoneSetupException.Interrupted().help))
+            return@launch
+        }
+        val offer = ComputerOffer(
+            PendingBackupImport("", settings, review), setup.signedIn(), setup.calendars(),
+            computer = setup.computer(), isInUse = _state.value.allAccounts.isNotEmpty(), deviceName = deviceName,
         )
+        scanIs(ComputerScan.Review(offer))
+        // Nothing to look at first: the computer's user chose Pair.
+        if (offer.hasNothingNew) addFromComputer()
     }
 }
 
@@ -118,8 +145,9 @@ private suspend fun AppModel.showNumberOf(setup: PhoneSetup) {
 }
 
 /**
- * Adds what the computer gave: its settings as a backup's, then the sign-ins that came with
- * them. The review stays up when it could not be (the alert says why). Leaving the page does not
+ * Adds the accounts the computer gave, then the sign-ins that came with them. With accounts here
+ * already nothing else changes; without any, the computer's preferences come too, as a backup's
+ * do. The review stays up when it could not be (the alert says why). Leaving the page does not
  * stop it half way.
  */
 fun AppModel.addFromComputer() {
@@ -134,13 +162,24 @@ fun AppModel.addFromComputer() {
             if (added != null) phoneSetup = null
             scanIs(if (added != null) ComputerScan.Added(added) else ComputerScan.Review(offer))
         }
-        if (added != null) bringUpToDate(added)
+        if (added != null) {
+            if (!added.wasInUse && _state.value.accountId != null) showInbox()
+            openAccounts(added.accounts, added.signedIn, added.calendars)
+            // The computer hears what is here now, and lists it.
+            if (added.computer != null) askComputers(offer.deviceName)
+        }
     }
 }
 
-/** Imports the settings, then keeps the sign-ins. Null when they were refused. */
+/** Adds the accounts, then keeps the sign-ins. Null when they were refused. */
 private suspend fun AppModel.added(offer: ComputerOffer, setup: PhoneSetup): ComputerAccounts? {
-    val done = importSettingsBackup(offer.settings) ?: return null
+    val bytes = offer.settings.bytes
+    val done = if (_state.value.allAccounts.isEmpty()) {
+        importSettings(bytes) { it.importComputerSettings(bytes) }
+    } else {
+        engine(null, report = true) { it.importComputerSettings(bytes) }?.also { accountsCame(it.added) }
+    } ?: return null
+    val computer = setup.computer()
     val kept = engine(null, report = true) { it.keepPhoneSignIns(setup) }
     _state.update { state ->
         state.copy(
@@ -148,26 +187,120 @@ private suspend fun AppModel.added(offer: ComputerOffer, setup: PhoneSetup): Com
             phase = if (state.accounts.isEmpty()) state.phase else Phase.SignedIn,
         )
     }
-    val came = (done.accounts + done.added).map { it.lowercase() }.toSet()
+    loadComputers()
+    val came = done.added.map { it.lowercase() }.toSet()
+    val signedIn = kept?.accounts.orEmpty()
     return ComputerAccounts(
-        accounts = _state.value.allAccounts.filter { it.email.lowercase() in came }.map { it.id },
-        signedIn = kept?.accounts.orEmpty(),
+        accounts = _state.value.allAccounts.filter { it.email.lowercase() in came || it.id in signedIn }.map { it.id },
+        signedIn = signedIn,
         missing = done.missing,
         calendars = kept?.calendars.orEmpty(),
         calendarsToSignIn = kept?.calendarsToSignIn.orEmpty(),
         calendarsLeftOut = kept?.calendarsLeftOut.orEmpty(),
+        computer = computer,
+        wasInUse = offer.isInUse,
     )
 }
 
-/** The mail and the calendars of what was added, while its page says so. */
-private suspend fun AppModel.bringUpToDate(added: ComputerAccounts) {
+/** The accounts [added] are here now, and nothing else changed: listed, waiting for their sign-ins. */
+private suspend fun AppModel.accountsCame(added: List<String>) {
+    if (added.isEmpty()) return
+    reloadAccounts()
+    waitForSignIns(added)
+}
+
+/** [accounts] and [calendars] that came from a computer, up to date for the first time. */
+private suspend fun AppModel.openAccounts(accounts: List<String>, signedIn: List<String>, calendars: List<String>) {
     readCalendar()
-    if (_state.value.accountId != null) showInbox()
-    refreshAll()
+    if (accounts.isNotEmpty()) refreshAll()
     // New sign-ins: their push is made with what they allow.
-    syncPush(reenabling = added.signedIn.toSet())
+    if (signedIn.isNotEmpty()) syncPush(reenabling = signedIn.toSet())
     bringMailCalendars()
-    if (added.calendars.isNotEmpty()) syncCalendars()
+    if (calendars.isNotEmpty()) syncCalendars()
+}
+
+// The computers this phone is paired with
+
+/** How long after one look the paired computers are asked again, while the app is in front. */
+internal const val COMPUTER_WAIT_MS = 60_000L
+
+/** The computers this phone is paired with, as the engine has them. */
+suspend fun AppModel.loadComputers() {
+    val computers = engine(null) { it.pairedComputers() } ?: return
+    _state.update { it.copy(pairedComputers = computers) }
+}
+
+/**
+ * Asks the paired computers at once and then every minute, until cancelled: the root runs it
+ * while the app is started. A computer sends only what its user picked there for this phone,
+ * which it knows as [deviceName].
+ */
+suspend fun AppModel.followComputers(deviceName: String) {
+    if (_state.value.phase != Phase.SignedIn) return
+    loadComputers()
+    while (currentCoroutineContext().isActive) {
+        if (_state.value.pairedComputers.isNotEmpty() && _state.value.hasNetwork) {
+            val news = askComputers(deviceName)
+            if (news.isNotEmpty()) show(Toast(Toast.What.CameFromComputer(news), durationMs = 8_000))
+        }
+        upkeep.sleep(COMPUTER_WAIT_MS)
+    }
+}
+
+/**
+ * Asks the paired computers for what was picked for this phone since, which comes signed in
+ * where it can. What came, in sentences; none for nothing, the usual answer.
+ */
+suspend fun AppModel.askComputers(deviceName: String): List<Words> {
+    if (_state.value.isAskingComputers) return emptyList()
+    _state.update { it.copy(isAskingComputers = true) }
+    try {
+        val given = engine(null) { it.newFromComputers(deviceName) }.orEmpty()
+        if (given.isEmpty()) return emptyList()
+        val added = given.flatMap { it.added }
+        accountsCame(added)
+        val signedIn = given.flatMap { it.signIns.accounts }
+        _state.update { it.copy(signedOut = it.signedOut - signedIn.toSet()) }
+        // One of them may have another name or place by now.
+        loadComputers()
+        val came = added.map { it.lowercase() }.toSet()
+        openAccounts(
+            _state.value.allAccounts.filter { it.email.lowercase() in came }.map { it.id },
+            signedIn, given.flatMap { it.signIns.calendars },
+        )
+        return given.flatMap { told(it) }
+    } finally {
+        _state.update { it.copy(isAskingComputers = false) }
+    }
+}
+
+/** Ends the pairing with a computer. The accounts that came from it stay. */
+fun AppModel.forgetComputer(computer: PhoneComputer) {
+    work.launch {
+        engine(null, report = true) { it.forgetComputer(computer.id) }
+        loadComputers()
+    }
+}
+
+/** What a computer gave, and what it still needs. */
+private fun AppModel.told(given: FromComputer): List<Words> = buildList {
+    val state = _state.value
+    val signIns = given.signIns
+    val calendars = state.calendar.sources.filter { it.id in signIns.calendars || it.id in signIns.calendarsToSignIn }
+    val came = given.added + calendars.map { it.name }
+    if (came.isNotEmpty()) {
+        val name = given.computer.name
+        add(
+            if (name.isEmpty()) Words.Listing(R.string.computer_added_unnamed, emptyList(), came)
+            else Words.Listing(R.string.computer_added_from, listOf(name), came),
+        )
+    }
+    val waiting = state.allAccounts.filter { it.id in state.signedOut && it.email in given.added }.map { it.email }
+    if (waiting.isNotEmpty()) add(Words.Listing(R.string.backup_sign_in_to, emptyList(), waiting))
+    val calendarsWaiting = calendars.filter { it.id in signIns.calendarsToSignIn }.map { it.name }
+    if (calendarsWaiting.isNotEmpty()) add(Words.Listing(R.string.computer_calendars_to_sign_in, emptyList(), calendarsWaiting))
+    val stayed = given.missing + signIns.calendarsLeftOut
+    if (stayed.isNotEmpty()) add(Words.Listing(R.string.computer_stays, emptyList(), stayed))
 }
 
 /**
@@ -191,11 +324,21 @@ internal fun AppModel.showComputerScan(name: String?) {
         PendingBackupImport("", ByteArray(0), BackupReview(emptyList(), listOf(SampleData.work.email, SampleData.personal.email, "ana@gmail.com"), emptyList())),
         signedIn = listOf(SampleData.work.email, SampleData.personal.email),
         calendars = listOf(PhoneCalendar("Family", signedIn = true), PhoneCalendar("ana@gmail.com", signedIn = false)),
+        computer = SampleEngine.computers.first(),
     )
     when (name) {
         "number" -> scanIs(ComputerScan.Asking("482 913"))
         "failed" -> scanIs(ComputerScan.Failed(PhoneSetupException.NotFound().help))
         "review" -> scanIs(ComputerScan.Review(offer))
+        "new" -> scanIs(
+            ComputerScan.Review(
+                ComputerOffer(
+                    PendingBackupImport("", ByteArray(0), BackupReview(emptyList(), listOf("team@example.com"), emptyList())),
+                    signedIn = listOf("team@example.com"), calendars = emptyList(), computer = offer.computer, isInUse = true,
+                ),
+            ),
+        )
+        "paired" -> scanIs(ComputerScan.Added(ComputerAccounts(computer = offer.computer, wasInUse = true)))
         "added" -> {
             _state.update { it.copy(signedOut = it.signedOut + SampleData.personal.id) }
             scanIs(
@@ -204,6 +347,7 @@ internal fun AppModel.showComputerScan(name: String?) {
                         accounts = listOf(SampleData.work.id, SampleData.personal.id),
                         signedIn = listOf(SampleData.work.id),
                         calendarsLeftOut = listOf("ana@gmail.com"),
+                        computer = offer.computer,
                     ),
                 ),
             )

@@ -277,7 +277,7 @@ class MainActivity : ComponentActivity() {
             "add-account" -> AddAccountStart.Providers
             "other-address" -> AddAccountStart.OtherAddress
             "gmail" -> AddAccountStart.Gmail
-            // `--es scanDemo number|failed|review|added` (with the sample mail): a step of it.
+            // `--es scanDemo number|failed|review|new|added|paired` (with the sample mail): a step of it.
             "computer" -> AddAccountStart.Computer.also { if (demo) model.showComputerScan(intent.getStringExtra(SCAN_DEMO)) }
             else -> null
         }
@@ -333,11 +333,12 @@ class MainActivity : ComponentActivity() {
                             } else {
                                 SampleSpaces()
                             }
+                            val paired = intent.getStringExtra(SETTINGS) == "computers"
                             EngineHost(
                                 if (zero) {
-                                    SampleEngine(items = emptyList(), accounts = accounts, offline = offline, preferences = preferences, draftsSentElsewhere = sentElsewhere, spaceKeeper = spaces)
+                                    SampleEngine(items = emptyList(), accounts = accounts, offline = offline, preferences = preferences, draftsSentElsewhere = sentElsewhere, spaceKeeper = spaces, hasComputers = paired)
                                 } else {
-                                    SampleEngine(accounts = accounts, offline = offline, firstSync = firstSync, preferences = preferences, draftsSentElsewhere = sentElsewhere, spaceKeeper = spaces)
+                                    SampleEngine(accounts = accounts, offline = offline, firstSync = firstSync, preferences = preferences, draftsSentElsewhere = sentElsewhere, spaceKeeper = spaces, hasComputers = paired)
                                 },
                                 OAuthConfig.bundled,
                                 functions = SampleEngine.functions,
@@ -399,7 +400,7 @@ class MainActivity : ComponentActivity() {
          */
         const val IMAP_DEMO = "imapDemo"
 
-        /** `--es scanDemo number|failed|review|added`: a step of `--es present computer`, on the sample mail. */
+        /** `--es scanDemo number|failed|review|new|added|paired`: a step of `--es present computer`, on the sample mail. */
         const val SCAN_DEMO = "scanDemo"
 
         /** `--ez emptyBin true`: the first Trash or Spam opened asks to be emptied. */
