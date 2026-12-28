@@ -151,6 +151,9 @@ class FilterForm(
     /** What it asked when it was opened: written back as it is while its lines say the same. */
     private val opened: FilterAsk
 
+    /** The filter it was when it was opened ([isChanged]). */
+    private val first: MailFilter
+
     init {
         when {
             filter != null -> FilterSearch.ask(filter).let { ask ->
@@ -164,9 +167,13 @@ class FilterForm(
             else -> lines += FilterFormLine(FilterField.From).also { focus = it.id }
         }
         opened = asked()
+        first = made(emptyList())
     }
 
     val isNew: Boolean get() = filter == null
+
+    /** Something was written or picked since it was opened: only its own buttons and Back leave it then, not a tap beside its sheet or a pull. */
+    val isChanged: Boolean get() = made(emptyList()) != first
 
     /** The lines mail must match. */
     val wanted: List<FilterFormLine> get() = lines.filterNot { it.isException }

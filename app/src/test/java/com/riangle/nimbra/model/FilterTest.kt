@@ -161,6 +161,25 @@ class FilterTest {
         assertTrue(form.takesDomain(from))
     }
 
+    @Test fun whatIsWrittenHoldsItsSheetOpen() {
+        val made = FilterForm("g1", hasLabels = true, source = FilterSource("ana@mail.com", "Hello"))
+        assertFalse(made.isChanged)
+        // An empty line is nothing to lose.
+        made.add(FilterField.Body)
+        assertFalse(made.isChanged)
+        made.type(made.lines.last(), "x")
+        assertTrue(made.isChanged)
+        made.type(made.lines.last(), "")
+        assertFalse(made.isChanged)
+        made.turn(FilterAction.Star, true)
+        assertTrue(made.isChanged)
+
+        val kept = FilterForm("g1", hasLabels = true, filter = filter("from:cleo").copy(markRead = true))
+        assertFalse(kept.isChanged)
+        kept.compare(kept.lines[0], RuleHow.PATTERN)
+        assertTrue(kept.isChanged)
+    }
+
     @Test fun aFilterOpenedAndSavedKeepsItsSearchAsItWas() = runTest {
         val engine = engine()
         // Not how it would be written here.

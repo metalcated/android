@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,7 +30,8 @@ import com.riangle.nimbra.model.closeFilterForm
 
 /**
  * "Filter messages like this": a new filter's page as a sheet over its conversation, which is
- * there again once it is saved or closed. On a tablet ([centred], the window [width] by
+ * there again once it is saved or closed. What was changed is not lost to a tap beside it or a
+ * pull: Close and Back leave it then. On a tablet ([centred], the window [width] by
  * [height] dp) the centred page Settings is there.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -58,13 +60,16 @@ fun FilterSheet(model: AppModel, state: AppState, centred: Boolean, width: Float
     ModalBottomSheet(
         onDismissRequest = { model.closeFilterForm(form) },
         sheetState = sheet,
+        // Going down once it is saved is not a pull.
+        sheetGesturesEnabled = !form.isChanged,
         containerColor = NimbraTheme.colors.surfaceRaised,
         contentColor = NimbraTheme.colors.textPrimary,
         dragHandle = null,
+        properties = ModalBottomSheetProperties(shouldDismissOnClickOutside = !form.isChanged),
     ) {
         Box(Modifier.fillMaxSize().statusBarsPadding()) {
             FilterFormScreen(model, state, form, SheetLeading.Close) { model.closeFilterForm(form) }
-            BottomSheetDefaults.DragHandle(Modifier.align(Alignment.TopCenter).offset(y = (-16).dp), color = NimbraTheme.colors.textFaint)
+            if (!form.isChanged) BottomSheetDefaults.DragHandle(Modifier.align(Alignment.TopCenter).offset(y = (-16).dp), color = NimbraTheme.colors.textFaint)
         }
     }
 }
