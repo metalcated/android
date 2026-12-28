@@ -40,16 +40,19 @@ import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.SectionHeader
+import com.riangle.nimbra.model.Answer
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.LabelRequest
 import com.riangle.nimbra.model.RelatedMail
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.canFilterLike
 import com.riangle.nimbra.model.gmailUrl
+import com.riangle.nimbra.model.hasFilesToAnswer
 import com.riangle.nimbra.model.hasLabels
 import com.riangle.nimbra.model.isInboxLike
 import com.riangle.nimbra.model.isOwnAddress
 import com.riangle.nimbra.model.relatedPerson
+import com.riangle.nimbra.model.replyAllReachesOthers
 import com.riangle.nimbra.model.restoringAction
 import com.riangle.nimbra.model.sortsSender
 
@@ -59,6 +62,8 @@ import com.riangle.nimbra.model.sortsSender
  * related opens Search.
  */
 class ThreadRowActions(
+    /** Reply, Reply all, Forward, Forward as attachment and Reply with attachments. */
+    val answer: (Answer, ThreadKey) -> Unit,
     val markRead: (ThreadKey) -> Unit,
     val markUnread: (ThreadKey) -> Unit,
     val toggleStar: (ThreadKey) -> Unit,
@@ -81,9 +86,11 @@ class ThreadRowActions(
 
 /**
  * The parts of a row's menu, in order, each under its name (the Mac's `RowSection`): what takes
- * the mail away is last. [isRow]: its choices are buttons side by side, to save room.
+ * the mail away is last. [isRow]: its choices with a picture are buttons side by side, to save
+ * room, and any others are under them.
  */
 enum class RowSection(@param:StringRes val title: Int, val isRow: Boolean = false) {
+    Respond(R.string.row_section_respond, isRow = true),
     Mark(R.string.row_section_mark, isRow = true),
     Organize(R.string.row_section_organize),
     Find(R.string.row_section_find),
@@ -112,7 +119,9 @@ data class RowMenuItem(
 }
 
 /**
- * A row's menu in [mailbox], in the Mac's sections (desktop's `menus.rs`). Mark: as read or
+ * A row's menu in [mailbox], in the Mac's sections (desktop's `menus.rs`). Respond (not in
+ * Drafts): Reply, Reply all where it reaches anyone else (or that is not known yet), Forward,
+ * then Forward as attachment and, where there are files, Reply with attachments. Mark: as read or
  * unread, Star or Remove star, Mark done (an inbox), and where the list can select, Select,
  * picking the row ([select]). Organize: Move to inbox (Done, Spam, Trash), Move to…, Label…
  * (accounts with labels), Always show in… (where Nimbra sorts the inbox) and Filter messages
@@ -132,6 +141,14 @@ fun rowMenuItems(
     fun item(section: RowSection, @StringRes text: Int, icon: NimbraIcon? = null, arg: String? = null, run: () -> Unit) =
         add(RowMenuItem(text, section.ordinal, destructive = section == RowSection.Remove, arg = arg, icon = icon, section = section, run = run))
 
+    if (mailbox != Mailbox.Drafts) {
+        fun answer(@StringRes text: Int, answer: Answer, icon: NimbraIcon? = null) = item(RowSection.Respond, text, icon) { actions.answer(answer, key) }
+        answer(R.string.reply, Answer.Reply, NimbraIcon.Reply)
+        if (state.replyAllReachesOthers(key) != false) answer(R.string.reply_all, Answer.ReplyAll, NimbraIcon.ReplyAll)
+        answer(R.string.forward, Answer.Forward, NimbraIcon.Forward)
+        answer(R.string.forward_as_attachment, Answer.ForwardAsAttachment)
+        if (state.hasFilesToAnswer(key, row.hasAttachments)) answer(R.string.reply_with_attachments, Answer.ReplyWithAttachments)
+    }
     if (row.unread) {
         item(RowSection.Mark, R.string.mark_as_read, NimbraIcon.MailOpen) { actions.markRead(key) }
     } else {
@@ -207,8 +224,12 @@ fun ThreadRowMenu(expanded: Boolean, onDismiss: () -> Unit, items: List<RowMenuI
             }
             when {
                 section == null -> for (item in group) MenuItem(item) { run(item) }
-                section.isRow -> Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(horizontal = 6.dp)) {
-                    for (item in group) MenuButton(item, Modifier.weight(1f)) { run(item) }
+                section.isRow -> {
+                    val (buttons, rows) = group.partition { it.icon != null }
+                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(horizontal = 6.dp)) {
+                        for (item in buttons) MenuButton(item, Modifier.weight(1f)) { run(item) }
+                    }
+                    for (item in rows) MenuRow(item) { run(item) }
                 }
                 else -> for (item in group) MenuRow(item) { run(item) }
             }
