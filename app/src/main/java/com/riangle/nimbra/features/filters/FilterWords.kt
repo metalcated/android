@@ -1,10 +1,13 @@
 package com.riangle.nimbra.features.filters
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.MailFilter
+import com.riangle.nimbra.core.RuleHow
 import com.riangle.nimbra.model.FilterField
+import com.riangle.nimbra.model.FilterLine
 import com.riangle.nimbra.model.FilterSearch
 import com.riangle.nimbra.model.MailLabel
 
@@ -13,28 +16,52 @@ val FilterField.label: Int
     get() = when (this) {
         FilterField.From -> R.string.filters_from
         FilterField.To -> R.string.filters_to
+        FilterField.Cc -> R.string.filters_cc
+        FilterField.Recipient -> R.string.filters_recipient
         FilterField.Subject -> R.string.filters_subject
-        FilterField.Words -> R.string.filters_words
-        FilterField.Without -> R.string.filters_without
+        FilterField.Body -> R.string.filters_body
+        FilterField.Text -> R.string.filters_text
+        FilterField.File -> R.string.filters_file
         FilterField.Attachment -> R.string.filters_attachment
+        FilterField.Words -> R.string.filters_words
+    }
+
+/** How a line's values are compared, after its field's name: "From contains". */
+val RuleHow.label: Int
+    get() = when (this) {
+        RuleHow.HAS -> R.string.filters_how_has
+        RuleHow.IS -> R.string.filters_how_is
+        RuleHow.AT -> R.string.filters_how_at
+        RuleHow.STARTS -> R.string.filters_how_starts
+        RuleHow.ENDS -> R.string.filters_how_ends
+        RuleHow.PATTERN -> R.string.filters_how_pattern
     }
 
 /** Several of a line's values: any is enough. */
 @Composable
 internal fun either(values: List<String>): String = values.joinToString(" ${stringResource(R.string.filters_or)} ")
 
-/** A filter's search in words: "Subject invoice or receipt, Has an attachment". */
+/** What a filter matches, in words: "Subject invoice or receipt, Has an attachment, except From is ana@example.com". */
 @Composable
-internal fun searchInWords(query: String): String {
-    val lines = FilterSearch.read(query).map { line ->
-        val label = stringResource(line.field.label)
-        when (line.field) {
-            FilterField.Words -> either(line.values)
-            FilterField.Attachment -> label
-            else -> "$label ${either(line.values)}"
-        }
+internal fun matchInWords(filter: MailFilter): String {
+    val ask = remember(filter) { FilterSearch.ask(filter) }
+    val (exceptions, wanted) = ask.lines.partition { it.isException }
+    val or = " ${stringResource(R.string.filters_or)} "
+    val matches = wanted.map { inWords(it) }.joinToString(if (ask.any) or else ", ")
+    if (exceptions.isEmpty()) return matches
+    val left = exceptions.map { inWords(it) }.joinToString(or)
+    return if (matches.isEmpty()) stringResource(R.string.filters_all_but, left) else stringResource(R.string.filters_but, matches, left)
+}
+
+@Composable
+private fun inWords(line: FilterLine): String {
+    val label = stringResource(line.field.label)
+    return when {
+        line.field == FilterField.Words -> either(line.values)
+        line.field == FilterField.Attachment -> label
+        line.how == RuleHow.HAS -> "$label ${either(line.values)}"
+        else -> "$label ${stringResource(line.how.label)} ${either(line.values)}"
     }
-    return lines.joinToString(", ")
 }
 
 /** What a filter does: "Skip the inbox, label Finance"; empty when all of it was for a label that is gone. */

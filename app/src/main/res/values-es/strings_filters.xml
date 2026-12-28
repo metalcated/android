@@ -27,7 +27,6 @@
     <string name="filters_to">Para</string>
     <string name="filters_subject">Asunto</string>
     <string name="filters_words">Contiene las palabras</string>
-    <string name="filters_without">No contiene</string>
     <string name="filters_attachment">Tiene archivo adjunto</string>
     <string name="filters_from_placeholder">Nombre, dirección o dominio</string>
     <string name="filters_any">Cualquiera</string>

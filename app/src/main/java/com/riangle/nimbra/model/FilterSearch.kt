@@ -1,30 +1,59 @@
 package com.riangle.nimbra.model
 
+import com.riangle.nimbra.core.MailFilter
+import com.riangle.nimbra.core.MailRule
+import com.riangle.nimbra.core.RuleCondition
+import com.riangle.nimbra.core.RuleField
+import com.riangle.nimbra.core.RuleHow
 import java.text.BreakIterator
 
-/** What a line of a filter's search looks at. */
-enum class FilterField(val key: String?) {
-    From("from"), To("to"), Subject("subject"),
+/** What a line of a filter looks at: [key] is its search word, where there is one; [rule] what the engine's rules call it. */
+enum class FilterField(val key: String?, val rule: RuleField) {
+    From("from", RuleField.FROM), To("to", RuleField.TO), Cc("cc", RuleField.CC), Recipient(null, RuleField.RECIPIENT),
+    Subject("subject", RuleField.SUBJECT), Body(null, RuleField.BODY), Text(null, RuleField.TEXT), File("filename", RuleField.FILE),
+    Attachment(null, RuleField.ATTACHMENT),
 
-    /** Anywhere in the mail, and whatever fits no other field (`newer_than:7d`, `from:a OR subject:b`), as typed. */
-    Words(null),
+    /** Anywhere in the mail, and whatever fits no other field (`newer_than:7d`, `from:a OR subject:b` beside more), as typed. */
+    Words(null, RuleField.WORDS);
 
-    /** Words mail must not have: every one of them is left out. */
-    Without(null),
-    Attachment(null),
+    /** It is about people. */
+    val isPeople: Boolean get() = this == From || this == To || this == Cc || this == Recipient
+
+    /** The ways it is compared, the usual one first, as the engine's `rule_hows` has them. */
+    val hows: List<RuleHow>
+        get() = when (this) {
+            From, To, Cc, Recipient -> RuleHow.entries
+            Subject, File -> RuleHow.entries - RuleHow.AT
+            Body, Text -> listOf(RuleHow.HAS, RuleHow.PATTERN)
+            Attachment, Words -> listOf(RuleHow.HAS)
+        }
 }
 
-/** One line of a filter's search: any of [values] is enough ([FilterField.Without]: none may be there). */
-data class FilterLine(val field: FilterField, val values: List<String> = emptyList()) {
-    /** Nothing asked yet: it is left out of the search. */
+/** One line of a filter: any of [values], compared as [how] says, is enough; for an exception ([isException]), none may be there. */
+data class FilterLine(
+    val field: FilterField, val values: List<String> = emptyList(), val how: RuleHow = RuleHow.HAS, val isException: Boolean = false,
+) {
+    /** Nothing asked yet: it is left out. */
     val isEmpty: Boolean get() = this.field != FilterField.Attachment && values.isEmpty()
+
+    /** A search has a word for it; else only a rule does. */
+    val isSearch: Boolean get() = how == RuleHow.HAS && this.field != FilterField.Body && this.field != FilterField.Text
+}
+
+/** All a filter asks of mail: its [lines], every one of which must match, or with [any], one; and none of its exceptions. */
+data class FilterAsk(val lines: List<FilterLine>, val any: Boolean = false)
+
+/** What a filter matches, as the engine keeps it: a search, or where no search says it, a rule. */
+data class FilterMatch(val query: String, val rule: MailRule? = null) {
+    val isEmpty: Boolean get() = query.isBlank() && rule == null
 }
 
 /**
  * A filter's search as lines, and back (iOS: FilterSearch). The engine reads a search as groups
  * that must all match, each of terms joined by OR (`query.rs`); here a group is a line, and a
  * group that fits no field is a line of [FilterField.Words] that writes back the same text, so
- * nothing of a filter made elsewhere is lost.
+ * nothing of a filter made elsewhere is lost. What no search says (a pattern, words in the text
+ * alone) is written as one of the engine's rules (`rules.rs`), which reads searches the same way.
  */
 object FilterSearch {
     /** The longest search the engine takes, in UTF-8 bytes. */
@@ -35,22 +64,62 @@ object FilterSearch {
 
     // Writing
 
-    /** The search [lines] ask for, side by side as all of them must match. */
-    fun write(lines: List<FilterLine>): String = lines.filterNot { it.isEmpty }.joinToString(" ") { line ->
-        when (line.field) {
-            FilterField.Attachment -> "has:attachment"
-            FilterField.Without -> line.values.joinToString(" ") { "-" + quoted(it) }
-            FilterField.Words -> line.values.joinToString(" OR ", transform = ::words)
-            else -> line.values.joinToString(" OR ") { "${line.field.key}:${quoted(it)}" }
+    /** What [ask] is for the engine: a search where one says it and is short enough, else a rule. */
+    fun match(ask: FilterAsk): FilterMatch {
+        val lines = ask.lines.filterNot { it.isEmpty }
+        if (lines.isEmpty()) return FilterMatch("")
+        write(lines, ask.any)?.takeUnless(::isTooLong)?.let { return FilterMatch(it) }
+        fun conditions(isException: Boolean) = lines.filter { it.isException == isException }.map { line ->
+            RuleCondition(line.field.rule, line.how, if (line.field == FilterField.Words) line.values.map(::words) else line.values)
+        }
+        return FilterMatch("", MailRule(any = ask.any, `when` = conditions(false), unless = conditions(true)))
+    }
+
+    /**
+     * The search [lines] ask for, side by side as all of them must match, or with [any] joined by
+     * OR; then what is left out. Null when no search says it.
+     */
+    fun write(lines: List<FilterLine>, any: Boolean = false): String? {
+        val asked = lines.filterNot { it.isEmpty }
+        if (!asked.all { it.isSearch }) return null
+        val (without, wanted) = asked.partition { it.isException }
+        val isAny = any && wanted.size > 1
+        val groups = wanted.map { line -> (if (isAny) singles(line) else terms(line)) ?: return null }
+        val left = without.flatMap { singles(it) ?: return null }.map { "-$it" }
+        val search = if (isAny) listOf(groups.flatten().joinToString(" OR ")) else groups.map { it.joinToString(" OR ") }
+        return (search + left).joinToString(" ")
+    }
+
+    /** The values of [line] as search terms, any one of which is enough; null when they are not. */
+    private fun terms(line: FilterLine): List<String>? = when (line.field) {
+        FilterField.Attachment -> listOf("has:attachment")
+        // Several things at once are not one of several.
+        FilterField.Words -> line.values.map(::words).takeIf { it.size == 1 || it.all { text -> groups(tokens(text)).size == 1 } }
+        FilterField.Recipient -> line.values.flatMap { listOf("to:${quoted(it)}", "cc:${quoted(it)}") }
+        else -> line.values.map { "${line.field.key}:${quoted(it)}" }
+    }
+
+    /** [terms], each of them one term that can stand in an OR with others or be left out. */
+    private fun singles(line: FilterLine): List<String>? {
+        if (line.field != FilterField.Words) return terms(line)
+        return line.values.flatMap { value ->
+            val group = groups(tokens(words(value))).singleOrNull()?.takeIf { group -> group.none { it.not } } ?: return null
+            group.map { if (it.isSyntax || it.hasQuote) it.raw else quoted(it.value) }
         }
     }
 
-    /** What was typed or pasted in [field], as values: split at commas and OR, trimmed, each once. */
-    fun values(field: FilterField, typed: String): List<String> =
-        split(typed).map { if (field == FilterField.Words) asWords(it) else plain(it) }.filter { it.isNotEmpty() }.distinct()
+    /**
+     * What was typed or pasted in [field], as values: split at commas and OR, trimmed, each once.
+     * A pattern is one, as it is.
+     */
+    fun values(field: FilterField, typed: String, how: RuleHow = RuleHow.HAS): List<String> {
+        if (how == RuleHow.PATTERN) return listOf(typed.trim()).filter { it.isNotEmpty() }
+        return split(typed).map { if (field == FilterField.Words) asWords(it) else plain(it) }.filter { it.isNotEmpty() }.distinct()
+    }
 
-    /** A comma or OR after a value being typed: it is one now. Not inside quotes still open. */
-    fun endsValue(typed: String): Boolean = typed.count { it == '"' } % 2 == 0 && split(typed).size > 1
+    /** A comma or OR after a value being typed: it is one now. Not inside quotes still open, nor in a pattern. */
+    fun endsValue(typed: String, how: RuleHow = RuleHow.HAS): Boolean =
+        how != RuleHow.PATTERN && typed.count { it == '"' } % 2 == 0 && split(typed).size > 1
 
     /** Bare when it can be, in quotes when it has spaces or would read as something else. */
     private fun quoted(value: String): String {
@@ -107,32 +176,68 @@ object FilterSearch {
 
     // Reading
 
-    /** [query] as lines, one for each group; the words left out are one line together. */
-    fun read(query: String): List<FilterLine> {
-        val lines = mutableListOf<FilterLine>()
-        for (group in groups(tokens(collapsed(query)))) {
-            val line = line(group)
-            val same = lines.indexOfFirst { it.field == line.field }
-            when {
-                same >= 0 && line.field == FilterField.Without -> lines[same] = FilterLine(line.field, (lines[same].values + line.values).distinct())
-                // Asked twice is asked once.
-                same >= 0 && line.field == FilterField.Attachment -> Unit
-                else -> lines += line
-            }
-        }
-        return lines
+    /** What [filter] asks for, whichever way it is kept. */
+    fun ask(filter: MailFilter): FilterAsk = filter.rule?.let(::ask) ?: ask(filter.query)
+
+    /** [query] as lines, one for each group; or one for each kind in its only group, any of them enough. What is left out comes last. */
+    fun ask(query: String): FilterAsk {
+        val (without, wanted) = groups(tokens(collapsed(query))).partition { it.singleOrNull()?.not == true }
+        val kinds = wanted.singleOrNull()?.let(::kinds).orEmpty()
+        // Asked twice is asked once.
+        val lines = if (kinds.size > 1) kinds else wanted.map(::line).let { all -> all.filterIndexed { i, line -> line.field != FilterField.Attachment || all.indexOf(line) == i } }
+        return FilterAsk(lines + gathered(without.map { kind(it.single()) ?: FilterLine(FilterField.Words, listOf(it.single().alone)) }).map { it.copy(isException = true) }, any = kinds.size > 1)
     }
 
-    private fun line(group: List<Token>): FilterLine {
-        val one = group.singleOrNull()
-        if (one != null && !one.not && one.key == "has" && one.value.lowercase() in attachments) return FilterLine(FilterField.Attachment)
-        if (one != null && one.not && one.key == null && one.isPlain) return FilterLine(FilterField.Without, listOf(one.value))
-        val field = FilterField.entries.firstOrNull { it.key != null && it.key == group.first().key }
-        if (field != null && group.all { !it.not && it.key == field.key && it.isPlain }) {
-            return FilterLine(field, group.map { it.value }.distinct())
-        }
-        return FilterLine(FilterField.Words, group.map { it.asWords }.distinct())
+    /** The lines of [query]. */
+    fun read(query: String): List<FilterLine> = ask(query).lines
+
+    private fun ask(rule: MailRule): FilterAsk {
+        val any = rule.any && rule.`when`.size > 1
+        return FilterAsk(rule.`when`.flatMap { lines(it, isAlone = any) } + rule.unless.flatMap { lines(it, isAlone = true) }.map { it.copy(isException = true) }, any)
     }
+
+    /** A rule's [condition] as a line. Its words are a search: several of them, side by side, are lines of their own, unless it must stay one ([isAlone]). */
+    private fun lines(condition: RuleCondition, isAlone: Boolean): List<FilterLine> {
+        val field = FilterField.entries.first { it.rule == condition.field }
+        if (field != FilterField.Words) return listOf(FilterLine(field, condition.values, condition.how))
+        val searches = condition.values.map { groups(tokens(collapsed(it))) }
+        if (!isAlone && searches.size == 1) return searches.single().map(::line)
+        val values = searches.flatMapIndexed { index, groups ->
+            val group = groups.singleOrNull()
+            when {
+                group != null -> group.map { it.asWords }
+                groups.flatten().any { it.isSyntax } -> listOf(collapsed(condition.values[index]))
+                // Plain words side by side are all of them, not a phrase.
+                else -> listOf(groups.flatten().joinToString(" AND ") { it.raw })
+            }
+        }
+        return listOf(FilterLine(field, values.distinct()))
+    }
+
+    private fun line(group: List<Token>): FilterLine =
+        kinds(group)?.singleOrNull()?.takeIf { it.field != FilterField.Words } ?: FilterLine(FilterField.Words, group.map { it.asWords }.distinct())
+
+    /** The terms of an OR as lines, one for each kind; null when one of them is of none. */
+    private fun kinds(group: List<Token>): List<FilterLine>? {
+        val lines = gathered(group.map { term -> kind(term).takeUnless { term.not } ?: return null })
+        // To or Cc, of the same people.
+        val to = lines.firstOrNull { it.field == FilterField.To }
+        val cc = lines.firstOrNull { it.field == FilterField.Cc }
+        if (to == null || to.values != cc?.values) return lines
+        return lines.filterNot { it === cc }.map { if (it === to) it.copy(field = FilterField.Recipient) else it }
+    }
+
+    /** One term as a line, whether or not it is left out; null for what only the search says (a date, `in:`). */
+    private fun kind(term: Token): FilterLine? {
+        if (term.key == null) return FilterLine(FilterField.Words, listOf(term.alone))
+        if (term.key == "has" && term.value.lowercase() in attachments) return FilterLine(FilterField.Attachment)
+        val field = FilterField.entries.firstOrNull { it.key == term.key } ?: return null
+        return if (term.isPlain) FilterLine(field, listOf(term.value)) else null
+    }
+
+    /** The lines of one field as one, where the first is. */
+    private fun gathered(lines: List<FilterLine>): List<FilterLine> =
+        lines.groupBy { it.field }.map { (field, same) -> FilterLine(field, same.flatMap { it.values }.distinct()) }
 
     /** The terms joined by OR, together; as the engine does, one with nothing to look for is no term. */
     private fun groups(tokens: List<Token>): List<List<Token>> {
@@ -198,6 +303,10 @@ object FilterSearch {
         /** As Has the words holds it, writing back the same. */
         val asWords: String
             get() = if (!isSyntax && isPlain) value else (if (not) "-" else "") + raw
+
+        /** [asWords], without the "-" before it. */
+        val alone: String
+            get() = if (key == null && !isQuoted && value.startsWith("-")) "\"$value\"" else copy(not = false).asWords
     }
 
     private fun tokens(text: String): List<Token> {

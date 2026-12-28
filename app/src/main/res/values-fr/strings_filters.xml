@@ -27,7 +27,6 @@
     <string name="filters_to">À</string>
     <string name="filters_subject">Objet</string>
     <string name="filters_words">Contient les mots</string>
-    <string name="filters_without">Ne contient pas</string>
     <string name="filters_attachment">Contient une pièce jointe</string>
     <string name="filters_from_placeholder">Nom, adresse ou domaine</string>
     <string name="filters_any">Tous</string>

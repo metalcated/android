@@ -65,6 +65,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AppPasswordProvider
+import com.riangle.nimbra.core.CalendarOrigin
 import com.riangle.nimbra.core.PhoneComputer
 import com.riangle.nimbra.design.GroupCard
 import com.riangle.nimbra.design.GroupFootnote
@@ -377,8 +378,13 @@ private fun Result(added: ComputerAccounts, state: AppState, signIn: (Account) -
             }
         }
     }
-    val calendars = state.calendar.sources.filter { it.id in added.calendars || it.id in added.calendarsToSignIn }
-    if (calendars.isNotEmpty() || added.calendarsLeftOut.isNotEmpty()) {
+    // Google's that could not come are here once its mail took an app password.
+    val google = state.calendar.sources.filter { source ->
+        (source.origin as? CalendarOrigin.Account)?.user.orEmpty().let { user -> added.calendarsLeftOut.any { it.equals(user, ignoreCase = true) } }
+    }
+    val calendars = state.calendar.sources.filter { it.id in added.calendars || it.id in added.calendarsToSignIn || it in google }
+    val leftOut = added.calendarsLeftOut.filter { address -> google.none { (it.origin as CalendarOrigin.Account).user.equals(address, ignoreCase = true) } }
+    if (calendars.isNotEmpty() || leftOut.isNotEmpty()) {
         Header(stringResource(R.string.computer_calendars))
         GroupCard {
             calendars.forEachIndexed { index, source ->
@@ -388,12 +394,12 @@ private fun Result(added: ComputerAccounts, state: AppState, signIn: (Account) -
                     ScannedRow(source.name, null, NimbraIcon.Check, colors.accentMint, divider = index > 0)
                 }
             }
-            added.calendarsLeftOut.forEachIndexed { index, address ->
-                ScannedRow(address, stringResource(R.string.computer_calendar_left_out), NimbraIcon.Alert, colors.accentAmber, divider = index > 0 || calendars.isNotEmpty())
+            leftOut.forEachIndexed { index, address ->
+                ScannedRow(address, stringResource(R.string.computer_needs_google), NimbraIcon.Key, colors.accentAmber, divider = index > 0 || calendars.isNotEmpty())
             }
         }
-        // Why, and the way there is.
-        if (added.calendarsLeftOut.isNotEmpty()) GroupFootnote(stringResource(R.string.calendar_google))
+        // The ways there are.
+        if (leftOut.isNotEmpty()) GroupFootnote(stringResource(R.string.computer_calendar_left_out))
     }
     if (added.missing.isNotEmpty()) GroupFootnote(stringResource(R.string.computer_stays, listed(added.missing)))
     val isEmpty = accounts.isEmpty() && added.missing.isEmpty() && added.calendars.isEmpty() && added.calendarsToSignIn.isEmpty()

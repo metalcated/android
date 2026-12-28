@@ -24,7 +24,6 @@
     <string name="filters_to">Címzett</string>
     <string name="filters_subject">Tárgy</string>
     <string name="filters_words">Tartalmazza a szavakat</string>
-    <string name="filters_without">Nem tartalmazza</string>
     <string name="filters_attachment">Van melléklete</string>
     <string name="filters_from_placeholder">Név, cím vagy domain</string>
     <string name="filters_any">Bármi</string>

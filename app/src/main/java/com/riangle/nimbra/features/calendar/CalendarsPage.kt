@@ -216,14 +216,17 @@ private fun CalendarSource.again(): AddWay? = when (val from = origin) {
     is CalendarOrigin.Account -> AddWay.Edit(id, from.address, from.user)
 }
 
-/** A Microsoft account whose mail is here without its calendars: Microsoft's page adds them, or they are not wanted. */
+/**
+ * An account whose mail is here without its calendars: Microsoft's page adds them, or at Google
+ * the app password it has, or they are not wanted.
+ */
 @Composable
 internal fun OfferCard(model: AppModel, offer: CalendarMailLogin, modifier: Modifier = Modifier) {
     val colors = NimbraTheme.colors
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         SectionHeader(offer.email, Modifier.padding(start = 4.dp))
         GroupCard {
-            NoticeRow(NimbraIcon.Calendar, colors.accent, stringResource(R.string.calendar_offer))
+            NoticeRow(NimbraIcon.Calendar, colors.accent, stringResource(if (offer.provider == null) R.string.calendar_offer_password else R.string.calendar_offer))
             ListRow(stringResource(R.string.calendar_offer_add), icon = NimbraIcon.Plus, titleColor = colors.accent, onClick = { model.addOfferedCalendars(offer) })
             ListRow(stringResource(R.string.calendar_offer_no), icon = NimbraIcon.X, onClick = { model.declineMailCalendars(offer) })
         }
@@ -294,8 +297,12 @@ private fun AddRows(model: AppModel, state: AppState) {
             }
             way(NimbraIcon.Calendar, stringResource(title), stringResource(about)) { model.startAdding(AddWay.Provider(provider)) }
         }
+        // With an app password, where this build has no sign-in on Google's page.
+        if (CalendarProvider.GOOGLE !in calendar.providers) {
+            way(NimbraIcon.Calendar, stringResource(R.string.calendar_add_google), stringResource(R.string.calendar_add_google_about)) { model.startAdding(AddWay.Google()) }
+        }
         way(NimbraIcon.User, stringResource(R.string.calendar_add_account), stringResource(R.string.calendar_add_account_about)) { model.startAdding(AddWay.Account) }
-        way(NimbraIcon.Link, stringResource(R.string.calendar_add_link), stringResource(R.string.calendar_add_link_about)) { model.startAdding(AddWay.Link) }
+        way(NimbraIcon.Link, stringResource(R.string.calendar_add_link), stringResource(R.string.calendar_add_link_about)) { model.startAdding(AddWay.Link()) }
         way(NimbraIcon.House, stringResource(R.string.calendar_add_here), stringResource(R.string.calendar_add_here_about)) { model.startAdding(AddWay.Device) }
     }
 }

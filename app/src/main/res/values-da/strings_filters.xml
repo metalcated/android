@@ -24,7 +24,6 @@
     <string name="filters_to">Til</string>
     <string name="filters_subject">Emne</string>
     <string name="filters_words">Indeholder ordene</string>
-    <string name="filters_without">Indeholder ikke</string>
     <string name="filters_attachment">Har en vedhæftet fil</string>
     <string name="filters_from_placeholder">Navn, adresse eller domæne</string>
     <string name="filters_any">Alle</string>

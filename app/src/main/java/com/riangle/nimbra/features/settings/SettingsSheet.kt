@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import com.riangle.nimbra.design.SheetLeading
@@ -173,16 +174,20 @@ fun SettingsSheet(model: AppModel, state: AppState, centred: Boolean = false, wi
     val close: () -> Unit = {
         scope.launch { sheet.hide() }.invokeOnCompletion { model.closeSettings() }
     }
+    // A filter being written is not lost to a tap beside the sheet or a pull.
+    val holds = state.filterForm?.isChanged == true
     ModalBottomSheet(
         onDismissRequest = { model.closeSettings() },
         sheetState = sheet,
+        sheetGesturesEnabled = !holds,
         containerColor = NimbraTheme.colors.surfaceRaised,
         contentColor = NimbraTheme.colors.textPrimary,
         dragHandle = null,
+        properties = ModalBottomSheetProperties(shouldDismissOnClickOutside = !holds),
     ) {
         Box(Modifier.fillMaxSize().statusBarsPadding()) {
             SettingsNav(model, state, nav, close)
-            BottomSheetDefaults.DragHandle(Modifier.align(Alignment.TopCenter).offset(y = (-16).dp), color = NimbraTheme.colors.textFaint)
+            if (!holds) BottomSheetDefaults.DragHandle(Modifier.align(Alignment.TopCenter).offset(y = (-16).dp), color = NimbraTheme.colors.textFaint)
         }
     }
 }

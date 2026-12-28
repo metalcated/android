@@ -40,7 +40,8 @@
     <string name="computer_needs_password">It needs its password</string>
     <string name="computer_needs_page">Sign in again on its own page</string>
     <string name="computer_calendar_again">Sign in again in Calendar, under Calendars</string>
-    <string name="computer_calendar_left_out">Not added: Google’s calendars need a link here</string>
+    <!-- Under Google's calendars that did not come along. -->
+    <string name="computer_calendar_left_out">A Google account’s calendars come once you sign in to its mail here with an app password. You can also add them in Calendar, under Calendars.</string>
     <string name="computer_nothing">The computer had no accounts to give.</string>
     <string name="computer_nothing_new">Everything the computer sent is here already.</string>
     <!-- The computer this phone stays paired with, by its name or as "your computer". -->
@@ -52,6 +53,7 @@
     <!-- What a paired computer sent later: the computer, then the accounts and calendars. -->
     <string name="computer_added_from">Added from %1$s: %2$s.</string>
     <string name="computer_added_unnamed">Added from your computer: %1$s.</string>
+    <string name="computer_google_calendars">Google’s calendars need an app password here. Add those of %1$s in Calendar, under Calendars.</string>
     <string name="computer_calendars_to_sign_in">Sign in to %1$s in Calendar, under Calendars.</string>
     <!-- Settings › Paired computers. -->
     <string name="computers">Paired computers</string>

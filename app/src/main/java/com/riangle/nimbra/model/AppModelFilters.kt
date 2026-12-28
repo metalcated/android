@@ -2,6 +2,9 @@ package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.FilterProblem
 import com.riangle.nimbra.core.MailFilter
+import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.RuleOffer
+import com.riangle.nimbra.core.ThreadRow
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
@@ -93,22 +96,47 @@ fun AppModel.editFilter(accountId: String, filterId: String) {
     openFilter(accountId) { hasLabels, changed -> FilterForm(accountId, hasLabels, filter, changed = changed) }
 }
 
-/** "Filter messages like this", from an open conversation: a new filter for its latest message's sender. */
+/**
+ * "Filter messages like this", from a conversation or its row: a new filter for its latest
+ * message's sender, with what else the engine offers for mail like it. Network, when only the
+ * user's own message is known of it.
+ */
 fun AppModel.newFilterLike(key: ThreadKey) {
-    val source = _state.value.filterSource(key) ?: return
+    val known = _state.value.filterSource(key)
+    if (known != null) return openFilterLike(known, key)
+    val row = _state.value.thread(key) ?: return
+    work.launch {
+        val offered = engine(key.accountId, report = true) { it.suggestConditions(key.accountId, key.threadId) } ?: return@launch
+        val sender = offered.firstOrNull { it.offer == RuleOffer.SENDER }?.condition?.values?.firstOrNull()
+        if (sender == null) newFilter(key.accountId) else openFilterLike(FilterSource(sender, row.subject, key.threadId), key)
+    }
+}
+
+private fun AppModel.openFilterLike(source: FilterSource, key: ThreadKey) {
     openFilter(key.accountId) { hasLabels, changed -> FilterForm(key.accountId, hasLabels, source = source, changed = changed) }
+    val form = _state.value.filterForm?.takeIf { it.source === source } ?: return
+    work.launch { engine(key.accountId) { it.suggestConditions(key.accountId, source.rowId ?: key.threadId) }?.let(form::offer) }
 }
 
 /**
- * The mail a filter is made from in an open conversation: its latest message the user did not
- * write. None in a shared mailbox, whose mail filters never see.
+ * The mail a filter is made from: a conversation's latest message the user did not write, or
+ * its row where it is not open. None in a shared mailbox, whose mail filters never see.
  */
 fun AppState.filterSource(key: ThreadKey): FilterSource? {
-    val thread = opened[key] ?: return null
     if (sharedGroup(key) != null) return null
-    val from = thread.messages.lastOrNull { !it.ownCopy && it.from.address.contains('@') && !isOwnAddress(it.from.address) }?.from ?: return null
-    return FilterSource(from.address, thread.row.subject)
+    fun isOther(address: String) = address.contains('@') && !isOwnAddress(address)
+    val thread = opened[key]
+    if (thread != null && thread.messages.isNotEmpty()) {
+        val from = thread.messages.lastOrNull { !it.ownCopy && isOther(it.from.address) }?.from ?: return null
+        return FilterSource(from.address, thread.row.subject, key.threadId)
+    }
+    val row = thread(key) ?: return null
+    return row.senderAddress?.takeIf(::isOther)?.let { FilterSource(it, row.subject, key.threadId) }
 }
+
+/** Whether a row of [mailbox] offers a filter for mail like it: not one with only the user's own words in it. */
+fun AppState.canFilterLike(key: ThreadKey, mailbox: Mailbox): Boolean =
+    sharedGroup(key) == null && mailbox != Mailbox.Drafts && (mailbox != Mailbox.Sent || filterSource(key) != null)
 
 private fun AppModel.openFilter(accountId: String, make: (Boolean, (FilterForm) -> Unit) -> FilterForm) {
     val account = _state.value.account(accountId) ?: return
@@ -125,27 +153,45 @@ fun AppModel.closeFilterForm(form: FilterForm) {
 
 private fun AppModel.isOpen(form: FilterForm): Boolean = _state.value.filterForm === form
 
-/** Counts what the form's search catches, once it has rested; what comes back for another search is dropped. Network. */
+/** Counts what the form catches, once it has rested; what comes back for another state of it is dropped. Network. */
 private fun AppModel.countMatches(form: FilterForm) {
-    val query = form.query
-    if (query == form.counted) return
-    form.counted = query
+    val match = form.match
+    if (match == form.counted) return
+    form.counted = match
+    form.found = null
+    form.fits = null
     filterCounting?.cancel()
-    if (query.isEmpty() || FilterSearch.isTooLong(query)) {
+    if (match.isEmpty) {
         form.count = FilterCount.Unknown
         return
     }
     form.count = FilterCount.Counting
     filterCounting = work.launch {
         filterSleep(COUNT_WAIT_MS)
-        // Asked with an action, to hear about its search alone.
-        val problem = problemOf(form.made(emptyList()).copy(markRead = true), form.accountId)
-        val refused = problem == null || problem.why in refusedSearches
-        val count = if (refused) null else engine(form.accountId) { it.countFilterMatches(form.accountId, query) }
-        if (!isOpen(form) || form.counted != query) return@launch
-        form.count = if (count == null) FilterCount.Unknown else FilterCount.Known(minOf(count.toInt(), FilterCount.MOST))
+        fun isStill() = isOpen(form) && form.counted == match
+        // Asked with an action, to hear about what it matches alone.
+        val filter = form.made(emptyList()).copy(markRead = true)
+        val problem = problemOf(filter, form.accountId)
+        if (!isStill()) return@launch
+        form.badPattern = problem?.why as? FilterProblem.BadPattern
+        if (problem == null || problem.why.isAboutMatch) {
+            form.count = FilterCount.Unknown
+            return@launch
+        }
+        form.source?.rowId?.let { row ->
+            val fits = engine(form.accountId) { Fits(it.filterMatchesMessage(form.accountId, row, filter)) }?.yes
+            if (!isStill()) return@launch
+            form.fits = fits
+        }
+        val matches = engine(form.accountId) { it.filterMatches(form.accountId, filter, CAUGHT_ROWS) }
+        if (!isStill()) return@launch
+        form.found = matches?.rows
+        form.count = if (matches == null) FilterCount.Unknown else FilterCount.Known(minOf(matches.count.toInt(), FilterCount.MOST), matches.all)
     }
 }
+
+/** Whether a filter matches one message: null inside when the engine cannot tell. */
+private class Fits(val yes: Boolean?)
 
 /** What the engine says of a filter: null inside when it can be saved. */
 private class Judged(val why: FilterProblem?)
@@ -153,18 +199,24 @@ private class Judged(val why: FilterProblem?)
 private suspend fun AppModel.problemOf(filter: MailFilter, accountId: String): Judged? =
     engine(accountId) { Judged(it.filterProblem(accountId, filter)) }
 
-private val refusedSearches = setOf(FilterProblem.NOT_A_SEARCH, FilterProblem.ONLY_GMAIL_KNOWS, FilterProblem.MATCHES_EVERYTHING)
+/** It is what the filter matches that cannot be used, not what it does. */
+private val FilterProblem?.isAboutMatch: Boolean
+    get() = when (this) {
+        FilterProblem.NotASearch, FilterProblem.OnlyGmailKnows, FilterProblem.MatchesEverything, FilterProblem.TooLong, is FilterProblem.BadPattern -> true
+        FilterProblem.NoAction, FilterProblem.TooMany, null -> false
+    }
 
 /** Why [filter] cannot be saved; null when it can. */
 private suspend fun AppModel.refusalOf(filter: MailFilter, accountId: String): FilterRefusal? {
-    // The engine's word for one that is too long is the one for no search at all.
+    // The engine's word for a search that is too long is the one for no search at all.
     if (FilterSearch.isTooLong(filter.query)) return FilterRefusal.CannotUse
     val judged = problemOf(filter, accountId) ?: return FilterRefusal.NotSaved
     return when (judged.why) {
-        FilterProblem.NOT_A_SEARCH, FilterProblem.MATCHES_EVERYTHING -> FilterRefusal.NeedsMatch
-        FilterProblem.ONLY_GMAIL_KNOWS -> FilterRefusal.CannotUse
-        FilterProblem.NO_ACTION -> FilterRefusal.NeedsAction
-        FilterProblem.TOO_MANY -> FilterRefusal.TooMany
+        FilterProblem.NotASearch, FilterProblem.MatchesEverything -> FilterRefusal.NeedsMatch
+        FilterProblem.OnlyGmailKnows, FilterProblem.TooLong -> FilterRefusal.CannotUse
+        is FilterProblem.BadPattern -> FilterRefusal.BadPattern
+        FilterProblem.NoAction -> FilterRefusal.NeedsAction
+        FilterProblem.TooMany -> FilterRefusal.TooMany
         null -> null
     }
 }
@@ -185,6 +237,7 @@ fun AppModel.saveFilter(form: FilterForm) {
         }
         form.isSaving = false
         if (saved == null) {
+            if (refusal == FilterRefusal.BadPattern) form.badPattern = problemOf(filter, accountId)?.why as? FilterProblem.BadPattern
             form.refuse(refusal ?: FilterRefusal.NotSaved)
             return@launch
         }
@@ -216,19 +269,26 @@ private suspend fun AppModel.applyFilter(filter: MailFilter, accountId: String, 
 
 // The mail it catches
 
-/** Opens the page of the mail the form's search catches now, one row a message, newest first. Network. */
+/** Opens the page of the mail the form catches now, one row a message, newest first: what was counted, else asked for. Network. */
 fun AppModel.showCaught(form: FilterForm) {
-    val query = form.query
+    val match = form.match
+    val count = form.count as? FilterCount.Known
+    // Never the user's own, as the engine counts.
+    fun caught(rows: List<ThreadRow>, count: Int, isAll: Boolean) =
+        rows.filter { row -> row.labels.none { it == "SENT" || it == "DRAFT" } }.let { CaughtMail(it, hasMore = !isAll || count > it.size) }
+    val found = form.found
+    if (count != null && found != null && form.counted == match) {
+        form.caught = caught(found, count.count, count.isAll)
+        return
+    }
     val listing = CaughtMail()
     form.caught = listing
+    val filter = form.made(emptyList()).copy(markRead = true)
     work.launch {
-        val page = engine(form.accountId) { it.searchMessages(form.accountId, query, null, CAUGHT_ROWS) }
+        val matches = engine(form.accountId) { it.filterMatches(form.accountId, filter, CAUGHT_ROWS) }
         // Closed, or opened again, meanwhile.
         if (!isOpen(form) || form.caught !== listing) return@launch
-        // Never the user's own, as the engine counts.
-        val rows = page?.threads.orEmpty().filter { row -> row.labels.none { it == "SENT" || it == "DRAFT" } }
-        val count = (form.count as? FilterCount.Known)?.count ?: 0
-        form.caught = CaughtMail(rows, hasMore = page?.nextPage != null || count > rows.size, failed = page == null)
+        form.caught = if (matches == null) CaughtMail(emptyList(), failed = true) else caught(matches.rows, matches.count.toInt(), matches.all)
     }
 }
 

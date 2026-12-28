@@ -4,10 +4,16 @@ import com.riangle.nimbra.background.NotificationPermission
 import com.riangle.nimbra.core.BackupReview
 import com.riangle.nimbra.core.FilterProblem
 import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.MailFilter
+import com.riangle.nimbra.core.MailRule
 import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.NimbraException
 import com.riangle.nimbra.core.Person
-import com.riangle.nimbra.core.ThreadPage
+import com.riangle.nimbra.core.RuleCondition
+import com.riangle.nimbra.core.RuleField
+import com.riangle.nimbra.core.RuleHow
+import com.riangle.nimbra.core.RuleOffer
+import com.riangle.nimbra.core.SuggestedCondition
 import com.riangle.nimbra.model.FakeEngine.Companion.gmail
 import com.riangle.nimbra.model.FakeEngine.Companion.imap
 import com.riangle.nimbra.model.FakeEngine.Companion.message
@@ -62,9 +68,10 @@ class FilterTest {
         assertEquals(form.lines[0].id, form.focus)
         assertEquals("", form.query)
         // An empty From is there already.
-        assertFalse(FilterField.From in form.addable)
+        assertFalse(FilterField.From in form.addable())
+        assertTrue(FilterField.From in form.addable(isException = true))
         form.type(form.lines[0], "ana")
-        assertTrue(FilterField.From in form.addable)
+        assertTrue(FilterField.From in form.addable())
     }
 
     @Test fun valuesOnALineAreOrAndLinesAreAnd() = runTest {
@@ -80,11 +87,11 @@ class FilterTest {
         form.type(form.lines[1], "december")
         assertEquals("subject:invoice OR subject:receipt subject:december", form.query)
         form.keep(form.lines[0])
-        form.add(FilterField.Without)
+        form.add(FilterField.Words, isException = true)
         form.add(FilterField.Attachment)
-        assertFalse(FilterField.Without in form.addable || FilterField.Attachment in form.addable)
+        assertFalse(FilterField.Words in form.addable(isException = true) || FilterField.Attachment in form.addable() || FilterField.Attachment in form.addable(isException = true))
         form.type(form.lines[2], "no reply")
-        assertEquals("subject:invoice OR subject:receipt subject:december -\"no reply\" has:attachment", form.query)
+        assertEquals("subject:invoice OR subject:receipt subject:december has:attachment -\"no reply\"", form.query)
         // Backspace takes the last value only when nothing is typed.
         assertFalse(form.removeLast(form.lines[1]))
         assertTrue(form.removeLast(form.lines[0]))
@@ -109,7 +116,6 @@ class FilterTest {
         val form = model.form!!
         assertEquals("from:track@parcelo.example.com", form.query)
         assertEquals(listOf("Your", "parcel", "arrives", "tomorrow"), form.source!!.words.words)
-        assertFalse(form.showsMore)
 
         val (from, subject) = form.lines
         form.toggleDomain(from)
@@ -155,6 +161,25 @@ class FilterTest {
         assertTrue(form.takesDomain(from))
     }
 
+    @Test fun whatIsWrittenHoldsItsSheetOpen() {
+        val made = FilterForm("g1", hasLabels = true, source = FilterSource("ana@mail.com", "Hello"))
+        assertFalse(made.isChanged)
+        // An empty line is nothing to lose.
+        made.add(FilterField.Body)
+        assertFalse(made.isChanged)
+        made.type(made.lines.last(), "x")
+        assertTrue(made.isChanged)
+        made.type(made.lines.last(), "")
+        assertFalse(made.isChanged)
+        made.turn(FilterAction.Star, true)
+        assertTrue(made.isChanged)
+
+        val kept = FilterForm("g1", hasLabels = true, filter = filter("from:cleo").copy(markRead = true))
+        assertFalse(kept.isChanged)
+        kept.compare(kept.lines[0], RuleHow.PATTERN)
+        assertTrue(kept.isChanged)
+    }
+
     @Test fun aFilterOpenedAndSavedKeepsItsSearchAsItWas() = runTest {
         val engine = engine()
         // Not how it would be written here.
@@ -169,6 +194,135 @@ class FilterTest {
         assertEquals(5L, engine.lists["g1"]!!.single().madeMs)
         assertEquals(Toast.What.FilterSaved(isNew = false), model.told)
         assertNull(model.form)
+    }
+
+    @Test fun aLineComparesAndMailCanMatchAnyOfThem() = runTest {
+        val model = started(engine(), this)
+        model.newFilter("g1")
+        val form = model.form!!
+        form.type(form.lines[0], "shop.example")
+        form.keep(form.lines[0])
+        form.compare(form.lines[0], RuleHow.AT)
+        // A tag stays one.
+        assertEquals(listOf("shop.example"), form.lines[0].values)
+        form.add(FilterField.Subject)
+        form.type(form.lines[1], "order")
+        form.keep(form.lines[1])
+        form.compare(form.lines[1], RuleHow.PATTERN)
+        // What becomes a pattern is written on, and has its commas.
+        assertEquals("order", form.lines[1].typed)
+        assertEquals(form.lines[1].id, form.focus)
+        form.type(form.lines[1], "order #\\d{2,3}")
+        assertEquals(listOf("order #\\d{2,3}"), form.lines[1].all)
+        assertEquals("order #\\d{2,3}", form.lines[1].typed)
+        form.add(FilterField.From, isException = true)
+        form.type(form.lines[2], "ana")
+        form.matchAny(true)
+        val rule = MailRule(
+            any = true,
+            `when` = listOf(RuleCondition(RuleField.FROM, RuleHow.AT, listOf("shop.example")), RuleCondition(RuleField.SUBJECT, RuleHow.PATTERN, listOf("order #\\d{2,3}"))),
+            unless = listOf(RuleCondition(RuleField.FROM, RuleHow.HAS, listOf("ana"))),
+        )
+        assertEquals(FilterMatch("", rule), form.match)
+        form.turn(FilterAction.Star, true)
+        assertEquals(rule, form.made(emptyList()).rule)
+        assertEquals("", form.made(emptyList()).query)
+        // One condition left is all of them and any of them.
+        form.remove(form.lines[1])
+        assertFalse(form.match.rule!!.any)
+        form.compare(form.lines[0], RuleHow.HAS)
+        assertEquals(FilterMatch("from:shop.example -from:ana"), form.match)
+    }
+
+    @Test fun aRuleOpenedAndSavedStaysTheSame() = runTest {
+        val engine = engine()
+        val rule = MailRule(any = true, `when` = listOf(RuleCondition(RuleField.BODY, RuleHow.HAS, listOf("due")), RuleCondition(RuleField.WORDS, RuleHow.HAS, listOf("a b"))), unless = emptyList())
+        engine.lists["g1"] = listOf(filter("", id = "f1").copy(rule = rule))
+        val model = started(engine, this)
+        model.editFilter("g1", "f1")
+        val form = model.form!!
+        assertTrue(form.any)
+        form.turn(FilterAction.Read, true)
+        model.saveFilter(form)
+        assertEquals(rule, engine.lists["g1"]!!.single().rule)
+        assertTrue(engine.lists["g1"]!!.single().markRead)
+        // Undo after it is deleted brings the rule back too.
+        model.deleteFilter("g1", "f1")
+        model.undoToast()
+        assertEquals(rule, engine.lists["g1"]!!.single().rule)
+    }
+
+    @Test fun aFilterIsMadeFromARowWithoutOpeningIt() = runTest {
+        val engine = engine()
+        val alike = SuggestedCondition(RuleOffer.SUBJECT_LIKE, RuleCondition(RuleField.SUBJECT, RuleHow.PATTERN, listOf("Order #\\d+")))
+        val tag = SuggestedCondition(RuleOffer.TAG, RuleCondition(RuleField.SUBJECT, RuleHow.HAS, listOf("[shop]")))
+        fun sender(address: String) = SuggestedCondition(RuleOffer.SENDER, RuleCondition(RuleField.FROM, RuleHow.IS, listOf(address)))
+        engine.offered["t1"] = listOf(sender("mira@example.com"), tag, alike)
+        engine.offered["t2"] = listOf(sender("bo@example.com"))
+        engine.fits = true
+        engine.base.cached[ListingKey("g1", Mailbox.Inbox)] = listOf(row("t1", "g1").copy(subject = "Order #12"), row("t2", "g1").copy(senderAddress = gmail.email, subject = "Re: Lunch"))
+        val model = started(engine, this)
+        val key = ThreadKey("g1", "t1")
+        assertTrue(model.state.value.canFilterLike(key, Mailbox.Inbox))
+        assertFalse(model.state.value.canFilterLike(key, Mailbox.Drafts))
+        model.newFilterLike(key)
+        val form = model.form!!
+        assertEquals("from:mira@example.com", form.query)
+        assertEquals(true, form.fits)
+        // The sender is there already.
+        assertEquals(listOf(tag, alike), form.offers)
+
+        // What is offered takes the subject's empty line, or a line of its own before the exceptions, and goes again.
+        form.add(FilterField.Words, isException = true)
+        form.toggle(alike)
+        assertTrue(form.takes(alike))
+        assertEquals(RuleHow.PATTERN, form.lines[1].how)
+        form.toggle(tag)
+        assertEquals(listOf(FilterField.From, FilterField.Subject, FilterField.Subject, FilterField.Words), form.lines.map { it.field })
+        form.toggle(alike)
+        assertEquals(listOf(listOf("[shop]")), form.wanted.filter { it.field == FilterField.Subject }.map { it.values })
+        form.toggle(tag)
+        assertFalse(form.takes(tag))
+        // The subject's words can be tapped again.
+        assertTrue(form.isSuggested(form.wanted.single { it.field == FilterField.Subject }))
+        model.closeFilterForm(form)
+
+        // The user wrote last: the engine knows who else did.
+        assertNull(model.state.value.filterSource(ThreadKey("g1", "t2")))
+        assertTrue(model.state.value.canFilterLike(ThreadKey("g1", "t2"), Mailbox.Inbox))
+        assertFalse(model.state.value.canFilterLike(ThreadKey("g1", "t2"), Mailbox.Sent))
+        model.newFilterLike(ThreadKey("g1", "t2"))
+        assertEquals("from:bo@example.com", model.form!!.query)
+        assertEquals("Lunch", model.form!!.source!!.words.words.single())
+    }
+
+    @Test fun aPatternThatCannotBeReadIsSaidUnderIt() = runTest {
+        val engine = engine()
+        engine.problems["SUBJECT PATTERN (a"] = FilterProblem.BadPattern("(a", "unclosed group")
+        val model = started(engine, this)
+        model.newFilter("g1")
+        val form = model.form!!
+        form.remove(form.lines[0])
+        form.add(FilterField.Subject)
+        form.compare(form.lines[0], RuleHow.PATTERN)
+        form.type(form.lines[0], "(a")
+        assertEquals("unclosed group", form.badPattern?.why)
+        assertEquals(FilterCount.Unknown, form.count)
+        assertTrue(engine.calls.isEmpty())
+        form.turn(FilterAction.Star, true)
+        model.saveFilter(form)
+        assertEquals(FilterRefusal.BadPattern, form.refusal)
+        assertEquals("unclosed group", form.badPattern?.why)
+        form.type(form.lines[0], "(a)")
+        assertNull(form.badPattern)
+        assertNull(form.refusal)
+        // Only the newest mail was tried.
+        engine.foundAll = false
+        engine.matching["SUBJECT PATTERN (ab)"] = 4u
+        form.type(form.lines[0], "(ab)")
+        assertEquals(FilterCount.Known(4, isAll = false), form.count)
+        model.showCaught(form)
+        assertTrue(form.caught!!.hasMore)
     }
 
     // What it does
@@ -255,7 +409,7 @@ class FilterTest {
 
     @Test fun nothingIsSaidOfASearchThatIsRefusedOrNotCounted() = runTest {
         val engine = engine()
-        engine.problems["is:unread"] = FilterProblem.MATCHES_EVERYTHING
+        engine.problems["is:unread"] = FilterProblem.MatchesEverything
         val model = started(engine, this)
         model.newFilter("g1")
         val form = model.form!!
@@ -275,17 +429,22 @@ class FilterTest {
     @Test fun theMailItCatchesIsListedWithoutTheUsersOwn() = runTest {
         val engine = engine()
         engine.matching["from:ana@example.com"] = 60u
-        engine.found = ThreadPage(listOf(row("m:1"), row("m:2", labels = listOf("SENT")), row("m:3")), null)
+        engine.found = listOf(row("m:1"), row("m:2", labels = listOf("SENT")), row("m:3"))
         val model = started(engine, this)
         val form = model.write()
         model.showCaught(form)
         assertEquals(listOf("m:1", "m:3"), form.caught!!.rows!!.map { it.id })
         assertTrue(form.caught!!.hasMore)
-        // Closed before it came: it does not open again.
+        // What was counted is what shows: nothing is asked again.
+        assertEquals(1, engine.calls.count { it.startsWith("count") })
+        // Not counted: asked for now. Closed before it came, it does not open again.
+        engine.fail("count")
+        form.type(form.lines[0], "ana@example.com, bo")
+        assertEquals(FilterCount.Unknown, form.count)
         engine.onNetwork = { closeCaught(form) }
         model.showCaught(form)
         assertNull(form.caught)
-        engine.fail("search")
+        engine.fail("count")
         model.showCaught(form)
         assertTrue(form.caught!!.failed)
     }
@@ -294,8 +453,8 @@ class FilterTest {
 
     @Test fun eachRefusalIsSaidAndGoesAtTheNextChange() = runTest {
         val engine = engine()
-        engine.problems["from:unread"] = FilterProblem.MATCHES_EVERYTHING
-        engine.problems["from:gmail"] = FilterProblem.ONLY_GMAIL_KNOWS
+        engine.problems["from:unread"] = FilterProblem.MatchesEverything
+        engine.problems["from:gmail"] = FilterProblem.OnlyGmailKnows
         val model = started(engine, this)
         model.newFilter("g1")
         val form = model.form!!
@@ -531,17 +690,35 @@ class FilterTest {
         val work = SampleData.work.id
         assertEquals(2, engine.filters(work).size)
         assertEquals(1, engine.filters(SampleData.personal.id).size)
-        assertEquals(1u, engine.countFilterMatches(work, "from:linear.app"))
-        assertEquals(1u, engine.countFilterMatches(work, "from:@linear.app"))
-        assertEquals(1u, engine.countFilterMatches(work, "subject:payout OR subject:nothing"))
+        assertEquals(1u, engine.count(work, "from:linear.app"))
+        assertEquals(1u, engine.count(work, "from:@linear.app"))
+        assertEquals(1u, engine.count(work, "subject:payout OR subject:nothing"))
         // The user's own message there is not one of them.
-        assertEquals(6u, engine.countFilterMatches(work, "subject:\"website copy\""))
+        assertEquals(6u, engine.count(work, "subject:\"website copy\""))
         val saved = engine.saveFilter(work, filter("from:linear.app", star = true, archive = true))
         assertEquals(1u, engine.applyFilter(work, saved))
         assertFalse(engine.cachedThreads(work, Mailbox.Inbox).any { it.id == "issues" })
         assertTrue(engine.cachedThreads(work, Mailbox.Starred).any { it.id == "issues" })
-        assertEquals(FilterProblem.MATCHES_EVERYTHING, engine.filterProblem(work, filter("is:unread")))
-        assertEquals(FilterProblem.ONLY_GMAIL_KNOWS, engine.filterProblem(work, filter("category:promotions")))
-        assertEquals(FilterProblem.NO_ACTION, engine.filterProblem(work, filter("a", star = false)))
+        assertEquals(FilterProblem.MatchesEverything, engine.filterProblem(work, filter("is:unread")))
+        assertEquals(FilterProblem.OnlyGmailKnows, engine.filterProblem(work, filter("category:promotions")))
+        assertEquals(FilterProblem.NoAction, engine.filterProblem(work, filter("a", star = false)))
+    }
+
+    private fun SampleEngine.count(accountId: String, query: String) = filterMatches(accountId, filter(query), 0u).count
+
+    @Test fun theSampleReadsRules() = runTest {
+        val engine = SampleEngine()
+        val work = SampleData.work.id
+        fun rule(vararg wanted: RuleCondition, any: Boolean = false, unless: List<RuleCondition> = emptyList()) =
+            filter("").copy(rule = MailRule(any, wanted.toList(), unless))
+        fun count(filter: MailFilter) = engine.filterMatches(work, filter, 0u).count
+        val linear = RuleCondition(RuleField.FROM, RuleHow.AT, listOf("linear.app"))
+        val copy = RuleCondition(RuleField.SUBJECT, RuleHow.PATTERN, listOf("website\\s+copy"))
+        assertEquals(1u, count(rule(linear)))
+        assertEquals(6u, count(rule(copy)))
+        assertEquals(0u, count(rule(linear, copy)))
+        assertEquals(7u, count(rule(linear, copy, any = true)))
+        assertEquals(6u, count(rule(linear, copy, any = true, unless = listOf(linear))))
+        assertTrue(engine.filterProblem(work, rule(copy.copy(values = listOf("(a")))) is FilterProblem.BadPattern)
     }
 }

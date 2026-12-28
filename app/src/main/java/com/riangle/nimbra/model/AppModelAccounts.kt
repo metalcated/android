@@ -255,9 +255,20 @@ fun AppModel.signIn(provider: OAuthProvider, again: String? = null, fullAccess: 
  */
 private fun AppModel.asksForCalendars(accountId: String): Boolean = accountId !in mailAlone && usesSignInOf(accountId)
 
-/** Calendars here use the sign-in of a mail account at Microsoft. */
-private fun AppModel.usesSignInOf(accountId: String): Boolean =
-    _state.value.calendar.sources.any { (it.origin as? CalendarOrigin.Microsoft)?.mailAccountId == accountId }
+/** Calendars here use the sign-in of a mail account: Microsoft's for both, or its password. */
+private fun AppModel.usesSignInOf(accountId: String): Boolean = _state.value.calendar.sources.any {
+    when (val from = it.origin) {
+        is CalendarOrigin.Microsoft -> from.mailAccountId == accountId
+        is CalendarOrigin.Account -> from.mailAccountId == accountId
+        else -> false
+    }
+}
+
+/** A mail account took a password: the calendars that use it sync, and Google's come with it the first time. */
+private fun AppModel.calendarsWithPassword(accountId: String) {
+    if (usesSignInOf(accountId)) work.launch { syncCalendars() }
+    work.launch { bringMailCalendars() }
+}
 
 /** A sign-in that asked for the calendars too came to nothing: the mail alone, offered or the next time. */
 private fun AppModel.notWithCalendars(waiting: AppModel.PendingSignIn) {
@@ -365,6 +376,7 @@ suspend fun AppModel.addImapAccount(email: String, servers: MailServers, passwor
     val added = host.call { it.addImapAccount(address, servers, password) }
     _state.update { it.copy(isOffline = false) }
     accountAdded(added)
+    calendarsWithPassword(added.id)
 }
 
 /**
@@ -385,6 +397,7 @@ suspend fun AppModel.updateImapPassword(accountId: String, password: String): Pa
     }
     reached(accountId)
     refreshAll()
+    calendarsWithPassword(accountId)
     return null
 }
 

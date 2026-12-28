@@ -10,6 +10,11 @@
         <item quantity="one">Apply to %d existing message</item>
         <item quantity="other">Apply to %d existing messages</item>
     </plurals>
+    <!-- A filter's page: how much of the newest mail it catches, when there may be more further back. -->
+    <plurals name="filters_match_least">
+        <item quantity="one">At least %d existing message matches</item>
+        <item quantity="other">At least %d existing messages match</item>
+    </plurals>
     <!-- After a filter was applied to mail already there. -->
     <plurals name="filters_done">
         <item quantity="one">Done to %d message.</item>
@@ -40,8 +45,6 @@
     <string name="filters_subject">Subject</string>
     <!-- A filter's field. -->
     <string name="filters_words">Has the words</string>
-    <!-- A filter's field: words that leave a mail out. -->
-    <string name="filters_without">Doesn\'t have</string>
     <!-- A filter looks for mail with a file. -->
     <string name="filters_attachment">Has an attachment</string>
     <!-- In a filter's empty From field. -->
@@ -122,4 +125,46 @@
     <string name="filters_zero">No existing messages match</string>
     <!-- A filter's page: how much mail it catches now. -->
     <string name="filters_many">500 or more existing messages match</string>
+    <!-- A filter's page: the parts of a mail a line can be about, as From. -->
+    <string name="filters_cc">Cc</string>
+    <string name="filters_recipient">To or Cc</string>
+    <string name="filters_body">Message text</string>
+    <string name="filters_text">Subject or text</string>
+    <string name="filters_file">File name</string>
+    <!-- How a line of a filter compares, after its part of the mail: "Subject starts with". -->
+    <string name="filters_how_has">contains</string>
+    <string name="filters_how_is">is</string>
+    <!-- "From is at company.com": anyone with an address there. -->
+    <string name="filters_how_at">is at</string>
+    <string name="filters_how_starts">starts with</string>
+    <string name="filters_how_ends">ends with</string>
+    <!-- A regular expression. -->
+    <string name="filters_how_pattern">matches pattern</string>
+    <!-- A filter's page, over two or more lines: all of them must match, or one is enough. -->
+    <string name="filters_all_of">All of these</string>
+    <string name="filters_any_of">Any of these</string>
+    <!-- A filter's page: over the lines that leave mail alone. -->
+    <string name="filters_unless">Except if</string>
+    <string name="filters_add">Add condition</string>
+    <string name="filters_add_unless">Add exception</string>
+    <!-- In an empty field of a filter's line. -->
+    <string name="filters_words_placeholder">Words or search terms</string>
+    <string name="filters_text_placeholder">Words, like invoice</string>
+    <string name="filters_domain_placeholder">company.com</string>
+    <!-- A regular expression, as an example. -->
+    <string name="filters_pattern_placeholder">Like invoice #\\d+</string>
+    <!-- Under a pattern; %1$s is what is wrong with it, in English. -->
+    <string name="filters_bad_pattern">This pattern can’t be read: %1$s.</string>
+    <string name="filters_needs_pattern">Correct the pattern first.</string>
+    <!-- A filter made from a mail: a button that matches subjects that differ only in their numbers. -->
+    <string name="filters_offer_alike">Subjects like this one</string>
+    <!-- A filter made from a mail: the address it was sent to. -->
+    <string name="filters_offer_sent_to">Sent to %1$s</string>
+    <!-- Whether the filter, as it is on the page, matches the mail it is made from. -->
+    <string name="filters_fits">Matches the email you started from</string>
+    <string name="filters_misses">Doesn’t match the email you started from</string>
+    <string name="filters_zero_recent">No match in the most recent mail</string>
+    <!-- A filter in words; %2$s are its exceptions. -->
+    <string name="filters_but">%1$s, except %2$s</string>
+    <string name="filters_all_but">Everything except %1$s</string>
 </resources>

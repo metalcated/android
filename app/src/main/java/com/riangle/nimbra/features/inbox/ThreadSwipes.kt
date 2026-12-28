@@ -49,6 +49,7 @@ import com.riangle.nimbra.model.markRead
 import com.riangle.nimbra.model.markUnread
 import com.riangle.nimbra.model.messageLink
 import com.riangle.nimbra.model.moveToInbox
+import com.riangle.nimbra.model.newFilterLike
 import com.riangle.nimbra.model.reportSpam
 import com.riangle.nimbra.model.selectAll
 import com.riangle.nimbra.model.selectedThreads
@@ -222,6 +223,7 @@ fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
                 findRelated = { related, key, person -> model.findRelated(related, key, person) },
                 copyLink = { key -> scope.launch { model.messageLink(key)?.let { copyLink(context, model, it) } } },
                 sortSender = { sorting = it },
+                filterLike = { model.newFilterLike(it) },
                 openInGmail = { openInBrowser(context, it) },
             ),
             selecting = ListSelecting(

@@ -24,7 +24,6 @@
     <string name="filters_to">Aan</string>
     <string name="filters_subject">Onderwerp</string>
     <string name="filters_words">Bevat de woorden</string>
-    <string name="filters_without">Bevat niet</string>
     <string name="filters_attachment">Heeft een bijlage</string>
     <string name="filters_from_placeholder">Naam, adres of domein</string>
     <string name="filters_any">Alle</string>

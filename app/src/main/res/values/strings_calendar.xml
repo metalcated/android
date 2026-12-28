@@ -276,10 +276,12 @@
 
     <!-- Adding calendars. -->
     <string name="calendar_add">Add a calendar</string>
-    <!-- %1$s: a Microsoft account, or several, just added for its mail. -->
+    <!-- %1$s: an account, or several, just added for its mail. -->
     <string name="calendar_came_with_mail">The calendars of %1$s are in Calendar.</string>
     <!-- Under the address of a mail account, with the two buttons after it. -->
     <string name="calendar_offer">Its mail is in Nimbra, but not its calendars. Microsoft asks you to allow them once.</string>
+    <!-- The same at Google, for an account that signs in with an app password. -->
+    <string name="calendar_offer_password">Its mail is in Nimbra, but not its calendars. The same app password opens them.</string>
     <string name="calendar_offer_add">Add them</string>
     <string name="calendar_offer_no">No thanks</string>
     <!-- After a sign-in at Microsoft that did not work out, and the button after it. -->
@@ -322,7 +324,14 @@
     <!-- %1$s: Microsoft or Google. -->
     <string name="calendar_browser_body">Your browser opens %1$s’s own page. Choose your account there and let Nimbra use its calendars. This sign-in is for your calendars only, not your mail.</string>
     <string name="calendar_browser_waiting">Waiting for your browser</string>
-    <string name="calendar_google">Google opens its calendars only to apps it has approved, so a password does not work. You can add one by link: in Google Calendar’s settings, copy its secret address in iCal format.</string>
+    <!-- Google by an app password, where there is no sign-in on its page. -->
+    <string name="calendar_google_note">Google takes an app password here, not your Google password. Make one on Google’s page (it needs 2-Step Verification on), then paste it below.</string>
+    <string name="calendar_google_address">Google address</string>
+    <string name="calendar_google_refused">Google did not take that app password. Make a new one for this account and try again.</string>
+    <string name="calendar_google_closed">Google did not open this account’s calendars to Nimbra. You can still add one by its secret link.</string>
+    <string name="calendar_google_by_link">No app password? Add one calendar by its secret link</string>
+    <string name="calendar_google_link">Secret address</string>
+    <string name="calendar_google_link_note">Google shows it only on a computer: at calendar.google.com, open Settings, choose your calendar on the left, then copy its “Secret address in iCal format”. A calendar added this way can be read, not changed.</string>
     <string name="calendar_microsoft">Microsoft opens its calendars only to apps it has approved, so a password does not work. You can add one by link: in Outlook’s calendar settings, publish it and copy the ICS link.</string>
 
     <!-- What went wrong. -->

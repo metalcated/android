@@ -27,7 +27,6 @@
     <string name="filters_to">A</string>
     <string name="filters_subject">Oggetto</string>
     <string name="filters_words">Contiene le parole</string>
-    <string name="filters_without">Non contiene</string>
     <string name="filters_attachment">Con allegato</string>
     <string name="filters_from_placeholder">Nome, indirizzo o dominio</string>
     <string name="filters_any">Qualsiasi</string>

@@ -24,7 +24,6 @@
     <string name="filters_to">Për</string>
     <string name="filters_subject">Subjekti</string>
     <string name="filters_words">Ka fjalët</string>
-    <string name="filters_without">Nuk ka</string>
     <string name="filters_attachment">Ka bashkëngjitje</string>
     <string name="filters_from_placeholder">Emër, adresë ose domen</string>
     <string name="filters_any">Çdo</string>

@@ -24,7 +24,6 @@
     <string name="filters_to">Προς</string>
     <string name="filters_subject">Θέμα</string>
     <string name="filters_words">Περιέχει τις λέξεις</string>
-    <string name="filters_without">Δεν περιέχει</string>
     <string name="filters_attachment">Έχει συνημμένο</string>
     <string name="filters_from_placeholder">Όνομα, διεύθυνση ή τομέας</string>
     <string name="filters_any">Οποιοδήποτε</string>

@@ -24,7 +24,6 @@
     <string name="filters_to">Kime</string>
     <string name="filters_subject">Konu</string>
     <string name="filters_words">Şu sözcükleri içeren</string>
-    <string name="filters_without">İçermeyen</string>
     <string name="filters_attachment">Eki olan</string>
     <string name="filters_from_placeholder">Ad, adres veya alan adı</string>
     <string name="filters_any">Herhangi</string>

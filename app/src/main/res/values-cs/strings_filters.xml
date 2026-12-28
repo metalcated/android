@@ -30,7 +30,6 @@
     <string name="filters_to">Komu</string>
     <string name="filters_subject">Předmět</string>
     <string name="filters_words">Obsahuje slova</string>
-    <string name="filters_without">Neobsahuje</string>
     <string name="filters_attachment">Má přílohu</string>
     <string name="filters_from_placeholder">Jméno, adresa nebo doména</string>
     <string name="filters_any">Cokoli</string>

@@ -1,6 +1,7 @@
 package com.riangle.nimbra.model
 
 import com.riangle.nimbra.R
+import com.riangle.nimbra.core.AppPasswordProvider
 import com.riangle.nimbra.core.CalendarAccount
 import com.riangle.nimbra.core.CalendarMailLogin
 import com.riangle.nimbra.core.CalendarProblem
@@ -79,27 +80,32 @@ fun AppModel.addCalendarLink(link: String, name: String) = add { it.addCalendarL
 
 fun AppModel.addMailAccountCalendars(accountId: String, server: String = "") = add { it.addMailAccountCalendars(accountId, server.trim()) }
 
+/** A Google account's calendars, with an app password made for it. */
+fun AppModel.addGoogleCalendars(user: String, appPassword: String) =
+    add(ofGoogle = true) { it.addCalendarAccount(CalendarAccount(GOOGLE_SERVER, user.trim(), appPassword)) }
+
 /**
  * An account on a CalDAV server. An address of Google or Microsoft goes to their own page where
- * this build can sign in there: they take no password for calendars.
+ * this build can sign in there. Where it can't, Google takes an app password, and Microsoft none.
  */
 fun AppModel.addCalendarAccount(server: String, user: String, password: String) {
     work.launch {
         val provider = if (server.isBlank()) engine(null) { it.calendarProviderOf(user.trim()) } else null
         when {
-            provider == null -> add { it.addCalendarAccount(CalendarAccount(server.trim(), user.trim(), password)) }
+            provider == null -> add(isGoogles(server)) { it.addCalendarAccount(CalendarAccount(server.trim(), user.trim(), password)) }
             provider in _state.value.calendar.providers -> {
                 val way = AddWay.Provider(provider, hint = user.trim())
                 startAdding(way)
                 signInToCalendars(way)
             }
-            else -> refuse(Words.Resource(if (provider == CalendarProvider.GOOGLE) R.string.calendar_google else R.string.calendar_microsoft))
+            provider == CalendarProvider.GOOGLE -> addGoogleCalendars(user, password)
+            else -> refuse(Words.Resource(R.string.calendar_microsoft))
         }
     }
 }
 
 /** An account's server, user or password changed; an empty [password] keeps the one there is. */
-fun AppModel.changeCalendarAccount(sourceId: String, server: String, user: String, password: String) = add { engine ->
+fun AppModel.changeCalendarAccount(sourceId: String, server: String, user: String, password: String) = add(isGoogles(server)) { engine ->
     engine.changeCalendarAccount(sourceId, CalendarAccount(server.trim(), user.trim(), password))
     sourceId
 }
@@ -113,8 +119,11 @@ fun AppModel.showWholeCalendarAccount(way: AddWay.Edit) {
     }
 }
 
-/** Runs what adds a source, saying in its page how it goes; once it is in, its page closes and it syncs. */
-private fun AppModel.add(call: (MailEngine) -> String) {
+/**
+ * Runs what adds a source, saying in its page how it goes; once it is in, its page closes and it
+ * syncs. [ofGoogle]: Google's server is asked, which takes app passwords only.
+ */
+private fun AppModel.add(ofGoogle: Boolean = false, call: (MailEngine) -> String) {
     val adding = _state.value.calendar.adding ?: return
     if (adding.isBusy) return
     updateCalendar { it.copy(adding = adding.copy(isBusy = true, refusal = null, elsewhere = null)) }
@@ -122,10 +131,16 @@ private fun AppModel.add(call: (MailEngine) -> String) {
         val added = tried(call)
         val source = added.getOrElse { error ->
             val problem = (error as? MailError.Calendar)?.problem
-            if (problem is CalendarProblem.Elsewhere) {
-                updateCalendar { it.copy(adding = it.adding?.copy(isBusy = false, elsewhere = problem.url)) }
-            } else {
-                refuse((error as MailError).words)
+            val mail = adding.way as? AddWay.MailAccount
+            val googles = googleRefusal(problem).takeIf { ofGoogle || mail != null && isAtGoogle(mail.accountId) }
+            when {
+                problem is CalendarProblem.Elsewhere ->
+                    updateCalendar { it.copy(adding = it.adding?.copy(isBusy = false, elsewhere = problem.url)) }
+                // Its mail's password is no use there: another can be entered, unless its page was closed meanwhile.
+                googles != null && mail != null -> updateCalendar { state ->
+                    if (state.adding?.way == mail) state.copy(adding = AddingCalendar(AddWay.Google(mail.email), refusal = googles)) else state
+                }
+                else -> refuse(googles ?: (error as MailError).words)
             }
             return@launch
         }
@@ -135,6 +150,25 @@ private fun AppModel.add(call: (MailEngine) -> String) {
 
 private fun AppModel.refuse(why: Words) = updateCalendar { it.copy(adding = it.adding?.copy(isBusy = false, inBrowser = false, refusal = why)) }
 
+/** Google's server for calendars, as the engine is asked for it: it knows the address there. */
+private const val GOOGLE_SERVER = "google.com"
+
+/** [server] is one of Google's, by the host of its address: the ones the engine takes for it. */
+internal fun isGoogles(server: String): Boolean {
+    val host = server.trim().lowercase().substringAfter("://").substringBefore('/').substringBefore(':')
+    return listOf(GOOGLE_SERVER, "gmail.com", "googlemail.com").any { host == it || host.endsWith(".$it") }
+}
+
+/** The mail account signs in at Google with an app password. */
+private fun AppModel.isAtGoogle(accountId: String): Boolean = _state.value.appPasswords[accountId] == AppPasswordProvider.GOOGLE
+
+/** What Google's no means for an app password; null for what is not about Google, such as no network. */
+private fun googleRefusal(problem: CalendarProblem?): Words? = when (problem) {
+    CalendarProblem.SignIn -> Words.Resource(R.string.calendar_google_refused)
+    is CalendarProblem.Refused, CalendarProblem.Gone, CalendarProblem.NoCalendars -> Words.Resource(R.string.calendar_google_closed)
+    else -> null
+}
+
 private suspend fun AppModel.calendarAdded(sourceId: String) {
     readCalendar()
     updateCalendar { it.copy(adding = null) }
@@ -143,17 +177,17 @@ private suspend fun AppModel.calendarAdded(sourceId: String) {
     syncCalendars(sourceId)
 }
 
-// With the mail of a Microsoft account
+// With the mail of an account
 
 /**
  * The calendars of the Microsoft accounts whose mail is here come with it, each account's
- * once, where its sign-in was for both; the others' are offered. Asks no server when there is
- * nothing to look for.
+ * once, where its sign-in was for both, and those of a Google account once it took an app
+ * password; the others' are offered. Asks no server when there is nothing to look for.
  */
 internal suspend fun AppModel.bringMailCalendars() {
     val found = engine(null) { it.bringMailCalendars() } ?: return
-    // Only where this build can come back from Microsoft's page.
-    val offers = found.offers.takeIf { host?.oauth?.redirect(OAuthProvider.Microsoft) != null }.orEmpty()
+    // Microsoft's only where this build can come back from its page.
+    val offers = found.offers.filter { it.provider == null || host?.oauth?.redirect(OAuthProvider.Microsoft) != null }
     updateCalendar { it.copy(offers = offers) }
     if (found.added.isEmpty()) return
     readCalendar()
@@ -161,8 +195,13 @@ internal suspend fun AppModel.bringMailCalendars() {
     syncCalendars()
 }
 
-/** An offer taken: Microsoft's page, asked for the calendars. */
+/** An offer taken: with the mail's own app password at Google, else on Microsoft's page, asked for the calendars. */
 fun AppModel.addOfferedCalendars(offer: CalendarMailLogin) {
+    if (offer.provider == null) {
+        showCalendars()
+        startAdding(AddWay.MailAccount(offer.accountId, offer.email))
+        return
+    }
     val way = AddWay.Provider(CalendarProvider.MICROSOFT, hint = offer.email)
     showCalendars()
     startAdding(way)

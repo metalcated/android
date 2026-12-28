@@ -21,7 +21,6 @@
     <string name="filters_to">收件者</string>
     <string name="filters_subject">主旨</string>
     <string name="filters_words">包含字詞</string>
-    <string name="filters_without">不包含</string>
     <string name="filters_attachment">含附件</string>
     <string name="filters_from_placeholder">名稱、地址或網域</string>
     <string name="filters_any">任何</string>

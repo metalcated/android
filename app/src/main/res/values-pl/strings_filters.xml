@@ -30,7 +30,6 @@
     <string name="filters_to">Do</string>
     <string name="filters_subject">Temat</string>
     <string name="filters_words">Zawiera słowa</string>
-    <string name="filters_without">Nie zawiera</string>
     <string name="filters_attachment">Ma załącznik</string>
     <string name="filters_from_placeholder">Nazwa, adres lub domena</string>
     <string name="filters_any">Dowolne</string>
