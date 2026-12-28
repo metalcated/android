@@ -80,9 +80,12 @@ sealed interface AddWay {
     data class MailAccount(val accountId: String, val email: String) : AddWay
     /** Microsoft's or Google's own page; [sourceId] signs in to one that is here again, as [hint]. */
     data class Provider(val provider: CalendarProvider, val sourceId: String? = null, val hint: String? = null) : AddWay
+    /** A Google account by its address and an app password, where this build has no sign-in on Google's page. */
+    data class Google(val user: String = "") : AddWay
     /** Any CalDAV server, by address and password. */
     data object Account : AddWay
-    data object Link : AddWay
+    /** A calendar by link; [ofGoogle], the secret one Google has for each. */
+    data class Link(val ofGoogle: Boolean = false) : AddWay
     data object Device : AddWay
     /** The server, the user and the password of one that is here, changed. */
     data class Edit(val sourceId: String, val server: String, val user: String) : AddWay

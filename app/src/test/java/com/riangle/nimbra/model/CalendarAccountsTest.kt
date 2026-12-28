@@ -4,6 +4,7 @@ import com.riangle.nimbra.R
 import com.riangle.nimbra.background.NotificationStore
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
+import com.riangle.nimbra.core.AppPasswordProvider
 import com.riangle.nimbra.core.CalendarMailLogin
 import com.riangle.nimbra.core.CalendarOrigin
 import com.riangle.nimbra.core.CalendarProblem
@@ -28,7 +29,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
-/** The calendars' accounts: one changed, and those of a Microsoft account, which come with its mail. */
+/** The calendars' accounts: one changed, Google's by an app password, and those that come with the mail of theirs. */
 class CalendarAccountsTest {
     private val today = LocalDate.of(2026, 12, 9)
     private val outlook = Account(id = "m1", email = "ana@outlook.com", kind = AccountKind.MICROSOFT, isDefault = true, aliases = emptyList())
@@ -123,6 +124,108 @@ class CalendarAccountsTest {
         model.showWholeCalendarAccount(edit)
         assertEquals(listOf("whole account", "sync account"), engine.calls)
         assertNull(model.calendar.adding)
+    }
+
+    // The calendars of a Google account, by an app password
+
+    private val gmail = CalendarMailLogin("g1", "ana@work.example", null)
+
+    /** With a Google account of the mail that signs in with an app password. */
+    private fun withGmail() = engine().also { engine ->
+        engine.base.accountList += Account("g1", "ana@work.example", AccountKind.IMAP, false, emptyList())
+        engine.base.appPasswords = mapOf("g1" to AppPasswordProvider.GOOGLE)
+    }
+
+    @Test fun googlesCalendarsOpenWithAnAppPassword() = runTest {
+        val engine = engine()
+        val model = shown(engine, this)
+        for ((problem, words) in listOf(
+            CalendarProblem.SignIn to R.string.calendar_google_refused,
+            CalendarProblem.Refused("403") to R.string.calendar_google_closed,
+            CalendarProblem.NoCalendars to R.string.calendar_google_closed,
+            CalendarProblem.Offline to R.string.calendar_failure_offline,
+            CalendarProblem.AlreadyHere to R.string.calendar_failure_already_here,
+        )) {
+            model.startAdding(AddWay.Google())
+            engine.fail(problem)
+            model.addGoogleCalendars("ana@work.example", "abcd efgh ijkl mnop")
+            assertEquals(Words.Resource(words), model.calendar.adding?.refusal)
+            // What was typed stays: its page is the same one.
+            assertEquals(AddWay.Google(), model.calendar.adding?.way)
+            assertFalse(model.calendar.adding!!.isBusy)
+        }
+        engine.calls.clear()
+        model.addGoogleCalendars(" ana@work.example ", "abcd efgh ijkl mnop")
+        assertEquals(listOf("account google.com ana@work.example abcd efgh ijkl mnop", "sync account"), engine.calls)
+        assertNull(model.calendar.adding)
+        assertNull(model.state.value.alert)
+    }
+
+    @Test fun aGoogleAccountOfTheMailOpensWithItsPasswordOrAsksForAnother() = runTest {
+        val engine = withGmail()
+        val model = shown(engine, this)
+        model.addCalendarsOf(gmail)
+        // Its page looks for them at once.
+        assertEquals(AddWay.MailAccount("g1", "ana@work.example"), model.calendar.adding?.way)
+        engine.fail(CalendarProblem.Offline)
+        model.addMailAccountCalendars("g1")
+        assertEquals(AddWay.MailAccount("g1", "ana@work.example"), model.calendar.adding?.way)
+        assertEquals(Words.Resource(R.string.calendar_failure_offline), model.calendar.adding?.refusal)
+
+        engine.fail(CalendarProblem.SignIn)
+        model.addMailAccountCalendars("g1")
+        assertEquals(AddWay.Google("ana@work.example"), model.calendar.adding?.way)
+        assertEquals(Words.Resource(R.string.calendar_google_refused), model.calendar.adding?.refusal)
+
+        // Any other account of the mail keeps its page.
+        model.startAdding(AddWay.MailAccount("i1", "ana@example.org"))
+        engine.fail(CalendarProblem.SignIn)
+        model.addMailAccountCalendars("i1")
+        assertEquals(AddWay.MailAccount("i1", "ana@example.org"), model.calendar.adding?.way)
+        assertEquals(Words.Resource(R.string.calendar_failure_sign_in), model.calendar.adding?.refusal)
+    }
+
+    @Test fun aGoogleAccountsCalendarsAreOfferedWithoutMicrosoftsSignIn() = runTest {
+        val engine = withGmail().also { it.brought = MailCalendars(emptyList(), listOf(offer, gmail)) }
+        val model = shown(engine, this, OAuthConfig.make("", "", "x"))
+        assertEquals(listOf(gmail), model.calendar.offers)
+        model.addOfferedCalendars(gmail)
+        assertEquals(CalendarSheet.Calendars, model.calendar.sheet)
+        assertEquals(AddWay.MailAccount("g1", "ana@work.example"), model.calendar.adding?.way)
+        engine.brought = MailCalendars(emptyList(), emptyList())
+        model.addMailAccountCalendars("g1")
+        assertEquals(listOf("mail g1 ", "sync account"), engine.calls)
+        assertEquals(emptyList<CalendarMailLogin>(), model.calendar.offers)
+        assertNull(model.calendar.adding)
+    }
+
+    @Test fun aGoogleAccountsCalendarsComeOnceItTookAnAppPassword() = runTest {
+        val engine = withGmail()
+        val model = shown(engine, this)
+        engine.brought = MailCalendars(listOf("ana@work.example"), emptyList())
+        assertNull(model.updateImapPassword("g1", "abcd efgh ijkl mnop"))
+        assertEquals(listOf("sync null"), engine.calls)
+        assertEquals(Toast.What.CalendarsCame("ana@work.example"), model.state.value.toast?.what)
+    }
+
+    @Test fun aPasswordRefusedAtGoogleIsSaidInTheAccountsOwnPageToo() = runTest {
+        val engine = engine()
+        val model = shown(engine, this)
+        val google = AddWay.Edit("account", "https://www.google.com/calendar/dav/ana@work.example/user", "ana@work.example")
+        model.startAdding(google)
+        engine.fail(CalendarProblem.SignIn)
+        model.changeCalendarAccount("account", google.server, google.user, "wrong")
+        assertEquals(google, model.calendar.adding?.way)
+        assertEquals(Words.Resource(R.string.calendar_google_refused), model.calendar.adding?.refusal)
+    }
+
+    @Test fun onlyGooglesOwnServersAreTakenForGoogles() {
+        for (server in listOf("google.com", "gmail.com", " https://www.google.com/calendar/dav/a@b.example/user", "HTTPS://Calendar.Google.com:443")) {
+            assertTrue(server, isGoogles(server))
+        }
+        for (server in listOf("", "https://dav.example.org/google.com", "notgoogle.com", "https://google.com.example.org")) {
+            assertFalse(server, isGoogles(server))
+        }
     }
 
     // The calendars of a Microsoft account

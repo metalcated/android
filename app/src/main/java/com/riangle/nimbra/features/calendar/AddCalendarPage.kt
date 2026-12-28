@@ -48,27 +48,34 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
+import com.riangle.nimbra.core.AppPasswordProvider
 import com.riangle.nimbra.core.CalendarProvider
 import com.riangle.nimbra.core.EventCalendar
 import com.riangle.nimbra.design.FieldRow
 import com.riangle.nimbra.design.GroupCard
 import com.riangle.nimbra.design.GroupFootnote
 import com.riangle.nimbra.design.Icon
+import com.riangle.nimbra.design.ListRow
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.NoticeLink
 import com.riangle.nimbra.design.NoticeRow
 import com.riangle.nimbra.design.PrimaryButton
 import com.riangle.nimbra.design.text
+import com.riangle.nimbra.engine.helpUrl
 import com.riangle.nimbra.model.AddWay
 import com.riangle.nimbra.model.AddingCalendar
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.ImapSetup
 import com.riangle.nimbra.model.addCalendarAccount
 import com.riangle.nimbra.model.addCalendarLink
 import com.riangle.nimbra.model.addDeviceCalendar
+import com.riangle.nimbra.model.addGoogleCalendars
 import com.riangle.nimbra.model.addMailAccountCalendars
 import com.riangle.nimbra.model.changeCalendarAccount
+import com.riangle.nimbra.model.isGoogles
 import com.riangle.nimbra.model.signInToCalendars
 import com.riangle.nimbra.model.startAdding
 
@@ -78,7 +85,7 @@ internal fun AddCalendarPage(model: AppModel, state: AppState, adding: AddingCal
     val colors = NimbraTheme.colors
     val way = adding.way
     // What is typed lasts as long as the page, and no longer: a password is never kept.
-    var user by remember(way) { mutableStateOf((way as? AddWay.Edit)?.user.orEmpty()) }
+    var user by remember(way) { mutableStateOf((way as? AddWay.Edit)?.user ?: (way as? AddWay.Google)?.user.orEmpty()) }
     var password by remember(way) { mutableStateOf("") }
     var server by remember(way) { mutableStateOf((way as? AddWay.Edit)?.server.orEmpty()) }
     var link by remember(way) { mutableStateOf("") }
@@ -89,15 +96,16 @@ internal fun AddCalendarPage(model: AppModel, state: AppState, adding: AddingCal
     fun add(server: String) = when (way) {
         is AddWay.MailAccount -> model.addMailAccountCalendars(way.accountId, server)
         is AddWay.Provider -> model.signInToCalendars(way)
+        is AddWay.Google -> model.addGoogleCalendars(user, password)
         AddWay.Account -> model.addCalendarAccount(server, user, password)
-        AddWay.Link -> model.addCalendarLink(link, name)
+        is AddWay.Link -> model.addCalendarLink(link, name)
         AddWay.Device -> model.addDeviceCalendar(name, color)
         is AddWay.Edit -> model.changeCalendarAccount(way.sourceId, server, user, password)
     }
     val canAdd = !adding.isBusy && when (way) {
         is AddWay.MailAccount, is AddWay.Provider -> true
-        AddWay.Account -> user.isNotBlank() && password.isNotEmpty()
-        AddWay.Link -> link.isNotBlank()
+        is AddWay.Google, AddWay.Account -> user.isNotBlank() && password.isNotBlank()
+        is AddWay.Link -> link.isNotBlank()
         AddWay.Device -> name.isNotBlank()
         is AddWay.Edit -> server.isNotBlank() && user.isNotBlank()
     }
@@ -114,6 +122,19 @@ internal fun AddCalendarPage(model: AppModel, state: AppState, adding: AddingCal
             when (way) {
                 is AddWay.MailAccount -> LaunchedEffect(way) { model.addMailAccountCalendars(way.accountId) }
                 is AddWay.Provider -> ProviderNote(way, adding.inBrowser)
+                is AddWay.Google -> {
+                    AppPasswordNote()
+                    GroupCard {
+                        AddressField(
+                            user, { user = it }, stringResource(R.string.calendar_google_address), stringResource(R.string.calendar_user_example),
+                            divider = false, enabled = !adding.isBusy, takesFocus = way.user.isEmpty(),
+                        )
+                        PasswordField(
+                            password, { password = it }, divider = true, enabled = !adding.isBusy, action = ImeAction.Done, onDone = go,
+                            label = stringResource(R.string.imap_app_password), placeholder = stringResource(R.string.imap_app_password_prompt),
+                        )
+                    }
+                }
                 AddWay.Account -> Column {
                     GroupCard {
                         AddressField(user, { user = it }, stringResource(R.string.calendar_user), stringResource(R.string.calendar_user_example), divider = false, enabled = !adding.isBusy)
@@ -122,12 +143,12 @@ internal fun AddCalendarPage(model: AppModel, state: AppState, adding: AddingCal
                     }
                     GroupFootnote(stringResource(R.string.calendar_account_note), Modifier.padding(top = 4.dp))
                 }
-                AddWay.Link -> Column {
+                is AddWay.Link -> Column {
                     GroupCard {
-                        LinkField(link, { link = it }, enabled = !adding.isBusy)
+                        LinkField(link, { link = it }, enabled = !adding.isBusy, label = stringResource(if (way.ofGoogle) R.string.calendar_google_link else R.string.calendar_link))
                         NameField(name, { name = it }, divider = true, enabled = !adding.isBusy, onDone = go)
                     }
-                    GroupFootnote(stringResource(R.string.calendar_link_note), Modifier.padding(top = 4.dp))
+                    GroupFootnote(stringResource(if (way.ofGoogle) R.string.calendar_google_link_note else R.string.calendar_link_note), Modifier.padding(top = 4.dp))
                 }
                 AddWay.Device -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     GroupCard { NameField(name, { name = it }, divider = false, enabled = !adding.isBusy, onDone = go) }
@@ -135,6 +156,7 @@ internal fun AddCalendarPage(model: AppModel, state: AppState, adding: AddingCal
                     GroupFootnote(stringResource(R.string.calendar_here_note))
                 }
                 is AddWay.Edit -> Column {
+                    if (isGoogles(way.server)) AppPasswordNote(Modifier.padding(bottom = 12.dp))
                     GroupCard {
                         AddressField(user, { user = it }, stringResource(R.string.calendar_user), stringResource(R.string.calendar_user_example), divider = false, enabled = !adding.isBusy, takesFocus = false)
                         PasswordField(password, { password = it }, divider = true, enabled = !adding.isBusy, action = ImeAction.Next, placeholder = stringResource(R.string.calendar_password_unchanged)) {}
@@ -153,7 +175,7 @@ internal fun AddCalendarPage(model: AppModel, state: AppState, adding: AddingCal
             }
             // A mail account's sign-in is known: it is looked up at once, and again only once it failed.
             if (way !is AddWay.MailAccount || adding.refusal != null) {
-                val signsIn = way is AddWay.Provider || way is AddWay.Account
+                val signsIn = way is AddWay.Provider || way is AddWay.Google || way is AddWay.Account
                 val title = when {
                     way is AddWay.MailAccount -> R.string.try_again
                     way is AddWay.Edit -> R.string.save
@@ -161,6 +183,12 @@ internal fun AddCalendarPage(model: AppModel, state: AppState, adding: AddingCal
                     else -> R.string.calendar_add_go
                 }
                 PrimaryButton(stringResource(title), go, enabled = canAdd)
+            }
+            // Some work and school accounts can make none.
+            if (way is AddWay.Google) {
+                GroupCard {
+                    ListRow(stringResource(R.string.calendar_google_by_link), icon = NimbraIcon.Link, divider = false, enabled = !adding.isBusy, onClick = { model.startAdding(AddWay.Link(ofGoogle = true)) })
+                }
             }
         }
     }
@@ -186,8 +214,9 @@ private fun hostOf(url: String): String = runCatching { java.net.URI(url).host }
 private fun AddWay.title(): String = when (this) {
     is AddWay.MailAccount -> email
     is AddWay.Provider -> stringResource(if (provider == CalendarProvider.GOOGLE) R.string.calendar_add_google else R.string.calendar_add_microsoft)
+    is AddWay.Google -> stringResource(R.string.calendar_add_google)
     AddWay.Account -> stringResource(R.string.calendar_add_account)
-    AddWay.Link -> stringResource(R.string.calendar_add_link)
+    is AddWay.Link -> stringResource(R.string.calendar_add_link)
     AddWay.Device -> stringResource(R.string.calendar_add_here)
     is AddWay.Edit -> stringResource(R.string.calendar_edit_account)
 }
@@ -201,6 +230,22 @@ private fun ProviderNote(way: AddWay.Provider, inBrowser: Boolean) {
     )
     val user = way.hint
     if (way.sourceId != null && user != null && !inBrowser) GroupFootnote(stringResource(R.string.calendar_sign_in_as, user))
+}
+
+/** What Google takes in place of its password, with its page for making one and the steps to it. */
+@Composable
+private fun AppPasswordNote(modifier: Modifier = Modifier) {
+    val make = stringResource(R.string.imap_make_app_password)
+    val steps = stringResource(R.string.imap_step_by_step)
+    GroupCard(modifier) {
+        NoticeRow(
+            NimbraIcon.Key, NimbraTheme.colors.accent, stringResource(R.string.calendar_google_note),
+            links = listOf(
+                NoticeLink(make, make, ImapSetup.GOOGLE_APP_PASSWORDS),
+                NoticeLink(steps, steps, AppPasswordProvider.GOOGLE.helpUrl),
+            ),
+        )
+    }
 }
 
 // Fields
@@ -219,9 +264,9 @@ private fun AddressField(value: String, onChange: (String) -> Unit, label: Strin
 }
 
 @Composable
-private fun PasswordField(value: String, onChange: (String) -> Unit, divider: Boolean, enabled: Boolean, action: ImeAction, placeholder: String = "", onDone: () -> Unit) {
+private fun PasswordField(value: String, onChange: (String) -> Unit, divider: Boolean, enabled: Boolean, action: ImeAction, label: String = stringResource(R.string.calendar_password), placeholder: String = "", onDone: () -> Unit) {
     FieldRow(
-        stringResource(R.string.calendar_password), value, onChange, divider, placeholder = placeholder, enabled = enabled,
+        label, value, onChange, divider, placeholder = placeholder, enabled = enabled,
         fieldModifier = Modifier.semantics { contentType = ContentType.Password },
         visualTransformation = PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Password, imeAction = action),
@@ -238,11 +283,11 @@ private fun ServerField(value: String, onChange: (String) -> Unit, enabled: Bool
 }
 
 @Composable
-private fun LinkField(value: String, onChange: (String) -> Unit, enabled: Boolean) {
+private fun LinkField(value: String, onChange: (String) -> Unit, enabled: Boolean, label: String) {
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
     FieldRow(
-        stringResource(R.string.calendar_link), value, onChange, divider = false, placeholder = stringResource(R.string.calendar_link_example), enabled = enabled,
+        label, value, onChange, divider = false, placeholder = stringResource(R.string.calendar_link_example), enabled = enabled,
         keyboardOptions = linkKeyboard, fieldModifier = Modifier.focusRequester(focus),
     )
 }

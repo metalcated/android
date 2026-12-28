@@ -337,6 +337,22 @@ class ComputerScanTest {
         assertFalse(model.state.value.isAskingComputers)
     }
 
+    @Test fun googlesCalendarsLeftThereAreToldApartFromAccountsThatStay() = runTest {
+        val engine = engine(gmail)
+        engine.computers = listOf(mac)
+        val model = model(engine)
+        engine.given = listOf(
+            later.copy(added = emptyList(), missing = listOf("old@outlook.com"), signIns = nothing.copy(calendarsLeftOut = listOf("ben@gmail.com"))),
+        )
+        assertEquals(
+            listOf(
+                Words.Listing(R.string.computer_google_calendars, emptyList(), listOf("ben@gmail.com")),
+                Words.Listing(R.string.computer_stays, emptyList(), listOf("old@outlook.com")),
+            ),
+            model.askComputers("Moto"),
+        )
+    }
+
     @Test fun theComputersAreAskedEveryMinuteInFrontAndOnlyWhenThereAreAny() = runTest {
         val engine = engine(gmail)
         val model = model(engine)

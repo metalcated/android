@@ -314,8 +314,8 @@ private fun AppModel.told(given: FromComputer): List<Words> = buildList {
     if (waiting.isNotEmpty()) add(Words.Listing(R.string.backup_sign_in_to, emptyList(), waiting))
     val calendarsWaiting = calendars.filter { it.id in signIns.calendarsToSignIn }.map { it.name }
     if (calendarsWaiting.isNotEmpty()) add(Words.Listing(R.string.computer_calendars_to_sign_in, emptyList(), calendarsWaiting))
-    val stayed = given.missing + signIns.calendarsLeftOut
-    if (stayed.isNotEmpty()) add(Words.Listing(R.string.computer_stays, emptyList(), stayed))
+    if (signIns.calendarsLeftOut.isNotEmpty()) add(Words.Listing(R.string.computer_google_calendars, emptyList(), signIns.calendarsLeftOut))
+    if (given.missing.isNotEmpty()) add(Words.Listing(R.string.computer_stays, emptyList(), given.missing))
 }
 
 /**
