@@ -5,6 +5,7 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 ## [Unreleased]
 
 ### New
+- **Reply and forward from the list.** Touch and hold a conversation for Reply, Reply all and Forward, side by side at the top of its menu, and Forward as attachment under them. Where it has files there is Reply with attachments, also in an open conversation's More menu: a reply that takes the message's own files along or, when the latest has none, those of the newest one before it that has. Calendar invitations stay out.
 - **New folders inside Inbox.** Touch and hold Inbox in Mailboxes, or in the sidebar, for New folder inside…: Inbox is chosen already, so a name is all it needs. Folders inside Inbox are listed under it, by their own names. Not for Gmail, whose labels are beside the inbox, or a mail server that keeps none there (core 0.1.132006).
 - **A “/” in a folder's name says what it does.** It always puts one folder inside another, so renaming Orders to Orders/Shipped ended in an error. The page now says so as you type, and offers a slash that looks the same and doesn't nest, to have it as one name (core 0.1.132006).
 - **Filters for what mail must not have.** Beside contains, is, starts with and the rest is now the opposite: doesn't contain, is not, is not at, doesn't start or end with, and doesn't match pattern, for the subject, the message's text, its people and its files. Has no attachment and Doesn't have the words are there too. With several values on such a line, mail must have none of them (core 0.1.132007).

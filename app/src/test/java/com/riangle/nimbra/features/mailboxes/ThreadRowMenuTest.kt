@@ -18,6 +18,7 @@ class ThreadRowMenuTest {
     private val state = AppState(allAccounts = listOf(gmail, imap))
     private val ran = mutableListOf<String>()
     private val actions = ThreadRowActions(
+        answer = { answer, key -> ran += "$answer ${key.threadId}" },
         markRead = { ran += "read ${it.threadId}" },
         markUnread = { ran += "unread ${it.threadId}" },
         toggleStar = { ran += "star ${it.threadId}" },
@@ -34,6 +35,8 @@ class ThreadRowMenuTest {
         openInGmail = { ran += it },
     )
 
+    private val answers = listOf(R.string.reply, R.string.reply_all, R.string.forward, R.string.forward_as_attachment)
+
     private fun menu(mailbox: Mailbox, account: String = "g1", unread: Boolean = false, starred: Boolean = false) =
         rowMenuItems(state, row("t1", unread = unread).copy(starred = starred), ThreadKey(account, "t1"), mailbox, actions)
 
@@ -41,6 +44,7 @@ class ThreadRowMenuTest {
         val items = menu(Mailbox.Split(SplitCategory.PRIMARY), unread = true)
         assertEquals(
             listOf(
+                R.string.reply, R.string.reply_all, R.string.forward, R.string.forward_as_attachment,
                 R.string.mark_as_read, R.string.star, R.string.row_mark_done,
                 R.string.row_move_to, R.string.row_label, R.string.filters_like_this,
                 R.string.related_mail_from, R.string.related_all_mail_with, R.string.related_subject,
@@ -50,11 +54,12 @@ class ThreadRowMenuTest {
             items.map { it.text },
         )
         // Each in the section its name is over, what takes mail away last and alone in rose.
-        assertEquals(listOf(3, 3, 3, 2, 2), RowSection.entries.map { section -> items.count { it.section == section } })
+        assertEquals(listOf(4, 3, 3, 3, 2, 2), RowSection.entries.map { section -> items.count { it.section == section } })
         assertEquals(items.map { it.group }.sorted(), items.map { it.group })
         assertEquals(items.takeLast(2), items.filter { it.destructive })
-        // The buttons side by side have a picture each.
-        assertTrue(items.filter { it.section!!.isRow }.all { it.icon != null })
+        // The buttons side by side have a picture each; what a section has besides is under them.
+        assertTrue(items.filter { it.section == RowSection.Mark }.all { it.icon != null })
+        assertEquals(listOf(R.string.forward_as_attachment), items.filter { it.section!!.isRow && it.icon == null }.map { it.text })
         items.first { it.text == R.string.report_spam }.run()
         items.first { it.text == R.string.row_move_to }.run()
         items.first { it.text == R.string.filters_like_this }.run()
@@ -90,6 +95,7 @@ class ThreadRowMenuTest {
         val items = menu(Mailbox.Trash, starred = true).map { it.text }
         assertEquals(
             listOf(
+                R.string.reply, R.string.reply_all, R.string.forward, R.string.forward_as_attachment,
                 R.string.mark_as_unread, R.string.remove_star,
                 R.string.row_move_to_inbox, R.string.row_move_to, R.string.row_label, R.string.filters_like_this,
                 R.string.related_mail_from, R.string.related_all_mail_with, R.string.related_subject,
@@ -103,11 +109,11 @@ class ThreadRowMenuTest {
     @Test fun spamHasNoReportSpamAndFoldersHaveNoLabel() {
         val spam = menu(Mailbox.Spam, account = "i1").map { it.text }
         assertEquals(
-            listOf(R.string.mark_as_unread, R.string.star, R.string.row_move_to_inbox, R.string.row_move_to, R.string.filters_like_this, R.string.related_mail_from, R.string.related_all_mail_with, R.string.related_subject, R.string.copy_nimbra_link, R.string.move_to_trash),
+            answers + listOf(R.string.mark_as_unread, R.string.star, R.string.row_move_to_inbox, R.string.row_move_to, R.string.filters_like_this, R.string.related_mail_from, R.string.related_all_mail_with, R.string.related_subject, R.string.copy_nimbra_link, R.string.move_to_trash),
             spam,
         )
         // Sent: neither Mark done nor Move to inbox, nor a filter for the user's own mail.
         val sent = menu(Mailbox.Sent, account = "i1").map { it.text }
-        assertEquals(listOf(R.string.mark_as_unread, R.string.star, R.string.row_move_to, R.string.related_mail_from, R.string.related_all_mail_with, R.string.related_subject, R.string.copy_nimbra_link, R.string.report_spam, R.string.move_to_trash), sent)
+        assertEquals(answers + listOf(R.string.mark_as_unread, R.string.star, R.string.row_move_to, R.string.related_mail_from, R.string.related_all_mail_with, R.string.related_subject, R.string.copy_nimbra_link, R.string.report_spam, R.string.move_to_trash), sent)
     }
 }

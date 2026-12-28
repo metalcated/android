@@ -45,8 +45,8 @@ fun AppModel.startCompose(template: MailTemplate? = null) {
 }
 
 /**
- * Answers a thread's latest message (Reply, Reply all, Forward, Forward as attachment, from
- * 03 · Thread): who it goes to, the subject, the quote, a forward's files and the account's
+ * Answers a thread's latest message (Reply, Reply all, Forward, Forward as attachment, Reply
+ * with attachments, from 03 · Thread and a row's menu): who it goes to, the subject, the quote, a forward's files and the account's
  * default signature come from the engine. The composer opens once they are there; a failure
  * shows in an alert.
  */
@@ -57,10 +57,11 @@ fun AppModel.startAnswer(answer: Answer, to: ThreadKey) {
         val dateText = answerDate.format(Instant.ofEpochMilli(date).atZone(ZoneId.systemDefault()))
         // What it answers is read again: an answer to encrypted mail is encrypted from the start,
         // and one whose conversation cannot be read does not start.
-        val (started, asked) = engine(to.accountId, report = true) {
+        val (started, asked, files) = engine(to.accountId, report = true) {
             val started = it.startAnswer(to.accountId, to.threadId, answer.kind, dateText)
             // From one message's row, that message alone is answered, whatever came after it.
-            started to answerProtection(it.threadOf(to).messages)
+            val messages = it.threadOf(to).messages
+            Triple(started, answerProtection(messages), if (answer == Answer.ReplyWithAttachments) filesToAnswer(messages) else started.kept)
         } ?: return@launch
         val composer = Composer(answer.composerKind, to.accountId, functions)
         composer.answers = to
@@ -71,7 +72,8 @@ fun AppModel.startAnswer(answer: Answer, to: ThreadKey) {
         composer.showsCcBcc = started.cc.isNotEmpty() || started.bcc.isNotEmpty()
         composer.subject = started.subject
         composer.quoted = started.quoted
-        composer.kept = started.kept
+        composer.kept = files
+        if (answer == Answer.ReplyWithAttachments && files.isEmpty()) composer.notice = Words.Resource(R.string.no_files_to_answer)
         composer.reply = started.reply
         composer.signature = started.signature?.let { Composer.Signature(it) }
         // From the alias the answered message was sent to, as on the Mac.

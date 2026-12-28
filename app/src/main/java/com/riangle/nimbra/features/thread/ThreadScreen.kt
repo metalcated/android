@@ -149,6 +149,7 @@ import com.riangle.nimbra.model.readerImagesShown
 import com.riangle.nimbra.model.readerLoadsImages
 import com.riangle.nimbra.model.remoteImage
 import com.riangle.nimbra.model.removeAttachmentFiles
+import com.riangle.nimbra.model.hasFilesToAnswer
 import com.riangle.nimbra.model.replyAllReachesOthers
 import com.riangle.nimbra.model.reportSpam
 import com.riangle.nimbra.model.showAlert
@@ -550,6 +551,9 @@ private fun More(
     }
     // The latest message as it arrived, an .eml; Forward itself is in the action bar.
     item(R.string.forward_as_attachment, NimbraIcon.Clip) { model.startAnswer(Answer.ForwardAsAttachment, key) }
+    if (state.hasFilesToAnswer(key)) {
+        item(R.string.reply_with_attachments, NimbraIcon.Reply) { model.startAnswer(Answer.ReplyWithAttachments, key) }
+    }
     item(R.string.mark_as_unread, NimbraIcon.Mail) { model.keepUnread(key) }
     // Mailboxes: Label (where labels are not folders), Move to, Star, Block sender.
     if (state.account(key.accountId)?.kind?.hasLabels != false) {
