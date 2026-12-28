@@ -65,6 +65,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AppPasswordProvider
+import com.riangle.nimbra.core.PhoneComputer
 import com.riangle.nimbra.design.GroupCard
 import com.riangle.nimbra.design.GroupFootnote
 import com.riangle.nimbra.design.Icon
@@ -186,7 +187,7 @@ private fun cameraAccess(context: Context, asked: Boolean): CameraAccess = when 
 }
 
 /** What the phone is called, as its computer shows it: the name its owner gave it, or the model's. */
-private fun deviceName(context: Context): String =
+fun deviceName(context: Context): String =
     Settings.Global.getString(context.contentResolver, Settings.Global.DEVICE_NAME)?.takeIf { it.isNotBlank() } ?: Build.MODEL
 
 @Composable
@@ -321,16 +322,21 @@ private fun Header(title: String) = SectionHeader(title, Modifier.fillMaxWidth()
 @Composable
 private fun Review(offer: ComputerOffer) {
     val colors = NimbraTheme.colors
-    val accounts = offer.review.accounts + offer.review.added
-    if (accounts.isNotEmpty()) {
+    val added = offer.review.added
+    val here = offer.review.accounts
+    if (added.isNotEmpty() || here.isNotEmpty()) {
         Header(stringResource(R.string.computer_accounts))
         GroupCard {
-            accounts.forEachIndexed { index, email ->
+            added.forEachIndexed { index, email ->
                 if (offer.isSignedIn(email)) {
                     ScannedRow(email, null, NimbraIcon.Check, colors.accentMint, divider = index > 0)
                 } else {
                     ScannedRow(email, stringResource(R.string.computer_sign_in_after), NimbraIcon.Key, colors.accentAmber, divider = index > 0)
                 }
+            }
+            // Only an older Nimbra sends these.
+            here.forEachIndexed { index, email ->
+                ScannedRow(email, stringResource(R.string.computer_here), NimbraIcon.Check, colors.textTertiary, divider = index > 0 || added.isNotEmpty())
             }
         }
     }
@@ -347,7 +353,8 @@ private fun Review(offer: ComputerOffer) {
         }
     }
     // What it changes here besides.
-    GroupFootnote(stringResource(if (offer.review.accounts.isEmpty()) R.string.computer_preferences else R.string.computer_preferences_and_signatures))
+    GroupFootnote(stringResource(if (offer.isInUse) R.string.computer_only_new else R.string.computer_preferences))
+    if (offer.computer != null) GroupFootnote(stringResource(R.string.computer_will_pair, title(offer.computer)))
     if (offer.review.missing.isNotEmpty()) GroupFootnote(stringResource(R.string.computer_stays, listed(offer.review.missing)))
 }
 
@@ -389,7 +396,30 @@ private fun Result(added: ComputerAccounts, state: AppState, signIn: (Account) -
         if (added.calendarsLeftOut.isNotEmpty()) GroupFootnote(stringResource(R.string.calendar_google))
     }
     if (added.missing.isNotEmpty()) GroupFootnote(stringResource(R.string.computer_stays, listed(added.missing)))
-    if (accounts.isEmpty() && added.missing.isEmpty() && added.calendars.isEmpty()) GroupFootnote(stringResource(R.string.computer_nothing))
+    val isEmpty = accounts.isEmpty() && added.missing.isEmpty() && added.calendars.isEmpty() && added.calendarsToSignIn.isEmpty()
+    when {
+        // There was only the pairing to keep.
+        isEmpty && added.computer != null -> Paired(added.computer)
+        isEmpty -> GroupFootnote(stringResource(if (added.wasInUse) R.string.computer_nothing_new else R.string.computer_nothing))
+        added.computer != null -> GroupFootnote(stringResource(R.string.computer_paired_where, title(added.computer)))
+    }
+}
+
+/** What a sentence calls a computer. */
+@Composable
+private fun title(computer: PhoneComputer): String = computer.name.ifEmpty { stringResource(R.string.computer_unnamed) }
+
+@Composable
+private fun Paired(computer: PhoneComputer) {
+    Column(
+        Modifier.fillMaxWidth().padding(top = 88.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Icon(NimbraIcon.Check, size = 32.dp, tint = NimbraTheme.colors.accentMint)
+        CentredTitle(stringResource(R.string.computer_paired, title(computer)))
+        Centred(stringResource(R.string.computer_paired_detail), NimbraTheme.colors.textSecondary)
+    }
 }
 
 /** What an account that did not come signed in needs. */

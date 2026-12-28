@@ -3,6 +3,7 @@ package com.riangle.nimbra.model
 import com.riangle.nimbra.R
 import com.riangle.nimbra.background.NotificationButton
 import com.riangle.nimbra.core.BackupReview
+import com.riangle.nimbra.engine.MailEngine
 import com.riangle.nimbra.engine.MailError
 import java.io.InputStream
 import kotlinx.coroutines.flow.update
@@ -58,21 +59,22 @@ suspend fun AppModel.reviewSettingsBackup(name: String, open: () -> InputStream)
  * account it added is signed out until it is signed in to, as any other signed-out account.
  * What it did ([importedSentence] says it), or null when it was refused (the alert says why).
  */
-suspend fun AppModel.importSettingsBackup(pending: PendingBackupImport): BackupReview? = backingUp {
-    val done = engine(null, report = true) { it.importSettingsBackup(pending.bytes) } ?: return@backingUp null
+suspend fun AppModel.importSettingsBackup(pending: PendingBackupImport): BackupReview? =
+    importSettings(pending.bytes) { it.importSettingsBackup(pending.bytes) }
+
+/**
+ * [importSettingsBackup] for settings that [work] puts in place: a backup's [bytes], or those of
+ * a computer for a phone without accounts (`addFromComputer`).
+ */
+internal suspend fun AppModel.importSettings(bytes: ByteArray, work: (MailEngine) -> BackupReview): BackupReview? = backingUp {
+    val done = engine(null, report = true) { work(it) } ?: return@backingUp null
     reloadAccounts()
-    importImageChoices(pending.bytes)
+    importImageChoices(bytes)
     loadTemplates()
-    val added = done.added.map { it.lowercase() }.toSet()
-    for (account in _state.value.accounts) {
-        if (account.email.lowercase() in added) _state.update { it.copy(signedOut = it.signedOut + account.id) }
-        loadSignatures(account.id)
-    }
-    loadNotificationSettings()
-    loadFilters()
+    waitForSignIns(done.added)
     // The colours picked for avatars come with it.
     avatarColors.readAgain()
-    phoneSettingsIn(pending.bytes)?.let { kept ->
+    phoneSettingsIn(bytes)?.let { kept ->
         applyPhoneSettings(phoneSettings().updated(kept))
         // An earlier Nimbra for Android's backup, from before the engine kept the mutes.
         val muted = PhoneSettings.mutedAddresses(kept)
@@ -85,6 +87,17 @@ suspend fun AppModel.importSettingsBackup(pending: PendingBackupImport): BackupR
         showInbox()
     }
     done
+}
+
+/** The accounts [added], by address, have no sign-in until one is kept for them; then what came with settings is read again. */
+internal suspend fun AppModel.waitForSignIns(added: List<String>) {
+    val waiting = added.map { it.lowercase() }.toSet()
+    for (account in _state.value.accounts) {
+        if (account.email.lowercase() in waiting) _state.update { it.copy(signedOut = it.signedOut + account.id) }
+        loadSignatures(account.id)
+    }
+    loadNotificationSettings()
+    loadFilters()
 }
 
 /** What this phone keeps itself, as it is now ([PhoneSettings]). */

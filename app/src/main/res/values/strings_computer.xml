@@ -28,7 +28,8 @@
     <string name="computer_sign_in_after">You sign in to it here after this</string>
     <string name="computer_calendar_signed_out">Its sign-in can’t come along</string>
     <string name="computer_preferences">Nimbra’s preferences on your computer come too, in place of the ones here.</string>
-    <string name="computer_preferences_and_signatures">Nimbra’s preferences on your computer come too, in place of the ones here, and so do the signatures of the accounts you have here already.</string>
+    <string name="computer_only_new">Only what is new is added. Your settings and accounts here stay as they are.</string>
+    <string name="computer_here">Already here, stays as it is</string>
     <string name="computer_stays">This version of Nimbra has no way to sign in to %1$s, so it stays on the computer.</string>
     <string name="computer_add">Add</string>
     <string name="computer_adding">Adding…</string>
@@ -41,6 +42,30 @@
     <string name="computer_calendar_again">Sign in again in Calendar, under Calendars</string>
     <string name="computer_calendar_left_out">Not added: Google’s calendars need a link here</string>
     <string name="computer_nothing">The computer had no accounts to give.</string>
+    <string name="computer_nothing_new">Everything the computer sent is here already.</string>
+    <!-- The computer this phone stays paired with, by its name or as "your computer". -->
+    <string name="computer_unnamed">your computer</string>
+    <string name="computer_will_pair">This phone stays paired with %1$s, so an account you add there later can come here too. The computer asks you first.</string>
+    <string name="computer_paired">Paired with %1$s</string>
+    <string name="computer_paired_detail">When you add an account there, it asks whether this phone should have it too. It comes here while Nimbra is open, on the same network.</string>
+    <string name="computer_paired_where">Paired with %1$s. You can change that in Settings › Paired computers.</string>
+    <!-- What a paired computer sent later: the computer, then the accounts and calendars. -->
+    <string name="computer_added_from">Added from %1$s: %2$s.</string>
+    <string name="computer_added_unnamed">Added from your computer: %1$s.</string>
+    <string name="computer_calendars_to_sign_in">Sign in to %1$s in Calendar, under Calendars.</string>
+    <!-- Settings › Paired computers. -->
+    <string name="computers">Paired computers</string>
+    <string name="computers_none">No computers</string>
+    <string name="computers_none_footnote">Scan the code Nimbra shows on a computer, in Settings › Accounts, and that computer is paired with this phone.</string>
+    <string name="computers_name">Computer</string>
+    <string name="computers_footnote">Add an account in Nimbra on one of these, and it asks whether this phone should have it too. It comes here while Nimbra is open, on the same network.</string>
+    <string name="computers_check">Check now</string>
+    <string name="computers_checking">Checking…</string>
+    <string name="computers_nothing">Nothing new. A computer has to be on, with Nimbra open, on this network.</string>
+    <string name="computers_remove">Remove</string>
+    <string name="computers_remove_named">Remove %1$s</string>
+    <string name="computers_remove_title">Remove %1$s?</string>
+    <string name="computers_remove_message">It can’t send accounts here any more. The ones you have stay. Scan its code to pair again.</string>
     <!-- Sign in again, for a Google account whose sign-in could not come from the computer. -->
     <string name="sign_in_again_google">Google opens this account here with an app password, not its own. Make one in your Google Account, with 2-Step Verification on, and paste it above.</string>
     <string name="sign_in_again_google_footnote">The app password is kept in secure storage on this phone.</string>

@@ -91,12 +91,14 @@ sealed interface SettingsPage {
     @Serializable data object About : SettingsPage
     /** Settings › Spaces. */
     @Serializable data object Spaces : SettingsPage
+    /** The computers accounts come from. */
+    @Serializable data object Computers : SettingsPage
 
     companion object {
         /**
          * Debug builds open a page of Settings at launch, for screenshots: `--es present settings
          * --es settings account|personal|signed-out|signature|addresses|addresses-imap|address|new-address|always-bcc|mailbox-behaviors|security|security-none|security-key|import-key|import-certificate|keys|key|key-changed|notifications|filters|
-         * appearance|profile-pictures|images-from|privacy|gatekeeper|about|spaces`
+         * appearance|profile-pictures|images-from|privacy|gatekeeper|about|spaces|computers`
          * (`signed-out`: the account with its own servers, its password refused).
          */
         fun atLaunch(name: String?, work: String, personal: String): List<SettingsPage> = when (name) {
@@ -129,6 +131,7 @@ sealed interface SettingsPage {
             "gatekeeper" -> listOf(Privacy, Gatekeeper)
             "about" -> listOf(About)
             "spaces" -> listOf(Spaces)
+            "computers" -> listOf(Computers)
             else -> emptyList()
         }
 
@@ -277,6 +280,7 @@ private fun SettingsNav(model: AppModel, state: AppState, nav: NavHostController
         composable<SettingsPage.Gatekeeper> { GatekeeperSettingsScreen(model, state, back) }
         composable<SettingsPage.About> { AboutScreen(model, back) }
         composable<SettingsPage.Spaces> { SpacesSettingsScreen(model, state, back) }
+        composable<SettingsPage.Computers> { PairedComputersScreen(model, state, back) }
     }
     // Once the graph is set: the pages a debug launch asked for.
     LaunchedEffect(Unit) {

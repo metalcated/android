@@ -48,6 +48,8 @@ data class Toast(
         data class AddedToCalendar(val name: String) : What
         /** The calendars of [emails] came with their mail. */
         data class CalendarsCame(val emails: String) : What
+        /** A paired computer sent accounts, in [sentences]. */
+        data class CameFromComputer(val sentences: List<Words>) : What
         data object MovedToTrash : What
         /** Reported as spam (Undo: Not spam). */
         data object ReportedSpam : What
