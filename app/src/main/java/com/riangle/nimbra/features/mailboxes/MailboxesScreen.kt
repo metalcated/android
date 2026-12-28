@@ -355,11 +355,12 @@ private fun AccountSections(state: AppState, account: Account, actions: Mailboxe
         val hasLabels = account.kind.hasLabels
         SectionHeader(stringResource(if (hasLabels) R.string.labels_of else R.string.folders_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
         LabelsCard(state, account, actions, folds, edit)
-        val names = state.labels(account.id).map { it.name }
+        // The inbox has no arrow of its own, so a folder right inside it doesn't count.
+        val labels = LabelTree.nodes(state.labels(account.id), inbox = state.inboxFolders[account.id])
         when {
-            names.any { '/' in it } ->
+            labels.any { it.hasInside } ->
                 GroupFootnote(stringResource(if (hasLabels) R.string.labels_fold_footnote else R.string.folders_fold_footnote))
-            names.isNotEmpty() ->
+            labels.isNotEmpty() ->
                 GroupFootnote(stringResource(if (hasLabels) R.string.labels_hold_footnote else R.string.folders_hold_footnote))
         }
         val shared = state.sharedMailboxes(account.id)
