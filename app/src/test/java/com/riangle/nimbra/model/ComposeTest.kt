@@ -5,6 +5,8 @@ import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.DraftMessage
 import com.riangle.nimbra.core.DraftStart
+import com.riangle.nimbra.core.MailMessage
+import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.NimbraException
 import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.ReplyRef
@@ -12,6 +14,7 @@ import com.riangle.nimbra.core.SignatureInfo
 import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.model.FakeEngine.Companion.gmail
 import com.riangle.nimbra.model.FakeEngine.Companion.imap
+import com.riangle.nimbra.model.FakeEngine.Companion.message
 import com.riangle.nimbra.model.FakeEngine.Companion.model
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
@@ -289,6 +292,68 @@ class ComposeTest {
         assertEquals("<m1@x>", composer.reply?.messageId)
         assertEquals("s1", composer.signature?.id)
         assertEquals(ThreadKey("g1", "t1"), composer.answers)
+    }
+
+    private fun file(message: String, name: String, mime: String = "application/pdf") = AttachmentInfo(message, "a-$name", name, mime, 4u)
+
+    private fun replyStart(kept: List<AttachmentInfo> = emptyList()) = DraftStart(
+        subject = "Re: Q4", to = listOf("ana@example.com"), cc = emptyList(), bcc = emptyList(), quoted = null,
+        kept = kept, reply = ReplyRef("t1", "<m2@x>"), signature = null, from = "ana@gmail.com",
+    )
+
+    @Test fun replyWithAttachmentsTakesTheMessagesFilesAlong() = runTest {
+        val (model, engine) = started()
+        engine.start = replyStart()
+        engine.base.threads["t1"] = MailThread(
+            "t1",
+            listOf(message("m1", attachments = listOf(file("m1", "old.pdf"))), message("m2", attachments = listOf(file("m2", "plan.pdf"), file("m2", "invite.ics", "text/calendar")))),
+        )
+        model.startAnswer(Answer.ReplyWithAttachments, ThreadKey("g1", "t1"))
+        val composer = model.state.value.composer!!
+        // A reply like any other to the engine, with the file and without the invitation.
+        assertTrue(engine.base.calls.contains("startAnswer t1 REPLY"))
+        assertEquals(Composer.Kind.Reply, composer.kind)
+        assertEquals(listOf("plan.pdf"), composer.kept.map { it.name })
+        assertEquals(listOf("plan.pdf"), composer.outgoing.kept.map { it.name })
+        assertNull(composer.notice)
+    }
+
+    @Test fun aPlainReplyTakesNoFiles() = runTest {
+        val (model, engine) = started()
+        engine.start = replyStart()
+        engine.base.threads["t1"] = MailThread("t1", listOf(message("m1", attachments = listOf(file("m1", "plan.pdf")))))
+        model.startAnswer(Answer.Reply, ThreadKey("g1", "t1"))
+        assertEquals(emptyList<AttachmentInfo>(), model.state.value.composer!!.kept)
+    }
+
+    @Test fun replyWithAttachmentsSaysWhenThereAreNone() = runTest {
+        val (model, engine) = started()
+        engine.start = replyStart()
+        model.startAnswer(Answer.ReplyWithAttachments, ThreadKey("g1", "t1"))
+        val composer = model.state.value.composer!!
+        assertEquals(emptyList<AttachmentInfo>(), composer.kept)
+        assertEquals(Words.Resource(R.string.no_files_to_answer), composer.notice)
+    }
+
+    @Test fun theFilesAreThoseOfTheNewestMessageThatHasAny() {
+        val first = message("m1", attachments = listOf(file("m1", "first.pdf")))
+        val second = message("m2", attachments = listOf(file("m2", "second.pdf")))
+        val thanks = message("m3")
+        fun names(vararg messages: MailMessage) = filesToAnswer(messages.toList()).map { it.name }
+        // "Thanks" answered after the file: the file, not every one before it.
+        assertEquals(listOf("second.pdf"), names(first, second, thanks))
+        assertEquals(listOf("first.pdf"), names(first))
+        assertEquals(emptyList<String>(), names(thanks))
+        assertEquals(emptyList<String>(), names())
+        // Not one still being written.
+        assertEquals(listOf("first.pdf"), names(first, second.copy(draft = true), thanks))
+    }
+
+    @Test fun replyWithAttachmentsIsOfferedByWhatTheRowSaysUntilItIsRead() {
+        val key = ThreadKey("g1", "t1")
+        assertTrue(AppState().hasFilesToAnswer(key, listed = true))
+        assertFalse(AppState().hasFilesToAnswer(key, listed = false))
+        assertFalse(AppState().hasFilesToAnswer(key, listed = null))
     }
 
     @Test fun anAnswerThatFailsSaysSoAndOpensNothing() = runTest {

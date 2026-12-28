@@ -89,6 +89,10 @@
     <string name="reply_all">Reply all</string>
     <string name="forward">Forward</string>
     <string name="forward_as_attachment">Forward as attachment</string>
+    <!-- A reply that has the message's own files attached again. -->
+    <string name="reply_with_attachments">Reply with attachments</string>
+    <!-- Reply with attachments was picked, and no message of the conversation still has any. -->
+    <string name="no_files_to_answer">This conversation has no attachments to include. You can still write your reply.</string>
     <string name="mark_as_unread">Mark as unread</string>
     <string name="label_action">Label</string>
     <string name="remove_star">Remove star</string>

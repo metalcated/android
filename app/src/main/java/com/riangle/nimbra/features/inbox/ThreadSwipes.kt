@@ -55,6 +55,7 @@ import com.riangle.nimbra.model.selectAll
 import com.riangle.nimbra.model.selectedThreads
 import com.riangle.nimbra.model.shownSubject
 import com.riangle.nimbra.model.snooze
+import com.riangle.nimbra.model.startAnswer
 import com.riangle.nimbra.model.toggleSelected
 import com.riangle.nimbra.model.toggleStar
 import com.riangle.nimbra.model.trash
@@ -211,6 +212,7 @@ fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
             trash = { scope.launch { model.trash(it) } },
             deleteForever = { deleting = it },
             menu = ThreadRowActions(
+                answer = { answer, key -> model.startAnswer(answer, key) },
                 markRead = { scope.launch { model.markRead(it) } },
                 markUnread = { scope.launch { model.markUnread(it) } },
                 toggleStar = { scope.launch { model.toggleStar(it) } },

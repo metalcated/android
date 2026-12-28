@@ -440,7 +440,7 @@ private fun String.isIn(addresses: List<String>) = addresses.any { it.equals(thi
 /** How an answer is composed: a forward of either kind only differs in what it starts with. */
 val Answer.composerKind: Composer.Kind
     get() = when (this) {
-        Answer.Reply -> Composer.Kind.Reply
+        Answer.Reply, Answer.ReplyWithAttachments -> Composer.Kind.Reply
         Answer.ReplyAll -> Composer.Kind.ReplyAll
         Answer.Forward, Answer.ForwardAsAttachment -> Composer.Kind.Forward
     }
