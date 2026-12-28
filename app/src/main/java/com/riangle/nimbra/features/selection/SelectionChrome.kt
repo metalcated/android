@@ -79,7 +79,8 @@ fun SelectionHeaderRow(state: AppState, selecting: ListSelecting, modifier: Modi
         horizontalArrangement = Arrangement.spacedBy(FloatingChrome.titleGap),
     ) {
         CancelSelectionButton(selecting)
-        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { NavTitle(selectionTitle(state)) }
+        // Whole between Cancel and Select all, also beside the slim sidebar.
+        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { NavTitle(selectionTitle(state), shrinks = true) }
         SelectAllButton(state, selecting)
     }
 }
