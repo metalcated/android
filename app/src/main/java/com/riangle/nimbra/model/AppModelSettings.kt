@@ -249,7 +249,7 @@ fun AppModel.setPhoneNavigation(navigation: PhoneNavigation) {
     device.settings.phoneNavigation = navigation
     _state.update { it.copy(phoneNavigation = navigation) }
     if (navigation.hasSidebar && !before.phoneNavigation.hasSidebar && before.accountId != null) {
-        device.settings.hasOpenedSidebar = true
+        if (before.spaceAccounts.size > 1) device.settings.hasOpenedSidebar = true
         setShowsEveryAccount(before.isInboxMerged)
     }
 }

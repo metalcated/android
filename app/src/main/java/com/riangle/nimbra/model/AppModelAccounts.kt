@@ -103,9 +103,9 @@ fun AppModel.setInboxMergesAccounts(merges: Boolean) {
  */
 fun AppModel.openPhoneSidebar() {
     val state = _state.value
-    if (!device.settings.hasOpenedSidebar) {
+    if (!device.settings.hasOpenedSidebar && state.spaceAccounts.size > 1) {
         device.settings.hasOpenedSidebar = true
-        if (state.spaceAccounts.size > 1) setShowsEveryAccount(true)
+        setShowsEveryAccount(true)
     }
     setInboxMergesAccounts(_state.value.showsEveryAccount)
 }

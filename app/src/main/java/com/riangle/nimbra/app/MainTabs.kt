@@ -41,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -212,7 +213,8 @@ fun MainTabs(model: AppModel, state: AppState) {
     LaunchedEffect(showsBar) { if (!showsBar) spacesBar.fold() }
 
     // The tabs' Inbox is every account's, as the iPhone's is; a sidebar's, what is picked in it.
-    LaunchedEffect(hasSidebar, state.showsEveryAccount.takeIf { hasSidebar }) {
+    // With a second account there are All inboxes, and it opens on them, once.
+    LaunchedEffect(hasSidebar, state.showsEveryAccount.takeIf { hasSidebar }, state.spaceAccounts.size > 1) {
         if (hasSidebar) model.openPhoneSidebar() else model.setInboxMergesAccounts(true)
     }
     // Changed in Settings: nothing the other way left open or kept is in this one's reach.
@@ -502,6 +504,8 @@ fun MainTabs(model: AppModel, state: AppState) {
         val away = if (LocalLayoutDirection.current == LayoutDirection.Rtl) 1 else -1
         AnimatedVisibility(
             visible = showsSlimSidebar,
+            // Over the scrim of the sidebar beside it.
+            modifier = Modifier.zIndex(1f),
             enter = slideInHorizontally(spring(dampingRatio = 1f, stiffness = 400f)) { it * away } + fadeIn(tween(250)),
             exit = slideOutHorizontally(tween(250)) { it * away } + fadeOut(tween(250)),
         ) {

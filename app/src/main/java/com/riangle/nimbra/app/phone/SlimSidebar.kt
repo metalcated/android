@@ -28,7 +28,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -38,6 +44,7 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.design.AccountAvatar
@@ -76,6 +83,8 @@ object SlimSidebarMeasures {
     val groupPadding = 2.dp
     /** Between the accounts and mail and the calendar under them. */
     val groupGap = 14.dp
+    /** Its corner at the page's side, under the status bar. */
+    val corner = 20.dp
 }
 
 /**
@@ -92,11 +101,13 @@ fun SlimSidebar(state: AppState, showsCalendar: Boolean, isSidebarOut: Boolean, 
         modifier
             .width(SlimSidebarMeasures.width)
             .fillMaxHeight()
-            .background(colors.surfaceRaised)
+            // Under the status bar, whose clock its edge would cross.
+            .statusBarsPadding()
+            .slimSidebarPanel(colors.surfaceRaised, colors.borderSubtle)
             .semantics { paneTitle = title },
     ) {
         Column(
-            Modifier.fillMaxHeight().width(SlimSidebarMeasures.width).statusBarsPadding().navigationBarsPadding().padding(top = 6.dp, bottom = 8.dp),
+            Modifier.fillMaxHeight().width(SlimSidebarMeasures.width).navigationBarsPadding().padding(top = 6.dp, bottom = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // Level with the lists' own bars.
@@ -114,7 +125,26 @@ fun SlimSidebar(state: AppState, showsCalendar: Boolean, isSidebarOut: Boolean, 
                 Icon(NimbraIcon.Settings, size = SlimSidebarMeasures.glyph, tint = colors.textPrimary)
             }
         }
-        Box(Modifier.align(Alignment.CenterEnd).width(1.dp).fillMaxHeight().background(colors.borderSubtle))
+    }
+}
+
+/** What it sits on: round at the page's side, its line there and at its top, the others past the screen's edges. */
+private fun Modifier.slimSidebarPanel(color: Color, line: Color) = drawWithCache {
+    val stroke = 1.dp.toPx()
+    val corner = CornerRadius(SlimSidebarMeasures.corner.toPx())
+    val isRtl = layoutDirection == LayoutDirection.Rtl
+    val edge = Rect(
+        left = if (isRtl) stroke / 2 else -2 * stroke,
+        top = stroke / 2,
+        right = if (isRtl) size.width + 2 * stroke else size.width - stroke / 2,
+        bottom = size.height + 2 * stroke,
+    )
+    val panel = Path().apply {
+        addRoundRect(RoundRect(edge, topLeft = if (isRtl) corner else CornerRadius.Zero, topRight = if (isRtl) CornerRadius.Zero else corner))
+    }
+    onDrawBehind {
+        drawPath(panel, color)
+        drawPath(panel, line, style = Stroke(stroke))
     }
 }
 

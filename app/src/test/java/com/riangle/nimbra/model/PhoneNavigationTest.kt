@@ -61,6 +61,18 @@ class PhoneNavigationTest {
         assertEquals("i1", model.state.value.inboxKey?.accountId)
     }
 
+    @Test fun withASecondAccountItOpensOnAllInboxesOnce() = runTest {
+        val settings = DeviceSettings()
+        model(FakeEngine(listOf(imap)), settings, this).openPhoneSidebar()
+        val model = model(FakeEngine(listOf(gmail, imap)), settings, this)
+        model.openPhoneSidebar()
+        assertTrue(model.state.value.showsEveryAccount)
+        assertTrue(model.state.value.isInboxMerged)
+        model.pickInSidebar("i1")
+        model.openPhoneSidebar()
+        assertFalse(model.state.value.showsEveryAccount)
+    }
+
     @Test fun pickingAllInboxesAndAnAccountMovesTheInboxAndTheSidebarTogether() = runTest {
         val settings = DeviceSettings()
         val model = model(FakeEngine(listOf(gmail, imap)), settings, this)

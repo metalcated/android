@@ -121,8 +121,8 @@ fun Modifier.slidesSidebar(sidebar: PhoneSidebarState, enabled: Boolean = true):
 
 /**
  * The phone's sidebar ([content]) over the page: out from [start], the slim sidebar's side of it
- * or the screen's edge, on the tablet's rounded panel over a scrim (iOS: PhoneSidebar). It goes
- * with a tap or a swipe beside it, and with Back.
+ * or the screen's edge, on the tablet's rounded panel over a scrim (iOS: PhoneSidebar), which the
+ * slim sidebar is drawn over. It goes with a tap or a swipe beside it, and with Back.
  */
 @Composable
 fun PhoneSidebarHost(sidebar: PhoneSidebarState, start: Dp, content: @Composable (Modifier) -> Unit) {
@@ -136,7 +136,7 @@ fun PhoneSidebarHost(sidebar: PhoneSidebarState, start: Dp, content: @Composable
     if (!sidebar.isOut && sidebar.progress == 0f) return
     val colors = NimbraTheme.colors
     val hide = stringResource(R.string.hide_sidebar)
-    Box(Modifier.padding(start = start).fillMaxSize().clipToBounds().slidesSidebar(sidebar)) {
+    Box(Modifier.fillMaxSize().slidesSidebar(sidebar)) {
         Box(
             Modifier
                 .fillMaxSize()
@@ -145,18 +145,21 @@ fun PhoneSidebarHost(sidebar: PhoneSidebarState, start: Dp, content: @Composable
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Button) { sidebar.hide() }
                 .semantics { contentDescription = hide },
         )
-        content(
-            Modifier
-                .offset { IntOffset(((sidebar.progress - 1f) * distance).roundToInt(), 0) }
-                .statusBarsPadding()
-                .navigationBarsPadding()
-                .padding(start = PANEL_INSET, top = 6.dp, bottom = PANEL_INSET)
-                .width(width)
-                // Nothing of the list shows through it.
-                .clip(PANEL_SHAPE)
-                .background(colors.surfaceRaised)
-                .border(1.dp, colors.borderSubtle, PANEL_SHAPE),
-        )
+        // Out from behind the slim sidebar.
+        Box(Modifier.padding(start = start).clipToBounds()) {
+            content(
+                Modifier
+                    .offset { IntOffset(((sidebar.progress - 1f) * distance).roundToInt(), 0) }
+                    .statusBarsPadding()
+                    .navigationBarsPadding()
+                    .padding(start = PANEL_INSET, top = 6.dp, bottom = PANEL_INSET)
+                    .width(width)
+                    // Nothing of the list shows through it.
+                    .clip(PANEL_SHAPE)
+                    .background(colors.surfaceRaised)
+                    .border(1.dp, colors.borderSubtle, PANEL_SHAPE),
+            )
+        }
     }
 }
 
