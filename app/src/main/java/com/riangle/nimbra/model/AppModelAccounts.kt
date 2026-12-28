@@ -29,6 +29,9 @@ internal suspend fun AppModel.reloadAccounts() {
     }
     val accounts = all.filterNot { it.off }
     val spaces = readSpaces(accounts)
+    val appPasswords = engine(null) { engine ->
+        all.mapNotNull { account -> engine.appPasswordProvider(account.id)?.let { account.id to it } }.toMap()
+    }.orEmpty()
     val known = all.map { it.id }.toSet()
     val ids = accounts.map { it.id }.toSet()
     var rescoped: Set<ListingKey> = emptySet()
@@ -59,6 +62,7 @@ internal suspend fun AppModel.reloadAccounts() {
             showsEveryAccount = state.showsEveryAccount && (!spacesOn || listed.size > 1),
             listings = state.listings.filterKeys { (it.isEveryAccount && it !in rescoped) || it.accountId in ids },
             signedOut = state.signedOut intersect known,
+            appPasswords = appPasswords,
             // An account that is gone takes its filters with it, and the one being written.
             filters = state.filters.filterKeys { it in known },
             filterForm = state.filterForm?.takeIf { it.accountId in ids },
@@ -295,7 +299,8 @@ fun AppModel.finishSignIn(callback: String) {
         _state.update { it.copy(isSigningIn = false) }
         if (added != null) {
             reached(added.id)
-            _state.update { it.copy(addingAccount = null) }
+            // Signed in again from what a computer gave: the others are still listed there.
+            if (waiting.accountId == null) _state.update { it.copy(addingAccount = null) }
             accountAdded(added)
             if (waiting.provider == OAuthProvider.Microsoft) {
                 // Signed in again, and so are the calendars that use its sign-in.

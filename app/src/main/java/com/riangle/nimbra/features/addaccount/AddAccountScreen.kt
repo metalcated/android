@@ -70,7 +70,7 @@ import com.riangle.nimbra.engine.OAuthProvider
 
 /**
  * 09 · Add account: a welcome in Welcome's voice (the fan of providers, the serif title), then Google,
- * Microsoft and another address as cards, each saying what it covers.
+ * Microsoft, another address and a computer's accounts as cards, each saying what it covers.
  */
 @Composable
 fun AddAccountScreen(
@@ -83,6 +83,8 @@ fun AddAccountScreen(
      * closed to new accounts (`OAuthProvider.GOOGLE_SIGN_IN_FOR_NEW`).
      */
     onGmail: () -> Unit,
+    /** The accounts of Nimbra on a computer, from the code it shows. */
+    onComputer: () -> Unit,
     /** Microsoft's sign-in once more, for the mail alone, after one that asked for the calendars too; null when it is not offered. */
     onMailAlone: (() -> Unit)? = null,
 ) {
@@ -149,6 +151,16 @@ fun AddAccountScreen(
                         ) {
                             Icon(NimbraIcon.Mail, tint = colors.accent)
                         }
+                        ProviderCard(
+                            title = stringResource(R.string.computer_scan),
+                            detail = stringResource(R.string.computer_scan_detail),
+                            isWorking = false,
+                            enabled = !isSigningIn,
+                            onClick = onComputer,
+                            modifier = Modifier.arrival(arrived, order = 5),
+                        ) {
+                            Icon(NimbraIcon.Qr, tint = colors.accent)
+                        }
                         if (onMailAlone != null && !isSigningIn) {
                             MailAloneOffer(Modifier.padding(top = 4.dp)) {
                                 signingIn = OAuthProvider.Microsoft
@@ -159,7 +171,7 @@ fun AddAccountScreen(
                     Row(
                         Modifier
                             .padding(top = 24.dp)
-                            .arrival(arrived, order = 5)
+                            .arrival(arrived, order = 6)
                             .semantics(mergeDescendants = true) {},
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalAlignment = Alignment.CenterVertically,

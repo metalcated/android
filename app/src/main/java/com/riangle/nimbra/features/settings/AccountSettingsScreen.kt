@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
+import com.riangle.nimbra.core.AppPasswordProvider
 import com.riangle.nimbra.core.AccountSecurity
 import com.riangle.nimbra.core.CategoryStyle
 import com.riangle.nimbra.core.InboxCategories
@@ -178,7 +179,7 @@ fun AccountSettingsScreen(model: AppModel, state: AppState, accountId: String, o
                 if (provider != null) {
                     SignInAgainGroup(provider, state.isSigningIn) { model.signIn(provider, again = accountId) }
                 } else if (account.kind == AccountKind.IMAP || account.kind == AccountKind.JMAP) {
-                    ImapSignInAgain(account, model)
+                    ImapSignInAgain(account, model, wantsGoogle = state.appPasswords[account.id] == AppPasswordProvider.GOOGLE)
                 }
             }
             accountId in state.accountPictures.notAllowed && accountId !in state.accountPictures.chosen ->

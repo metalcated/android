@@ -118,6 +118,7 @@ fun NimbraApp(model: AppModel) {
                     onSignIn = { model.signIn(it) },
                     onOtherAddress = { model.addAccount(AddAccountStart.OtherAddress) },
                     onGmail = { model.addAccount(AddAccountStart.Gmail) },
+                    onComputer = { model.addAccount(AddAccountStart.Computer) },
                     onMailAlone = if (state.offersMailAlone) ({ model.signIn(OAuthProvider.Microsoft, mailAlone = true) }) else null,
                     window = window,
                 )
@@ -144,7 +145,7 @@ fun NimbraApp(model: AppModel) {
         CalendarSheets(model, state, centred = window.layout == AppLayout.Regular, width = window.width, height = window.height)
         if (state.showsSettings) SettingsSheet(model, state, centred = window.layout == AppLayout.Regular, width = window.width, height = window.height)
     }
-    state.addingAccount?.let { start -> AddAccount(model, start, state.isSigningIn, state.offersMailAlone) }
+    state.addingAccount?.let { start -> AddAccount(model, state, start) }
     if (state.notifications.isAsking) {
         NotificationAskSheet(
             onTurnOn = { model.turnOnNotifications() },
@@ -246,7 +247,7 @@ private fun StayCurrent(model: AppModel, phase: Phase, accountId: String?, snooz
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun AddAccount(model: AppModel, start: AddAccountStart, isSigningIn: Boolean, offersMailAlone: Boolean) {
+private fun AddAccount(model: AppModel, state: AppState, start: AddAccountStart) {
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
     val close: () -> Unit = {
@@ -261,7 +262,7 @@ private fun AddAccount(model: AppModel, start: AddAccountStart, isSigningIn: Boo
         dragHandle = null,
         properties = ModalBottomSheetProperties(shouldDismissOnClickOutside = false),
     ) {
-        Box(Modifier.fillMaxSize().statusBarsPadding()) { AddAccountSheet(model, start, isSigningIn, offersMailAlone, close) }
+        Box(Modifier.fillMaxSize().statusBarsPadding()) { AddAccountSheet(model, state, start, close) }
     }
 }
 

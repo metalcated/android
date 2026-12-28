@@ -82,7 +82,7 @@ fun SettingsView(state: AppState, actions: SettingsActions, backup: @Composable 
         SettingsHeader(stringResource(R.string.accounts_header))
         GroupCard {
             state.allAccounts.forEachIndexed { index, account ->
-                SettingsAccountRow(account, divider = index > 0) { actions.open(SettingsPage.Account(account.id)) }
+                SettingsAccountRow(account, signedOut = account.id in state.signedOut, divider = index > 0) { actions.open(SettingsPage.Account(account.id)) }
             }
             ListRow(
                 stringResource(R.string.add_account),
@@ -209,9 +209,12 @@ fun SettingsView(state: AppState, actions: SettingsActions, backup: @Composable 
     }
 }
 
-/** The kit's Account Row in Settings: the photo (28), name and address, its colour's dot (Off, when it is turned off), and the chevron. */
+/**
+ * The kit's Account Row in Settings: the photo (28), name and address, its colour's dot (Off,
+ * when it is turned off; Sign in too, while it is [signedOut]: its page has the way in), and the chevron.
+ */
 @Composable
-private fun SettingsAccountRow(account: Account, divider: Boolean, onClick: () -> Unit) {
+private fun SettingsAccountRow(account: Account, signedOut: Boolean, divider: Boolean, onClick: () -> Unit) {
     val colors = NimbraTheme.colors
     Column {
         if (divider) RowDivider()
@@ -229,7 +232,12 @@ private fun SettingsAccountRow(account: Account, divider: Boolean, onClick: () -
                 Text(account.displayName, style = NimbraTextStyle.Body.style, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(account.email, style = NimbraTextStyle.Footnote.style, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            if (account.off) ListRowValue(stringResource(R.string.setting_off)) else AccountColorDot(account)
+            if (account.off) {
+                ListRowValue(stringResource(R.string.setting_off))
+            } else {
+                AccountColorDot(account)
+                if (signedOut) Text(stringResource(R.string.computer_sign_in), style = NimbraTextStyle.SubheadMedium.style, color = colors.accentAmber)
+            }
             ListRowChevron()
         }
     }

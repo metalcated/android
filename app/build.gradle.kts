@@ -106,6 +106,7 @@ android {
         applicationId = nimbraId
         // Android 10: android.net.DnsResolver, which discovery's MX lookups go through.
         minSdk = 29
+        // At 37, a computer's code needs ACCESS_LOCAL_NETWORK too, asked for before it is used.
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
@@ -273,6 +274,11 @@ dependencies {
     implementation(libs.firebase.messaging)
     // A foldable's hinge (book and tabletop postures) for the two-column layout.
     implementation(libs.androidx.window)
+    // Scan code from computer: the camera's picture, and the QR code in it.
+    implementation(libs.androidx.camera.camera2)
+    implementation(libs.androidx.camera.lifecycle)
+    implementation(libs.androidx.camera.compose)
+    implementation(libs.zxing.core)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)

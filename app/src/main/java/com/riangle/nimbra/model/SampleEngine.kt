@@ -1298,6 +1298,8 @@ class SampleEngine(
         clearedAccounts += accountId
     }
 
+    override fun appPasswordProvider(accountId: String): AppPasswordProvider? = null
+
     /** The sample's backup: its accounts' addresses, nicknames and colours, as JSON. */
     override fun exportSettings(): ByteArray {
         val list = org.json.JSONArray()
@@ -1586,6 +1588,7 @@ class SampleEngine(
             override fun fetchRemoteImage(url: String): ByteArray = SampleFiles.picture()
             // Never the network: nothing is known of a server.
             override fun checkDnsServer(address: String): DnsServerCheck? = null
+            override fun isPhoneSetupCode(text: String): Boolean = false
         }
 
         private const val UNKNOWN_ACCOUNT = "There is no such account here."
