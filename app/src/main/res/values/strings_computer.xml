@@ -48,7 +48,7 @@
     <string name="computer_will_pair">This phone stays paired with %1$s, so an account you add there later can come here too. The computer asks you first.</string>
     <string name="computer_paired">Paired with %1$s</string>
     <string name="computer_paired_detail">When you add an account there, it asks whether this phone should have it too. It comes here while Nimbra is open, on the same network.</string>
-    <string name="computer_paired_where">Paired with %1$s. Settings › Paired computers has it.</string>
+    <string name="computer_paired_where">Paired with %1$s. You can change that in Settings › Paired computers.</string>
     <!-- What a paired computer sent later: the computer, then the accounts and calendars. -->
     <string name="computer_added_from">Added from %1$s: %2$s.</string>
     <string name="computer_added_unnamed">Added from your computer: %1$s.</string>
