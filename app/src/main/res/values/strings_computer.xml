@@ -28,7 +28,7 @@
     <string name="computer_sign_in_after">You sign in to it here after this</string>
     <string name="computer_calendar_signed_out">Its sign-in can’t come along</string>
     <string name="computer_preferences">Nimbra’s preferences on your computer come too, in place of the ones here.</string>
-    <string name="computer_only_new">Only these are added. Your settings and accounts here stay as they are.</string>
+    <string name="computer_only_new">Only what is new is added. Your settings and accounts here stay as they are.</string>
     <string name="computer_here">Already here, stays as it is</string>
     <string name="computer_stays">This version of Nimbra has no way to sign in to %1$s, so it stays on the computer.</string>
     <string name="computer_add">Add</string>

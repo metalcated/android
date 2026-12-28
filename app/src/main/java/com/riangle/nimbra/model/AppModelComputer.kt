@@ -165,8 +165,11 @@ fun AppModel.addFromComputer() {
         if (added != null) {
             if (!added.wasInUse && _state.value.accountId != null) showInbox()
             openAccounts(added.accounts, added.signedIn, added.calendars)
-            // The computer hears what is here now, and lists it.
-            if (added.computer != null) askComputers(offer.deviceName)
+            // The computer hears what is here now, and lists it: it listens a moment after it gave.
+            if (added.computer != null) {
+                upkeep.sleep(COMPUTER_LISTENS_MS)
+                askComputers(offer.deviceName)
+            }
         }
     }
 }
@@ -223,6 +226,9 @@ private suspend fun AppModel.openAccounts(accounts: List<String>, signedIn: List
 
 /** How long after one look the paired computers are asked again, while the app is in front. */
 internal const val COMPUTER_WAIT_MS = 60_000L
+
+/** How long a computer that just gave its accounts takes to listen for this phone again. */
+internal const val COMPUTER_LISTENS_MS = 2_000L
 
 /** The computers this phone is paired with, as the engine has them. */
 suspend fun AppModel.loadComputers() {

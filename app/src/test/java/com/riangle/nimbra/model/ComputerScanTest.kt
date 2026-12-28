@@ -188,7 +188,9 @@ class ComputerScanTest {
         model.addFromComputer()
         val added = (model.scan as ComputerScan.Added).accounts
         assertArrayEquals(settings, engine.imported)
-        // At the end the computer hears what is here now.
+        // At the end the computer hears what is here now, once it listens again.
+        assertEquals(listOf("tell", "import", "keep"), engine.calls)
+        advanceTimeBy(COMPUTER_LISTENS_MS + 1)
         assertEquals(listOf("tell", "import", "keep", "ask as Moto"), engine.calls)
         assertEquals(mac, added.computer)
         assertEquals(listOf(mac), model.state.value.pairedComputers)
@@ -254,7 +256,7 @@ class ComputerScanTest {
         // Tried again, it goes in.
         engine.refusal = null
         model.addFromComputer()
-        assertEquals(listOf("tell", "import", "import", "keep", "ask as Moto"), engine.calls)
+        assertEquals(listOf("tell", "import", "import", "keep"), engine.calls)
         assertTrue(model.scan is ComputerScan.Added)
     }
 
@@ -296,6 +298,7 @@ class ComputerScanTest {
         assertTrue(model.scan is ComputerScan.Review)
         model.addFromComputer()
         assertEquals(ComputerScan.Added(ComputerAccounts(wasInUse = true)), model.scan)
+        advanceTimeBy(COMPUTER_LISTENS_MS + 1)
         assertEquals(emptyList<PhoneComputer>(), model.state.value.pairedComputers)
         assertEquals(listOf("tell", "import", "keep"), engine.calls)
     }
