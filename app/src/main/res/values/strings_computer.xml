@@ -56,6 +56,7 @@
     <!-- Settings › Paired computers. -->
     <string name="computers">Paired computers</string>
     <string name="computers_none">No computers</string>
+    <string name="computers_none_footnote">Scan the code Nimbra shows on a computer, in Settings › Accounts, and that computer is paired with this phone.</string>
     <string name="computers_name">Computer</string>
     <string name="computers_footnote">Add an account in Nimbra on one of these, and it asks whether this phone should have it too. It comes here while Nimbra is open, on the same network.</string>
     <string name="computers_check">Check now</string>

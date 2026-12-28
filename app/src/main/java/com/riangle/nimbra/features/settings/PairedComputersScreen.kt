@@ -66,7 +66,7 @@ fun PairedComputersScreen(model: AppModel, state: AppState, onBack: () -> Unit) 
             }
             state.pairedComputers.forEachIndexed { index, computer -> ComputerRow(computer, divider = index > 0) { removing = computer } }
         }
-        GroupFootnote(stringResource(R.string.computers_footnote))
+        GroupFootnote(stringResource(if (state.pairedComputers.isEmpty()) R.string.computers_none_footnote else R.string.computers_footnote))
         if (state.pairedComputers.isNotEmpty()) {
             GroupCard {
                 ListRow(

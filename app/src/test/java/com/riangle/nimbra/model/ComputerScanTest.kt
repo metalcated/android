@@ -23,6 +23,7 @@ import com.riangle.nimbra.engine.OAuthConfig
 import com.riangle.nimbra.model.Fixture.gmail
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -351,6 +352,22 @@ class ComputerScanTest {
         assertTrue(model.state.value.toast?.what is Toast.What.CameFromComputer)
         advanceTimeBy(COMPUTER_WAIT_MS)
         assertEquals(2, engine.calls.size)
+        following.cancel()
+    }
+
+    @Test fun whatAComputerSentIsToldOnceSettingsNoLongerCoversIt() = runTest {
+        val engine = engine(gmail)
+        engine.computers = listOf(mac)
+        engine.given = listOf(later)
+        val model = model(engine)
+        model._state.update { it.copy(showsSettings = true) }
+        val following = launch { model.followComputers("Moto") }
+        advanceTimeBy(Toast.TELLING_MS * 2)
+        assertEquals(3, model.state.value.allAccounts.size)
+        assertNull(model.state.value.toast)
+        model._state.update { it.copy(showsSettings = false) }
+        advanceTimeBy(1)
+        assertTrue(model.state.value.toast?.what is Toast.What.CameFromComputer)
         following.cancel()
     }
 

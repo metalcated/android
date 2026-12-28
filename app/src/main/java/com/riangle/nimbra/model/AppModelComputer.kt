@@ -10,6 +10,7 @@ import com.riangle.nimbra.core.PhoneSetupException
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -247,9 +248,17 @@ suspend fun AppModel.followComputers(deviceName: String) {
     while (currentCoroutineContext().isActive) {
         if (_state.value.pairedComputers.isNotEmpty() && _state.value.hasNetwork) {
             val news = askComputers(deviceName)
-            if (news.isNotEmpty()) show(Toast(Toast.What.CameFromComputer(news), durationMs = 8_000))
+            if (news.isNotEmpty()) tellWhenSeen(news)
         }
         upkeep.sleep(COMPUTER_WAIT_MS)
+    }
+}
+
+/** The toast is behind Settings and every other sheet, so what came is told once none is up. */
+private fun AppModel.tellWhenSeen(news: List<Words>) {
+    work.launch {
+        val state = _state.first { it.phase != Phase.SignedIn || it.mailIsInFront(isSearching = false) }
+        if (state.phase == Phase.SignedIn) show(Toast(Toast.What.CameFromComputer(news), durationMs = Toast.TELLING_MS))
     }
 }
 
