@@ -39,6 +39,10 @@
     <string name="made_in_gmail_inside">Vytvoří se i v Gmailu, ve štítku %1$s.</string>
     <string name="made_on_server_inside">Vytvoří se i na tvém poštovním serveru, ve složce %1$s.</string>
     <string name="goes_on_conversation">Přidá se k této konverzaci. %1$s</string>
+    <string name="slash_folder">Znak „/“ nemůže být součástí názvu složky. Poštovní servery jím vkládají jednu složku do druhé.</string>
+    <string name="slash_label">Znak „/“ nemůže být součástí názvu štítku. Vkládá jeden štítek do druhého.</string>
+    <string name="slash_nests">Se znakem „/“ je to „%1$s“ uvnitř „%2$s“.</string>
+    <string name="slash_look_alike">Použít podobně vypadající lomítko: „%1$s“</string>
     <string name="delete_label_title">Smazat „%1$s“?</string>
     <string name="delete_label">Smazat štítek</string>
     <string name="delete_folder">Smazat složku</string>

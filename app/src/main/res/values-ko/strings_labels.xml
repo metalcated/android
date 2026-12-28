@@ -33,6 +33,10 @@
     <string name="made_in_gmail_inside">Gmail의 %1$s 안에도 만들어집니다.</string>
     <string name="made_on_server_inside">메일 서버의 %1$s 안에도 만들어집니다.</string>
     <string name="goes_on_conversation">이 대화에 추가됩니다. %1$s</string>
+    <string name="slash_folder">폴더 이름에는 “/”를 쓸 수 없습니다. 메일 서버에서 폴더를 다른 폴더 안에 넣을 때 쓰는 기호입니다.</string>
+    <string name="slash_label">라벨 이름에는 “/”를 쓸 수 없습니다. 라벨을 다른 라벨 안에 넣을 때 쓰는 기호입니다.</string>
+    <string name="slash_nests">“/”를 쓰면 “%2$s” 안의 “%1$s”이(가) 됩니다.</string>
+    <string name="slash_look_alike">모양이 같은 빗금 사용: “%1$s”</string>
     <string name="delete_label_title">“%1$s”을(를) 삭제하겠습니까?</string>
     <string name="delete_label">라벨 삭제</string>
     <string name="delete_folder">폴더 삭제</string>

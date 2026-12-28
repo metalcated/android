@@ -35,6 +35,10 @@
     <string name="made_in_gmail_inside">Skapad i Gmail också, i %1$s.</string>
     <string name="made_on_server_inside">Skapad på din e-postserver också, i %1$s.</string>
     <string name="goes_on_conversation">Den läggs på den här konversationen. %1$s</string>
+    <string name="slash_folder">”/” kan inte vara en del av en mapps namn. E-postservrar använder det för att placera en mapp i en annan.</string>
+    <string name="slash_label">”/” kan inte vara en del av en etiketts namn. Det placerar en etikett i en annan.</string>
+    <string name="slash_nests">Med ”/” är detta ”%1$s” i ”%2$s”.</string>
+    <string name="slash_look_alike">Använd ett snedstreck som ser likadant ut: ”%1$s”</string>
     <string name="delete_label_title">Radera ”%1$s”?</string>
     <string name="delete_label">Radera etikett</string>
     <string name="delete_folder">Radera mapp</string>

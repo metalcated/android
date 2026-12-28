@@ -113,6 +113,11 @@ data class AppState(
     val listings: Map<ListingKey, Listing> = emptyMap(),
     /** Each account's mailboxes in order, as the engine lists them. */
     val mailboxes: Map<String, List<MailboxEntry>> = emptyMap(),
+    /**
+     * The inbox of each account that takes folders inside it, as their names spell it ("INBOX"
+     * in "INBOX/Work"); none for Gmail, or a server that keeps none there (the engine's `inboxFolder`).
+     */
+    val inboxFolders: Map<String, String> = emptyMap(),
     /** The folders of the shared mailboxes each account opens, once listed by its server (SharedMailboxes). */
     val sharedFolders: Map<String, List<SharedFolder>> = emptyMap(),
     /** Unread threads per account, by label id ("INBOX", "CATEGORY_PERSONAL"). */

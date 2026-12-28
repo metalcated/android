@@ -35,6 +35,10 @@
     <string name="made_in_gmail_inside">A Gmailben is létrejön, ezen belül: %1$s.</string>
     <string name="made_on_server_inside">A levelezőszerveren is létrejön, ezen belül: %1$s.</string>
     <string name="goes_on_conversation">Rákerül erre a beszélgetésre. %1$s</string>
+    <string name="slash_folder">A „/” nem lehet része egy mappa nevének. A levelezőszerverek ezzel tesznek egy mappát egy másikba.</string>
+    <string name="slash_label">A „/” nem lehet része egy címke nevének. Ezzel kerül egy címke egy másikba.</string>
+    <string name="slash_nests">A „/” jellel ez „%1$s” a következőben: „%2$s”.</string>
+    <string name="slash_look_alike">Hasonló kinézetű perjel használata: „%1$s”</string>
     <string name="delete_label_title">Törli ezt: „%1$s”?</string>
     <string name="delete_label">Címke törlése</string>
     <string name="delete_folder">Mappa törlése</string>

@@ -35,6 +35,10 @@
     <string name="made_in_gmail_inside">Også oprettet i Gmail, i %1$s.</string>
     <string name="made_on_server_inside">Også oprettet på din mailserver, i %1$s.</string>
     <string name="goes_on_conversation">Den sættes på denne samtale. %1$s</string>
+    <string name="slash_folder">“/” kan ikke være en del af en mappes navn. Mailservere bruger det til at placere en mappe i en anden.</string>
+    <string name="slash_label">“/” kan ikke være en del af en etikets navn. Det placerer en etiket i en anden.</string>
+    <string name="slash_nests">Med “/” er dette “%1$s” i “%2$s”.</string>
+    <string name="slash_look_alike">Brug en skråstreg, der ligner: “%1$s”</string>
     <string name="delete_label_title">Slet “%1$s”?</string>
     <string name="delete_label">Slet etiket</string>
     <string name="delete_folder">Slet mappe</string>

@@ -35,6 +35,10 @@
     <string name="made_in_gmail_inside">Luotu myös Gmailiin, kohteen %1$s sisälle.</string>
     <string name="made_on_server_inside">Luotu myös sähköpostipalvelimellesi, kohteen %1$s sisälle.</string>
     <string name="goes_on_conversation">Se lisätään tähän keskusteluun. %1$s</string>
+    <string name="slash_folder">”/” ei voi olla osa kansion nimeä. Sähköpostipalvelimet sijoittavat sillä kansion toisen sisään.</string>
+    <string name="slash_label">”/” ei voi olla osa tunnisteen nimeä. Se sijoittaa tunnisteen toisen sisään.</string>
+    <string name="slash_nests">Merkin ”/” kanssa tämä on ”%1$s” kohteen ”%2$s” sisällä.</string>
+    <string name="slash_look_alike">Käytä samannäköistä vinoviivaa: ”%1$s”</string>
     <string name="delete_label_title">Poistetaanko ”%1$s”?</string>
     <string name="delete_label">Poista tunniste</string>
     <string name="delete_folder">Poista kansio</string>

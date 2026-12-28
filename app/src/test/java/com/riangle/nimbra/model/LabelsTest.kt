@@ -30,6 +30,27 @@ class LabelsTest {
         assertEquals(listOf("createLabel Receipts"), engine.base.calls.filter { it.startsWith("createLabel") })
     }
 
+    @Test fun makesTheFirstFolderInsideTheInbox() = runTest {
+        val engine = AreaEngine(FakeEngine(listOf(gmail, imap)))
+        engine.base.inboxFolders["i1"] = "INBOX"
+        val model = AreaEngine.model(engine, this)
+        model.showMailboxes("i1")
+        model.showMailboxes("g1")
+        // Offered before one is there, and only where the server takes them.
+        assertEquals(mapOf("i1" to "INBOX"), model.state.value.inboxFolders)
+
+        val made = model.createLabel("INBOX/Trips", "i1")
+        assertEquals("INBOX/Trips", made?.name)
+        assertEquals(Toast.What.LabelCreated("Trips"), model.state.value.toast?.what)
+        assertEquals("Trips", model.state.value.labelNames("i1")[made!!.id])
+        assertEquals("INBOX/Trips", model.state.value.labelShown("g1", "INBOX/Trips"))
+
+        // The server takes none any more: no longer offered.
+        engine.base.inboxFolders.clear()
+        model.showMailboxes("i1")
+        assertTrue(model.state.value.inboxFolders.isEmpty())
+    }
+
     @Test fun openingMailboxesFetchesTheLabelsFromTheServer() = runTest {
         val engine = AreaEngine(FakeEngine(listOf(gmail)))
         val model = AreaEngine.model(engine, this)

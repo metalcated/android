@@ -69,6 +69,7 @@ fun SidebarRow(
     modifier: Modifier = Modifier,
     count: Int = 0,
     isSelected: Boolean = false,
+    onLongClick: (() -> Unit)? = null,
 ) {
-    SidebarRow(title, onClick, modifier, count, isSelected) { tint -> Icon(icon, tint = tint) }
+    SidebarRow(title, onClick, modifier, count, isSelected, onLongClick) { tint -> Icon(icon, tint = tint) }
 }

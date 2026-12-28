@@ -33,6 +33,10 @@
     <string name="made_in_gmail_inside">Gmailにも%1$s内に作成されます。</string>
     <string name="made_on_server_inside">メールサーバー上にも%1$s内に作成されます。</string>
     <string name="goes_on_conversation">この会話に追加されます。%1$s</string>
+    <string name="slash_folder">フォルダ名に「/」は使えません。メールサーバーでは、フォルダを別のフォルダの中に入れる記号です。</string>
+    <string name="slash_label">ラベル名に「/」は使えません。ラベルを別のラベルの中に入れる記号です。</string>
+    <string name="slash_nests">「/」を使うと、「%2$s」の中の「%1$s」になります。</string>
+    <string name="slash_look_alike">見た目が同じスラッシュを使う：「%1$s」</string>
     <string name="delete_label_title">「%1$s」を削除しますか？</string>
     <string name="delete_label">ラベルを削除</string>
     <string name="delete_folder">フォルダを削除</string>

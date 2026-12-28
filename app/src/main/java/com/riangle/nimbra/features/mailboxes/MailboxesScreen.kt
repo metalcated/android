@@ -347,19 +347,20 @@ private fun AccountSections(state: AppState, account: Account, actions: Mailboxe
         val split = state.mailboxes(account.id, MailboxSection.SPLIT)
         if (split.isNotEmpty()) {
             SectionHeader(stringResource(R.string.inbox_categories_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
-            MailboxCard(state, account, split.map { it.mailbox }, actions, hasScheduled = false)
+            MailboxCard(state, account, split.map { it.mailbox }, actions, folds, edit, hasScheduled = false)
         }
         SectionHeader(stringResource(R.string.mailbox_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
-        MailboxCard(state, account, state.mailboxes(account.id, MailboxSection.MAILBOXES).map { it.mailbox }, actions)
+        MailboxCard(state, account, state.mailboxes(account.id, MailboxSection.MAILBOXES).map { it.mailbox }, actions, folds, edit)
         // Gmail and JMAP have labels; an IMAP or Microsoft account folders, as the Mac calls them.
         val hasLabels = account.kind.hasLabels
         SectionHeader(stringResource(if (hasLabels) R.string.labels_of else R.string.folders_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
         LabelsCard(state, account, actions, folds, edit)
-        val names = state.labels(account.id).map { it.name }
+        // The inbox has no arrow of its own, so a folder right inside it doesn't count.
+        val labels = LabelTree.nodes(state.labels(account.id), inbox = state.inboxFolders[account.id])
         when {
-            names.any { '/' in it } ->
+            labels.any { it.hasInside } ->
                 GroupFootnote(stringResource(if (hasLabels) R.string.labels_fold_footnote else R.string.folders_fold_footnote))
-            names.isNotEmpty() ->
+            labels.isNotEmpty() ->
                 GroupFootnote(stringResource(if (hasLabels) R.string.labels_hold_footnote else R.string.folders_hold_footnote))
         }
         val shared = state.sharedMailboxes(account.id)
@@ -416,37 +417,14 @@ private fun SharedMailboxCard(state: AppState, account: Account, mailbox: Shared
 
 /**
  * The account's labels as a tree with their folds, each with its menu when held (Edit…, New
- * label inside…, Delete label…), then New label.
+ * label inside…, Delete label…), then New label. Those inside the inbox are under its row.
  */
 @Composable
 private fun LabelsCard(state: AppState, account: Account, actions: MailboxesActions, folds: MutableState<String>, edit: (LabelEdit) -> Unit) {
     val colors = NimbraTheme.colors
-    val labels = state.labels(account.id)
-    val names = labels.map { it.name }.toSet()
-    val shown = LabelTree.nodes(labels).filter { !LabelFolds.isHidden(it, account.id, names, folds.value) }
+    val shown = shownLabels(state, account, folds).filterNot { it.inInbox }
     GroupCard(Modifier.animateContentSize()) {
-        shown.forEachIndexed { index, node ->
-            key(node.id) {
-                var menu by remember { mutableStateOf(false) }
-                Box {
-                    LabelTreeRow(
-                        node = node,
-                        onClick = { actions.open(ListingKey(account.id, Mailbox.Label(node.label.id))) },
-                        onLongClick = { menu = true },
-                        fold = { folds.value = LabelFolds.toggled(node.label.name, account.id, folds.value) },
-                        count = state.count(Mailbox.Label(node.label.id), account.id),
-                        isFolded = LabelFolds.isFolded(node.label.name, account.id, folds.value),
-                        divider = index > 0,
-                    )
-                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                        LabelMenu(node.label, account) {
-                            menu = false
-                            edit(it)
-                        }
-                    }
-                }
-            }
-        }
+        shown.forEachIndexed { index, node -> key(node.id) { AccountLabelRow(state, account, node, actions, folds, edit, divider = index > 0) } }
         MailboxRow(
             icon = NimbraIcon.Plus,
             title = stringResource(if (account.kind.hasLabels) R.string.new_label else R.string.new_folder),
@@ -456,6 +434,60 @@ private fun LabelsCard(state: AppState, account: Account, actions: MailboxesActi
             titleColor = colors.accent,
         )
     }
+}
+
+/** The account's own labels as a tree, without those a fold hides. */
+private fun shownLabels(state: AppState, account: Account, folds: MutableState<String>): List<LabelTree.Node> {
+    val labels = state.labels(account.id)
+    val names = labels.map { it.name }.toSet()
+    return LabelTree.nodes(labels, inbox = state.inboxFolders[account.id]).filter { !LabelFolds.isHidden(it, account.id, names, folds.value) }
+}
+
+/** One of the account's own labels in the tree, with its menu when held. */
+@Composable
+private fun AccountLabelRow(
+    state: AppState,
+    account: Account,
+    node: LabelTree.Node,
+    actions: MailboxesActions,
+    folds: MutableState<String>,
+    edit: (LabelEdit) -> Unit,
+    divider: Boolean,
+) {
+    var menu by remember { mutableStateOf(false) }
+    Box {
+        LabelTreeRow(
+            node = node,
+            onClick = { actions.open(ListingKey(account.id, Mailbox.Label(node.label.id))) },
+            onLongClick = { menu = true },
+            fold = { folds.value = LabelFolds.toggled(node.label.name, account.id, folds.value) },
+            count = state.count(Mailbox.Label(node.label.id), account.id),
+            isFolded = LabelFolds.isFolded(node.label.name, account.id, folds.value),
+            divider = divider,
+        )
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            LabelMenu(node.label, account) {
+                menu = false
+                edit(it)
+            }
+        }
+    }
+}
+
+/** The inbox's menu where its server takes folders in it ([inbox], as their names spell it): New folder inside… */
+@Composable
+internal fun InboxMenu(account: Account, inbox: String, pick: (LabelEdit) -> Unit) {
+    DropdownMenuItem(
+        text = {
+            Text(
+                stringResource(if (account.kind.hasLabels) R.string.new_label_inside else R.string.new_folder_inside),
+                style = NimbraTextStyle.Body.style,
+                color = NimbraTheme.colors.textPrimary,
+            )
+        },
+        leadingIcon = { Icon(NimbraIcon.Plus) },
+        onClick = { pick(LabelEdit.New(account.id, inside = inbox)) },
+    )
 }
 
 /** A label's menu: Edit…, New label inside… and Delete label… (folder, on IMAP and Microsoft accounts). */
@@ -485,17 +517,42 @@ internal fun LabelMenu(label: MailLabel, account: Account, pick: (LabelEdit) -> 
 }
 
 @Composable
-private fun MailboxCard(state: AppState, account: Account, mailboxes: List<Mailbox>, actions: MailboxesActions, hasScheduled: Boolean = true) {
+private fun MailboxCard(
+    state: AppState,
+    account: Account,
+    mailboxes: List<Mailbox>,
+    actions: MailboxesActions,
+    folds: MutableState<String>,
+    edit: (LabelEdit) -> Unit,
+    hasScheduled: Boolean = true,
+) {
     val names = state.labelNames(account.id)
-    GroupCard {
+    // The inbox has the folders inside it under it, and a menu to make one there.
+    val inbox = state.inboxFolders[account.id]
+    val inside = shownLabels(state, account, folds).filter { it.inInbox }
+    GroupCard(Modifier.animateContentSize()) {
         val row = @Composable { index: Int, mailbox: Mailbox ->
-            MailboxRow(
-                icon = mailbox.icon,
-                title = mailbox.title((mailbox as? Mailbox.Label)?.let { names[it.id] }),
-                onClick = { actions.open(ListingKey(account.id, mailbox)) },
-                count = state.count(mailbox, account.id),
-                divider = index > 0,
-            )
+            var menu by remember { mutableStateOf(false) }
+            val hasMenu = mailbox == Mailbox.Inbox && inbox != null
+            Box {
+                MailboxRow(
+                    icon = mailbox.icon,
+                    title = mailbox.title((mailbox as? Mailbox.Label)?.let { names[it.id] }),
+                    onClick = { actions.open(ListingKey(account.id, mailbox)) },
+                    count = state.count(mailbox, account.id),
+                    divider = index > 0,
+                    onLongClick = if (hasMenu) ({ menu = true }) else null,
+                )
+                if (hasMenu) DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    InboxMenu(account, inbox) {
+                        menu = false
+                        edit(it)
+                    }
+                }
+            }
+            if (mailbox == Mailbox.Inbox) {
+                for (node in inside) key(node.id) { AccountLabelRow(state, account, node, actions, folds, edit, divider = true) }
+            }
         }
         if (hasScheduled) WithScheduled(state, account.id, mailboxes, actions, row) else mailboxes.forEachIndexed { index, mailbox -> row(index, mailbox) }
     }

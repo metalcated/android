@@ -35,6 +35,10 @@
     <string name="made_in_gmail_inside">Ook in Gmail aangemaakt, in %1$s.</string>
     <string name="made_on_server_inside">Ook op je mailserver aangemaakt, in %1$s.</string>
     <string name="goes_on_conversation">Het komt op dit gesprek. %1$s</string>
+    <string name="slash_folder">“/” kan geen deel zijn van een mapnaam. Mailservers gebruiken het om een map in een andere te plaatsen.</string>
+    <string name="slash_label">“/” kan geen deel zijn van een labelnaam. Het plaatst een label in een ander label.</string>
+    <string name="slash_nests">Met “/” is dit “%1$s” in “%2$s”.</string>
+    <string name="slash_look_alike">Gebruik een schuine streep die er hetzelfde uitziet: “%1$s”</string>
     <string name="delete_label_title">“%1$s” verwijderen?</string>
     <string name="delete_label">Verwijder label</string>
     <string name="delete_folder">Verwijder map</string>

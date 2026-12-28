@@ -1,7 +1,8 @@
 package com.riangle.nimbra.features.mailboxes
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -30,7 +31,9 @@ import com.riangle.nimbra.design.NimbraTheme
  * A mailbox in a Mailboxes card (the kit's List Row): its icon, its name and its count (zero
  * shows nothing); a hairline above every row but the first. [iconSlot] is the avatars' width
  * when the row sits among account rows (All inboxes), so the glyph shares their centre line.
+ * Held, [onLongClick] (its menu).
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun MailboxRow(
     icon: NimbraIcon,
@@ -42,6 +45,7 @@ fun MailboxRow(
     titleColor: Color = NimbraTheme.colors.textPrimary,
     iconSlot: Dp? = null,
     isSelected: Boolean = false,
+    onLongClick: (() -> Unit)? = null,
 ) {
     val colors = NimbraTheme.colors
     Box {
@@ -50,7 +54,7 @@ fun MailboxRow(
                 .fillMaxWidth()
                 .heightIn(min = 50.dp)
                 .background(if (isSelected) colors.surfaceSelected else Color.Transparent)
-                .clickable(role = Role.Button, onClick = onClick)
+                .combinedClickable(role = Role.Button, onLongClick = onLongClick, onClick = onClick)
                 .semantics(mergeDescendants = true) { if (isSelected) selected = true }
                 .padding(horizontal = 16.dp, vertical = 13.dp),
             verticalAlignment = Alignment.CenterVertically,

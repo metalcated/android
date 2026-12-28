@@ -35,6 +35,10 @@
     <string name="made_in_gmail_inside">Wird auch in Gmail angelegt, in %1$s.</string>
     <string name="made_on_server_inside">Wird auch auf deinem Mailserver angelegt, in %1$s.</string>
     <string name="goes_on_conversation">Es wird dieser Konversation hinzugefügt. %1$s</string>
+    <string name="slash_folder">„/“ kann nicht Teil eines Ordnernamens sein. Mailserver legen damit einen Ordner in einen anderen.</string>
+    <string name="slash_label">„/“ kann nicht Teil eines Labelnamens sein. Damit wird ein Label in ein anderes gelegt.</string>
+    <string name="slash_nests">Mit „/“ ist das „%1$s“ in „%2$s“.</string>
+    <string name="slash_look_alike">Ähnlich aussehenden Schrägstrich verwenden: „%1$s“</string>
     <string name="delete_label_title">„%1$s“ löschen?</string>
     <string name="delete_label">Label löschen</string>
     <string name="delete_folder">Ordner löschen</string>

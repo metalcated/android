@@ -37,6 +37,10 @@
     <string name="made_in_gmail_inside">Creată și în Gmail, în %1$s.</string>
     <string name="made_on_server_inside">Creată și pe serverul de e-mail, în %1$s.</string>
     <string name="goes_on_conversation">Se adaugă la această conversație. %1$s</string>
+    <string name="slash_folder">„/” nu poate face parte din numele unui dosar. Serverele de e-mail îl folosesc pentru a pune un dosar în altul.</string>
+    <string name="slash_label">„/” nu poate face parte din numele unei etichete. Pune o etichetă în alta.</string>
+    <string name="slash_nests">Cu „/”, aceasta este „%1$s” în „%2$s”.</string>
+    <string name="slash_look_alike">Folosește o bară care arată la fel: „%1$s”</string>
     <string name="delete_label_title">Ștergeți „%1$s”?</string>
     <string name="delete_label">Șterge eticheta</string>
     <string name="delete_folder">Șterge dosarul</string>
