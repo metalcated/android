@@ -3,6 +3,8 @@
     <!-- The tablet's sidebar and columns (iOS: RegularSplitView, SidebarView, ListColumn, ThreadColumn) -->
     <string name="hide_sidebar">Hide sidebar</string>
     <string name="show_sidebar">Show sidebar</string>
+    <!-- The phone's slim sidebar: back to the mail from the calendar. -->
+    <string name="sidebar_mail">Mail</string>
     <string name="hide_sidebar_and_list">Hide sidebar and list</string>
     <string name="back_to_inbox">Back to Inbox</string>
     <string name="previous_thread">Previous thread</string>

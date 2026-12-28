@@ -84,7 +84,9 @@ import com.riangle.nimbra.model.switchSpaceBy
  * The kit's iPad/Sidebar (iOS: SidebarView), without its title: Search with the button that
  * hides it ([onHide]), the accounts (All inboxes first), Templates, the calendar, the account's Split Inbox and
  * mailboxes (or, with All inboxes, every account's), its labels, and Settings at the foot
- * ([onSettings]). Picking one shows it in the list ([onList]); a label held has its menu ([onEditLabel]).
+ * ([onSettings]). Picking one shows it in the list ([onList]); a label held has its menu
+ * ([onEditLabel]). A phone's slim sidebar beside it has the button, the calendar and Settings, so
+ * it goes without (no [onHide], no [listsCalendar]), and it [listsAccounts] as Settings says.
  */
 @Composable
 fun SidebarView(
@@ -92,11 +94,13 @@ fun SidebarView(
     state: AppState,
     list: ListChoice,
     onList: (ListChoice) -> Unit,
-    onHide: () -> Unit,
+    onHide: (() -> Unit)?,
     onSearch: () -> Unit,
     onSettings: (() -> Unit)?,
     onEditLabel: (LabelEdit) -> Unit,
     modifier: Modifier = Modifier,
+    listsAccounts: Boolean = true,
+    listsCalendar: Boolean = true,
 ) {
     val colors = NimbraTheme.colors
     LaunchedEffect(state.accountId) { state.accountId?.let { model.showMailboxes(it) } }
@@ -106,14 +110,14 @@ fun SidebarView(
     Column(modifier.fillMaxHeight().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             SidebarSearchField(onSearch, Modifier.weight(1f))
-            GlassIconButton(NimbraIcon.Sidebar, stringResource(R.string.hide_sidebar), onHide)
+            if (onHide != null) GlassIconButton(NimbraIcon.Sidebar, stringResource(R.string.hide_sidebar), onHide)
         }
         // The list runs down to Settings' line, and scrolls its last row clear of it.
         // What is selected takes the shown account's colour, as on the Mac.
         CompositionLocalProvider(LocalAccountTint provides if (state.showsEveryAccount) null else state.account?.tint) {
             LazyColumn(Modifier.weight(1f).spaceSwipes(switchSpaceBy.takeIf { state.spaces.size > 1 }), contentPadding = PaddingValues(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                accounts(model, state, list, onList)
-                templates(state, list, onList)
+                if (listsAccounts) accounts(model, state, list, onList) else if (state.spaceAccounts.isEmpty()) emptySpace(state)
+                templates(state, list, onList, listsCalendar)
                 if (state.showsEveryAccount) {
                     everyAccount(state, list, onList)
                 } else {
@@ -146,16 +150,7 @@ private fun LazyListScope.header(key: String, title: @Composable () -> String) {
 private fun LazyListScope.accounts(model: AppModel, state: AppState, list: ListChoice, onList: (ListChoice) -> Unit) {
     val space = state.shownSpace
     header("accounts") { if (space != null) stringResource(R.string.accounts_of, space.name.uppercase()) else stringResource(R.string.accounts_header) }
-    if (space != null && state.spaceAccounts.isEmpty()) {
-        item(key = "empty-space") {
-            Text(
-                stringResource(R.string.spaces_empty_sidebar),
-                style = NimbraTextStyle.Subhead.style,
-                color = NimbraTheme.colors.textTertiary,
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
-            )
-        }
-    }
+    if (state.spaceAccounts.isEmpty()) emptySpace(state)
     if (state.spaceAccounts.size > 1) {
         item(key = "all-inboxes") {
             CompositionLocalProvider(LocalAccountTint provides null) {
@@ -192,8 +187,21 @@ private fun LazyListScope.accounts(model: AppModel, state: AppState, list: ListC
     }
 }
 
+/** What an empty Space says in its accounts' place. */
+private fun LazyListScope.emptySpace(state: AppState) {
+    if (state.shownSpace == null) return
+    item(key = "empty-space") {
+        Text(
+            stringResource(R.string.spaces_empty_sidebar),
+            style = NimbraTextStyle.Subhead.style,
+            color = NimbraTheme.colors.textTertiary,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+        )
+    }
+}
+
 /** Templates and the calendar, a little under the accounts: they are every account's. */
-private fun LazyListScope.templates(state: AppState, list: ListChoice, onList: (ListChoice) -> Unit) {
+private fun LazyListScope.templates(state: AppState, list: ListChoice, onList: (ListChoice) -> Unit, listsCalendar: Boolean) {
     item(key = "templates") {
         CompositionLocalProvider(LocalAccountTint provides null) {
             SidebarRow(
@@ -206,7 +214,7 @@ private fun LazyListScope.templates(state: AppState, list: ListChoice, onList: (
             )
         }
     }
-    item(key = "calendar") {
+    if (listsCalendar) item(key = "calendar") {
         CompositionLocalProvider(LocalAccountTint provides null) {
             SidebarRow(
                 NimbraIcon.Calendar,
@@ -264,7 +272,8 @@ private fun LazyListScope.sections(
         header("mailbox") { stringResource(R.string.mailbox_of, name) }
         inbox(null)
     }
-    val mailboxes = state.mailboxes(account.id, MailboxSection.MAILBOXES).map { it.mailbox }
+    // An inbox that is not divided is listed there too, and has its row above.
+    val mailboxes = state.mailboxes(account.id, MailboxSection.MAILBOXES).map { it.mailbox }.filter { it != Mailbox.Inbox }
     withScheduled(state, account.id, mailboxes, list, onList, key = { "mailbox-$it" }) { mailbox ->
         val choice = ListChoice.Listing(ListingKey(account.id, mailbox))
         SidebarRow(mailbox.icon, mailbox.title(), { onList(choice) }, count = state.count(mailbox, account.id), isSelected = list == choice)

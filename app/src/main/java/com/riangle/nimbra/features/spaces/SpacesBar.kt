@@ -7,8 +7,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -79,6 +81,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Space
+import com.riangle.nimbra.design.ComposeButton
 import com.riangle.nimbra.design.Icon
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
@@ -99,12 +102,12 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.roundToInt
 
 /**
- * The phone's bottom bar with Spaces (iOS: SpacesBar): the tabs and Compose in one capsule, and
- * the Space shown as a round button beside it. Opening the button folds the tabs into a circle
- * with the open tab's icon and spreads the Spaces into a row, "+" at its end. A tap opens it; a
- * press that slides picks a Space in one movement; holding still opens a Space's menu. It has
- * the sheet and the confirm those open too. Not for an account list without Spaces: that has
- * the plain [com.riangle.nimbra.design.TabBar].
+ * The phone's bottom bar with Spaces (iOS: SpacesBar): the tabs in one capsule, the Space shown as
+ * a round button beside it, and Compose, the brand's round button, at the right as in the plain
+ * bar. Opening the Space's folds the tabs into a circle with the open tab's icon and spreads the
+ * Spaces into a row, "+" at its end. A tap opens it; a press that slides picks a Space in one
+ * movement; holding still opens a Space's menu. It has the sheet and the confirm those open too.
+ * Not for an account list without Spaces: that has the plain [com.riangle.nimbra.design.TabBar].
  */
 @Composable
 fun SpacesBar(
@@ -152,7 +155,8 @@ fun SpacesBar(
         modifier.fillMaxWidth().padding(horizontal = SpacesBarMeasures.margin.dp),
         contentAlignment = Alignment.Center,
     ) {
-        val width = maxWidth.value.coerceAtMost(SpacesBarMeasures.maxWidth)
+        // The tabs and the Spaces share what Compose leaves.
+        val width = maxWidth.value.coerceAtMost(SpacesBarMeasures.maxWidth) - SpacesBarMeasures.height - SpacesBarMeasures.gap
         val geometry = remember(width) { SpacesBarGeometry(width) }
         val named = namedWidths(spaces, geometry)
         SideEffect { bar.measured(geometry, named) }
@@ -186,62 +190,64 @@ fun SpacesBar(
                 onChange = { haptics.performHapticFeedback(HapticFeedbackType.SegmentTick) },
             ),
         )
-        Layout(
-            modifier = Modifier
-                .width(width.dp)
-                .height(SpacesBarMeasures.height.dp)
-                .onPreviewKeyEvent { event ->
-                    val folds = event.key == Key.Escape && event.type == KeyEventType.KeyDown && bar.isOpen
-                    if (folds) bar.fold()
-                    folds
+        Row(horizontalArrangement = Arrangement.spacedBy(SpacesBarMeasures.gap.dp)) {
+            Layout(
+                modifier = Modifier
+                    .width(width.dp)
+                    .height(SpacesBarMeasures.height.dp)
+                    .onPreviewKeyEvent { event ->
+                        val folds = event.key == Key.Escape && event.type == KeyEventType.KeyDown && bar.isOpen
+                        if (folds) bar.fold()
+                        folds
+                    }
+                    .pointerInput(bar, isRtl) { spacesGestures(bar, isRtl) { touches } },
+                content = {
+                    FoldingTabs(bar, geometry, tabs, selectedTab, onSelectTab)
+                    SpacesPill(
+                        state = state,
+                        bar = bar,
+                        geometry = geometry,
+                        named = named,
+                        onPick = pick,
+                        onAdd = add,
+                        onMenu = { menuFor = it },
+                        menu = { space ->
+                            if (menuFor == space.id) {
+                                SpaceMenu(
+                                    model = model,
+                                    space = space,
+                                    onRename = {
+                                        menuFor = null
+                                        editing = SpaceEditing.Edit(space.id)
+                                    },
+                                    onDelete = {
+                                        menuFor = null
+                                        editing = SpaceEditing.Delete(space.id)
+                                    },
+                                    onDismiss = { menuFor = null },
+                                )
+                            }
+                        },
+                    )
+                    val otherUnread = spaces.any { state.spaceDot(it.id)?.muted == false }
+                    Box(Modifier.graphicsLayer { alpha = if (otherUnread) geometry.leaving(bar.progress) else 0f }) {
+                        SpaceUnreadDot(muted = false, ring = NimbraTheme.colors.bgList, size = 10.dp, stroke = 1.5.dp)
+                    }
+                },
+            ) { (tabsPill, spacesPill, dot), constraints ->
+                val progress = bar.progress
+                val tabsAt = geometry.tabs(progress)
+                val spacesAt = geometry.spaces(progress)
+                val tabsPlaced = tabsPill.measure(Constraints.fixed(px(tabsAt.width), constraints.maxHeight))
+                val spacesPlaced = spacesPill.measure(Constraints.fixed(px(spacesAt.width), constraints.maxHeight))
+                val dotPlaced = dot.measure(Constraints())
+                layout(constraints.maxWidth, constraints.maxHeight) {
+                    tabsPlaced.placeRelative(0, 0)
+                    spacesPlaced.placeRelative(constraints.maxWidth - spacesPlaced.width, 0)
+                    dotPlaced.placeRelative(constraints.maxWidth - dotPlaced.width - 2.5.dp.roundToPx(), 0.5.dp.roundToPx())
                 }
-                .pointerInput(bar, isRtl) { spacesGestures(bar, isRtl) { touches } },
-            content = {
-                // The one place that puts Compose among the tabs: without it here they are the tabs alone.
-                FoldingTabs(bar, geometry, tabs, selectedTab, onSelectTab, action = compose, onAction = onCompose)
-                SpacesPill(
-                    state = state,
-                    bar = bar,
-                    geometry = geometry,
-                    named = named,
-                    onPick = pick,
-                    onAdd = add,
-                    onMenu = { menuFor = it },
-                    menu = { space ->
-                        if (menuFor == space.id) {
-                            SpaceMenu(
-                                model = model,
-                                space = space,
-                                onRename = {
-                                    menuFor = null
-                                    editing = SpaceEditing.Edit(space.id)
-                                },
-                                onDelete = {
-                                    menuFor = null
-                                    editing = SpaceEditing.Delete(space.id)
-                                },
-                                onDismiss = { menuFor = null },
-                            )
-                        }
-                    },
-                )
-                val otherUnread = spaces.any { state.spaceDot(it.id)?.muted == false }
-                Box(Modifier.graphicsLayer { alpha = if (otherUnread) geometry.leaving(bar.progress) else 0f }) {
-                    SpaceUnreadDot(muted = false, ring = NimbraTheme.colors.bgList, size = 10.dp, stroke = 1.5.dp)
-                }
-            },
-        ) { (tabsPill, spacesPill, dot), constraints ->
-            val progress = bar.progress
-            val tabsAt = geometry.tabs(progress)
-            val spacesAt = geometry.spaces(progress)
-            val tabsPlaced = tabsPill.measure(Constraints.fixed(px(tabsAt.width), constraints.maxHeight))
-            val spacesPlaced = spacesPill.measure(Constraints.fixed(px(spacesAt.width), constraints.maxHeight))
-            val dotPlaced = dot.measure(Constraints())
-            layout(constraints.maxWidth, constraints.maxHeight) {
-                tabsPlaced.placeRelative(0, 0)
-                spacesPlaced.placeRelative(constraints.maxWidth - spacesPlaced.width, 0)
-                dotPlaced.placeRelative(constraints.maxWidth - dotPlaced.width - 2.5.dp.roundToPx(), 0.5.dp.roundToPx())
             }
+            ComposeButton(label = compose.title, onClick = onCompose, icon = compose.icon)
         }
     }
     SpaceEditingHost(model, state, editing, switches = true) { editing = null }
@@ -267,21 +273,15 @@ internal fun namedWidths(spaces: List<Space>, geometry: SpacesBarGeometry): List
 
 // The tabs
 
-/**
- * The tabs, folding into the open one's icon. [action] follows them as one more item that is
- * never selected: a button, not a tab. Their names show when all of them fit, else none does.
- */
+/** The tabs, folding into the open one's icon. Their names show when all of them fit, else none does. */
 @Composable
 private fun FoldingTabs(
     bar: SpacesBarState,
     geometry: SpacesBarGeometry,
-    tabs: List<TabBarItem>,
+    items: List<TabBarItem>,
     selected: Int,
     onSelect: (Int) -> Unit,
-    action: TabBarItem?,
-    onAction: () -> Unit,
 ) {
-    val items = tabs + listOfNotNull(action)
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     val showsNames = remember(items, geometry, density) {
@@ -303,15 +303,11 @@ private fun FoldingTabs(
                         }
                     bar.isOpen -> Modifier.clearAndSetSemantics { }
                     else -> Modifier
-                        .clickable { if (index < tabs.size) onSelect(index) else onAction() }
+                        .clickable { onSelect(index) }
                         .clearAndSetSemantics {
                             contentDescription = item.title
-                            if (index < tabs.size) {
-                                role = Role.Tab
-                                this.selected = isSelected
-                            } else {
-                                role = Role.Button
-                            }
+                            role = Role.Tab
+                            this.selected = isSelected
                         }
                 }
                 FoldingTab(bar, geometry, item, isSelected, showsNames, Modifier.clip(CircleShape).then(a11y))

@@ -43,10 +43,11 @@ import com.riangle.nimbra.model.startCompose
 
 /**
  * Mailboxes › Templates (iOS: TemplatesView): every template, to start a message with one, search,
- * rename and delete them. The message closed, this page is back under it.
+ * rename and delete them. The message closed, this page is back under it. With a phone's sidebar,
+ * [sidebarButton] takes Back's place (and draws nothing where the slim sidebar has it).
  */
 @Composable
-fun TemplatesScreen(model: AppModel, state: AppState, bottomInset: Dp, onBack: () -> Unit) {
+fun TemplatesScreen(model: AppModel, state: AppState, bottomInset: Dp, sidebarButton: (@Composable () -> Unit)? = null, onBack: () -> Unit) {
     val colors = NimbraTheme.colors
     val templates = state.templates
     var query by rememberSaveable { mutableStateOf("") }
@@ -57,7 +58,8 @@ fun TemplatesScreen(model: AppModel, state: AppState, bottomInset: Dp, onBack: (
     Column(Modifier.fillMaxSize().background(colors.bgList).statusBarsPadding()) {
         ChromeRow(
             modifier = Modifier.padding(top = 6.dp, bottom = 12.dp),
-            leading = { GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack) },
+            titleLeads = sidebarButton != null,
+            leading = sidebarButton ?: { GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack) },
             title = { NavTitle(stringResource(R.string.template_title)) },
         )
         if (!templates.saved.isNullOrEmpty()) {

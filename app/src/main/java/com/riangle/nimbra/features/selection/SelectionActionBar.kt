@@ -159,5 +159,8 @@ private val ActionWidth = 56.dp
 private val CompactWidth = 44.dp
 private val ActionHeight = 48.dp
 
+/** The bar's width at the most: six actions and its insets. */
+val SelectionActionBarWidth = ActionWidth * 6 + 10.dp
+
 /** The bar's height: an action and its insets. */
 val SelectionActionBarHeight = ActionHeight + 8.dp

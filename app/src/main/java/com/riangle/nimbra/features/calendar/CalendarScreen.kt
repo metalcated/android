@@ -115,7 +115,10 @@ fun CalendarScreen(
         // The views fit beside the title, or go under it: always on a phone, and on an opened foldable.
         val isOneBar = isWide && maxWidth >= ONE_BAR
         Column(Modifier.fillMaxSize()) {
-            val title = titleOf(calendar, isWide, clock)
+            // What the bar's buttons leave the title.
+            val buttons = 3 + (if (hasNewEvent) 1 else 0) + (if (leading != null) 1 else 0)
+            val room = this@BoxWithConstraints.maxWidth - FloatingChrome.margin * 2 - (FloatingChrome.itemSize + FloatingChrome.itemGap) * buttons
+            val title = titleOf(calendar, isWide, clock, isShort = !isWide && (room < TITLE_ROOM || LocalDensity.current.fontScale > 1.15f))
             val status = when {
                 calendar.isSyncing && calendar.syncs -> stringResource(R.string.calendar_syncing)
                 isWide && calendar.syncs -> calendar.list?.updatedMs?.let { stringResource(R.string.calendar_updated, clock.time(it)) }
@@ -173,13 +176,14 @@ fun CalendarScreen(
     }
 }
 
+/** What a month's full name takes on a phone, "September 2026": "Sep 2026" with less, or with large text, which would cut it. */
+private val TITLE_ROOM = 136.dp
+
 /** The narrowest window with the views beside the title. */
 private val ONE_BAR = 740.dp
 
 @Composable
-private fun titleOf(calendar: CalendarState, isWide: Boolean, clock: CalendarClock): String {
-    // "Dec 2026" where large text would cut the full name.
-    val isShort = !isWide && LocalDensity.current.fontScale > 1.15f
+private fun titleOf(calendar: CalendarState, isWide: Boolean, clock: CalendarClock, isShort: Boolean): String {
     val first = if (isWide && calendar.view == CalendarView.Week) weekStart(calendar.day, clock.firstWeekday) else calendar.day
     return when {
         isShort -> clock.shortMonthYear(first)

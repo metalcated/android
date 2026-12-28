@@ -97,6 +97,26 @@ fun AppModel.setInboxMergesAccounts(merges: Boolean) {
 }
 
 /**
+ * The phone's sidebar is in use: the Inbox lists what is picked in it, All inboxes or an account,
+ * as it was left. The first time, with several accounts, that is All inboxes, as the tabs' Inbox
+ * lists them.
+ */
+fun AppModel.openPhoneSidebar() {
+    val state = _state.value
+    if (!device.settings.hasOpenedSidebar) {
+        device.settings.hasOpenedSidebar = true
+        if (state.spaceAccounts.size > 1) setShowsEveryAccount(true)
+    }
+    setInboxMergesAccounts(_state.value.showsEveryAccount)
+}
+
+/** All inboxes (null) or an account picked in the slim sidebar: its inbox, and its mailboxes in the sidebar beside it. */
+fun AppModel.pickInSidebar(accountId: String?) {
+    setShowsEveryAccount(accountId == null)
+    showInboxOf(accountId)
+}
+
+/**
  * Settings, Composing, Send new messages from: the account a new message is from where no
  * single account is shown, as on the Mac.
  */

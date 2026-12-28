@@ -70,6 +70,8 @@ import com.riangle.nimbra.model.waitingPeople
  * With [swipes], the list can select (its More's Select, a row's Select): the top bar gives way
  * to Cancel, how many are picked and Select all (where the layout's [bar] does not draw its
  * own), and rows pick instead of opening.
+ *
+ * [sidebarButton] is the phone's with a sidebar: see [InboxToolbar].
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -94,6 +96,7 @@ fun InboxScreen(
     showsInboxZero: Boolean = true,
     titleLeads: Boolean = false,
     onGatekeeper: ((accountId: String?) -> Unit)? = null,
+    sidebarButton: (@Composable () -> Unit)? = null,
 ) {
     val colors = NimbraTheme.colors
     val key = state.inboxKey
@@ -127,6 +130,7 @@ fun InboxScreen(
                         onSettings = onSettings,
                         modifier = Modifier.padding(top = 6.dp),
                         titleLeads = titleLeads,
+                        sidebarButton = sidebarButton,
                         onMarkAllRead = onMarkAllRead,
                         onSelect = if (selecting != null && key != null && shown.isNotEmpty()) ({ selecting.begin(key, null) }) else null,
                     )

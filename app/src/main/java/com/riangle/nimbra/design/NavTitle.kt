@@ -16,9 +16,15 @@ import androidx.compose.ui.text.style.TextOverflow
  * [subtitleColor] is tertiary, or amber while offline.
  */
 @Composable
-fun NavTitle(title: String, modifier: Modifier = Modifier, subtitle: String? = null, subtitleColor: Color = NimbraTheme.colors.textTertiary) {
+fun NavTitle(
+    title: String,
+    modifier: Modifier = Modifier,
+    subtitle: String? = null,
+    subtitleColor: Color = NimbraTheme.colors.textTertiary,
+    alignment: Alignment.Horizontal = Alignment.CenterHorizontally,
+) {
     val colors = NimbraTheme.colors
-    Column(modifier.semantics(mergeDescendants = true) { heading() }, horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(modifier.semantics(mergeDescendants = true) { heading() }, horizontalAlignment = alignment) {
         Text(title, style = NimbraTextStyle.Headline.style, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         if (subtitle != null) {
             Text(subtitle.uppercase(), style = NimbraTextStyle.Overline.style, color = subtitleColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
