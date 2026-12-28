@@ -40,6 +40,7 @@ import com.riangle.nimbra.core.EventScope
 import com.riangle.nimbra.core.FilterProblem
 import com.riangle.nimbra.core.FolderRole
 import com.riangle.nimbra.core.FoundPerson
+import com.riangle.nimbra.core.FromComputer
 import com.riangle.nimbra.core.ImageKind
 import com.riangle.nimbra.core.InboxCategories
 import com.riangle.nimbra.core.InboxCategory
@@ -69,6 +70,7 @@ import com.riangle.nimbra.core.OwnPicture
 import com.riangle.nimbra.core.PaletteColor
 import com.riangle.nimbra.core.PendingWork
 import com.riangle.nimbra.core.Person
+import com.riangle.nimbra.core.PhoneComputer
 import com.riangle.nimbra.core.Preferences
 import com.riangle.nimbra.core.ProtectionProblem
 import com.riangle.nimbra.core.ReplyRef
@@ -140,6 +142,8 @@ class SampleEngine(
     private val templateKeeper: SampleTemplates = SampleTemplates(SampleTemplates.sample),
     /** Its calendar: a few events around today. */
     private val calendarKeeper: SampleCalendar = SampleCalendar(),
+    /** Two computers it is paired with (`--es settings computers`), else none. */
+    private val hasComputers: Boolean = false,
 ) : MailEngine by unsupportedEngine() {
     private val lock = Any()
     /** The accounts whose inbox was listed (all of them, but in the first-sync demo). */
@@ -1330,6 +1334,12 @@ class SampleEngine(
     /** The sample keeps nothing from a backup: it says what it would have done. */
     override fun importSettingsBackup(bytes: ByteArray): BackupReview = reviewSettingsBackup(bytes)
 
+    override fun pairedComputers(): List<PhoneComputer> = if (hasComputers) computers else emptyList()
+
+    override fun newFromComputers(deviceName: String): List<FromComputer> = emptyList()
+
+    override fun forgetComputer(id: String) = Unit
+
     override fun templates(): List<MailTemplate> = synchronized(lock) { templateKeeper.all() }
 
     override fun templateNamed(name: String): MailTemplate? = synchronized(lock) { templateKeeper.named(name) }
@@ -1590,6 +1600,9 @@ class SampleEngine(
             override fun checkDnsServer(address: String): DnsServerCheck? = null
             override fun isPhoneSetupCode(text: String): Boolean = false
         }
+
+        /** The demo's paired computers, one without a name. */
+        val computers = listOf(PhoneComputer("sample-mac", "Luan’s MacBook Pro"), PhoneComputer("sample-pc", ""))
 
         private const val UNKNOWN_ACCOUNT = "There is no such account here."
         private const val NO_SIGN_IN = "The sample mail has no sign-in."

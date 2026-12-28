@@ -99,6 +99,13 @@ fun SettingsView(state: AppState, actions: SettingsActions, backup: @Composable 
                 if (state.spaces.isNotEmpty()) ListRowValue("%,d".format(state.spaces.size))
                 ListRowChevron()
             }
+            // Settings › Paired computers, once a computer's code was scanned.
+            if (state.pairedComputers.isNotEmpty()) {
+                ListRow(stringResource(R.string.computers), icon = NimbraIcon.Qr, onClick = { actions.open(SettingsPage.Computers) }) {
+                    ListRowValue("%,d".format(state.pairedComputers.size))
+                    ListRowChevron()
+                }
+            }
         }
 
         SettingsHeader(stringResource(R.string.settings_mail_header))

@@ -23,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
@@ -46,6 +47,7 @@ import com.riangle.nimbra.design.text
 import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.engine.OAuthProvider
 import com.riangle.nimbra.features.addaccount.AddAccountSheet
+import com.riangle.nimbra.features.addaccount.deviceName
 import com.riangle.nimbra.features.calendar.CalendarSheets
 import com.riangle.nimbra.features.compose.ComposeScreen
 import com.riangle.nimbra.features.notifications.NotificationAskSheet
@@ -61,6 +63,7 @@ import com.riangle.nimbra.model.accountStripes
 import com.riangle.nimbra.model.addAccount
 import com.riangle.nimbra.model.closeAddAccount
 import com.riangle.nimbra.model.dismissAlert
+import com.riangle.nimbra.model.followComputers
 import com.riangle.nimbra.model.followNetwork
 import com.riangle.nimbra.model.keepCalendarCurrent
 import com.riangle.nimbra.model.keepSystemContactsCurrent
@@ -212,6 +215,7 @@ private fun KeepPictures(model: AppModel, state: AppState) {
  * While the app is in front: everything brought up to date and kept so (`stayCurrent`,
  * started over when another account is shown), snoozes, the outbox and send later on time
  * (`stayOnTime`), the calendars synced and their reminders set (`keepCalendarCurrent`), the
+ * computers this phone is paired with asked for accounts (`followComputers`), the
  * snoozes' returns scheduled again whenever the snoozes change, and
  * address suggestions learnt from mail a page at a time (`learnContacts`). All end when the app
  * leaves the front.
@@ -230,6 +234,12 @@ private fun StayCurrent(model: AppModel, phase: Phase, accountId: String?, snooz
     LaunchedEffect(phase) {
         if (phase != Phase.SignedIn) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { model.keepCalendarCurrent() }
+    }
+    // An account sent to this phone from a paired computer comes while the app is in front.
+    val context = LocalContext.current
+    LaunchedEffect(phase) {
+        if (phase != Phase.SignedIn) return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { model.followComputers(deviceName(context)) }
     }
     // Snoozed, unsnoozed or answered: the returns waiting for their time follow.
     LaunchedEffect(phase, snoozes) {

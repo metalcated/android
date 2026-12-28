@@ -5,10 +5,12 @@ import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.AppPasswordProvider
 import com.riangle.nimbra.core.BackupReview
+import com.riangle.nimbra.core.FromComputer
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.NimbraException
 import com.riangle.nimbra.core.NoHandle
 import com.riangle.nimbra.core.PhoneCalendar
+import com.riangle.nimbra.core.PhoneComputer
 import com.riangle.nimbra.core.PhoneSetup
 import com.riangle.nimbra.core.PhoneSetupException
 import com.riangle.nimbra.core.PhoneSignIns
@@ -21,6 +23,8 @@ import com.riangle.nimbra.engine.OAuthConfig
 import com.riangle.nimbra.model.Fixture.gmail
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
@@ -32,8 +36,14 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** A computer that shows a code: it asks its user, with a number, then gives [answer]. */
-private class FakeComputer(var answer: Result<ByteArray>) : PhoneSetup(NoHandle) {
+private val mac = PhoneComputer("mac", "Ana’s Mac")
+
+/** A computer that shows a code: it asks its user, with a number, then gives [answer] and pairs with [pairsWith]. */
+private class FakeComputer(
+    var answer: Result<ByteArray>,
+    private val gives: List<PhoneCalendar> = listOf(PhoneCalendar("Family", signedIn = true), PhoneCalendar("ben@gmail.com", signedIn = false)),
+    private val pairsWith: PhoneComputer? = mac,
+) : PhoneSetup(NoHandle) {
     var code: String? = null
     var asker: String? = null
     var isCancelled = false
@@ -53,7 +63,8 @@ private class FakeComputer(var answer: Result<ByteArray>) : PhoneSetup(NoHandle)
 
     override fun number(): String? = if (isAsking) "482 913" else null
     override fun signedIn() = listOf("ana@example.org")
-    override fun calendars() = listOf(PhoneCalendar("Family", signedIn = true), PhoneCalendar("ben@gmail.com", signedIn = false))
+    override fun calendars() = gives
+    override fun computer() = pairsWith
     override fun cancel() {
         isCancelled = true
     }
@@ -67,20 +78,48 @@ private class ComputerEngine(val base: FakeEngine, private val look: LookEngine)
     var refusal: NimbraException? = null
     var kept = PhoneSignIns(listOf("added-ana@example.org"), listOf("c1"), emptyList(), listOf("ben@gmail.com"))
 
-    override fun reviewSettingsBackup(bytes: ByteArray) = review
+    /** The computers it is paired with, and what they give the next time they are asked. */
+    var computers = emptyList<PhoneComputer>()
+    var given = emptyList<FromComputer>()
 
-    override fun importSettingsBackup(bytes: ByteArray): BackupReview {
+    private fun add(emails: List<String>) {
+        base.accountList = base.accountList + emails.map { Account("added-$it", it, AccountKind.IMAP, false, emptyList()) }
+    }
+
+    override fun tellPhoneSetup(setup: PhoneSetup) {
+        calls += "tell"
+    }
+
+    override fun reviewComputerSettings(bytes: ByteArray) = review
+
+    override fun importComputerSettings(bytes: ByteArray): BackupReview {
         calls += "import"
         refusal?.let { throw it }
         imported = bytes
-        base.accountList = base.accountList + review.added.map { Account("added-$it", it, AccountKind.IMAP, false, emptyList()) }
+        add(review.added)
         base.appPasswords = mapOf("added-ben@gmail.com" to AppPasswordProvider.GOOGLE)
         return review
     }
 
     override fun keepPhoneSignIns(setup: PhoneSetup): PhoneSignIns {
         calls += "keep"
+        computers = (computers + listOfNotNull(setup.computer())).distinct()
         return kept
+    }
+
+    override fun pairedComputers() = computers
+
+    override fun newFromComputers(deviceName: String): List<FromComputer> {
+        calls += "ask as $deviceName"
+        return given.also {
+            given = emptyList()
+            add(it.flatMap { from -> from.added })
+        }
+    }
+
+    override fun forgetComputer(id: String) {
+        calls += "forget $id"
+        computers = computers.filter { it.id != id }
     }
 
     /** Google's server takes no sign-in it was not given. */
@@ -142,12 +181,20 @@ class ComputerScanTest {
         assertEquals(listOf("Family" to true, "ben@gmail.com" to false), offer.calendars.map { it.name to it.signedIn })
         // Nothing is here before Add.
         assertTrue(model.state.value.accounts.isEmpty())
-        assertEquals(emptyList<String>(), engine.calls)
+        // The computer heard first what is here, and this phone will be paired with it.
+        assertEquals(listOf("tell"), engine.calls)
+        assertEquals(mac, offer.computer)
+        assertFalse(offer.isInUse)
 
         model.addFromComputer()
         val added = (model.scan as ComputerScan.Added).accounts
         assertArrayEquals(settings, engine.imported)
-        assertEquals(listOf("import", "keep"), engine.calls)
+        // At the end the computer hears what is here now, once it listens again.
+        assertEquals(listOf("tell", "import", "keep"), engine.calls)
+        advanceTimeBy(COMPUTER_LISTENS_MS + 1)
+        assertEquals(listOf("tell", "import", "keep", "ask as Moto"), engine.calls)
+        assertEquals(mac, added.computer)
+        assertEquals(listOf(mac), model.state.value.pairedComputers)
         assertEquals(listOf("added-ana@example.org", "added-ben@gmail.com"), added.accounts)
         assertEquals(listOf("old@outlook.com"), added.missing)
         assertEquals(listOf("ben@gmail.com"), added.calendarsLeftOut)
@@ -193,7 +240,7 @@ class ComputerScanTest {
         assertTrue(computer.uniffiIsDestroyed)
         assertEquals(ComputerScan.Looking, model.scan)
         model.addFromComputer()
-        assertEquals(emptyList<String>(), engine.calls)
+        assertEquals(listOf("tell"), engine.calls)
         assertTrue(model.state.value.accounts.isEmpty())
     }
 
@@ -206,24 +253,132 @@ class ComputerScanTest {
         model.addFromComputer()
         assertTrue(model.scan is ComputerScan.Review)
         assertEquals(MailError.Invalid("Not now."), model.state.value.alert)
-        assertEquals(listOf("import"), engine.calls)
+        assertEquals(listOf("tell", "import"), engine.calls)
         // Tried again, it goes in.
         engine.refusal = null
         model.addFromComputer()
-        assertEquals(listOf("import", "import", "keep"), engine.calls)
+        assertEquals(listOf("tell", "import", "import", "keep"), engine.calls)
         assertTrue(model.scan is ComputerScan.Added)
     }
 
-    @Test fun aComputersAccountsJoinTheOnesHere() = runTest {
+    @Test fun onlyWhatIsNewJoinsTheAccountsHere() = runTest {
         val engine = engine(gmail)
         engine.review = BackupReview(listOf(gmail.email), listOf("ana@example.org"), emptyList())
         val model = model(engine, FakeComputer(Result.success(settings)))
-        val shown = model.state.value.accountId
+        val before = model.state.value
         model.sawCode(code, "Moto")
+        assertTrue((model.scan as ComputerScan.Review).offer.isInUse)
         model.addFromComputer()
         val state = model.state.value
-        assertEquals(listOf(gmail.id, "added-ana@example.org"), (model.scan as ComputerScan.Added).accounts.accounts)
-        assertEquals(shown, state.accountId)
+        // The one that was here is not among what came, and this phone keeps its own preferences.
+        assertEquals(listOf("added-ana@example.org"), (model.scan as ComputerScan.Added).accounts.accounts)
+        assertEquals(listOf(gmail.id, "added-ana@example.org"), state.allAccounts.map { it.id })
+        assertEquals(before.accountId, state.accountId)
+        assertEquals(before.preferences, state.preferences)
         assertEquals(emptySet<String>(), state.signedOut)
+    }
+
+    @Test fun withNothingNewTheScanOnlyPairs() = runTest {
+        val engine = engine(gmail)
+        engine.review = BackupReview(emptyList(), emptyList(), emptyList())
+        engine.kept = nothing
+        val model = model(engine, FakeComputer(Result.success(settings), gives = emptyList()))
+        model.sawCode(code, "Moto")
+        // No Add to tap: there is nothing to add.
+        assertEquals(ComputerScan.Added(ComputerAccounts(computer = mac, wasInUse = true)), model.scan)
+        assertEquals(listOf(mac), model.state.value.pairedComputers)
+        assertEquals(1, model.state.value.accounts.size)
+    }
+
+    @Test fun anOlderComputerDoesNotPair() = runTest {
+        val engine = engine(gmail)
+        engine.review = BackupReview(listOf(gmail.email), emptyList(), emptyList())
+        engine.kept = nothing
+        val model = model(engine, FakeComputer(Result.success(settings), gives = emptyList(), pairsWith = null))
+        model.sawCode(code, "Moto")
+        assertTrue(model.scan is ComputerScan.Review)
+        model.addFromComputer()
+        assertEquals(ComputerScan.Added(ComputerAccounts(wasInUse = true)), model.scan)
+        advanceTimeBy(COMPUTER_LISTENS_MS + 1)
+        assertEquals(emptyList<PhoneComputer>(), model.state.value.pairedComputers)
+        assertEquals(listOf("tell", "import", "keep"), engine.calls)
+    }
+
+    // What a paired computer sends later
+
+    private val nothing = PhoneSignIns(emptyList(), emptyList(), emptyList(), emptyList())
+    private val later = FromComputer(
+        mac, added = listOf("ana@example.org", "ben@example.org"), missing = emptyList(),
+        signIns = nothing.copy(accounts = listOf("added-ana@example.org")),
+    )
+
+    @Test fun anAccountSentLaterComesSignedInAndIsTold() = runTest {
+        val engine = engine(gmail)
+        engine.computers = listOf(mac)
+        val model = model(engine)
+        // Its server takes no sign-in it was not given.
+        engine.base.appPasswords = mapOf("added-ben@example.org" to AppPasswordProvider.YAHOO)
+        engine.given = listOf(later)
+        val shown = model.state.value.accountId
+        assertEquals(
+            listOf(
+                Words.Listing(R.string.computer_added_from, listOf("Ana’s Mac"), listOf("ana@example.org", "ben@example.org")),
+                Words.Listing(R.string.backup_sign_in_to, emptyList(), listOf("ben@example.org")),
+            ),
+            model.askComputers("Moto"),
+        )
+        val state = model.state.value
+        assertEquals(listOf(gmail.id, "added-ana@example.org", "added-ben@example.org"), state.allAccounts.map { it.id })
+        assertEquals(setOf("added-ben@example.org"), state.signedOut)
+        assertEquals(shown, state.accountId)
+        // Nothing the next time, which is the usual answer.
+        assertEquals(emptyList<Words>(), model.askComputers("Moto"))
+        assertNull(model.state.value.alert)
+        assertFalse(model.state.value.isAskingComputers)
+    }
+
+    @Test fun theComputersAreAskedEveryMinuteInFrontAndOnlyWhenThereAreAny() = runTest {
+        val engine = engine(gmail)
+        val model = model(engine)
+        val following = launch { model.followComputers("Moto") }
+        advanceTimeBy(COMPUTER_WAIT_MS * 2 + 1)
+        assertEquals(emptyList<String>(), engine.calls)
+
+        engine.computers = listOf(mac)
+        model.loadComputers()
+        engine.given = listOf(later)
+        advanceTimeBy(COMPUTER_WAIT_MS)
+        assertEquals(listOf("ask as Moto"), engine.calls)
+        assertTrue(model.state.value.toast?.what is Toast.What.CameFromComputer)
+        advanceTimeBy(COMPUTER_WAIT_MS)
+        assertEquals(2, engine.calls.size)
+        following.cancel()
+    }
+
+    @Test fun whatAComputerSentIsToldOnceSettingsNoLongerCoversIt() = runTest {
+        val engine = engine(gmail)
+        engine.computers = listOf(mac)
+        engine.given = listOf(later)
+        val model = model(engine)
+        model._state.update { it.copy(showsSettings = true) }
+        val following = launch { model.followComputers("Moto") }
+        advanceTimeBy(Toast.TELLING_MS * 2)
+        assertEquals(3, model.state.value.allAccounts.size)
+        assertNull(model.state.value.toast)
+        model._state.update { it.copy(showsSettings = false) }
+        advanceTimeBy(1)
+        assertTrue(model.state.value.toast?.what is Toast.What.CameFromComputer)
+        following.cancel()
+    }
+
+    @Test fun aRemovedComputerIsAskedNoMoreAndItsAccountsStay() = runTest {
+        val engine = engine(gmail)
+        engine.computers = listOf(mac)
+        val model = model(engine)
+        model.loadComputers()
+        model.forgetComputer(mac)
+        assertEquals(listOf("forget mac"), engine.calls)
+        assertEquals(emptyList<PhoneComputer>(), model.state.value.pairedComputers)
+        assertEquals(1, model.state.value.accounts.size)
     }
 }
