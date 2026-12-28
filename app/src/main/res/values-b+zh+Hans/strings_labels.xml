@@ -33,6 +33,10 @@
     <string name="made_in_gmail_inside">也会在 Gmail 中的%1$s下创建。</string>
     <string name="made_on_server_inside">也会在你的邮件服务器上的%1$s下创建。</string>
     <string name="goes_on_conversation">它会被添加到此对话。%1$s</string>
+    <string name="slash_folder">文件夹名称不能包含“/”。邮件服务器用它把一个文件夹放进另一个文件夹。</string>
+    <string name="slash_label">标签名称不能包含“/”。它会把一个标签放进另一个标签。</string>
+    <string name="slash_nests">使用“/”时，这是“%2$s”中的“%1$s”。</string>
+    <string name="slash_look_alike">使用外观相同的斜杠：“%1$s”</string>
     <string name="delete_label_title">要删除“%1$s”吗？</string>
     <string name="delete_label">删除标签</string>
     <string name="delete_folder">删除文件夹</string>

@@ -35,6 +35,10 @@
     <string name="made_in_gmail_inside">Δημιουργείται και στο Gmail, μέσα σε %1$s.</string>
     <string name="made_on_server_inside">Δημιουργείται και στον διακομιστή αλληλογραφίας σας, μέσα σε %1$s.</string>
     <string name="goes_on_conversation">Μπαίνει σε αυτή τη συζήτηση. %1$s</string>
+    <string name="slash_folder">Το «/» δεν μπορεί να είναι μέρος του ονόματος ενός φακέλου. Οι διακομιστές αλληλογραφίας το χρησιμοποιούν για να βάζουν έναν φάκελο μέσα σε άλλον.</string>
+    <string name="slash_label">Το «/» δεν μπορεί να είναι μέρος του ονόματος μιας ετικέτας. Βάζει μια ετικέτα μέσα σε άλλη.</string>
+    <string name="slash_nests">Με το «/», αυτό είναι «%1$s» μέσα σε «%2$s».</string>
+    <string name="slash_look_alike">Χρήση κάθετου που μοιάζει ίδια: «%1$s»</string>
     <string name="delete_label_title">Διαγραφή του «%1$s»;</string>
     <string name="delete_label">Διαγραφή ετικέτας</string>
     <string name="delete_folder">Διαγραφή φακέλου</string>

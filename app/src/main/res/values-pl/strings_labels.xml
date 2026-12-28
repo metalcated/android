@@ -39,6 +39,10 @@
     <string name="made_in_gmail_inside">Utworzono też w Gmailu, w %1$s.</string>
     <string name="made_on_server_inside">Utworzono też na twoim serwerze poczty, w %1$s.</string>
     <string name="goes_on_conversation">Zostanie dodana do tego wątku. %1$s</string>
+    <string name="slash_folder">Znak „/” nie może być częścią nazwy folderu. Serwery poczty umieszczają nim jeden folder w drugim.</string>
+    <string name="slash_label">Znak „/” nie może być częścią nazwy etykiety. Umieszcza jedną etykietę w drugiej.</string>
+    <string name="slash_nests">Ze znakiem „/” to „%1$s” w „%2$s”.</string>
+    <string name="slash_look_alike">Użyj podobnie wyglądającego ukośnika: „%1$s”</string>
     <string name="delete_label_title">Usunąć „%1$s”?</string>
     <string name="delete_label">Usuń etykietę</string>
     <string name="delete_folder">Usuń folder</string>

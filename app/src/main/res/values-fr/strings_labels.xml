@@ -37,6 +37,10 @@
     <string name="made_in_gmail_inside">Créé aussi dans Gmail, dans %1$s.</string>
     <string name="made_on_server_inside">Créé aussi sur votre serveur de messagerie, dans %1$s.</string>
     <string name="goes_on_conversation">Il est appliqué à cette conversation. %1$s</string>
+    <string name="slash_folder">« / » ne peut pas faire partie du nom d’un dossier. Les serveurs de messagerie s’en servent pour placer un dossier dans un autre.</string>
+    <string name="slash_label">« / » ne peut pas faire partie du nom d’un libellé. Il place un libellé dans un autre.</string>
+    <string name="slash_nests">Avec « / », c’est « %1$s » dans « %2$s ».</string>
+    <string name="slash_look_alike">Utiliser une barre d’apparence identique : « %1$s »</string>
     <string name="delete_label_title">Supprimer « %1$s » ?</string>
     <string name="delete_label">Supprimer le libellé</string>
     <string name="delete_folder">Supprimer le dossier</string>

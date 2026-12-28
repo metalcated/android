@@ -43,6 +43,7 @@ import com.riangle.nimbra.model.endSelecting
 import com.riangle.nimbra.model.hasLabels
 import com.riangle.nimbra.model.isInboxLike
 import com.riangle.nimbra.model.labelIds
+import com.riangle.nimbra.model.labelShown
 import com.riangle.nimbra.model.labels
 import com.riangle.nimbra.model.labelsFor
 import com.riangle.nimbra.model.moveToLabel
@@ -148,7 +149,7 @@ fun LabelsSheet(
                     }
                     for (label in labels) {
                         LabelRow(
-                            label.name,
+                            state.labelShown(key.accountId, label.name),
                             onClick = {
                                 when {
                                     isMove && request.isMany -> close { runOnAll(BulkAction.Move(label, leavesInbox = source.isInboxLike)) }

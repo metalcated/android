@@ -23,6 +23,19 @@ fun AppState.labels(accountId: String?): List<MailLabel> {
         }
 }
 
+/** The account's inbox as its labels' names spell it; null where it takes none inside (`AppState.inboxFolders`). */
+internal fun AppState.withInboxFolder(accountId: String, inbox: String?): AppState =
+    copy(inboxFolders = if (inbox == null) inboxFolders - accountId else inboxFolders + (accountId to inbox))
+
+/** A label by its name as shown: one kept inside the inbox ("INBOX/Work") without the inbox's part, as the Mac's. */
+fun AppState.labelShown(accountId: String, name: String): String {
+    val inbox = inboxFolders[accountId]
+    return if (inbox != null && LabelTree.isInInbox(name, inbox)) name.drop(inbox.length + 1) else name
+}
+
+/** A name with each "/" as one that looks the same and does not nest it (the engine's `look_alike_slash`). */
+fun AppModel.lookAlikeSlash(name: String): String = host?.functions?.lookAlikeSlash(name) ?: name
+
 /** The labels a thread has, by id. */
 fun AppState.labelIds(key: ThreadKey): Set<String> {
     val on = row(key)?.labels.orEmpty().toSet()
@@ -31,10 +44,16 @@ fun AppState.labelIds(key: ThreadKey): Set<String> {
 
 /** The account's labels fetched again, then its list of mailboxes. Network. */
 suspend fun AppModel.refreshLabels(accountId: String) {
-    val (labels, boxes) = engine(accountId) { engine -> engine.labels(accountId) to engine.mailboxes(accountId) } ?: return
+    // After the labels: what their server says of the inbox is known then.
+    val (labels, boxes, inbox) = engine(accountId) { engine ->
+        Triple(engine.labels(accountId), engine.mailboxes(accountId), engine.inboxFolder(accountId))
+    } ?: return
     reached(accountId)
     val shared = SharedFolder.of(labels)
-    _state.update { it.copy(mailboxes = it.mailboxes + (accountId to boxes), sharedFolders = it.sharedFolders + (accountId to shared)) }
+    _state.update {
+        it.copy(mailboxes = it.mailboxes + (accountId to boxes), sharedFolders = it.sharedFolders + (accountId to shared))
+            .withInboxFolder(accountId, inbox)
+    }
 }
 
 /**
@@ -48,7 +67,7 @@ suspend fun AppModel.createLabel(name: String, accountId: String): MailLabel? {
     val made = engine(accountId, report = true) { it.createLabel(accountId, trimmed) } ?: return null
     reached(accountId)
     loadMailboxes(accountId)
-    show(Toast(Toast.What.LabelCreated(made.name)))
+    show(Toast(Toast.What.LabelCreated(_state.value.labelShown(accountId, made.name))))
     return _state.value.labels(accountId).firstOrNull { it.id == made.id } ?: MailLabel(made.id, made.name, 0, made.color)
 }
 
@@ -126,7 +145,7 @@ suspend fun AppModel.move(key: ThreadKey, label: MailLabel) {
     reached(key.accountId)
     // Moved out of the inbox: its notification goes too.
     if (from.isInboxLike) withdrawNotifications(setOf(key))
-    show(Toast(Toast.What.MovedToLabel(label.name)))
+    show(Toast(Toast.What.MovedToLabel(_state.value.labelShown(key.accountId, label.name))))
 }
 
 /** [toggleLabel], for a screen: puts a label on a thread, or takes it off. */

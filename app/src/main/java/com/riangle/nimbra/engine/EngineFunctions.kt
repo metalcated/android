@@ -129,6 +129,9 @@ interface EngineFunctions {
     /** The colours an account or a label can be given, in the Mac's order (Gmail's own). */
     fun colorPalette(): List<PaletteColor>
 
+    /** A label's own name with each "/" as one that looks the same and does not nest it ("Orders/Shipped" is Shipped inside Orders). */
+    fun lookAlikeSlash(name: String): String = name.replace('/', '\u2215')
+
     /** The longest a Space's name is kept, in characters (the name field cuts it there). */
     fun spaceNameChars(): UInt = 40u
 
@@ -159,6 +162,7 @@ interface EngineFunctions {
 
     /** The engine's own. */
     object Live : EngineFunctions {
+        override fun lookAlikeSlash(name: String) = com.riangle.nimbra.core.lookAlikeSlash(name)
         override fun eventRuleChoices(day: String) = com.riangle.nimbra.core.eventRuleChoices(day)
         override fun eventRuleToggling(rule: EventRule, weekday: UByte, start: String) =
             com.riangle.nimbra.core.eventRuleToggling(rule, weekday, start)

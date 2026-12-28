@@ -37,6 +37,10 @@
     <string name="made_in_gmail_inside">También se crea en Gmail, dentro de %1$s.</string>
     <string name="made_on_server_inside">También se crea en tu servidor de correo, dentro de %1$s.</string>
     <string name="goes_on_conversation">Se aplica a esta conversación. %1$s</string>
+    <string name="slash_folder">«/» no puede formar parte del nombre de una carpeta. Los servidores de correo la usan para poner una carpeta dentro de otra.</string>
+    <string name="slash_label">«/» no puede formar parte del nombre de una etiqueta. Pone una etiqueta dentro de otra.</string>
+    <string name="slash_nests">Con «/», esto es «%1$s» dentro de «%2$s».</string>
+    <string name="slash_look_alike">Usar una barra de aspecto igual: «%1$s»</string>
     <string name="delete_label_title">¿Eliminar «%1$s»?</string>
     <string name="delete_label">Eliminar etiqueta</string>
     <string name="delete_folder">Eliminar carpeta</string>

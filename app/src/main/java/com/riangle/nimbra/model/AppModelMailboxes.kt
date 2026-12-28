@@ -225,8 +225,8 @@ internal suspend fun AppModel.loadMore(key: ListingKey) {
 
 /** An account's mailboxes as last fetched. Disk. */
 internal suspend fun AppModel.loadMailboxes(accountId: String) {
-    val boxes = engine(accountId) { it.mailboxes(accountId) } ?: return
-    _state.update { it.copy(mailboxes = it.mailboxes + (accountId to boxes)) }
+    val (boxes, inbox) = engine(accountId) { it.mailboxes(accountId) to it.inboxFolder(accountId) } ?: return
+    _state.update { it.copy(mailboxes = it.mailboxes + (accountId to boxes)).withInboxFolder(accountId, inbox) }
 }
 
 /** An account's counts as last fetched. Disk. */
@@ -235,11 +235,11 @@ internal suspend fun AppModel.loadCachedCounts(accountId: String) {
     _state.update { it.withCounts(accountId, counts) }
 }
 
-/** The account's labels' names, by id. */
+/** The account's labels' names as shown ([labelShown]), by id. */
 fun AppState.labelNames(accountId: String): Map<String, String> =
     mailboxes[accountId].orEmpty().mapNotNull { entry ->
         val label = entry.mailbox as? Mailbox.Label ?: return@mapNotNull null
-        entry.name?.let { label.id to it }
+        entry.name?.let { label.id to labelShown(accountId, it) }
     }.toMap()
 
 /** A row's labels the person made, by name, in the row's order (Inbox and the categories left out). */

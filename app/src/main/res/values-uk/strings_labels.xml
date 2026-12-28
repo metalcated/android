@@ -39,6 +39,10 @@
     <string name="made_in_gmail_inside">Створюється і в Gmail, усередині «%1$s».</string>
     <string name="made_on_server_inside">Створюється і на вашому поштовому сервері, усередині «%1$s».</string>
     <string name="goes_on_conversation">Її буде додано до цієї розмови. %1$s</string>
+    <string name="slash_folder">Знак «/» не може бути частиною назви папки. За його допомогою поштові сервери вкладають одну папку в іншу.</string>
+    <string name="slash_label">Знак «/» не може бути частиною назви мітки. Він вкладає одну мітку в іншу.</string>
+    <string name="slash_nests">Зі знаком «/» це «%1$s» всередині «%2$s».</string>
+    <string name="slash_look_alike">Використати схожу косу риску: «%1$s»</string>
     <string name="delete_label_title">Видалити «%1$s»?</string>
     <string name="delete_label">Видалити мітку</string>
     <string name="delete_folder">Видалити папку</string>

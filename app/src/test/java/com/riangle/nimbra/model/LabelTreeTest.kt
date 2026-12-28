@@ -22,6 +22,35 @@ class LabelTreeTest {
         assertEquals(2, tree[5].tintIndex)
     }
 
+    @Test fun aLabelInsideTheInboxIsOneStepInUnderItsOwnName() {
+        val all = labels("INBOX/Trips/2026", "INBOX/Trips", "Work", "Work/INBOX")
+        val (inside, others) = LabelTree.nodes(all, inbox = "INBOX").partition { it.inInbox }
+        assertEquals(listOf("Trips", "2026"), inside.map { it.own })
+        assertEquals(listOf(1, 2), inside.map { it.depth })
+        assertEquals(listOf("INBOX", "INBOX/Trips"), inside.map { it.parent })
+        // "Work/INBOX" is in Work: only a name that starts at the inbox is in it.
+        assertEquals(listOf("Work", "INBOX"), others.map { it.own })
+        assertEquals(listOf(0, 1), others.map { it.depth })
+        // Where none are kept in the inbox, a name is what it says.
+        assertEquals("INBOX/Trips", LabelTree.nodes(all).first().own)
+        assertFalse(LabelTree.nodes(all).any { it.inInbox })
+        assertFalse(LabelTree.isInInbox("INBOX/", "INBOX"))
+        assertFalse(LabelTree.isInInbox("INBOX", "INBOX"))
+    }
+
+    @Test fun aSlashInANameSaysWhatItDoes() {
+        assertNull(LabelTree.slash("Orders", "Orders", was = "Orders"))
+        assertNull(LabelTree.slash("Orders", "INBOX/Orders", was = null))
+        // The label would go inside itself.
+        assertEquals(LabelTree.Slash.Itself, LabelTree.slash("Orders/Shipped", "Orders/Shipped", was = "Orders"))
+        assertEquals(LabelTree.Slash.Itself, LabelTree.slash("Orders/Shipped", "INBOX/Orders/Shipped", was = "INBOX/Orders"))
+        // It goes inside another.
+        assertEquals(LabelTree.Slash.Nests("Shipped", "Orders"), LabelTree.slash("Orders/Shipped", "Orders/Shipped", was = null))
+        assertEquals(LabelTree.Slash.Nests("c", "a / b"), LabelTree.slash("a / b / c", "a / b / c", was = "Orders"))
+        // Edited for its colour alone, a name that has one already says nothing.
+        assertNull(LabelTree.slash("Travel/2026", "Travel/2026", was = "Travel/2026"))
+    }
+
     @Test fun aLabelUnderANameThatIsNoLabelStaysAtTheTop() {
         val tree = LabelTree.nodes(labels("Travel/2026"))
         assertEquals(0, tree.first().depth)

@@ -45,6 +45,7 @@ import com.riangle.nimbra.design.SidebarRow
 import com.riangle.nimbra.design.SidebarSearchField
 import com.riangle.nimbra.design.labelTint
 import com.riangle.nimbra.design.tint
+import com.riangle.nimbra.features.mailboxes.InboxMenu
 import com.riangle.nimbra.features.mailboxes.LabelMenu
 import com.riangle.nimbra.features.mailboxes.icon
 import com.riangle.nimbra.features.mailboxes.spaceSwipes
@@ -250,18 +251,34 @@ private fun LazyListScope.sections(
     onEditLabel: (LabelEdit) -> Unit,
 ) {
     val name = account.displayName.uppercase()
-    fun inbox(category: InboxSplit?) = item(key = "inbox-${category?.name}") {
-        val mailbox = inboxMailbox(category)
-        SidebarRow(
-            mailbox.icon,
-            mailbox.title(),
-            onClick = {
-                onList(ListChoice.Inbox)
-                model.selectSplit(category)
-            },
-            count = state.unreadCount(category),
-            isSelected = list == ListChoice.Inbox && state.shownSplit == category,
-        )
+    // The folders inside the inbox are under its row, which has a menu to make one there.
+    val (inside, labels) = LabelTree.nodes(state.labels(account.id), inbox = state.inboxFolders[account.id]).partition { it.inInbox }
+    fun inbox(category: InboxSplit?) {
+        item(key = "inbox-${category?.name}") {
+            val mailbox = inboxMailbox(category)
+            val folder = state.inboxFolders[account.id].takeIf { category == null }
+            var menu by remember { mutableStateOf(false) }
+            Box {
+                SidebarRow(
+                    mailbox.icon,
+                    mailbox.title(),
+                    onClick = {
+                        onList(ListChoice.Inbox)
+                        model.selectSplit(category)
+                    },
+                    count = state.unreadCount(category),
+                    isSelected = list == ListChoice.Inbox && state.shownSplit == category,
+                    onLongClick = if (folder != null) ({ menu = true }) else null,
+                )
+                if (folder != null) DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    InboxMenu(account, folder) {
+                        menu = false
+                        onEditLabel(it)
+                    }
+                }
+            }
+        }
+        if (category == null) labels(state, account, inside, list, onList, onEditLabel)
     }
     if (state.hasSplitInbox(account.id)) {
         header("split") { stringResource(R.string.inbox_categories_of, name) }
@@ -278,7 +295,11 @@ private fun LazyListScope.sections(
         val choice = ListChoice.Listing(ListingKey(account.id, mailbox))
         SidebarRow(mailbox.icon, mailbox.title(), { onList(choice) }, count = state.count(mailbox, account.id), isSelected = list == choice)
     }
-    labels(state, account, list, onList, onEditLabel)
+    if (labels.isNotEmpty()) {
+        // An IMAP or Microsoft account has folders, as the Mac calls them; Gmail and JMAP labels.
+        header("labels") { stringResource(if (account.kind.hasLabels) R.string.labels_of else R.string.folders_of, name) }
+        labels(state, account, labels, list, onList, onEditLabel)
+    }
     // The mailboxes shared with it, each with its folders under its name.
     val shared = state.sharedMailboxes(account.id)
     if (shared.isEmpty()) return
@@ -335,20 +356,16 @@ private fun LazyListScope.withScheduled(
     items(mailboxes.drop(place), key = key) { row(it) }
 }
 
-/** The account's own labels as a tree, each with its menu when held. */
+/** The account's own labels as a tree ([nodes]), each with its menu when held. */
 private fun LazyListScope.labels(
     state: AppState,
     account: Account,
+    nodes: List<LabelTree.Node>,
     list: ListChoice,
     onList: (ListChoice) -> Unit,
     onEditLabel: (LabelEdit) -> Unit,
 ) {
-    val name = account.displayName.uppercase()
-    val labels = state.labels(account.id)
-    if (labels.isEmpty()) return
-    // An IMAP or Microsoft account has folders, as the Mac calls them; Gmail and JMAP labels.
-    header("labels") { stringResource(if (account.kind.hasLabels) R.string.labels_of else R.string.folders_of, name) }
-    items(LabelTree.nodes(labels), key = { "label-${it.id}" }) { node ->
+    items(nodes, key = { "label-${it.id}" }) { node ->
         val choice = ListChoice.Listing(ListingKey(account.id, Mailbox.Label(node.label.id)))
         var menu by remember { mutableStateOf(false) }
         Box {

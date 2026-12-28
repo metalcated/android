@@ -38,6 +38,12 @@
     <string name="made_in_gmail_inside">Made in Gmail too, inside %1$s.</string>
     <string name="made_on_server_inside">Made on your mail server too, inside %1$s.</string>
     <string name="goes_on_conversation">It goes on this conversation. %1$s</string>
+    <!-- Under the name, while it has a "/": a label's name is its path. %1$s: the name, %2$s: what it goes in -->
+    <string name="slash_folder">“/” can’t be part of a folder’s name. Mail servers use it to put one folder inside another.</string>
+    <string name="slash_label">“/” can’t be part of a label’s name. It puts one label inside another.</string>
+    <string name="slash_nests">With “/”, this is “%1$s” inside “%2$s”.</string>
+    <!-- A button: %1$s is the name typed, with a slash that only looks the same -->
+    <string name="slash_look_alike">Use a look-alike slash: “%1$s”</string>
 
     <!-- Delete label (iOS: LabelEditing) -->
     <string name="delete_label_title">Delete “%1$s”?</string>

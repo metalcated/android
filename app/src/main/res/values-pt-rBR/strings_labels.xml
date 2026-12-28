@@ -37,6 +37,10 @@
     <string name="made_in_gmail_inside">Criado também no Gmail, dentro de %1$s.</string>
     <string name="made_on_server_inside">Criado também no seu servidor de e-mail, dentro de %1$s.</string>
     <string name="goes_on_conversation">Ele é aplicado a esta conversa. %1$s</string>
+    <string name="slash_folder">“/” não pode fazer parte do nome de uma pasta. Os servidores de e-mail usam esse sinal para colocar uma pasta dentro de outra.</string>
+    <string name="slash_label">“/” não pode fazer parte do nome de um marcador. Esse sinal coloca um marcador dentro de outro.</string>
+    <string name="slash_nests">Com “/”, isto é “%1$s” dentro de “%2$s”.</string>
+    <string name="slash_look_alike">Usar uma barra de aparência igual: “%1$s”</string>
     <string name="delete_label_title">Excluir “%1$s”?</string>
     <string name="delete_label">Excluir marcador</string>
     <string name="delete_folder">Excluir pasta</string>

@@ -184,6 +184,11 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
         return labelLists[accountId].orEmpty()
     }
 
+    /** The accounts whose inbox takes folders inside it, as their names spell it. */
+    val inboxFolders = mutableMapOf<String, String>()
+
+    override fun inboxFolder(accountId: String): String? = inboxFolders[accountId]
+
     override fun roleFolders(accountId: String): List<RoleFolder> {
         called("roleFolders", accountId)
         return roles

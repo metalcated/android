@@ -35,6 +35,10 @@
     <string name="made_in_gmail_inside">Gmail’de de oluşturulur, şunun içinde: %1$s.</string>
     <string name="made_on_server_inside">Posta sunucunuzda da oluşturulur, şunun içinde: %1$s.</string>
     <string name="goes_on_conversation">Bu görüşmeye eklenir. %1$s</string>
+    <string name="slash_folder">“/” bir klasör adının parçası olamaz. Posta sunucuları bunu bir klasörü başka birinin içine koymak için kullanır.</string>
+    <string name="slash_label">“/” bir etiket adının parçası olamaz. Bir etiketi başka birinin içine koyar.</string>
+    <string name="slash_nests">“/” ile bu, “%2$s” içinde “%1$s” olur.</string>
+    <string name="slash_look_alike">Aynı görünen bir eğik çizgi kullan: “%1$s”</string>
     <string name="delete_label_title">“%1$s” silinsin mi?</string>
     <string name="delete_label">Etiketi sil</string>
     <string name="delete_folder">Klasörü sil</string>

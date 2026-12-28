@@ -759,6 +759,9 @@ class SampleEngine(
         entry.name?.let { Label(label.id, it, entry.color) }
     } + sharedLabels(accountId)
 
+    /** As the engine says it: a server's inbox takes folders, Gmail's labels are beside it. */
+    override fun inboxFolder(accountId: String): String? = "INBOX".takeIf { account(accountId).kind != AccountKind.GMAIL }
+
     /** The folders of the mailboxes shared with the account: an Inbox, Sent and a folder of its own, all empty. */
     private fun sharedLabels(accountId: String): List<Label> = account(accountId).sharedMailboxes.flatMap { address ->
         fun folder(name: String, role: SharedRole?) = Label("$address/$name", name, shared = SharedPlace(address, address.substringBefore('@'), role))

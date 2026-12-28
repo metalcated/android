@@ -39,6 +39,10 @@
     <string name="made_in_gmail_inside">Создаётся и в Gmail, внутри «%1$s».</string>
     <string name="made_on_server_inside">Создаётся и на вашем почтовом сервере, внутри «%1$s».</string>
     <string name="goes_on_conversation">Он будет добавлен к этой цепочке. %1$s</string>
+    <string name="slash_folder">Знак «/» не может быть частью названия папки. С его помощью почтовые серверы вкладывают одну папку в другую.</string>
+    <string name="slash_label">Знак «/» не может быть частью названия ярлыка. Он вкладывает один ярлык в другой.</string>
+    <string name="slash_nests">Со знаком «/» это «%1$s» внутри «%2$s».</string>
+    <string name="slash_look_alike">Использовать похожую косую черту: «%1$s»</string>
     <string name="delete_label_title">Удалить «%1$s»?</string>
     <string name="delete_label">Удалить ярлык</string>
     <string name="delete_folder">Удалить папку</string>
