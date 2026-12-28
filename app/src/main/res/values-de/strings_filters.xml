@@ -24,7 +24,6 @@
     <string name="filters_to">An</string>
     <string name="filters_subject">Betreff</string>
     <string name="filters_words">Enthält die Wörter</string>
-    <string name="filters_without">Enthält nicht</string>
     <string name="filters_attachment">Mit Anhang</string>
     <string name="filters_from_placeholder">Name, Adresse oder Domain</string>
     <string name="filters_any">Beliebig</string>

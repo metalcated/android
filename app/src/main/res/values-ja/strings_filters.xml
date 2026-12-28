@@ -21,7 +21,6 @@
     <string name="filters_to">宛先</string>
     <string name="filters_subject">件名</string>
     <string name="filters_words">含む語句</string>
-    <string name="filters_without">含まない語句</string>
     <string name="filters_attachment">添付ファイルあり</string>
     <string name="filters_from_placeholder">名前、アドレス、ドメイン</string>
     <string name="filters_any">すべて</string>

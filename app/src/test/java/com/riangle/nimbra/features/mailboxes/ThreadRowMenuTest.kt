@@ -10,6 +10,7 @@ import com.riangle.nimbra.model.FakeEngine.Companion.row
 import com.riangle.nimbra.model.LabelRequest
 import com.riangle.nimbra.model.ThreadKey
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** A row's long-press menu in the Inbox and each mailbox, as iOS's ThreadRowMenu has it. */
@@ -28,6 +29,7 @@ class ThreadRowMenuTest {
         reportSpam = { ran += "spam ${it.threadId}" },
         findRelated = { related, key, person -> ran += "related $related ${key.threadId} $person" },
         sortSender = { ran += "sort ${it.threadId}" },
+        filterLike = { ran += "filter ${it.threadId}" },
         copyLink = { ran += "link ${it.threadId}" },
         openInGmail = { ran += it },
     )
@@ -39,16 +41,31 @@ class ThreadRowMenuTest {
         val items = menu(Mailbox.Split(SplitCategory.PRIMARY), unread = true)
         assertEquals(
             listOf(
-                R.string.mark_as_read, R.string.star, R.string.row_mark_done, R.string.row_label, R.string.row_move_to,
-                R.string.move_to_trash, R.string.report_spam, R.string.related_mail_from, R.string.related_all_mail_with, R.string.related_subject,
+                R.string.mark_as_read, R.string.star, R.string.row_mark_done,
+                R.string.row_move_to, R.string.row_label, R.string.filters_like_this,
+                R.string.related_mail_from, R.string.related_all_mail_with, R.string.related_subject,
                 R.string.copy_nimbra_link, R.string.open_in_gmail,
+                R.string.report_spam, R.string.move_to_trash,
             ),
             items.map { it.text },
         )
-        assertEquals(listOf(0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3, 3), items.map { it.group })
+        // Each in the section its name is over, what takes mail away last and alone in rose.
+        assertEquals(listOf(3, 3, 3, 2, 2), RowSection.entries.map { section -> items.count { it.section == section } })
+        assertEquals(items.map { it.group }.sorted(), items.map { it.group })
+        assertEquals(items.takeLast(2), items.filter { it.destructive })
+        // The buttons side by side have a picture each.
+        assertTrue(items.filter { it.section!!.isRow }.all { it.icon != null })
         items.first { it.text == R.string.report_spam }.run()
         items.first { it.text == R.string.row_move_to }.run()
-        assertEquals(listOf("spam t1", "label ${LabelRequest.Mode.Move}"), ran)
+        items.first { it.text == R.string.filters_like_this }.run()
+        assertEquals(listOf("spam t1", "label ${LabelRequest.Mode.Move}", "filter t1"), ran)
+    }
+
+    @Test fun selectIsBesideTheMarks() {
+        val items = rowMenuItems(state, row("t1"), ThreadKey("g1", "t1"), Mailbox.Inbox, actions) { ran += "select" }
+        assertEquals(listOf(R.string.mark_as_unread, R.string.star, R.string.row_mark_done, R.string.select), items.filter { it.section == RowSection.Mark }.map { it.text })
+        items.first { it.text == R.string.select }.run()
+        assertEquals(listOf("select"), ran)
     }
 
     @Test fun findRelatedIsAboutTheSenderAndTheSubject() {
@@ -56,7 +73,7 @@ class ThreadRowMenuTest {
         // The person's address goes in the words; the subject's has none.
         assertEquals("mira@example.com", items.first { it.text == R.string.related_mail_from }.arg)
         assertEquals(null, items.first { it.text == R.string.related_subject }.arg)
-        items.filter { it.group == 2 }.forEach { it.run() }
+        items.filter { it.section == RowSection.Find }.forEach { it.run() }
         assertEquals(
             listOf("related From t1 mira@example.com", "related With t1 mira@example.com", "related Subject t1 mira@example.com"),
             ran,
@@ -66,16 +83,18 @@ class ThreadRowMenuTest {
             AppState(allAccounts = listOf(gmail.copy(email = "mira@example.com"))),
             row("t1"), ThreadKey("g1", "t1"), Mailbox.Sent, actions,
         )
-        assertEquals(listOf(R.string.related_subject), own.filter { it.group == 2 }.map { it.text })
+        assertEquals(listOf(R.string.related_subject), own.filter { it.section == RowSection.Find }.map { it.text })
     }
 
     @Test fun trashDeletesForeverAndMovesBackToTheInbox() {
         val items = menu(Mailbox.Trash, starred = true).map { it.text }
         assertEquals(
             listOf(
-                R.string.mark_as_unread, R.string.remove_star, R.string.row_move_to_inbox, R.string.row_label, R.string.row_move_to,
-                R.string.delete_forever, R.string.related_mail_from, R.string.related_all_mail_with, R.string.related_subject,
+                R.string.mark_as_unread, R.string.remove_star,
+                R.string.row_move_to_inbox, R.string.row_move_to, R.string.row_label, R.string.filters_like_this,
+                R.string.related_mail_from, R.string.related_all_mail_with, R.string.related_subject,
                 R.string.copy_nimbra_link, R.string.open_in_gmail,
+                R.string.delete_forever,
             ),
             items,
         )
@@ -84,11 +103,11 @@ class ThreadRowMenuTest {
     @Test fun spamHasNoReportSpamAndFoldersHaveNoLabel() {
         val spam = menu(Mailbox.Spam, account = "i1").map { it.text }
         assertEquals(
-            listOf(R.string.mark_as_unread, R.string.star, R.string.row_move_to_inbox, R.string.row_move_to, R.string.move_to_trash, R.string.related_mail_from, R.string.related_all_mail_with, R.string.related_subject, R.string.copy_nimbra_link),
+            listOf(R.string.mark_as_unread, R.string.star, R.string.row_move_to_inbox, R.string.row_move_to, R.string.filters_like_this, R.string.related_mail_from, R.string.related_all_mail_with, R.string.related_subject, R.string.copy_nimbra_link, R.string.move_to_trash),
             spam,
         )
-        // Sent: neither Mark done nor Move to inbox.
+        // Sent: neither Mark done nor Move to inbox, nor a filter for the user's own mail.
         val sent = menu(Mailbox.Sent, account = "i1").map { it.text }
-        assertEquals(listOf(R.string.mark_as_unread, R.string.star, R.string.row_move_to, R.string.move_to_trash, R.string.report_spam, R.string.related_mail_from, R.string.related_all_mail_with, R.string.related_subject, R.string.copy_nimbra_link), sent)
+        assertEquals(listOf(R.string.mark_as_unread, R.string.star, R.string.row_move_to, R.string.related_mail_from, R.string.related_all_mail_with, R.string.related_subject, R.string.copy_nimbra_link, R.string.report_spam, R.string.move_to_trash), sent)
     }
 }

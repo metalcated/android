@@ -52,6 +52,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
+import com.riangle.nimbra.core.RuleOffer
 import com.riangle.nimbra.design.GroupCard
 import com.riangle.nimbra.design.Icon
 import com.riangle.nimbra.design.ListRow
@@ -62,6 +63,7 @@ import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.PrimaryButton
 import com.riangle.nimbra.design.RowDivider
+import com.riangle.nimbra.design.SegmentedControl
 import com.riangle.nimbra.design.SheetLeading
 import com.riangle.nimbra.design.SheetNavBar
 import com.riangle.nimbra.design.ToggleRow
@@ -72,6 +74,7 @@ import com.riangle.nimbra.model.displayName
 import com.riangle.nimbra.model.FilterAction
 import com.riangle.nimbra.model.FilterCount
 import com.riangle.nimbra.model.FilterForm
+import com.riangle.nimbra.model.FilterFormLine
 import com.riangle.nimbra.model.FilterRefusal
 import com.riangle.nimbra.model.closeCaught
 import com.riangle.nimbra.model.deleteFilter
@@ -120,13 +123,20 @@ private fun Form(model: AppModel, state: AppState, form: FilterForm, leading: Sh
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 SettingsHeader(stringResource(R.string.filters_when))
-                if (form.lines.isNotEmpty()) {
-                    GroupCard(Modifier.animateContentSize()) {
-                        form.lines.forEachIndexed { index, line -> key(line.id) { FilterLineRow(form, line, isFirst = index == 0) } }
-                    }
+                if (form.wanted.size > 1) {
+                    SegmentedControl(
+                        listOf(false to stringResource(R.string.filters_all_of), true to stringResource(R.string.filters_any_of)),
+                        selection = form.any, onSelect = { form.matchAny(it) },
+                    )
+                }
+                Lines(form, form.wanted)
+                Offers(form)
+                if (form.exceptions.isNotEmpty()) {
+                    SettingsHeader(stringResource(R.string.filters_unless))
+                    Lines(form, form.exceptions)
                 }
                 Addable(form)
-                Refusal(form, FilterRefusal.NeedsMatch, FilterRefusal.CannotUse)
+                Refusal(form, FilterRefusal.NeedsMatch, FilterRefusal.CannotUse, FilterRefusal.BadPattern)
                 Count(form) { model.showCaught(form) }
                 SettingsHeader(stringResource(R.string.filters_do))
                 Actions(state, form) { picksPlaces = true }
@@ -150,7 +160,36 @@ private fun Form(model: AppModel, state: AppState, form: FilterForm, leading: Sh
     if (picksPlaces) FilterPlacesSheet(state.labels(form.accountId), form) { picksPlaces = false }
 }
 
-/** "+ To", "+ Subject"…: what can be added; "+ More" alone, on a filter made from a mail, until it is tapped. */
+@Composable
+private fun Lines(form: FilterForm, lines: List<FilterFormLine>) {
+    if (lines.isEmpty()) return
+    GroupCard(Modifier.animateContentSize()) {
+        lines.forEachIndexed { index, line -> key(line.id) { FilterLineRow(form, line, isFirst = index == 0) } }
+    }
+}
+
+/** What else the engine offers for mail like the one it is made from: a tag in its subject, subjects like it, the address it came to. */
+@Composable
+private fun Offers(form: FilterForm) {
+    if (form.offers.isEmpty()) return
+    FlowRow(
+        Modifier.padding(top = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        for (offered in form.offers) {
+            val value = offered.condition.values.firstOrNull().orEmpty()
+            val title = when (offered.offer) {
+                RuleOffer.SUBJECT_LIKE -> stringResource(R.string.filters_offer_alike)
+                RuleOffer.SENT_TO -> stringResource(R.string.filters_offer_sent_to, value)
+                else -> value
+            }
+            SuggestionChip(title, form.takes(offered)) { form.toggle(offered) }
+        }
+    }
+}
+
+/** What can be added: a condition, or an exception; each lists the parts of a mail it can be about. */
 @Composable
 private fun Addable(form: FilterForm) {
     FlowRow(
@@ -158,10 +197,12 @@ private fun Addable(form: FilterForm) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        if (!form.showsMore) {
-            AddPill(stringResource(R.string.more)) { form.showMore() }
-        } else {
-            for (field in form.addable) key(field) { AddPill(stringResource(field.label)) { form.add(field) } }
+        for (isException in listOf(false, true)) {
+            var open by remember { mutableStateOf(false) }
+            Box {
+                AddPill(stringResource(if (isException) R.string.filters_add_unless else R.string.filters_add)) { open = true }
+                ChoiceMenu(open, { open = false }, form.addable(isException).map { it to stringResource(it.label) }) { form.add(it, isException) }
+            }
         }
     }
 }
@@ -195,6 +236,7 @@ private fun Refusal(form: FilterForm, vararg reasons: FilterRefusal, modifier: M
             when (why) {
                 FilterRefusal.NeedsMatch -> R.string.filters_needs_match
                 FilterRefusal.CannotUse -> R.string.filters_cannot_use
+                FilterRefusal.BadPattern -> R.string.filters_needs_pattern
                 FilterRefusal.NeedsAction -> R.string.filters_needs_action
                 FilterRefusal.TooMany -> R.string.filters_too_many
                 FilterRefusal.NotSaved -> R.string.filters_not_saved
@@ -213,6 +255,15 @@ private fun Count(form: FilterForm, onShow: () -> Unit) {
     val count = form.count
     if (count == FilterCount.Unknown) return
     val found = (count as? FilterCount.Known)?.count ?: 0
+    val isAll = (count as? FilterCount.Known)?.isAll != false
+    form.fits?.let { fits ->
+        Text(
+            stringResource(if (fits) R.string.filters_fits else R.string.filters_misses),
+            style = NimbraTextStyle.Subhead.style,
+            color = if (fits) colors.textTertiary else colors.accentRose,
+            modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp).semantics { liveRegion = LiveRegionMode.Polite },
+        )
+    }
     Row(
         Modifier
             .fillMaxWidth()
@@ -228,7 +279,8 @@ private fun Count(form: FilterForm, onShow: () -> Unit) {
             Text(
                 when {
                     found >= FilterCount.MOST -> stringResource(R.string.filters_many)
-                    found == 0 -> stringResource(R.string.filters_zero)
+                    found == 0 -> stringResource(if (isAll) R.string.filters_zero else R.string.filters_zero_recent)
+                    !isAll -> pluralStringResource(R.plurals.filters_match_least, found, found)
                     else -> pluralStringResource(R.plurals.filters_match, found, found)
                 },
                 style = if (found > 0) NimbraTextStyle.SubheadMedium.style else NimbraTextStyle.Subhead.style,
@@ -289,7 +341,7 @@ private fun Foot(form: FilterForm, save: () -> Unit) {
         Column(Modifier.fillMaxWidth().animateContentSize()) {
             Refusal(form, FilterRefusal.TooMany, FilterRefusal.NotSaved, modifier = Modifier.padding(bottom = 8.dp))
             val count = form.count
-            if (form.query.isNotEmpty() && count != FilterCount.Known(0)) {
+            if (!form.match.isEmpty && count != FilterCount.Known(0)) {
                 Row(
                     Modifier
                         .fillMaxWidth()
@@ -299,7 +351,7 @@ private fun Foot(form: FilterForm, save: () -> Unit) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        if (count is FilterCount.Known && count.count < FilterCount.MOST) pluralStringResource(R.plurals.filters_apply, count.count, count.count)
+                        if (count is FilterCount.Known && count.isAll && count.count < FilterCount.MOST) pluralStringResource(R.plurals.filters_apply, count.count, count.count)
                         else stringResource(R.string.filters_also),
                         style = NimbraTextStyle.Subhead.style, color = colors.textPrimary, modifier = Modifier.weight(1f),
                     )

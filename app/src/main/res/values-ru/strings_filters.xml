@@ -30,7 +30,6 @@
     <string name="filters_to">Кому</string>
     <string name="filters_subject">Тема</string>
     <string name="filters_words">Содержит слова</string>
-    <string name="filters_without">Не содержит</string>
     <string name="filters_attachment">Есть вложение</string>
     <string name="filters_from_placeholder">Имя, адрес или домен</string>
     <string name="filters_any">Любые</string>

@@ -21,7 +21,6 @@
     <string name="filters_to">받는사람</string>
     <string name="filters_subject">제목</string>
     <string name="filters_words">포함하는 단어</string>
-    <string name="filters_without">제외할 단어</string>
     <string name="filters_attachment">첨부파일 있음</string>
     <string name="filters_from_placeholder">이름, 주소 또는 도메인</string>
     <string name="filters_any">모두</string>

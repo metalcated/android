@@ -30,7 +30,6 @@
     <string name="filters_to">Кому</string>
     <string name="filters_subject">Тема</string>
     <string name="filters_words">Містить слова</string>
-    <string name="filters_without">Не містить</string>
     <string name="filters_attachment">Має вкладення</string>
     <string name="filters_from_placeholder">Ім’я, адреса або домен</string>
     <string name="filters_any">Будь-які</string>

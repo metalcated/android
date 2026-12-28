@@ -1,10 +1,19 @@
 package com.riangle.nimbra.model
 
+import com.riangle.nimbra.core.MailFilter
+import com.riangle.nimbra.core.MailRule
+import com.riangle.nimbra.core.RuleCondition
+import com.riangle.nimbra.core.RuleField
+import com.riangle.nimbra.core.RuleHow
 import com.riangle.nimbra.model.FilterField.Attachment
+import com.riangle.nimbra.model.FilterField.Body
+import com.riangle.nimbra.model.FilterField.Cc
+import com.riangle.nimbra.model.FilterField.File
 import com.riangle.nimbra.model.FilterField.From
+import com.riangle.nimbra.model.FilterField.Recipient
 import com.riangle.nimbra.model.FilterField.Subject
+import com.riangle.nimbra.model.FilterField.Text
 import com.riangle.nimbra.model.FilterField.To
-import com.riangle.nimbra.model.FilterField.Without
 import com.riangle.nimbra.model.FilterField.Words
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -15,6 +24,10 @@ import org.junit.Test
 /** A filter's search as lines and back, and a subject's words to tap (iOS: FilterSearchTests). */
 class FilterSearchTest {
     private fun line(field: FilterField, vararg values: String) = FilterLine(field, values.toList())
+    private fun without(field: FilterField, vararg values: String) = FilterLine(field, values.toList(), isException = true)
+    private fun search(query: String) = MailFilter("", query)
+    private fun rule(any: Boolean = false, unless: List<RuleCondition> = emptyList(), vararg wanted: RuleCondition) = MailRule(any, wanted.toList(), unless)
+    private fun condition(field: RuleField, how: RuleHow, vararg values: String) = RuleCondition(field, how, values.toList())
 
     /** [query] reads as [lines], which write it back the same. */
     private fun same(query: String, vararg lines: FilterLine) {
@@ -30,10 +43,13 @@ class FilterSearchTest {
         same("from:\"Mira Kovač\" OR from:example.org", line(From, "Mira Kovač", "example.org"))
         same("subject:\"été à la mer\" réunion", line(Subject, "été à la mer"), line(Words, "réunion"))
         same("invoice OR \"order 2041\" has:attachment", line(Words, "invoice", "order 2041"), line(Attachment))
-        same("parcel -late -\"no signature\"", line(Words, "parcel"), line(Without, "late", "no signature"))
+        same("parcel -late -\"no signature\"", line(Words, "parcel"), without(Words, "late", "no signature"))
         same("newer_than:7d in:work from:ana", line(Words, "newer_than:7d"), line(Words, "in:work"), line(From, "ana"))
-        same("from:a OR subject:b", line(Words, "from:a", "subject:b"))
-        same("-from:ana invoice", line(Words, "-from:ana"), line(Words, "invoice"))
+        same("from:a OR subject:b to:c", line(Words, "from:a", "subject:b"), line(To, "c"))
+        same("invoice -from:ana -from:\"Bo Lee\"", line(Words, "invoice"), without(From, "ana", "Bo Lee"))
+        same("invoice -in:work -has:attachment", line(Words, "invoice"), without(Words, "in:work"), without(Attachment))
+        same("cc:team filename:label.pdf", line(Cc, "team"), line(File, "label.pdf"))
+        same("to:team OR cc:team invoice", line(Recipient, "team"), line(Words, "invoice"))
         same("-a OR -\"b c\"", line(Words, "-a", "-\"b c\""))
         same("in:\"Work/Old mail\" OR subject:\"a b\"", line(Words, "in:\"Work/Old mail\"", "subject:\"a b\""))
         same("is:unread http://example.com 10:30", line(Words, "is:unread"), line(Words, "http://example.com"), line(Words, "10:30"))
@@ -44,7 +60,7 @@ class FilterSearchTest {
         same("\"-5\" \"OR\" \"from:ana\"", line(Words, "\"-5\""), line(Words, "\"OR\""), line(Words, "\"from:ana\""))
         same("from:\"-x\" subject:re:x subject:\"to:x\"", line(From, "-x"), line(Subject, "re:x"), line(Subject, "to:x"))
         same("\"from:ana lee\" x", line(Words, "\"from:ana lee\""), line(Words, "x"))
-        same("-\"from:ana\"", line(Without, "from:ana"))
+        same("-\"from:ana\"", without(Words, "\"from:ana\""))
     }
 
     @Test fun oddSpellingsKeepTheirMeaning() {
@@ -56,7 +72,7 @@ class FilterSearchTest {
             "from: a" to "a",
             "a OR from: b" to "a OR b",
             "\"\" a" to "a",
-            "-a b -\"c\"" to "-a -c b",
+            "-a b -\"c\"" to "b -a -c",
             "has:attachments has:attachment" to "has:attachment",
             "from:a OR from:a" to "from:a",
             "from:\"never closed" to "from:\"never closed\"",
@@ -70,6 +86,71 @@ class FilterSearchTest {
             assertEquals(query, FilterSearch.read(query), FilterSearch.read(written))
         }
         assertTrue(FilterSearch.read("").isEmpty())
+    }
+
+    @Test fun oneOrOfSeveralKindsIsAnyOfThem() {
+        for ((query, lines) in listOf(
+            "from:a OR subject:b" to listOf(line(From, "a"), line(Subject, "b")),
+            "from:a OR subject:b OR from:c -from:d -e" to listOf(line(From, "a", "c"), line(Subject, "b"), without(From, "d"), without(Words, "e")),
+            "from:a OR invoice OR \"your order\" OR has:attachment" to listOf(line(From, "a"), line(Words, "invoice", "your order"), line(Attachment)),
+            "to:a OR subject:b OR cc:a" to listOf(line(Recipient, "a"), line(Subject, "b")),
+        )) {
+            val ask = FilterSearch.ask(search(query))
+            assertEquals(query, FilterAsk(lines, any = true), ask)
+            val written = FilterSearch.match(ask)
+            assertNull(query, written.rule)
+            assertEquals(query, ask, FilterSearch.ask(search(written.query)))
+        }
+        // One kind, or something only a search says among them, is no choice of lines.
+        for (query in listOf("from:a OR from:b", "a OR b", "from:a OR in:work", "from:a OR -b", "to:a OR cc:a")) {
+            assertFalse(query, FilterSearch.ask(search(query)).any)
+        }
+    }
+
+    @Test fun whatNoSearchSaysIsARule() {
+        fun rules(ask: FilterAsk, rule: MailRule) {
+            val match = FilterSearch.match(ask)
+            assertEquals(FilterMatch("", rule), match)
+            assertEquals(ask, FilterSearch.ask(MailFilter("", "", rule)))
+        }
+        val order = FilterLine(Subject, listOf("order #\\d{2,3}"), RuleHow.PATTERN)
+        rules(FilterAsk(listOf(order)), rule(wanted = arrayOf(condition(RuleField.SUBJECT, RuleHow.PATTERN, "order #\\d{2,3}"))))
+        rules(
+            FilterAsk(listOf(FilterLine(From, listOf("shop.example"), RuleHow.AT), order, line(Words, "two words"), line(Attachment), without(From, "ana")), any = true),
+            rule(
+                any = true, unless = listOf(condition(RuleField.FROM, RuleHow.HAS, "ana")),
+                condition(RuleField.FROM, RuleHow.AT, "shop.example"), condition(RuleField.SUBJECT, RuleHow.PATTERN, "order #\\d{2,3}"),
+                condition(RuleField.WORDS, RuleHow.HAS, "\"two words\""), condition(RuleField.ATTACHMENT, RuleHow.HAS),
+            ),
+        )
+        rules(FilterAsk(listOf(line(Body, "invoice"), line(Text, "due"))), rule(wanted = arrayOf(condition(RuleField.BODY, RuleHow.HAS, "invoice"), condition(RuleField.TEXT, RuleHow.HAS, "due"))))
+        // Longer than a search may be, it can still be a rule.
+        val long = line(Subject, "a".repeat(300), "b".repeat(300))
+        rules(FilterAsk(listOf(long)), rule(wanted = arrayOf(condition(RuleField.SUBJECT, RuleHow.HAS, "a".repeat(300), "b".repeat(300)))))
+        // Nothing asked is neither.
+        assertTrue(FilterSearch.match(FilterAsk(listOf(line(From), without(Words)))).isEmpty)
+    }
+
+    @Test fun aRulesWordsAreReadAsTheEngineMeansThem() {
+        fun lines(rule: MailRule) = FilterSearch.ask(MailFilter("", "", rule)).lines
+        val pattern = condition(RuleField.BODY, RuleHow.PATTERN, "x+")
+        // Side by side they are lines of their own; where they must stay one, all of them, not a phrase.
+        assertEquals(
+            listOf(line(Words, "red"), line(Words, "blue", "green"), FilterLine(Body, listOf("x+"), RuleHow.PATTERN)),
+            lines(rule(wanted = arrayOf(condition(RuleField.WORDS, RuleHow.HAS, "red blue OR green"), pattern))),
+        )
+        val kept = rule(any = true, unless = listOf(condition(RuleField.WORDS, RuleHow.HAS, "late is:unread")), condition(RuleField.WORDS, RuleHow.HAS, "red blue", "green"), pattern)
+        assertEquals(
+            listOf(line(Words, "red AND blue", "green"), FilterLine(Body, listOf("x+"), RuleHow.PATTERN), without(Words, "late is:unread")), lines(kept),
+        )
+        assertEquals("red AND blue", FilterSearch.match(FilterSearch.ask(MailFilter("", "", kept))).rule!!.`when`[0].values[0])
+    }
+
+    @Test fun aPatternIsOneValueAsItIs() {
+        assertEquals(listOf("a{2,3} OR \"b\""), FilterSearch.values(Subject, " a{2,3} OR \"b\" ", RuleHow.PATTERN))
+        assertFalse(FilterSearch.endsValue("a{2,", RuleHow.PATTERN))
+        assertTrue(FilterSearch.endsValue("a,"))
+        assertTrue(FilterSearch.values(Subject, "  ", RuleHow.PATTERN).isEmpty())
     }
 
     @Test fun aDateInWordsIsOneValue() {
@@ -98,7 +179,7 @@ class FilterSearchTest {
 
     @Test fun whatIsTypedIsQuotedWhenItMustBe() {
         assertEquals("subject:\"to:do\" subject:re:do subject:\"-5\" \"two words\"", FilterSearch.write(listOf(
-            line(Subject, "to:do"), line(Subject, "re:do"), line(Subject, "-5"), line(Words, "two words"), line(From), line(Without),
+            line(Subject, "to:do"), line(Subject, "re:do"), line(Subject, "-5"), line(Words, "two words"), line(From), without(Words),
         )))
     }
 

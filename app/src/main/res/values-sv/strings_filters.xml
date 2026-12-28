@@ -24,7 +24,6 @@
     <string name="filters_to">Till</string>
     <string name="filters_subject">Ämne</string>
     <string name="filters_words">Innehåller orden</string>
-    <string name="filters_without">Innehåller inte</string>
     <string name="filters_attachment">Har bilaga</string>
     <string name="filters_from_placeholder">Namn, adress eller domän</string>
     <string name="filters_any">Alla</string>

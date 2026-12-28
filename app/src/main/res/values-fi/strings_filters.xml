@@ -24,7 +24,6 @@
     <string name="filters_to">Vastaanottaja</string>
     <string name="filters_subject">Aihe</string>
     <string name="filters_words">Sisältää sanat</string>
-    <string name="filters_without">Ei sisällä</string>
     <string name="filters_attachment">Sisältää liitteen</string>
     <string name="filters_from_placeholder">Nimi, osoite tai verkkotunnus</string>
     <string name="filters_any">Mikä tahansa</string>

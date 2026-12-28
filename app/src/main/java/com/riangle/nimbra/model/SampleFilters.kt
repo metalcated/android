@@ -3,6 +3,13 @@ package com.riangle.nimbra.model
 import com.riangle.nimbra.core.FilterProblem
 import com.riangle.nimbra.core.MailFilter
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.Person
+import com.riangle.nimbra.core.RuleCondition
+import com.riangle.nimbra.core.RuleField
+import com.riangle.nimbra.core.RuleHow
+import com.riangle.nimbra.core.RuleOffer
+import com.riangle.nimbra.core.SuggestedCondition
+import java.util.regex.PatternSyntaxException
 
 /**
  * The demo's mail filters, kept in memory as the engine's `filters.rs` keeps them, and a small
@@ -28,17 +35,19 @@ internal class SampleFilters(accounts: Collection<String>) {
     fun list(accountId: String): List<MailFilter> = kept[accountId].orEmpty()
 
     fun problem(accountId: String, filter: MailFilter): FilterProblem? {
-        val lines = FilterSearch.read(filter.query)
+        val lines = FilterSearch.ask(filter).lines
         val words = lines.filter { it.field == FilterField.Words }
+        val unread = lines.filter { it.how == RuleHow.PATTERN }.flatMap { it.values }.firstOrNull { pattern(it) == null }
         val acts = filter.archive || filter.markRead || filter.star || filter.trash || filter.moveTo != null || filter.labelIds.isNotEmpty()
         return when {
-            lines.isEmpty() || FilterSearch.isTooLong(filter.query) -> FilterProblem.NOT_A_SEARCH
-            words.any { line -> line.values.any { it.removePrefix("-").substringBefore(':').lowercase() in gmailOnly } } -> FilterProblem.ONLY_GMAIL_KNOWS
+            lines.isEmpty() || FilterSearch.isTooLong(filter.query) -> FilterProblem.NotASearch
+            unread != null -> FilterProblem.BadPattern(unread, "it is not closed")
+            words.any { line -> line.values.any { it.removePrefix("-").substringBefore(':').lowercase() in gmailOnly } } -> FilterProblem.OnlyGmailKnows
             // Words left out, dates and flags alone tell no new mail from the rest.
-            lines.all { line -> line.field == FilterField.Without || (line.field == FilterField.Words && line.values.any(::isWeak)) } ->
-                FilterProblem.MATCHES_EVERYTHING
-            !acts -> FilterProblem.NO_ACTION
-            list(accountId).size >= MOST && list(accountId).none { it.id == filter.id } -> FilterProblem.TOO_MANY
+            lines.all { line -> line.isException || (line.field == FilterField.Words && line.values.any(::isWeak)) } ->
+                FilterProblem.MatchesEverything
+            !acts -> FilterProblem.NoAction
+            list(accountId).size >= MOST && list(accountId).none { it.id == filter.id } -> FilterProblem.TooMany
             else -> null
         }
     }
@@ -76,35 +85,66 @@ internal class SampleFilters(accounts: Collection<String>) {
 
         private fun isWeak(value: String) = value.startsWith("-") || value.substringBefore(':', "").lowercase() in weak
 
-        /** Whether [query] finds one message; of the search words in Has the words, only those with a field here are looked at. */
-        fun matches(one: SampleMessages.One, query: String): Boolean {
+        private fun pattern(text: String): Regex? =
+            try { Regex(text, setOf(RegexOption.IGNORE_CASE, RegexOption.MULTILINE)) } catch (unread: PatternSyntaxException) { null }
+
+        /** What a subject offers beside its words, as the engine's `suggestions`: a tag in brackets, and its numbers as any number. */
+        fun suggestions(from: Person, subject: String): List<SuggestedCondition> = buildList {
+            fun offer(offer: RuleOffer, field: RuleField, how: RuleHow, value: String) = add(SuggestedCondition(offer, RuleCondition(field, how, listOf(value))))
+            val topic = RelatedMail.topic(subject).trim()
+            offer(RuleOffer.SENDER, RuleField.FROM, RuleHow.IS, from.address)
+            Regex("^\\[[^\\]]+]").find(topic)?.let { offer(RuleOffer.TAG, RuleField.SUBJECT, RuleHow.HAS, it.value) }
+            val parts = topic.split(Regex("(?<=\\D)(?=\\d)|(?<=\\d)(?=\\D)")).map { part -> if (part.first().isDigit()) "\\d+" else part.replace(Regex("[\\\\.*+?()\\[\\]{}|^$]"), "\\\\$0") }
+            if ("\\d+" in parts) offer(RuleOffer.SUBJECT_LIKE, RuleField.SUBJECT, RuleHow.PATTERN, parts.joinToString(""))
+        }
+
+        /** Whether [filter] catches one message; of the search words in Has the words, only those with a field here are looked at. */
+        fun matches(one: SampleMessages.One, filter: MailFilter): Boolean {
             val message = one.thread.messages.first()
-            val from = "${message.from.name} ${message.from.address}"
-            val to = (message.to + message.cc).joinToString(" ") { "${it.name} ${it.address}" }
+            val subject = one.row.subject
+            fun said(people: List<Person>) = people.flatMap { listOf(it.name, it.address, "${it.name} <${it.address}>") }
+            val from = said(listOf(message.from))
+            val to = said(message.to)
+            val cc = said(message.cc)
             // Where a word starts; `@linear.app` comes after a name.
             fun has(text: String, value: String) =
                 Regex((if (value.startsWith("@")) "" else "(?<![\\p{L}\\p{N}])") + Regex.escape(value), RegexOption.IGNORE_CASE).containsMatchIn(text)
-            fun anywhere(value: String) = has("$from $to ${one.row.subject} ${message.text}", value)
-            return FilterSearch.read(query).all { line ->
-                when (line.field) {
-                    FilterField.From -> line.values.any { has(from, it) }
-                    FilterField.To -> line.values.any { has(to, it) }
-                    FilterField.Subject -> line.values.any { has(one.row.subject, it) }
-                    FilterField.Attachment -> message.attachments.isNotEmpty()
-                    FilterField.Without -> line.values.none(::anywhere)
-                    FilterField.Words -> line.values.any { value ->
-                        val key = value.substringBefore(':', "").lowercase()
-                        val asked = value.substringAfter(':').replace("\"", "")
-                        when (key) {
-                            "" -> anywhere(asked)
-                            "from" -> has(from, asked)
-                            "to" -> has(to, asked)
-                            "subject" -> has(one.row.subject, asked)
-                            else -> true
-                        }
+            fun isIn(texts: List<String>, line: FilterLine): Boolean = line.values.any { value ->
+                texts.any { text ->
+                    when (line.how) {
+                        RuleHow.HAS -> has(text, value)
+                        RuleHow.IS -> text.equals(value, ignoreCase = true)
+                        RuleHow.AT -> text.substringAfterLast('@').trimEnd('>').let { it.equals(value, ignoreCase = true) || it.endsWith(".$value", ignoreCase = true) }
+                        RuleHow.STARTS -> text.startsWith(value, ignoreCase = true)
+                        RuleHow.ENDS -> text.endsWith(value, ignoreCase = true)
+                        RuleHow.PATTERN -> pattern(value)?.containsMatchIn(text) == true
                     }
                 }
             }
+            fun isSo(line: FilterLine): Boolean = when (line.field) {
+                FilterField.From -> isIn(from, line)
+                FilterField.To -> isIn(to, line)
+                FilterField.Cc -> isIn(cc, line)
+                FilterField.Recipient -> isIn(to + cc, line)
+                FilterField.Subject -> isIn(listOf(subject), line)
+                FilterField.Body -> isIn(listOf(message.text), line)
+                FilterField.Text -> isIn(listOf(subject, message.text), line)
+                FilterField.File -> isIn(message.attachments.map { it.name }, line)
+                FilterField.Attachment -> message.attachments.isNotEmpty()
+                FilterField.Words -> line.values.any { value ->
+                    val asked = listOf(value.substringAfter(':').replace("\"", ""))
+                    when (value.substringBefore(':', "").lowercase()) {
+                        "" -> isIn(from + to + cc + subject + message.text, FilterLine(FilterField.Text, asked))
+                        "from" -> isIn(from, FilterLine(FilterField.From, asked))
+                        "to" -> isIn(to, FilterLine(FilterField.To, asked))
+                        "subject" -> isIn(listOf(subject), FilterLine(FilterField.Subject, asked))
+                        else -> true
+                    }
+                }
+            }
+            val ask = FilterSearch.ask(filter)
+            val (exceptions, wanted) = ask.lines.partition { it.isException }
+            return (if (ask.any) wanted.any(::isSo) else wanted.all(::isSo)) && exceptions.none(::isSo)
         }
     }
 }

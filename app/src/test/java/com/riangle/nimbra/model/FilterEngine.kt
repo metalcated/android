@@ -1,11 +1,14 @@
 package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.BackupReview
+import com.riangle.nimbra.core.FilterMatches
 import com.riangle.nimbra.core.FilterProblem
 import com.riangle.nimbra.core.MailFilter
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.RuleCondition
+import com.riangle.nimbra.core.SuggestedCondition
 import com.riangle.nimbra.core.SyncResult
-import com.riangle.nimbra.core.ThreadPage
+import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.engine.MailEngine
 
 /**
@@ -18,12 +21,19 @@ class FilterEngine(val base: FakeEngine) : MailEngine by base {
     val lists = mutableMapOf<String, List<MailFilter>>()
     var most = 200
 
-    /** What the engine says of a search, by its text; else whether there is one. */
+    /** What the engine says of a search, or a rule's first value, by its text; else whether there is one. */
     val problems = mutableMapOf<String, FilterProblem>()
     val matching = mutableMapOf<String, UInt>()
     var applied = 0u
     val swept = mutableMapOf<String, UInt>()
-    var found = ThreadPage(emptyList(), null)
+
+    /** The rows of what matches, the first ones of [matching]; and whether that is all there is. */
+    var found: List<ThreadRow> = emptyList()
+    var foundAll = true
+
+    /** What the engine offers for a filter like a row, by its id; and what it says of the row itself. */
+    val offered = mutableMapOf<String, List<SuggestedCondition>>()
+    var fits: Boolean? = null
     var sync = SyncResult("c", emptyList(), emptyList(), emptyList(), 0u, notify = true, expired = false)
 
     /** Called once as a count, a search or an apply is asked: a test acting meanwhile. */
@@ -45,14 +55,15 @@ class FilterEngine(val base: FakeEngine) : MailEngine by base {
     override fun filterProblem(accountId: String, filter: MailFilter): FilterProblem? {
         failing.remove("filterProblem")?.let { throw it }
         val acts = filter.archive || filter.markRead || filter.star || filter.trash || filter.moveTo != null || filter.labelIds.isNotEmpty()
-        return problems[filter.query]
-            ?: FilterProblem.NOT_A_SEARCH.takeIf { filter.query.isEmpty() }
-            ?: FilterProblem.NO_ACTION.takeIf { !acts }
-            ?: FilterProblem.TOO_MANY.takeIf { filters(accountId).size >= most && filters(accountId).none { it.id == filter.id } }
+        return problems[asked(filter)]
+            ?: FilterProblem.TooLong.takeIf { filter.rule.toString().encodeToByteArray().size > 500 }
+            ?: FilterProblem.NotASearch.takeIf { filter.query.isEmpty() && filter.rule == null }
+            ?: FilterProblem.NoAction.takeIf { !acts }
+            ?: FilterProblem.TooMany.takeIf { filters(accountId).size >= most && filters(accountId).none { it.id == filter.id } }
     }
 
     override fun saveFilter(accountId: String, filter: MailFilter): MailFilter {
-        called("save", accountId, filter.id.ifEmpty { "new" }, filter.query)
+        called("save", accountId, filter.id.ifEmpty { "new" }, asked(filter))
         val saved = if (filter.id.isEmpty()) filter.copy(id = "n${++made}") else filter
         val list = filters(accountId)
         lists[accountId] = if (list.any { it.id == saved.id }) list.map { if (it.id == saved.id) saved else it } else list + saved
@@ -72,11 +83,22 @@ class FilterEngine(val base: FakeEngine) : MailEngine by base {
         lists[accountId] = list
     }
 
-    override fun countFilterMatches(accountId: String, query: String): UInt {
-        called("count", accountId, query)
-        onNetwork?.also { onNetwork = null }?.invoke()
-        return matching[query] ?: 0u
+    /** A filter's search; else its rule, each line as its field, how it is compared and its values. */
+    private fun asked(filter: MailFilter): String {
+        val rule = filter.rule ?: return filter.query
+        fun said(conditions: List<RuleCondition>) = conditions.map { "${it.field} ${it.how} ${it.values.joinToString("|")}" }
+        return said(rule.`when`).joinToString(if (rule.any) " or " else " and ") + said(rule.unless).joinToString("") { " not $it" }
     }
+
+    override fun filterMatches(accountId: String, filter: MailFilter, limit: UInt): FilterMatches {
+        called("count", accountId, asked(filter))
+        onNetwork?.also { onNetwork = null }?.invoke()
+        return FilterMatches(found.take(limit.toInt()), matching[asked(filter)] ?: 0u, foundAll)
+    }
+
+    override fun filterMatchesMessage(accountId: String, rowId: String, filter: MailFilter): Boolean? = fits
+
+    override fun suggestConditions(accountId: String, rowId: String): List<SuggestedCondition> = offered[rowId].orEmpty()
 
     override fun applyFilter(accountId: String, filter: MailFilter): UInt {
         called("apply", accountId, filter.id)
@@ -87,12 +109,6 @@ class FilterEngine(val base: FakeEngine) : MailEngine by base {
     override fun sweepFilters(accountId: String): UInt {
         called("sweep", accountId)
         return swept[accountId] ?: 0u
-    }
-
-    override fun searchMessages(accountId: String, query: String, page: String?, limit: UInt): ThreadPage {
-        called("search", accountId, query)
-        onNetwork?.also { onNetwork = null }?.invoke()
-        return found
     }
 
     override fun checkForChanges(accountId: String, cursor: String?): SyncResult = sync

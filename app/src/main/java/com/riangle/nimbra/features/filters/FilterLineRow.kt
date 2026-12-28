@@ -21,11 +21,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,11 +41,12 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -50,9 +55,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
+import com.riangle.nimbra.core.RuleHow
 import com.riangle.nimbra.design.Icon
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
@@ -61,37 +66,43 @@ import com.riangle.nimbra.design.RowDivider
 import com.riangle.nimbra.model.FilterField
 import com.riangle.nimbra.model.FilterForm
 import com.riangle.nimbra.model.FilterFormLine
-import kotlin.math.roundToInt
 
 /**
- * A line of a filter's page (iOS: FilterLineRow): its field, its values as tags with "or"
- * between them, the field that adds one, and × that takes the line away; what the mail it is
- * made from offers, under it. "and" sits on the hairline over every line but the first.
+ * A line of a filter's page (iOS: FilterLineRow): its field and how it is compared, × that
+ * takes the line away, and under them its values as tags with "or" between them and the field
+ * that adds one; then what the mail it is made from offers. "and" ("or" where any line is
+ * enough, and between exceptions) sits on the hairline over every line but the first.
  */
 @Composable
 internal fun FilterLineRow(form: FilterForm, line: FilterFormLine, isFirst: Boolean) {
     val colors = NimbraTheme.colors
     val label = stringResource(line.field.label)
+    val isAttachment = line.field == FilterField.Attachment
     Box(Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth()) {
             if (!isFirst) RowDivider()
-            if (line.field == FilterField.Attachment) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(label, style = NimbraTextStyle.Subhead.style, color = colors.textPrimary, modifier = Modifier.weight(1f).padding(start = 16.dp, top = 12.dp, bottom = 12.dp))
-                    RemoveLine(form, line, label)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.weight(1f).padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(label, style = NimbraTextStyle.SubheadMedium.style, color = colors.textPrimary)
+                    if (line.field.hows.size > 1) HowMenu(form, line)
                 }
-            } else {
-                LineLayout(isStacked = line.values.isNotEmpty()) {
-                    Text(label, style = NimbraTextStyle.Subhead.style, color = colors.textSecondary, modifier = Modifier.padding(top = 14.dp, bottom = 4.dp))
-                    Values(form, line, label)
-                    RemoveLine(form, line, label)
-                }
+                RemoveLine(form, line, label)
+            }
+            if (!isAttachment) Box(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp)) { Values(form, line, label) }
+            val bad = form.badPattern?.takeIf { line.how == RuleHow.PATTERN && it.pattern in line.all }
+            if (bad != null) {
+                Text(
+                    stringResource(R.string.filters_bad_pattern, bad.why),
+                    style = NimbraTextStyle.Footnote.style,
+                    color = colors.accentRose,
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                )
             }
             Suggestions(form, line)
         }
         if (!isFirst) {
             Text(
-                stringResource(R.string.filters_and),
+                stringResource(if (form.any || line.isException) R.string.filters_or else R.string.filters_and),
                 style = NimbraTextStyle.Caption.style,
                 color = colors.textSecondary,
                 modifier = Modifier
@@ -105,38 +116,43 @@ internal fun FilterLineRow(form: FilterForm, line: FilterFormLine, isFirst: Bool
     }
 }
 
-/**
- * The field's name, its values and ×: side by side, or once it has values ([isStacked]) the
- * values under the name, as wide as the card. One layout for both, so the first value added
- * does not take the cursor out of the field.
- */
+/** How the line is compared, beside its name: a tap lists the ways its field has. */
 @Composable
-private fun LineLayout(isStacked: Boolean, content: @Composable () -> Unit) {
-    Layout(content, Modifier.fillMaxWidth()) { (name, values, remove), constraints ->
-        val side = 16.dp.roundToPx()
-        val loose = Constraints()
-        val removed = remove.measure(loose)
-        val width = constraints.maxWidth
-        if (isStacked) {
-            val named = name.measure(Constraints(maxWidth = (width - side - removed.width).coerceAtLeast(0)))
-            val valued = values.measure(Constraints.fixedWidth((width - 2 * side).coerceAtLeast(0)))
-            val top = maxOf(named.height, (removed.height * 0.85f).roundToInt())
-            layout(width, top + valued.height + 10.dp.roundToPx()) {
-                named.placeRelative(side, 0)
-                removed.placeRelative(width - removed.width, 0)
-                valued.placeRelative(side, top)
-            }
-        } else {
-            // Room for the field beside it, at any text size.
-            val named = name.measure(Constraints.fixedWidth((84.dp * fontScale.coerceIn(1f, 1.5f)).roundToPx()))
-            val start = side + named.width + 8.dp.roundToPx()
-            val valued = values.measure(Constraints.fixedWidth((width - start - removed.width).coerceAtLeast(0)))
-            val top = 8.dp.roundToPx()
-            layout(width, maxOf(removed.height, top + valued.height + top, named.height + top)) {
-                named.placeRelative(side, 0)
-                valued.placeRelative(start, top)
-                removed.placeRelative(width - removed.width, 0)
-            }
+private fun HowMenu(form: FilterForm, line: FilterFormLine) {
+    val colors = NimbraTheme.colors
+    var open by remember { mutableStateOf(false) }
+    Box {
+        Row(
+            Modifier
+                .heightIn(min = 44.dp)
+                .clip(TagShape)
+                .clickable(role = Role.DropdownList) { open = true }
+                .padding(horizontal = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(3.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(stringResource(line.how.label), style = NimbraTextStyle.Subhead.style, color = colors.accent)
+            Icon(NimbraIcon.Down, size = 14.dp, tint = colors.accent)
+        }
+        ChoiceMenu(open, { open = false }, line.field.hows.map { it to stringResource(it.label) }, chosen = line.how) { form.compare(line, it) }
+    }
+}
+
+/** The system's menu of [options], each a value and its name, with a check at the one [chosen]. */
+@Composable
+internal fun <T> ChoiceMenu(open: Boolean, onDismiss: () -> Unit, options: List<Pair<T, String>>, chosen: T? = null, onSelect: (T) -> Unit) {
+    val colors = NimbraTheme.colors
+    DropdownMenu(expanded = open, onDismissRequest = onDismiss, containerColor = colors.surfaceRaised) {
+        for ((option, name) in options) {
+            DropdownMenuItem(
+                text = { Text(name, style = NimbraTextStyle.Body.style, color = colors.textPrimary) },
+                trailingIcon = if (option == chosen) ({ Icon(NimbraIcon.Check, size = 16.dp, tint = colors.accent) }) else null,
+                onClick = {
+                    onDismiss()
+                    onSelect(option)
+                },
+                modifier = Modifier.semantics { selected = option == chosen },
+            )
         }
     }
 }
@@ -191,7 +207,8 @@ private fun Values(form: FilterForm, line: FilterFormLine, label: String) {
                     keyboardOptions = KeyboardOptions(
                         capitalization = KeyboardCapitalization.None,
                         autoCorrectEnabled = false,
-                        keyboardType = if (line.field == FilterField.From || line.field == FilterField.To) KeyboardType.Email else KeyboardType.Text,
+                        // No keyboard of addresses has a pattern's marks.
+                        keyboardType = if (line.field.isPeople && line.how != RuleHow.PATTERN) KeyboardType.Email else KeyboardType.Text,
                         imeAction = ImeAction.Done,
                     ),
                     // Return adds what is typed; with nothing typed, the keyboard goes.
@@ -221,9 +238,12 @@ private fun Values(form: FilterForm, line: FilterFormLine, label: String) {
 
 private fun placeholder(line: FilterFormLine): Int = when {
     line.values.isNotEmpty() -> R.string.filters_another
-    line.field == FilterField.From -> R.string.filters_from_placeholder
-    line.field == FilterField.Without -> R.string.filters_place_none
-    else -> R.string.filters_any
+    line.how == RuleHow.PATTERN -> R.string.filters_pattern_placeholder
+    line.how == RuleHow.AT -> R.string.filters_domain_placeholder
+    line.field.isPeople -> R.string.filters_from_placeholder
+    line.field == FilterField.Words -> R.string.filters_words_placeholder
+    line.field == FilterField.Subject && !line.isException -> R.string.filters_any
+    else -> R.string.filters_text_placeholder
 }
 
 /** A value of a line: a tap takes it away. */
@@ -282,7 +302,7 @@ private fun ColumnScope.Suggestions(form: FilterForm, line: FilterFormLine) {
 }
 
 @Composable
-private fun SuggestionChip(title: String, isOn: Boolean, onClick: () -> Unit) {
+internal fun SuggestionChip(title: String, isOn: Boolean, onClick: () -> Unit) {
     val colors = NimbraTheme.colors
     val fill by animateColorAsState(if (isOn) colors.surfaceSelected else colors.surfaceRaised, label = "chip fill")
     val edge by animateColorAsState(if (isOn) colors.accent else colors.borderSubtle, label = "chip edge")

@@ -59,6 +59,12 @@
     <string name="row_label">Label…</string>
     <string name="row_move_to">Move to…</string>
     <string name="report_spam">Report spam</string>
+    <!-- The parts of the menu a long press on a row opens, each a small heading over its choices. -->
+    <string name="row_section_mark">Mark</string>
+    <string name="row_section_organize">Organize</string>
+    <string name="row_section_find">Find</string>
+    <string name="row_section_link">Link</string>
+    <string name="row_section_remove">Remove</string>
     <string name="swipe_delete">Delete</string>
     <!-- The mailboxes shared with the account -->
     <string name="shared_section">SHARED</string>

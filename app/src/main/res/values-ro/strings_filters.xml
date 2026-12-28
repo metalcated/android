@@ -27,7 +27,6 @@
     <string name="filters_to">Către</string>
     <string name="filters_subject">Subiect</string>
     <string name="filters_words">Conține cuvintele</string>
-    <string name="filters_without">Nu conține</string>
     <string name="filters_attachment">Are atașament</string>
     <string name="filters_from_placeholder">Nume, adresă sau domeniu</string>
     <string name="filters_any">Oricare</string>

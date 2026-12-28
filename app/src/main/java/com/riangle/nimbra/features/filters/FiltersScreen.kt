@@ -146,7 +146,7 @@ private fun FilterRow(filter: MailFilter, does: String, isPlaceGone: Boolean, on
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(searchInWords(filter.query), style = NimbraTextStyle.Body.style, color = colors.textPrimary)
+            Text(matchInWords(filter), style = NimbraTextStyle.Body.style, color = colors.textPrimary)
             if (does.isNotEmpty()) Text(does, style = NimbraTextStyle.Footnote.style, color = colors.textTertiary)
             if (isPlaceGone) Text(stringResource(R.string.filters_gone), style = NimbraTextStyle.Footnote.style, color = colors.accentRose)
         }

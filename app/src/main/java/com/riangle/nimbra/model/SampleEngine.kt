@@ -37,6 +37,7 @@ import com.riangle.nimbra.core.EventReminder
 import com.riangle.nimbra.core.EventReply
 import com.riangle.nimbra.core.EventRow
 import com.riangle.nimbra.core.EventScope
+import com.riangle.nimbra.core.FilterMatches
 import com.riangle.nimbra.core.FilterProblem
 import com.riangle.nimbra.core.FolderRole
 import com.riangle.nimbra.core.FoundPerson
@@ -90,6 +91,7 @@ import com.riangle.nimbra.core.SignatureInfo
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.Space
 import com.riangle.nimbra.core.SplitCategory
+import com.riangle.nimbra.core.SuggestedCondition
 import com.riangle.nimbra.core.SyncResult
 import com.riangle.nimbra.core.SystemContact
 import com.riangle.nimbra.core.ThreadAction
@@ -470,7 +472,7 @@ class SampleEngine(
         if (offline) throw NimbraException.Offline()
         val found = search(accountId, query, page, limit).threads.map { it.id }.toSet()
         // A filter's search, with its own words ("or", phrases), finds the messages it is about.
-        val rows = if (found.isEmpty()) filterMatches(accountId, query).map { it.row }
+        val rows = if (found.isEmpty()) caught(accountId, MailFilter("", query)).map { it.row }
         else messages.of(samples(accountId).filter { it.row.id in found }).map { it.row }
         ThreadPage(rows, null)
     }
@@ -479,14 +481,14 @@ class SampleEngine(
 
     private val filterKeeper = SampleFilters(ids)
 
-    /** The messages a filter's search finds, newest first: none the user wrote, nor in Trash or Spam. */
-    private fun filterMatches(accountId: String, query: String): List<SampleMessages.One> {
+    /** The messages a filter catches, newest first: none the user wrote, nor in Trash or Spam. */
+    private fun caught(accountId: String, filter: MailFilter): List<SampleMessages.One> {
         val own = account(accountId).email
         val out = setOf(Mailbox.Trash, Mailbox.Spam, Mailbox.Drafts, Mailbox.Sent)
         val kept = (items + filed.filter { it.mailbox !in out }.map { it.item }).filter { it.account.id == accountId }
         return messages.of(kept).filter { one ->
             val message = one.thread.messages.first()
-            !message.ownCopy && !message.from.address.equals(own, ignoreCase = true) && SampleFilters.matches(one, query)
+            !message.ownCopy && !message.from.address.equals(own, ignoreCase = true) && SampleFilters.matches(one, filter)
         }
     }
 
@@ -501,15 +503,31 @@ class SampleEngine(
 
     override fun moveFilter(accountId: String, filterId: String, to: UInt) = synchronized(lock) { filterKeeper.move(accountId, filterId, to.toInt()) }
 
-    override fun countFilterMatches(accountId: String, query: String): UInt = synchronized(lock) {
+    override fun filterMatches(accountId: String, filter: MailFilter, limit: UInt): FilterMatches = synchronized(lock) {
         if (offline) throw NimbraException.Offline()
-        filterMatches(accountId, query).size.toUInt()
+        val found = caught(accountId, filter)
+        FilterMatches(found.take(limit.toInt()).map { it.row }, found.size.toUInt(), all = true)
+    }
+
+    /** The newest message from someone else in a conversation's row, or a message's own. */
+    private fun sampled(accountId: String, rowId: String): SampleMessages.One? {
+        val own = account(accountId).email
+        return messages.of(samples(accountId)).filter { it.item.row.id == rowId || it.row.id == rowId }
+            .firstOrNull { !it.thread.messages.first().from.address.equals(own, ignoreCase = true) }
+    }
+
+    override fun filterMatchesMessage(accountId: String, rowId: String, filter: MailFilter): Boolean? = synchronized(lock) {
+        sampled(accountId, rowId)?.let { SampleFilters.matches(it, filter) }
+    }
+
+    override fun suggestConditions(accountId: String, rowId: String): List<SuggestedCondition> = synchronized(lock) {
+        sampled(accountId, rowId)?.let { SampleFilters.suggestions(it.thread.messages.first().from, it.row.subject) }.orEmpty()
     }
 
     /** Done to the conversations of the messages found: the demo's lists are of conversations. */
     override fun applyFilter(accountId: String, filter: MailFilter): UInt = synchronized(lock) {
         if (offline) throw NimbraException.Offline()
-        val found = filterMatches(accountId, filter.query)
+        val found = caught(accountId, filter)
         val inbox = items.map { it.row.id }.toSet()
         for (id in found.map { it.item.row.id }.distinct()) {
             if (filter.markRead) apply(accountId, id, ThreadAction.MARK_READ)
