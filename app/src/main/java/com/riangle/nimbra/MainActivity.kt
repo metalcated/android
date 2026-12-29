@@ -334,12 +334,14 @@ class MainActivity : ComponentActivity() {
                                 SampleSpaces()
                             }
                             val paired = intent.getStringExtra(SETTINGS) == "computers"
+                            // `--ez focusedInbox true`: every inbox in Focused and Other, two senders put in one of them.
+                            val focused = intent.getBooleanExtra(FOCUSED_INBOX, false)
                             EngineHost(
                                 if (zero) {
                                     SampleEngine(items = emptyList(), accounts = accounts, offline = offline, preferences = preferences, draftsSentElsewhere = sentElsewhere, spaceKeeper = spaces, hasComputers = paired)
                                 } else {
                                     SampleEngine(accounts = accounts, offline = offline, firstSync = firstSync, preferences = preferences, draftsSentElsewhere = sentElsewhere, spaceKeeper = spaces, hasComputers = paired)
-                                },
+                                }.also { if (focused) it.makeSampleFocus() },
                                 OAuthConfig.bundled,
                                 functions = SampleEngine.functions,
                             )
@@ -423,5 +425,8 @@ class MainActivity : ComponentActivity() {
 
         /** `--ez sampleSpaces true`: the sample mail in three Spaces, Work shown (debug builds). */
         const val SAMPLE_SPACES = "sampleSpaces"
+
+        /** `--ez focusedInbox true`: the sample's inboxes in Focused and Other (debug builds). */
+        const val FOCUSED_INBOX = "focusedInbox"
     }
 }

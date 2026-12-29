@@ -265,7 +265,6 @@
     <string name="signature_picture_too_detailed">Kuva on liian yksityiskohtainen allekirjoitukseen. Yksinkertaisempi logo toimii parhaiten.</string>
     <string name="signature_picture_not_saved">Kuvaa ei voitu tallentaa tässä puhelimessa.</string>
     <string name="inbox_categories">Saapuneiden luokat</string>
-    <string name="inbox_categories_footnote">Luokat (Ihmiset, Ilmoitukset, Uutiskirjeet) tai Tärkeät ja Muut.</string>
     <string name="categories_style">Luokat</string>
     <string name="categories_important_other">Tärkeät ja muut</string>
     <string name="sort_on_gmail">Lajittele myös Gmailissa</string>

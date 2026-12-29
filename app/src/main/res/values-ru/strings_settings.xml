@@ -269,7 +269,6 @@
     <string name="signature_picture_too_detailed">Это изображение слишком детальное для подписи. Лучше всего подойдёт простой логотип.</string>
     <string name="signature_picture_not_saved">Не удалось сохранить изображение на этом телефоне.</string>
     <string name="inbox_categories">Категории входящих</string>
-    <string name="inbox_categories_footnote">Категории (Люди, Уведомления, Рассылки) или Важные и Другое.</string>
     <string name="categories_style">Категории</string>
     <string name="categories_important_other">Важные и другое</string>
     <string name="sort_on_gmail">Сортировать и в Gmail</string>

@@ -168,7 +168,7 @@ fun AccountSettingsScreen(model: AppModel, state: AppState, accountId: String, o
                     ListRowChevron()
                 }
             }
-            CategoriesGroup(model, account, state.categories[accountId])
+            CategoriesGroup(model, account, state.categories[accountId], open)
             MailGroup(model, account, state.accountKeys[accountId]?.security, open)
         }
         when {
@@ -413,12 +413,12 @@ private fun MailGroup(model: AppModel, account: Account, security: AccountSecuri
 }
 
 /**
- * How the account's inbox is divided: off, categories, or Important and Other; which of it
- * notifies; and for Gmail, whether Nimbra also moves mail in Gmail itself, asked first with
+ * How the account's inbox is divided: off or categories, or, when it is Focused and Other, the
+ * way to where that is set for every account; which of it notifies; and for Gmail, whether Nimbra also moves mail in Gmail itself, asked first with
  * what it does there.
  */
 @Composable
-private fun CategoriesGroup(model: AppModel, account: Account, categories: InboxCategories?) {
+private fun CategoriesGroup(model: AppModel, account: Account, categories: InboxCategories?, open: (SettingsPage) -> Unit) {
     LaunchedEffect(account.id) { model.loadCategories(account.id) }
     if (categories == null) return
     val style = categories.style
@@ -435,18 +435,24 @@ private fun CategoriesGroup(model: AppModel, account: Account, categories: Inbox
         ) { model.sortOnGmail(account.id, true) }
     }
     GroupCard {
-        MenuRow(
-            stringResource(R.string.inbox_categories),
-            selection = style,
-            options = listOf(
-                CategoryStyle.OFF to stringResource(R.string.setting_off),
-                CategoryStyle.CATEGORIES to stringResource(R.string.categories_style),
-                CategoryStyle.IMPORTANT_OTHER to stringResource(R.string.categories_important_other),
-            ),
-            onSelect = { model.pickCategoryStyle(account.id, it) },
-            icon = NimbraIcon.Inbox,
-            divider = false,
-        )
+        if (style == CategoryStyle.IMPORTANT_OTHER) {
+            ListRow(stringResource(R.string.inbox_categories), icon = NimbraIcon.Inbox, divider = false, onClick = { open(SettingsPage.FocusedInbox) }) {
+                ListRowValue(stringResource(R.string.categories_important_other))
+                ListRowChevron()
+            }
+        } else {
+            MenuRow(
+                stringResource(R.string.inbox_categories),
+                selection = style,
+                options = listOf(
+                    CategoryStyle.OFF to stringResource(R.string.setting_off),
+                    CategoryStyle.CATEGORIES to stringResource(R.string.categories_style),
+                ),
+                onSelect = { model.pickCategoryStyle(account.id, it) },
+                icon = NimbraIcon.Inbox,
+                divider = false,
+            )
+        }
         if (divided) {
             ToggleRow(stringResource(R.string.important_only), categories.importantOnly, { model.notifyImportantOnly(account.id, it) }, icon = NimbraIcon.Bell)
         }
@@ -459,7 +465,7 @@ private fun CategoriesGroup(model: AppModel, account: Account, categories: Inbox
     }
     GroupFootnote(
         listOfNotNull(
-            stringResource(R.string.inbox_categories_footnote),
+            stringResource(if (style == CategoryStyle.IMPORTANT_OTHER) R.string.focused_one_place_footnote else R.string.categories_lists_footnote),
             when (style) {
                 CategoryStyle.OFF -> null
                 CategoryStyle.CATEGORIES -> stringResource(R.string.important_only) + ": " + stringResource(R.string.important_only_categories)

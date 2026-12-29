@@ -255,7 +255,30 @@
     <string name="inbox_type_default">Default</string>
     <string name="inbox_type_starred_first">Starred first</string>
     <string name="focused_inbox">Focused inbox</string>
-    <string name="focused_inbox_footnote">Focused inbox splits every inbox in two: Focused for people and mail about you, Other for newsletters, offers and mailing lists.</string>
+    <string name="focused_inbox_footnote">Focused inbox splits the inbox in two, and has the choices for what goes where.</string>
+    <!-- Appearance › Focused inbox, its own page -->
+    <string name="focused_and_other_tabs">Focused and Other tabs</string>
+    <string name="focused_inbox_what">Splits the inbox in two: Focused for people and mail about you, Other for newsletters, offers and mailing lists.</string>
+    <string name="focused_strength_header">HOW STRICT FOCUSED IS</string>
+    <string name="strength_relaxed">Relaxed</string>
+    <string name="strength_balanced">Balanced</string>
+    <string name="strength_strict">Strict</string>
+    <string name="strength_relaxed_does">Only what is plainly sent in bulk goes to Other, and nothing from people you’ve written to.</string>
+    <string name="strength_balanced_does">Mail from people and mail about you stays in Focused. What is sent in bulk goes to Other.</string>
+    <string name="strength_strict_does">Focused keeps people you’ve written to or work with, sign-in codes and alerts. Everyone else goes to Other, also someone who writes for the first time.</string>
+    <string name="goes_to_other_header">WHAT GOES TO OTHER</string>
+    <string name="kind_newsletters">Newsletters</string>
+    <string name="kind_promotions">Promotions</string>
+    <string name="kind_lists">Mailing lists</string>
+    <string name="kind_receipts">Receipts and orders</string>
+    <string name="goes_to_other_footnote">Mailing lists are group discussions, and what services send about a project. A receipt that needs you, such as a failed payment, stays in Focused.</string>
+    <string name="goes_to_other_gmail">In Gmail accounts, Gmail’s own categories decide what goes to Other. These choices are for your other accounts.</string>
+    <string name="chosen_senders_header">SENDERS YOU CHOSE</string>
+    <string name="chosen_senders_none">No senders yet</string>
+    <string name="chosen_senders_add">To add one, touch and hold a message in the list and choose Always show in Focused or Always show in Other.</string>
+    <string name="chosen_senders_footnote">Their mail always shows in the tab you chose, whatever the choices above say. Remove one and its mail is sorted like any other.</string>
+    <string name="always_in_focused">Always in Focused</string>
+    <string name="always_in_other">Always in Other</string>
     <!-- Settings › Notifications › Notification sound (iOS: NotificationSoundOption). -->
     <string name="notification_sound">Notification sound</string>
     <string name="sound_nimbra_chime">Nimbra Chime (Default)</string>
@@ -320,7 +343,8 @@
     <string name="signature_picture_not_saved">The picture couldn\'t be saved on this phone.</string>
     <!-- An account's page: how its inbox is divided -->
     <string name="inbox_categories">Inbox categories</string>
-    <string name="inbox_categories_footnote">Categories (People, Notifications, Newsletters) or Focused and Other. Focused inbox, in Appearance, sets it for every account.</string>
+    <string name="categories_lists_footnote">Lists of their own for People, Notifications and Newsletters. The Focused and Other tabs are turned on in Appearance, for all accounts or one.</string>
+    <string name="focused_one_place_footnote">The Focused and Other tabs are set in one place, for all accounts or one.</string>
     <string name="categories_style">Categories</string>
     <string name="categories_important_other">Focused &amp; Other</string>
     <string name="sort_on_gmail">Sort on Gmail too</string>

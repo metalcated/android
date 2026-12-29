@@ -263,7 +263,6 @@
     <string name="signature_picture_too_detailed">這張圖片用於簽名太過複雜。簡單一點的標誌效果最好。</string>
     <string name="signature_picture_not_saved">無法將圖片保存到這部手機上。</string>
     <string name="inbox_categories">收件匣類別</string>
-    <string name="inbox_categories_footnote">類別（聯絡人、通知、電子報）或「重要郵件」和「其他」。</string>
     <string name="categories_style">類別</string>
     <string name="categories_important_other">重要郵件和其他</string>
     <string name="sort_on_gmail">同時在 Gmail 中分類</string>

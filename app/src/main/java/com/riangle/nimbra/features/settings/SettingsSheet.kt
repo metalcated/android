@@ -81,6 +81,8 @@ sealed interface SettingsPage {
     @Serializable data object Filter : SettingsPage
     @Serializable data object BlockedSenders : SettingsPage
     @Serializable data object Appearance : SettingsPage
+    /** Focused and Other: the switches, how strict Focused is, what goes to Other and the senders chosen. */
+    @Serializable data object FocusedInbox : SettingsPage
     @Serializable data object ProfilePictures : SettingsPage
     /** The accounts whose mail always loads its remote images. */
     @Serializable data object ImagesIn : SettingsPage
@@ -99,7 +101,7 @@ sealed interface SettingsPage {
         /**
          * Debug builds open a page of Settings at launch, for screenshots: `--es present settings
          * --es settings account|personal|signed-out|signature|addresses|addresses-imap|address|new-address|always-bcc|mailbox-behaviors|security|security-none|security-key|import-key|import-certificate|keys|key|key-changed|notifications|filters|
-         * appearance|profile-pictures|images-from|privacy|gatekeeper|about|spaces|computers`
+         * appearance|focused-inbox|profile-pictures|images-from|privacy|gatekeeper|about|spaces|computers`
          * (`signed-out`: the account with its own servers, its password refused).
          */
         fun atLaunch(name: String?, work: String, personal: String): List<SettingsPage> = when (name) {
@@ -125,6 +127,7 @@ sealed interface SettingsPage {
             "filters" -> listOf(Filters)
             "blocked" -> listOf(BlockedSenders)
             "appearance" -> listOf(Appearance)
+            "focused-inbox" -> listOf(Appearance, FocusedInbox)
             "profile-pictures" -> listOf(Appearance, ProfilePictures)
             "images-in" -> listOf(Appearance, ImagesIn)
             "images-from" -> listOf(Appearance, ImagesFrom)
@@ -278,6 +281,7 @@ private fun SettingsNav(model: AppModel, state: AppState, nav: NavHostController
             )
         }
         composable<SettingsPage.Appearance> { AppearanceSettingsScreen(model, state, open, back) }
+        composable<SettingsPage.FocusedInbox> { FocusedInboxScreen(model, state, back) }
         composable<SettingsPage.ProfilePictures> { ProfilePicturesScreen(model, state, back) }
         composable<SettingsPage.ImagesIn> { ImagesInScreen(model, state, back) }
         composable<SettingsPage.ImagesFrom> { ImagesFromScreen(model, state, back) }

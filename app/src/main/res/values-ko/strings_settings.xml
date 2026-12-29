@@ -263,7 +263,6 @@
     <string name="signature_picture_too_detailed">이 이미지는 서명에 쓰기에 너무 세밀합니다. 더 단순한 로고가 가장 좋습니다.</string>
     <string name="signature_picture_not_saved">이미지를 이 휴대전화에 저장할 수 없습니다.</string>
     <string name="inbox_categories">받은편지함 카테고리</string>
-    <string name="inbox_categories_footnote">카테고리(사람, 알림, 뉴스레터) 또는 중요와 기타.</string>
     <string name="categories_style">카테고리</string>
     <string name="categories_important_other">중요 및 기타</string>
     <string name="sort_on_gmail">Gmail에서도 분류</string>

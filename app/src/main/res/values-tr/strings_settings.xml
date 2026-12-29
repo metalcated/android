@@ -265,7 +265,6 @@
     <string name="signature_picture_too_detailed">Bu resim bir imza için fazla ayrıntılı. En iyisi daha sade bir logo.</string>
     <string name="signature_picture_not_saved">Resim bu telefon üzerine kaydedilemedi.</string>
     <string name="inbox_categories">Gelen kutusu kategorileri</string>
-    <string name="inbox_categories_footnote">Kategoriler (Kişiler, Bildirimler, Bültenler) ya da Önemli ve Diğer.</string>
     <string name="categories_style">Kategoriler</string>
     <string name="categories_important_other">Önemli ve diğer</string>
     <string name="sort_on_gmail">Gmail’de de sırala</string>

@@ -13,6 +13,7 @@ import com.riangle.nimbra.core.AttachmentFacts
 import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.CategoryStyle
+import com.riangle.nimbra.core.ChosenSender
 import com.riangle.nimbra.core.Discovery
 import com.riangle.nimbra.core.DnsAddressException
 import com.riangle.nimbra.core.DnsServer
@@ -22,6 +23,7 @@ import com.riangle.nimbra.core.DraftQuote
 import com.riangle.nimbra.core.FolderRole
 import com.riangle.nimbra.core.InboxCategories
 import com.riangle.nimbra.core.InboxCategory
+import com.riangle.nimbra.core.InboxSorting
 import com.riangle.nimbra.core.JmapDiscovery
 import com.riangle.nimbra.core.KeptSignaturePicture
 import com.riangle.nimbra.core.KnownOpenPgpKey
@@ -57,6 +59,8 @@ import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.ThreadAction
 import com.riangle.nimbra.core.ThreadOutcome
 import com.riangle.nimbra.core.ThreadPage
+import com.riangle.nimbra.core.SortedKind
+import com.riangle.nimbra.core.SortingStrength
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.core.TimeOfDay
 import com.riangle.nimbra.core.Unsubscribe
@@ -237,7 +241,48 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
     /** Every account's inbox in Focused and Other, but for those in [categories]. */
     var halved = false
 
-    override fun focusedInbox(): Boolean = halved
+    override fun focusedInbox(): Boolean = accountList.any { !it.off && categoriesOf(it.id).style == CategoryStyle.IMPORTANT_OTHER }
+
+    override fun setAccountFocused(accountId: String, on: Boolean) {
+        called("setAccountFocused", accountId, on)
+        categories[accountId] = categoriesOf(accountId).copy(style = if (on) CategoryStyle.IMPORTANT_OTHER else CategoryStyle.OFF)
+        if (!focusedInbox()) halved = false
+    }
+
+    // What goes to Other
+
+    private val rules = SampleRules()
+    /** The lists an account's inbox has once it is sorted again. */
+    val sortedAgain = mutableMapOf<ListingKey, List<ThreadRow>>()
+    /** The mailboxes never listed on this device. */
+    val neverListed = mutableSetOf<ListingKey>()
+
+    override fun inboxSorting(): InboxSorting = rules.sorting
+
+    override fun setSortingStrength(strength: SortingStrength): InboxSorting {
+        called("setSortingStrength", strength)
+        return rules.set(strength)
+    }
+
+    override fun setGoesToOther(kind: SortedKind, on: Boolean): InboxSorting {
+        called("setGoesToOther", kind, on)
+        return rules.set(kind, on)
+    }
+
+    /** The same senders in every account that is Focused and Other. */
+    override fun chosenSenders(): List<ChosenSender> =
+        accountList.filter { categoriesOf(it.id).style == CategoryStyle.IMPORTANT_OTHER }.flatMap { account ->
+            senderCategories.toSortedMap().map { (address, category) -> ChosenSender(account.id, address, "", inOther = !category.isFocused) }
+        }
+
+    override fun sortInboxAgain(accountId: String): Boolean {
+        called("sortInboxAgain", accountId)
+        val sorted = sortedAgain.filterKeys { it.accountId == accountId }
+        cached += sorted
+        return sorted.isNotEmpty()
+    }
+
+    override fun mailboxWasListed(accountId: String, mailbox: Mailbox): Boolean = ListingKey(accountId, mailbox) !in neverListed
 
     override fun setFocusedInbox(on: Boolean) {
         called("setFocusedInbox", on)

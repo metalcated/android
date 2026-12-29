@@ -263,7 +263,6 @@
     <string name="signature_picture_too_detailed">这张图片对签名来说太复杂了。简单一些的徽标效果最好。</string>
     <string name="signature_picture_not_saved">无法将图片保存到这台手机上。</string>
     <string name="inbox_categories">收件箱类别</string>
-    <string name="inbox_categories_footnote">类别（联系人、通知、新闻通讯）或“重要”和“其他”。</string>
     <string name="categories_style">类别</string>
     <string name="categories_important_other">重要和其他</string>
     <string name="sort_on_gmail">同时在 Gmail 中分类</string>

@@ -18,7 +18,7 @@ suspend fun AppModel.loadCategories(accountId: String) {
     _state.update { it.copy(categories = it.categories + (accountId to read)) }
 }
 
-/** Whether every inbox is Focused and Other. Memory only. */
+/** Whether any inbox is Focused and Other. Memory only. */
 suspend fun AppModel.loadFocusedInbox() {
     val on = engine(null) { it.focusedInbox() } ?: return
     _state.update { it.copy(focusedInbox = on) }
@@ -33,6 +33,17 @@ suspend fun AppModel.setFocusedInbox(on: Boolean) {
     _state.update { it.copy(focusedInbox = on) }
     if (engine(null, report = true) { it.setFocusedInbox(on) } == null) return loadFocusedInbox()
     dividedAgain(_state.value.accounts.map { it.id })
+}
+
+/**
+ * One account's inbox in Focused and Other, or no longer: its own switch, under the one for
+ * all of them. Disk, then network.
+ */
+suspend fun AppModel.setFocusedInbox(accountId: String, on: Boolean) {
+    if (_state.value.isFocused(accountId) == on) return
+    engine(accountId, report = true) { it.setAccountFocused(accountId, on) } ?: return
+    loadFocusedInbox()
+    dividedAgain(listOf(accountId))
 }
 
 /**
@@ -70,7 +81,7 @@ suspend fun AppModel.setImportantOnly(accountId: String, on: Boolean) {
 }
 
 /** These accounts' inboxes are divided otherwise now: their categories' lists are made again, and the one shown is listed. */
-private suspend fun AppModel.sortedAgain(accounts: Set<String>) {
+internal suspend fun AppModel.sortedAgain(accounts: Set<String>) {
     _state.update { state ->
         val listings = state.listings.filterKeys { key ->
             InboxSplit.of(key.mailbox) == null || (key.accountId !in accounts && !key.isEveryAccount)
@@ -140,6 +151,8 @@ suspend fun AppModel.senderSorting(key: ThreadKey): SenderSorting? {
 suspend fun AppModel.chooseCategory(sender: SenderSorting, category: InboxCategory?) {
     val account = sender.accountId
     engine(account, report = true) { it.chooseSenderCategory(account, sender.address, category) } ?: return
+    // Their mail kept here moves at once, and the lists below are read from it.
+    engine(account) { it.sortInboxAgain(account) }
     val onGmail = _state.value.account(account)?.kind == AccountKind.GMAIL
     show(Toast(Toast.What.SenderSorted(sender.name, category, onGmail, sender.style), durationMs = Toast.TELLING_MS))
     // The lists on screen are read again. Any other category's is as it is next shown, and not
@@ -160,9 +173,13 @@ suspend fun AppModel.chooseCategory(sender: SenderSorting, category: InboxCatego
     refreshCounts(account)
 }
 
+/** Whether a sender put in this category is in Focused, where the inbox is Focused and Other. */
+internal val InboxCategory.isFocused: Boolean
+    get() = this == InboxCategory.PEOPLE || this == InboxCategory.UPDATES
+
 /** The half of the inbox a sender's category puts their mail in. */
 private val InboxCategory.half: InboxSplit
-    get() = if (this == InboxCategory.PEOPLE || this == InboxCategory.UPDATES) InboxSplit.IMPORTANT else InboxSplit.OTHER
+    get() = if (isFocused) InboxSplit.IMPORTANT else InboxSplit.OTHER
 
 /** Who wrote in the thread besides the accounts' own addresses, as far as its row says. */
 private fun AppState.othersIn(row: ThreadRow): Set<String> =
@@ -191,4 +208,9 @@ fun AppModel.alwaysShowIn(sender: SenderSorting, category: InboxCategory?) {
 /** [setFocusedInbox], for a screen. */
 fun AppModel.pickFocusedInbox(on: Boolean) {
     work.launch { setFocusedInbox(on) }
+}
+
+/** [setFocusedInbox] of one account, for a screen. */
+fun AppModel.pickFocusedInbox(accountId: String, on: Boolean) {
+    work.launch { setFocusedInbox(accountId, on) }
 }

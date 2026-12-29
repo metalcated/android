@@ -21,6 +21,7 @@ import com.riangle.nimbra.core.CalendarMailLogin
 import com.riangle.nimbra.core.CalendarProvider
 import com.riangle.nimbra.core.CatchUpResult
 import com.riangle.nimbra.core.CategoryStyle
+import com.riangle.nimbra.core.ChosenSender
 import com.riangle.nimbra.core.ChangeWatch
 import com.riangle.nimbra.core.DeletedTemplate
 import com.riangle.nimbra.core.Discovery
@@ -45,6 +46,7 @@ import com.riangle.nimbra.core.FromComputer
 import com.riangle.nimbra.core.ImageKind
 import com.riangle.nimbra.core.InboxCategories
 import com.riangle.nimbra.core.InboxCategory
+import com.riangle.nimbra.core.InboxSorting
 import com.riangle.nimbra.core.JmapDiscovery
 import com.riangle.nimbra.core.KeyImportProblem
 import com.riangle.nimbra.core.KnownOpenPgpKey
@@ -92,6 +94,8 @@ import com.riangle.nimbra.core.SignInRequest
 import com.riangle.nimbra.core.SignatureInfo
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.Space
+import com.riangle.nimbra.core.SortedKind
+import com.riangle.nimbra.core.SortingStrength
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.SuggestedCondition
 import com.riangle.nimbra.core.SyncResult
@@ -424,7 +428,46 @@ class SampleEngine(
         categories[accountId] = inboxCategories(accountId).copy(style = style)
     }
 
-    override fun focusedInbox(): Boolean = synchronized(lock) { halved }
+    override fun focusedInbox(): Boolean = synchronized(lock) {
+        val on = accounts().filter { !it.off }
+        if (on.isEmpty()) halved else on.any { inboxCategories(it.id).style == CategoryStyle.IMPORTANT_OTHER }
+    }
+
+    override fun setAccountFocused(accountId: String, on: Boolean) = synchronized(lock) {
+        setCategoryStyle(accountId, if (on) CategoryStyle.IMPORTANT_OTHER else CategoryStyle.OFF)
+        if (!focusedInbox()) setFocusedInbox(false)
+    }
+
+    /** What goes to Other: the sample's mail is few, and only its newsletters and offers follow it. */
+    private val rules = SampleRules()
+
+    override fun inboxSorting(): InboxSorting = synchronized(lock) { rules.sorting }
+
+    override fun setSortingStrength(strength: SortingStrength): InboxSorting = synchronized(lock) { rules.set(strength) }
+
+    override fun setGoesToOther(kind: SortedKind, on: Boolean): InboxSorting = synchronized(lock) { rules.set(kind, on) }
+
+    override fun chosenSenders(): List<ChosenSender> = synchronized(lock) {
+        val names = items.associate { it.row.senderAddress.orEmpty().lowercase() to it.row.sender }
+        // Not in a Gmail account, but with Sort on Gmail too.
+        accounts().filter { account -> inboxCategories(account.id).let { it.style == CategoryStyle.IMPORTANT_OTHER && it.choices.isNotEmpty() } }.flatMap { account ->
+            senderCategories.filterKeys { it.first == account.id }
+                .map { (key, category) -> ChosenSender(account.id, key.second, names[key.second].orEmpty(), inOther = !category.isFocused) }
+                .sortedBy { it.shownName.lowercase() }
+        }
+    }
+
+    /** The sample sorts its mail as it lists it. */
+    override fun sortInboxAgain(accountId: String): Boolean = true
+
+    override fun mailboxWasListed(accountId: String, mailbox: Mailbox): Boolean = synchronized(lock) { accountId in synced }
+
+    /** Focused and Other everywhere, two senders put in one of them (`--ez focusedInbox true`). */
+    fun makeSampleFocus() {
+        setFocusedInbox(true)
+        chooseSenderCategory(SampleData.personal.id, SampleData.elena.address, InboxCategory.UPDATES)
+        chooseSenderCategory(SampleData.personal.id, SampleData.stripe.address, InboxCategory.FORUMS)
+    }
 
     override fun setFocusedInbox(on: Boolean) = synchronized(lock) {
         halved = on
@@ -464,8 +507,10 @@ class SampleEngine(
         InboxSplit.PRIMARY -> categoryOf(item) == SplitCategory.PRIMARY
         InboxSplit.UPDATES -> categoryOf(item) == SplitCategory.UPDATES
         InboxSplit.PROMOTIONS -> categoryOf(item) == SplitCategory.PROMOTIONS
-        InboxSplit.OTHER -> categoryOf(item) == SplitCategory.PROMOTIONS ||
-            senderCategories[item.account.id to item.row.senderAddress.orEmpty().lowercase()] == InboxCategory.FORUMS
+        InboxSplit.OTHER -> {
+            val chosen = senderCategories[item.account.id to item.row.senderAddress.orEmpty().lowercase()]
+            if (chosen != null) !chosen.isFocused else item.category == SplitCategory.PROMOTIONS && rules.sorting.let { it.newsletters || it.promotions }
+        }
         InboxSplit.IMPORTANT -> !isIn(InboxSplit.OTHER, item)
     }
 
