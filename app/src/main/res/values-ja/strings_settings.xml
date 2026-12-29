@@ -263,7 +263,6 @@
     <string name="signature_picture_too_detailed">この画像は署名には細かすぎます。シンプルなロゴがおすすめです。</string>
     <string name="signature_picture_not_saved">画像をこのスマートフォンに保存できませんでした。</string>
     <string name="inbox_categories">受信トレイのカテゴリ</string>
-    <string name="inbox_categories_footnote">カテゴリ（人、通知、ニュースレター）または「重要」と「その他」。</string>
     <string name="categories_style">カテゴリ</string>
     <string name="categories_important_other">重要とその他</string>
     <string name="sort_on_gmail">Gmail でも振り分ける</string>

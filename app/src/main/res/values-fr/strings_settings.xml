@@ -266,7 +266,6 @@
     <string name="signature_picture_too_detailed">Cette image est trop détaillée pour une signature. Un logo plus simple convient mieux.</string>
     <string name="signature_picture_not_saved">L’image n’a pas pu être enregistrée sur votre téléphone.</string>
     <string name="inbox_categories">Catégories de la boîte de réception</string>
-    <string name="inbox_categories_footnote">Catégories (Personnes, Notifications, Newsletters) ou Important et Autres.</string>
     <string name="categories_style">Catégories</string>
     <string name="categories_important_other">Important et autres</string>
     <string name="sort_on_gmail">Trier aussi dans Gmail</string>

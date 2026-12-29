@@ -265,7 +265,6 @@
     <string name="signature_picture_too_detailed">Die afbeelding is te gedetailleerd voor een handtekening. Een eenvoudiger logo werkt het best.</string>
     <string name="signature_picture_not_saved">De afbeelding kon niet op deze telefoon worden bewaard.</string>
     <string name="inbox_categories">Inboxcategorieën</string>
-    <string name="inbox_categories_footnote">Categorieën (Personen, Meldingen, Nieuwsbrieven) of Belangrijk en Overig.</string>
     <string name="categories_style">Categorieën</string>
     <string name="categories_important_other">Belangrijk en overig</string>
     <string name="sort_on_gmail">Ook in Gmail sorteren</string>

@@ -33,7 +33,6 @@ import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.Appearance
 import com.riangle.nimbra.model.PhoneNavigation
-import com.riangle.nimbra.model.pickFocusedInbox
 import com.riangle.nimbra.model.setAccountColors
 import com.riangle.nimbra.model.setAppearance
 import com.riangle.nimbra.model.InboxType
@@ -134,7 +133,10 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
                 onSelect = { model.setInboxType(it) },
                 icon = NimbraIcon.Star,
             )
-            ToggleRow(stringResource(R.string.focused_inbox), state.focusedInbox, { model.pickFocusedInbox(it) }, icon = NimbraIcon.Inbox)
+            ListRow(stringResource(R.string.focused_inbox), icon = NimbraIcon.Inbox, onClick = { open(SettingsPage.FocusedInbox) }) {
+                ListRowValue(stringResource(if (state.focusedInbox) R.string.setting_on else R.string.setting_off))
+                ListRowChevron()
+            }
             ToggleRow(
                 stringResource(R.string.group_conversations), preferences.conversations,
                 { on -> model.setPreference { it.copy(conversations = on) } }, icon = NimbraIcon.Mail,

@@ -5,7 +5,9 @@ import androidx.lifecycle.viewModelScope
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AppPasswordProvider
 import com.riangle.nimbra.core.KnownOpenPgpKey
+import com.riangle.nimbra.core.ChosenSender
 import com.riangle.nimbra.core.InboxCategories
+import com.riangle.nimbra.core.InboxSorting
 import com.riangle.nimbra.core.MailFilter
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
@@ -108,8 +110,11 @@ data class AppState(
     val spaceLandings: Int = 0,
     /** The split inbox's category shown; null for the whole Inbox. */
     val split: InboxSplit? = null,
-    /** Settings › Appearance › Focused inbox: every account's inbox is Focused and Other, but for one set apart. */
+    /** Settings › Appearance › Focused inbox: some account's inbox is Focused and Other, and one added later will be when it is every account's. */
     val focusedInbox: Boolean = false,
+    /** How strict Focused is and what goes to Other, and the senders put in one of the two for good, as last read (AppModelSorting). */
+    val inboxSorting: InboxSorting? = null,
+    val chosenSenders: List<ChosenSender> = emptyList(),
     /** How each account's inbox is divided and which of it notifies, once asked (AppModelCategories). */
     val categories: Map<String, InboxCategories> = emptyMap(),
     val listings: Map<ListingKey, Listing> = emptyMap(),
@@ -578,6 +583,8 @@ class AppModel(
      * a load started before keeps nothing it brings. Read and written on the main thread.
      */
     internal var rowsGeneration = 0
+    /** The kept mail was sorted again this many times: of changes made quickly one after the other, the lists wait for the last. */
+    internal var sortings = 0
     /** Where each account's next page starts in an every-account list of messages (AppModelMessages). Main thread. */
     internal val everyMessagesNext = mutableMapOf<Mailbox, Map<String, String>>()
 

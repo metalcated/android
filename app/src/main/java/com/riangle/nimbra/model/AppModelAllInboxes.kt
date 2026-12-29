@@ -182,11 +182,16 @@ private suspend fun AppModel.loadCachedEvery(mailbox: Mailbox) {
     // Kept only while the Space it was read for is still shown.
     val generation = spaceGeneration
     // All inboxes is the engine's every inbox; its own call says so.
-    val rows = engine(null) { if (mailbox == Mailbox.Inbox) it.cachedAllInboxes() else it.cachedEveryMailbox(mailbox) } ?: return
+    val listed = _state.value.spaceAccounts.map { it.id }
+    val (rows, wasListed) = engine(null) { engine ->
+        // Half of an inbox may be new on this phone, the inbox just divided.
+        val wasListed = !mailbox.isInboxHalf || listed.all { id -> runCatching { engine.mailboxWasListed(id, mailbox) }.getOrDefault(false) }
+        (if (mailbox == Mailbox.Inbox) engine.cachedAllInboxes() else engine.cachedEveryMailbox(mailbox)) to wasListed
+    } ?: return
     if (generation != spaceGeneration || _state.value.listings[key] != null) return
     val shown = keepingOutLeft(rows, key, fresh = false)
     val accounts = _state.value.spaceAccounts
-    val kept = (mailbox == Mailbox.Inbox || mailbox.isInboxHalf) && accounts.isNotEmpty() && accounts.all { device.settings.loadedOnce(it.id) }
+    val kept = (mailbox == Mailbox.Inbox || mailbox.isInboxHalf) && wasListed && accounts.isNotEmpty() && accounts.all { device.settings.loadedOnce(it.id) }
     var applied = false
     _state.update { state ->
         if (state.listings[key] != null) return@update state

@@ -265,7 +265,6 @@
     <string name="signature_picture_too_detailed">Bilden är för detaljerad för en signatur. En enklare logotyp fungerar bäst.</string>
     <string name="signature_picture_not_saved">Bilden kunde inte sparas på den här telefonen.</string>
     <string name="inbox_categories">Inkorgskategorier</string>
-    <string name="inbox_categories_footnote">Kategorier (Personer, Aviseringar, Nyhetsbrev) eller Viktigt och Övrigt.</string>
     <string name="categories_style">Kategorier</string>
     <string name="categories_important_other">Viktigt och övrigt</string>
     <string name="sort_on_gmail">Sortera även i Gmail</string>

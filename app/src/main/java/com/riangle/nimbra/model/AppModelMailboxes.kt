@@ -84,17 +84,21 @@ internal suspend fun AppModel.show(key: ListingKey) {
 
 /**
  * A mailbox as kept on the device. An inbox the device has listed before is kept as it was,
- * so an empty one is Inbox zero before the network answers. Disk.
+ * so an empty one is Inbox zero before the network answers: half of one, only once it was
+ * listed itself, not just after the inbox was divided. Disk.
  */
 internal suspend fun AppModel.loadCached(key: ListingKey) {
     // Messages listed one by one are not kept.
     if (_state.value.listsMessages(key.mailbox)) return
     val generation = rowsGeneration
-    val cached = engine(key.accountId) { it.cachedThreads(key.accountId, key.mailbox) } ?: return
+    val (cached, wasListed) = engine(key.accountId) {
+        val wasListed = !key.mailbox.isInboxHalf || it.mailboxWasListed(key.accountId, key.mailbox)
+        it.cachedThreads(key.accountId, key.mailbox) to wasListed
+    } ?: return
     // Only while nothing lists it yet: a second reader, or a refresh, came first.
     if (generation != rowsGeneration || _state.value.listings[key] != null) return
     val rows = keepingOutLeft(cached, key, fresh = false)
-    val kept = (key.mailbox == Mailbox.Inbox || key.mailbox.isInboxHalf) && device.settings.loadedOnce(key.accountId)
+    val kept = (key.mailbox == Mailbox.Inbox || key.mailbox.isInboxHalf) && wasListed && device.settings.loadedOnce(key.accountId)
     var applied = false
     _state.update { state ->
         if (state.listings[key] != null) return@update state

@@ -7,6 +7,8 @@ import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.AvatarSourceId
 import com.riangle.nimbra.core.MarkReadChoice
+import com.riangle.nimbra.core.SortedKind
+import com.riangle.nimbra.core.SortingStrength
 import com.riangle.nimbra.core.TextSize
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.engine.OAuthProvider
@@ -59,6 +61,32 @@ val InboxType.label: Int
     get() = when (this) {
         InboxType.Standard -> R.string.inbox_type_default
         InboxType.StarredFirst -> R.string.inbox_type_starred_first
+    }
+
+@get:StringRes
+val SortingStrength.label: Int
+    get() = when (this) {
+        SortingStrength.RELAXED -> R.string.strength_relaxed
+        SortingStrength.BALANCED -> R.string.strength_balanced
+        SortingStrength.STRICT -> R.string.strength_strict
+    }
+
+/** What it does, under the choice. */
+@get:StringRes
+val SortingStrength.does: Int
+    get() = when (this) {
+        SortingStrength.RELAXED -> R.string.strength_relaxed_does
+        SortingStrength.BALANCED -> R.string.strength_balanced_does
+        SortingStrength.STRICT -> R.string.strength_strict_does
+    }
+
+@get:StringRes
+val SortedKind.label: Int
+    get() = when (this) {
+        SortedKind.NEWSLETTERS -> R.string.kind_newsletters
+        SortedKind.PROMOTIONS -> R.string.kind_promotions
+        SortedKind.LISTS -> R.string.kind_lists
+        SortedKind.RECEIPTS -> R.string.kind_receipts
     }
 
 @get:StringRes

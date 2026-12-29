@@ -3,9 +3,12 @@ package com.riangle.nimbra.model
 import com.riangle.nimbra.core.CategoryStyle
 import com.riangle.nimbra.core.InboxCategories
 import com.riangle.nimbra.core.InboxCategory
+import com.riangle.nimbra.core.InboxSorting
 import com.riangle.nimbra.core.LabelCount
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.SortedKind
+import com.riangle.nimbra.core.SortingStrength
 import com.riangle.nimbra.model.FakeEngine.Companion.gmail
 import com.riangle.nimbra.model.FakeEngine.Companion.imap
 import com.riangle.nimbra.model.FakeEngine.Companion.row
@@ -212,9 +215,10 @@ class CategoriesTest {
         model.setInboxMergesAccounts(true)
         advanceUntilIdle()
         assertEquals(ListingKey.every(Mailbox.Priority), model.state.value.inboxKey)
-        model.setCategoryStyle("i1", CategoryStyle.OFF)
+        model.setFocusedInbox("i1", false)
         advanceUntilIdle()
         val state = model.state.value
+        assertTrue(state.focusedInbox)
         assertFalse(state.isInboxHalved)
         assertEquals(ListingKey.allInboxes, state.inboxKey)
         // The other one's halves are still there to pick.
@@ -274,5 +278,153 @@ class CategoriesTest {
         advanceUntilIdle()
         assertFalse(model.state.value.movesSender(ThreadKey("i1", "t1"), InboxSplit.IMPORTANT))
         assertTrue(model.state.value.sortsSender(ThreadKey("i1", "t1")))
+    }
+
+    @Test fun theSwitchForAllIsOffWithTheLastAccounts() = runTest {
+        val engine = FakeEngine(listOf(gmail, imap))
+        val model = FakeEngine.model(engine, this)
+        model.start()
+        advanceUntilIdle()
+        // One account alone: the switch for all shows on.
+        model.setFocusedInbox("i1", true)
+        assertTrue(model.state.value.focusedInbox && model.state.value.isFocused("i1"))
+        assertEquals(listOf("i1"), model.state.value.focusedAccounts.map { it.id })
+        model.setFocusedInbox("i1", false)
+        assertFalse(model.state.value.focusedInbox)
+        // As it is already: nothing is asked.
+        model.setFocusedInbox("i1", false)
+        assertEquals(2, engine.calls.count { it.startsWith("setAccountFocused") })
+        engine.fail("setAccountFocused", NimbraException.Invalid("No."))
+        model.setFocusedInbox("i1", true)
+        assertFalse(model.state.value.focusedInbox || model.state.value.isFocused("i1"))
+        assertNotNull(model.state.value.alert)
+    }
+
+    /** A half never listed on this phone is still loading, not Inbox zero: the inbox was just divided, and the server may take its time. */
+    @Test fun aHalfNeverListedIsNotEmpty() = runTest {
+        for (merged in listOf(false, true)) {
+            val engine = FakeEngine(listOf(gmail, imap)).apply { halved = true }
+            val model = FakeEngine.model(engine, this)
+            for (id in listOf("g1", "i1")) model.device.settings.setLoadedOnce(id, true)
+            model.setInboxMergesAccounts(merged)
+            // The server is out of reach from the start.
+            engine.failing["refreshMailbox"] = NimbraException.Offline()
+            engine.failing["everyMailbox"] = NimbraException.Offline()
+            engine.neverListed += ListingKey("g1", Mailbox.Priority)
+            model.start()
+            advanceUntilIdle()
+            val key = model.state.value.inboxKey!!
+            assertTrue("$key", key.mailbox == Mailbox.Priority && key.isEveryAccount == merged)
+            assertFalse("never listed, $key", model.state.value.listings[key]!!.isListed)
+            // Listed before, and nothing in it: known to be empty before the server answers.
+            engine.neverListed.clear()
+            val again = FakeEngine.model(engine, this)
+            for (id in listOf("g1", "i1")) again.device.settings.setLoadedOnce(id, true)
+            again.setInboxMergesAccounts(merged)
+            again.start()
+            advanceUntilIdle()
+            assertTrue("listed before, $key", again.state.value.listings[key]!!.isListed)
+        }
+    }
+
+    // What goes to Other
+
+    @Test fun theStrengthAndTheKindsMoveTheKeptMailAtOnce() = runTest {
+        val engine = halved(gmail, imap)
+        val model = FakeEngine.model(engine, this)
+        model.start()
+        model.selectAccount("i1")
+        advanceUntilIdle()
+        model.loadInboxSorting()
+        assertEquals(InboxSorting(SortingStrength.BALANCED, newsletters = true, promotions = true, lists = true, receipts = false), model.state.value.inboxSorting)
+        // The server is out of reach: what is kept here moves all the same.
+        engine.failing["refreshMailbox"] = NimbraException.Offline()
+        val focused = ListingKey("i1", Mailbox.Priority)
+        engine.sortedAgain[focused] = listOf(row("t9"))
+        model.setSortingStrength(SortingStrength.STRICT)
+        assertTrue(model.state.value.inboxSorting!!.let { it.strength == SortingStrength.STRICT && it.receipts })
+        assertEquals(listOf("t9"), model.state.value.inboxListing?.threads?.map { it.id })
+        engine.sortedAgain[focused] = listOf(row("t8"))
+        model.setGoesToOther(SortedKind.LISTS, false)
+        assertTrue(model.state.value.inboxSorting!!.let { !it.lists && it.newsletters })
+        assertEquals(listOf("t8"), model.state.value.inboxListing?.threads?.map { it.id })
+        // One set apart stays as it is when the strength changes; the rest follow it.
+        model.setSortingStrength(SortingStrength.BALANCED)
+        assertEquals(InboxSorting(SortingStrength.BALANCED, newsletters = true, promotions = true, lists = false, receipts = false), model.state.value.inboxSorting)
+        // As it is already: nothing is asked.
+        model.setSortingStrength(SortingStrength.BALANCED)
+        model.setGoesToOther(SortedKind.LISTS, false)
+        // Every account that is Focused and Other was sorted again, each time.
+        for (id in listOf("g1", "i1")) assertEquals(3, engine.calls.count { it == "sortInboxAgain $id" })
+    }
+
+    @Test fun aChoiceThatWasRefusedGoesBack() = runTest {
+        val engine = halved(imap)
+        val model = FakeEngine.model(engine, this)
+        model.start()
+        advanceUntilIdle()
+        model.loadInboxSorting()
+        engine.fail("setSortingStrength", NimbraException.Invalid("No."))
+        model.setSortingStrength(SortingStrength.STRICT)
+        assertEquals(SortingStrength.BALANCED, model.state.value.inboxSorting?.strength)
+        assertNotNull(model.state.value.alert)
+        engine.fail("setGoesToOther", NimbraException.Invalid("No."))
+        model.setGoesToOther(SortedKind.RECEIPTS, true)
+        assertEquals(false, model.state.value.inboxSorting?.receipts)
+        assertFalse(engine.calls.any { it.startsWith("sortInboxAgain") })
+    }
+
+    @Test fun aSenderChosenIsListedMovedAndSortedLikeAnyOther() = runTest {
+        val engine = halved(imap)
+        engine.categories["i1"] = InboxCategories(CategoryStyle.IMPORTANT_OTHER, false, false, listOf(InboxCategory.UPDATES, InboxCategory.FORUMS))
+        val model = FakeEngine.model(engine, this)
+        model.start()
+        advanceUntilIdle()
+        model.alwaysShowIn(ThreadKey("i1", "t1"), InboxSplit.OTHER)
+        advanceUntilIdle()
+        assertTrue("their kept mail moves at once", "sortInboxAgain i1" in engine.calls)
+        model.loadInboxSorting()
+        val mira = model.state.value.chosenSenders.single()
+        assertTrue(mira.address == "mira@example.com" && mira.inOther)
+        model.keepSender(mira, inOther = false)
+        assertEquals(listOf(false), model.state.value.chosenSenders.map { it.inOther })
+        // Picked again as it is: nothing is asked.
+        val now = model.state.value.chosenSenders.single()
+        model.keepSender(now, inOther = false)
+        assertEquals(2, engine.calls.count { it.startsWith("chooseSenderCategory") })
+        model.keepSender(now, inOther = null)
+        assertEquals("chooseSenderCategory mira@example.com null", engine.calls.last { it.startsWith("chooseSenderCategory") })
+        assertTrue(model.state.value.chosenSenders.isEmpty())
+    }
+
+    @Test fun theSampleKeepsItsRulesAsTheEngineDoes() {
+        val rules = SampleRules()
+        assertTrue(rules.set(SortingStrength.STRICT).receipts)
+        assertFalse(rules.set(SortedKind.RECEIPTS, false).receipts)
+        // Set as Balanced has it: it follows the strength again.
+        assertFalse(rules.set(SortingStrength.BALANCED).receipts)
+        assertTrue(rules.set(SortingStrength.STRICT).receipts)
+        assertFalse(rules.set(SortingStrength.RELAXED).lists)
+    }
+
+    @Test fun theSamplesSwitchesAndSendersAreItsAccounts() {
+        val engine = SampleEngine()
+        val mine = SampleData.personal.id
+        engine.setAccountFocused(mine, true)
+        assertTrue(engine.focusedInbox())
+        engine.setAccountFocused(mine, false)
+        assertFalse(engine.focusedInbox())
+        engine.makeSampleFocus()
+        assertTrue(engine.accounts().all { engine.inboxCategories(it.id).style == CategoryStyle.IMPORTANT_OTHER })
+        val chosen = engine.chosenSenders()
+        assertEquals(listOf(false, true), chosen.map { it.inOther })
+        assertTrue("$chosen", chosen.all { it.accountId == mine && it.name.isNotEmpty() })
+        val elena = SampleData.elena.address
+        assertEquals(listOf(elena), engine.cachedThreads(mine, Mailbox.Priority).map { it.senderAddress })
+        // A sender chosen goes there with every kind of mail left in Focused too.
+        for (kind in SortedKind.entries) engine.setGoesToOther(kind, false)
+        engine.chooseSenderCategory(mine, elena, InboxCategory.FORUMS)
+        assertEquals(listOf(elena), engine.cachedThreads(mine, Mailbox.Other).map { it.senderAddress })
+        assertTrue(engine.cachedThreads(mine, Mailbox.Priority).isEmpty())
     }
 }
