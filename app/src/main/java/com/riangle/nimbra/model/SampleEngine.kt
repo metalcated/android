@@ -784,7 +784,8 @@ class SampleEngine(
         return Label(SampleData.labelId(made), made)
     }
 
-    override fun renameLabel(accountId: String, labelId: String, name: String) = labelling.rename(accountId, labelId, name)
+    override fun renameLabel(accountId: String, labelId: String, name: String) =
+        synchronized(lock) { filterKeeper.follow(accountId, labelling.rename(accountId, labelId, name)) }
 
     override fun deleteLabel(accountId: String, labelId: String) = labelling.delete(accountId, labelId)
 

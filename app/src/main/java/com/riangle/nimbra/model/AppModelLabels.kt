@@ -74,7 +74,8 @@ suspend fun AppModel.createLabel(name: String, accountId: String): MailLabel? {
 /**
  * Renames a label by its path, here and on the server: "Parent/Name" moves it inside Parent,
  * a name without "/" to the top. The labels inside it move along, on every kind of account
- * (the engine renames them, and lists the labels again). Whether it was renamed. Network.
+ * (the engine renames them, and lists the labels again), and the account's filters follow.
+ * Whether it was renamed. Network.
  */
 suspend fun AppModel.renameLabel(label: MailLabel, name: String, accountId: String): Boolean {
     val trimmed = name.trim()
@@ -89,6 +90,7 @@ suspend fun AppModel.renameLabel(label: MailLabel, name: String, accountId: Stri
         LabelTree.renamed(old.name, label.name, trimmed)?.let { new -> ids[new]?.let { old.id to it } }
     }.toMap()
     changeRows(accountId) { row -> row.copy(labels = row.labels.map { moved[it] ?: it }) }
+    if (accountId in _state.value.filters) showFilters()
     return true
 }
 

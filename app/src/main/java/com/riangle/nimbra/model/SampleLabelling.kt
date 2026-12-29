@@ -52,11 +52,13 @@ internal class SampleLabelling(
         list.firstOrNull { it.equals(name, ignoreCase = true) } ?: name.also { list += it }
     }
 
-    /** Renames a label; the labels inside it move along, as the engine moves them. */
-    fun rename(accountId: String, labelId: String, name: String) = synchronized(lock) {
+    /** Renames a label; the labels inside it move along, as the engine moves them. Gives back each one's new id, by its old. */
+    fun rename(accountId: String, labelId: String, name: String): Map<String, String> = synchronized(lock) {
         val old = find(accountId, labelId)
+        val ids = names[accountId].orEmpty().mapNotNull { was -> LabelTree.renamed(was, old, name)?.let { SampleData.labelId(was) to SampleData.labelId(it) } }
         names[accountId] = names[accountId].orEmpty().map { LabelTree.renamed(it, old, name) ?: it }.toMutableList()
         relabelAll(accountId) { LabelTree.renamed(it, old, name) ?: it }
+        ids.toMap()
     }
 
     fun delete(accountId: String, labelId: String) = synchronized(lock) {

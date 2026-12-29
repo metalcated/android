@@ -47,6 +47,9 @@
     <string name="filters_words">Has the words</string>
     <!-- A filter looks for mail with a file. -->
     <string name="filters_attachment">Has an attachment</string>
+    <!-- The same two, the other way around: mail with none of the words after it, and mail with no file. -->
+    <string name="filters_without_words">Doesn\'t have the words</string>
+    <string name="filters_no_attachment">Has no attachment</string>
     <!-- In a filter's empty From field. -->
     <string name="filters_from_placeholder">Name, address or domain</string>
     <!-- In a filter's empty To or Subject field. -->
@@ -140,6 +143,13 @@
     <string name="filters_how_ends">ends with</string>
     <!-- A regular expression. -->
     <string name="filters_how_pattern">matches pattern</string>
+    <!-- The same, the other way around. -->
+    <string name="filters_how_has_not">doesn\'t contain</string>
+    <string name="filters_how_is_not">is not</string>
+    <string name="filters_how_at_not">is not at</string>
+    <string name="filters_how_starts_not">doesn\'t start with</string>
+    <string name="filters_how_ends_not">doesn\'t end with</string>
+    <string name="filters_how_pattern_not">doesn\'t match pattern</string>
     <!-- A filter's page, over two or more lines: all of them must match, or one is enough. -->
     <string name="filters_all_of">All of these</string>
     <string name="filters_any_of">Any of these</string>

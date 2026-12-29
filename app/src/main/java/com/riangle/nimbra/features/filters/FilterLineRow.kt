@@ -66,6 +66,8 @@ import com.riangle.nimbra.design.RowDivider
 import com.riangle.nimbra.model.FilterField
 import com.riangle.nimbra.model.FilterForm
 import com.riangle.nimbra.model.FilterFormLine
+import com.riangle.nimbra.model.isNot
+import com.riangle.nimbra.model.plain
 
 /**
  * A line of a filter's page (iOS: FilterLineRow): its field and how it is compared, × that
@@ -76,20 +78,20 @@ import com.riangle.nimbra.model.FilterFormLine
 @Composable
 internal fun FilterLineRow(form: FilterForm, line: FilterFormLine, isFirst: Boolean) {
     val colors = NimbraTheme.colors
-    val label = stringResource(line.field.label)
+    val label = stringResource(line.field.label(line.how))
     val isAttachment = line.field == FilterField.Attachment
     Box(Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth()) {
             if (!isFirst) RowDivider()
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Row(Modifier.weight(1f).padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(label, style = NimbraTextStyle.SubheadMedium.style, color = colors.textPrimary)
-                    if (line.field.hows.size > 1) HowMenu(form, line)
+                    if (!line.field.saysHow) Text(label, style = NimbraTextStyle.SubheadMedium.style, color = colors.textPrimary)
+                    HowMenu(form, line)
                 }
                 RemoveLine(form, line, label)
             }
             if (!isAttachment) Box(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp)) { Values(form, line, label) }
-            val bad = form.badPattern?.takeIf { line.how == RuleHow.PATTERN && it.pattern in line.all }
+            val bad = form.badPattern?.takeIf { line.how.plain == RuleHow.PATTERN && it.pattern in line.all }
             if (bad != null) {
                 Text(
                     stringResource(R.string.filters_bad_pattern, bad.why),
@@ -116,10 +118,12 @@ internal fun FilterLineRow(form: FilterForm, line: FilterFormLine, isFirst: Bool
     }
 }
 
-/** How the line is compared, beside its name: a tap lists the ways its field has. */
+/** How the line is compared, beside its name, or for a field whose name says how, in place of it ("Has an attachment"): a tap lists the ways its field has. */
 @Composable
 private fun HowMenu(form: FilterForm, line: FilterFormLine) {
     val colors = NimbraTheme.colors
+    val saysHow = line.field.saysHow
+    fun name(how: RuleHow) = if (saysHow) line.field.label(how) else how.label
     var open by remember { mutableStateOf(false) }
     Box {
         Row(
@@ -127,14 +131,14 @@ private fun HowMenu(form: FilterForm, line: FilterFormLine) {
                 .heightIn(min = 44.dp)
                 .clip(TagShape)
                 .clickable(role = Role.DropdownList) { open = true }
-                .padding(horizontal = 6.dp),
+                .padding(start = if (saysHow) 0.dp else 6.dp, end = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(3.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(stringResource(line.how.label), style = NimbraTextStyle.Subhead.style, color = colors.accent)
+            Text(stringResource(name(line.how)), style = (if (saysHow) NimbraTextStyle.SubheadMedium else NimbraTextStyle.Subhead).style, color = colors.accent)
             Icon(NimbraIcon.Down, size = 14.dp, tint = colors.accent)
         }
-        ChoiceMenu(open, { open = false }, line.field.hows.map { it to stringResource(it.label) }, chosen = line.how) { form.compare(line, it) }
+        ChoiceMenu(open, { open = false }, line.field.hows.map { it to stringResource(name(it)) }, chosen = line.how) { form.compare(line, it) }
     }
 }
 
@@ -208,7 +212,7 @@ private fun Values(form: FilterForm, line: FilterFormLine, label: String) {
                         capitalization = KeyboardCapitalization.None,
                         autoCorrectEnabled = false,
                         // No keyboard of addresses has a pattern's marks.
-                        keyboardType = if (line.field.isPeople && line.how != RuleHow.PATTERN) KeyboardType.Email else KeyboardType.Text,
+                        keyboardType = if (line.field.isPeople && line.how.plain != RuleHow.PATTERN) KeyboardType.Email else KeyboardType.Text,
                         imeAction = ImeAction.Done,
                     ),
                     // Return adds what is typed; with nothing typed, the keyboard goes.
@@ -238,11 +242,11 @@ private fun Values(form: FilterForm, line: FilterFormLine, label: String) {
 
 private fun placeholder(line: FilterFormLine): Int = when {
     line.values.isNotEmpty() -> R.string.filters_another
-    line.how == RuleHow.PATTERN -> R.string.filters_pattern_placeholder
-    line.how == RuleHow.AT -> R.string.filters_domain_placeholder
+    line.how.plain == RuleHow.PATTERN -> R.string.filters_pattern_placeholder
+    line.how.plain == RuleHow.AT -> R.string.filters_domain_placeholder
     line.field.isPeople -> R.string.filters_from_placeholder
     line.field == FilterField.Words -> R.string.filters_words_placeholder
-    line.field == FilterField.Subject && !line.isException -> R.string.filters_any
+    line.field == FilterField.Subject && !line.isException && !line.how.isNot -> R.string.filters_any
     else -> R.string.filters_text_placeholder
 }
 

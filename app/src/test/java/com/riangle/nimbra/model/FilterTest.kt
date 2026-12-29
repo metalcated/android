@@ -14,6 +14,7 @@ import com.riangle.nimbra.core.RuleField
 import com.riangle.nimbra.core.RuleHow
 import com.riangle.nimbra.core.RuleOffer
 import com.riangle.nimbra.core.SuggestedCondition
+import com.riangle.nimbra.engine.MailEngine
 import com.riangle.nimbra.model.FakeEngine.Companion.gmail
 import com.riangle.nimbra.model.FakeEngine.Companion.imap
 import com.riangle.nimbra.model.FakeEngine.Companion.message
@@ -232,6 +233,48 @@ class FilterTest {
         assertFalse(form.match.rule!!.any)
         form.compare(form.lines[0], RuleHow.HAS)
         assertEquals(FilterMatch("from:shop.example -from:ana"), form.match)
+    }
+
+    @Test fun aLineTurnedAroundKeepsWhatIsInIt() = runTest {
+        val model = started(engine(), this)
+        model.newFilter("g1")
+        val form = model.form!!
+        form.type(form.lines[0], "ana, ben,")
+        form.compare(form.lines[0], RuleHow.HAS_NOT)
+        assertEquals(listOf("ana", "ben"), form.lines[0].all)
+        assertEquals(MailRule(any = false, `when` = listOf(RuleCondition(RuleField.FROM, RuleHow.HAS_NOT, listOf("ana", "ben"))), unless = emptyList()), form.match.rule)
+        // A pattern turned around is still one: it does not go back in the field.
+        form.add(FilterField.Subject)
+        form.compare(form.lines[1], RuleHow.PATTERN)
+        form.type(form.lines[1], "a|b")
+        form.keep(form.lines[1])
+        form.compare(form.lines[1], RuleHow.PATTERN_NOT)
+        assertEquals(listOf("a|b"), form.lines[1].values)
+        assertEquals("", form.lines[1].typed)
+        // No attachment: there is no field to put the cursor in.
+        form.add(FilterField.Attachment)
+        form.focus = null
+        form.compare(form.lines[2], RuleHow.HAS_NOT)
+        assertNull(form.focus)
+        assertEquals(RuleCondition(RuleField.ATTACHMENT, RuleHow.HAS_NOT, emptyList()), form.match.rule!!.`when`[2])
+    }
+
+    @Test fun theFiltersAreReadAgainOnceALabelTheyNameIsRenamed() = runTest {
+        val engine = engine()
+        fun to(label: String) = listOf(filter("from:cleo", id = "f1").copy(labelIds = listOf(label)))
+        engine.lists["g1"] = to("L1")
+        // The engine's filters follow the rename, whose label has another id then.
+        val server = object : MailEngine by engine {
+            override fun renameLabel(accountId: String, labelId: String, name: String) {
+                engine.lists[accountId] = to(name)
+            }
+        }
+        val model = model(server, this)
+        model.start()
+        model.showFilters()
+        assertEquals(listOf("L1"), model.state.value.filters["g1"]!!.single().labelIds)
+        assertTrue(model.renameLabel(MailLabel("L1", "Travel", 0), "Trips", "g1"))
+        assertEquals(listOf("Trips"), model.state.value.filters["g1"]!!.single().labelIds)
     }
 
     @Test fun aRuleOpenedAndSavedStaysTheSame() = runTest {
@@ -720,5 +763,20 @@ class FilterTest {
         assertEquals(7u, count(rule(linear, copy, any = true)))
         assertEquals(6u, count(rule(linear, copy, any = true, unless = listOf(linear))))
         assertTrue(engine.filterProblem(work, rule(copy.copy(values = listOf("(a")))) is FilterProblem.BadPattern)
+        // All but those, and it is enough by itself.
+        val all = count(rule(linear)) + count(rule(linear.copy(how = RuleHow.AT_NOT)))
+        assertTrue(all > 1u)
+        assertEquals(all, count(rule(copy)) + count(rule(copy.copy(how = RuleHow.PATTERN_NOT))))
+        assertNull(engine.filterProblem(work, rule(linear.copy(how = RuleHow.AT_NOT))))
+    }
+
+    @Test fun theSamplesFiltersFollowARenamedLabel() {
+        val engine = SampleEngine()
+        val work = SampleData.work.id
+        val finance = SampleData.labelId("Finance")
+        assertTrue(engine.filters(work).any { finance in it.labelIds })
+        engine.renameLabel(work, finance, "Money")
+        val now = engine.filters(work).flatMap { it.labelIds }
+        assertTrue(SampleData.labelId("Money") in now && finance !in now)
     }
 }

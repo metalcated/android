@@ -10,6 +10,7 @@ import com.riangle.nimbra.model.FilterField
 import com.riangle.nimbra.model.FilterLine
 import com.riangle.nimbra.model.FilterSearch
 import com.riangle.nimbra.model.MailLabel
+import com.riangle.nimbra.model.isNot
 
 /** The field's name. */
 val FilterField.label: Int
@@ -26,6 +27,13 @@ val FilterField.label: Int
         FilterField.Words -> R.string.filters_words
     }
 
+/** The field's name in a line; one that says how it is compared, the other way around too. */
+fun FilterField.label(how: RuleHow): Int = when {
+    how.isNot && this == FilterField.Attachment -> R.string.filters_no_attachment
+    how.isNot && this == FilterField.Words -> R.string.filters_without_words
+    else -> label
+}
+
 /** How a line's values are compared, after its field's name: "From contains". */
 val RuleHow.label: Int
     get() = when (this) {
@@ -35,6 +43,12 @@ val RuleHow.label: Int
         RuleHow.STARTS -> R.string.filters_how_starts
         RuleHow.ENDS -> R.string.filters_how_ends
         RuleHow.PATTERN -> R.string.filters_how_pattern
+        RuleHow.HAS_NOT -> R.string.filters_how_has_not
+        RuleHow.IS_NOT -> R.string.filters_how_is_not
+        RuleHow.AT_NOT -> R.string.filters_how_at_not
+        RuleHow.STARTS_NOT -> R.string.filters_how_starts_not
+        RuleHow.ENDS_NOT -> R.string.filters_how_ends_not
+        RuleHow.PATTERN_NOT -> R.string.filters_how_pattern_not
     }
 
 /** Several of a line's values: any is enough. */
@@ -55,9 +69,9 @@ internal fun matchInWords(filter: MailFilter): String {
 
 @Composable
 private fun inWords(line: FilterLine): String {
-    val label = stringResource(line.field.label)
+    val label = stringResource(line.field.label(line.how))
     return when {
-        line.field == FilterField.Words -> either(line.values)
+        line.field == FilterField.Words -> if (line.how.isNot) "$label ${either(line.values)}" else either(line.values)
         line.field == FilterField.Attachment -> label
         line.how == RuleHow.HAS -> "$label ${either(line.values)}"
         else -> "$label ${stringResource(line.how.label)} ${either(line.values)}"

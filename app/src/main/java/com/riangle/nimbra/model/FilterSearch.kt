@@ -19,24 +19,60 @@ enum class FilterField(val key: String?, val rule: RuleField) {
     /** It is about people. */
     val isPeople: Boolean get() = this == From || this == To || this == Cc || this == Recipient
 
-    /** The ways it is compared, the usual one first, as the engine's `rule_hows` has them. */
+    /** Its name says how it is compared ("Has an attachment", "Has no attachment"). */
+    val saysHow: Boolean get() = this == Attachment || this == Words
+
+    /** The ways it is compared, the usual one first and each before its opposite, as the engine's `rule_hows` has them. */
     val hows: List<RuleHow>
-        get() = when (this) {
-            From, To, Cc, Recipient -> RuleHow.entries
-            Subject, File -> RuleHow.entries - RuleHow.AT
-            Body, Text -> listOf(RuleHow.HAS, RuleHow.PATTERN)
-            Attachment, Words -> listOf(RuleHow.HAS)
+        get() {
+            val plain = RuleHow.entries.filterNot { it.isNot }
+            return when (this) {
+                From, To, Cc, Recipient -> plain
+                Subject, File -> plain - RuleHow.AT
+                Body, Text -> listOf(RuleHow.HAS, RuleHow.PATTERN)
+                Attachment, Words -> listOf(RuleHow.HAS)
+            }.flatMap { listOf(it, it.opposite) }
         }
 }
 
-/** One line of a filter: any of [values], compared as [how] says, is enough; for an exception ([isException]), none may be there. */
+/** The other way around: "doesn't contain" for "contains", and back. */
+val RuleHow.opposite: RuleHow
+    get() = when (this) {
+        RuleHow.HAS -> RuleHow.HAS_NOT
+        RuleHow.IS -> RuleHow.IS_NOT
+        RuleHow.AT -> RuleHow.AT_NOT
+        RuleHow.STARTS -> RuleHow.STARTS_NOT
+        RuleHow.ENDS -> RuleHow.ENDS_NOT
+        RuleHow.PATTERN -> RuleHow.PATTERN_NOT
+        RuleHow.HAS_NOT -> RuleHow.HAS
+        RuleHow.IS_NOT -> RuleHow.IS
+        RuleHow.AT_NOT -> RuleHow.AT
+        RuleHow.STARTS_NOT -> RuleHow.STARTS
+        RuleHow.ENDS_NOT -> RuleHow.ENDS
+        RuleHow.PATTERN_NOT -> RuleHow.PATTERN
+    }
+
+/** It asks for what mail must not have. */
+val RuleHow.isNot: Boolean
+    get() = when (this) {
+        RuleHow.HAS, RuleHow.IS, RuleHow.AT, RuleHow.STARTS, RuleHow.ENDS, RuleHow.PATTERN -> false
+        RuleHow.HAS_NOT, RuleHow.IS_NOT, RuleHow.AT_NOT, RuleHow.STARTS_NOT, RuleHow.ENDS_NOT, RuleHow.PATTERN_NOT -> true
+    }
+
+/** How it compares, whichever way around. */
+val RuleHow.plain: RuleHow get() = if (isNot) opposite else this
+
+/**
+ * One line of a filter: any of [values], compared as [how] says, is enough, or for one that says
+ * not ([isNot]), none may be there; an exception ([isException]) leaves alone what matches it.
+ */
 data class FilterLine(
     val field: FilterField, val values: List<String> = emptyList(), val how: RuleHow = RuleHow.HAS, val isException: Boolean = false,
 ) {
     /** Nothing asked yet: it is left out. */
     val isEmpty: Boolean get() = this.field != FilterField.Attachment && values.isEmpty()
 
-    /** A search has a word for it; else only a rule does. */
+    /** A search has a word for it; else only a rule does. What mail must not have is a rule too: a search would bring it back as an exception. */
     val isSearch: Boolean get() = how == RuleHow.HAS && this.field != FilterField.Body && this.field != FilterField.Text
 }
 
@@ -113,13 +149,13 @@ object FilterSearch {
      * A pattern is one, as it is.
      */
     fun values(field: FilterField, typed: String, how: RuleHow = RuleHow.HAS): List<String> {
-        if (how == RuleHow.PATTERN) return listOf(typed.trim()).filter { it.isNotEmpty() }
+        if (how.plain == RuleHow.PATTERN) return listOf(typed.trim()).filter { it.isNotEmpty() }
         return split(typed).map { if (field == FilterField.Words) asWords(it) else plain(it) }.filter { it.isNotEmpty() }.distinct()
     }
 
     /** A comma or OR after a value being typed: it is one now. Not inside quotes still open, nor in a pattern. */
     fun endsValue(typed: String, how: RuleHow = RuleHow.HAS): Boolean =
-        how != RuleHow.PATTERN && typed.count { it == '"' } % 2 == 0 && split(typed).size > 1
+        how.plain != RuleHow.PATTERN && typed.count { it == '"' } % 2 == 0 && split(typed).size > 1
 
     /** Bare when it can be, in quotes when it has spaces or would read as something else. */
     private fun quoted(value: String): String {
@@ -196,12 +232,12 @@ object FilterSearch {
         return FilterAsk(rule.`when`.flatMap { lines(it, isAlone = any) } + rule.unless.flatMap { lines(it, isAlone = true) }.map { it.copy(isException = true) }, any)
     }
 
-    /** A rule's [condition] as a line. Its words are a search: several of them, side by side, are lines of their own, unless it must stay one ([isAlone]). */
+    /** A rule's [condition] as a line. Its words are a search: several of them, side by side, are lines of their own, unless it must stay one ([isAlone], or mail must not have them). */
     private fun lines(condition: RuleCondition, isAlone: Boolean): List<FilterLine> {
         val field = FilterField.entries.first { it.rule == condition.field }
         if (field != FilterField.Words) return listOf(FilterLine(field, condition.values, condition.how))
         val searches = condition.values.map { groups(tokens(collapsed(it))) }
-        if (!isAlone && searches.size == 1) return searches.single().map(::line)
+        if (!isAlone && condition.how == RuleHow.HAS && searches.size == 1) return searches.single().map(::line)
         val values = searches.flatMapIndexed { index, groups ->
             val group = groups.singleOrNull()
             when {
@@ -211,7 +247,7 @@ object FilterSearch {
                 else -> listOf(groups.flatten().joinToString(" AND ") { it.raw })
             }
         }
-        return listOf(FilterLine(field, values.distinct()))
+        return listOf(FilterLine(field, values.distinct(), condition.how))
     }
 
     private fun line(group: List<Token>): FilterLine =
