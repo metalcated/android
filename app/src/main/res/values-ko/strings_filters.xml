@@ -54,7 +54,7 @@
     <string name="filters_or">또는</string>
     <string name="filters_and">그리고</string>
     <string name="filters_anyone">%1$s의 모든 사람</string>
-    <string name="filters_kept">Nimbra가 닫혀 있는 동안 도착한 메일은 다음에 열 때 분류됩니다. 필터는 이 기기에 저장됩니다.</string>
+    <string name="filters_kept">Mirador가 닫혀 있는 동안 도착한 메일은 다음에 열 때 분류됩니다. 필터는 이 기기에 저장됩니다.</string>
     <string name="filters_newest">가장 최근 메일입니다. 내가 보낸 메일은 필터링되지 않습니다.</string>
     <string name="filters_created">필터를 만들었습니다</string>
     <string name="filters_saved">필터를 저장했습니다</string>

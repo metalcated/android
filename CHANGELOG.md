@@ -1,6 +1,8 @@
-# Nimbra for Android changelog
+# Mirador for Android changelog
 
-What changes in the Android app. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The mail engine has its own, in [nimbra-core](https://github.com/nimbra-mail/core/blob/main/CHANGELOG.md).
+What changes in the Android app. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The mail engine has its own, in [mirador-core](https://github.com/metalcated/mirador-core/blob/main/CHANGELOG.md).
+
+Mirador is a spin-off of [Nimbra](https://github.com/nimbra-mail/android). What was made before it took its own name is told here under Nimbra's.
 
 ## [Unreleased]
 
@@ -135,3 +137,7 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 - **A new app icon.** The eclipse rises from behind the envelope flap in a soft aurora, edge to edge in the icon's rounded square, light or dark to match your phone.
 - **The mail engine is up to date (core 0.1.83, from 0.1.68).** Address suggestions find names typed with or without their accents (eva finds Éva), more JMAP servers load their mail, and the engine is on the newest versions of its libraries: the encrypted mail store (SQLCipher 4.21), the mail parser and the HTTPS client. Your accounts, sign-ins and kept mail carry over as they are.
 - **Nimbra is free software under the GPL-3.0.** The source stays open, and so must any copy someone builds on it. You can use Nimbra, change it and share it freely.
+
+### Changed
+
+- **The app is now Mirador.** It has its own name and its own id (`dev.metalcated.mirador`), so it installs beside Nimbra and starts empty: Set up your phone, on your computer, brings your accounts over.

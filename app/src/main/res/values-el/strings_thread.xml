@@ -99,7 +99,7 @@
     <string name="delete_forever_message">Διαγράφεται οριστικά από τον διακομιστή. Αυτό δεν αναιρείται.</string>
     <string name="continue_word">Συνέχεια</string>
     <string name="one_more_permission">Μία ακόμη άδεια</string>
-    <string name="full_access_message">Η οριστική διαγραφή χρειάζεται πλήρη πρόσβαση στην αλληλογραφία Google, την οποία το Nimbra δεν ζητά μέχρι να χρειαστεί. Τίποτα δεν διαγράφεται μέχρι να την επιτρέψετε.</string>
+    <string name="full_access_message">Η οριστική διαγραφή χρειάζεται πλήρη πρόσβαση στην αλληλογραφία Google, την οποία το Mirador δεν ζητά μέχρι να χρειαστεί. Τίποτα δεν διαγράφεται μέχρι να την επιτρέψετε.</string>
     <string name="marked_done">Ολοκληρώθηκε</string>
     <string name="moved_to_trash">Μετακινήθηκε στον Κάδο</string>
     <string name="reported_as_spam">Αναφέρθηκε ως ανεπιθύμητο</string>
@@ -134,10 +134,10 @@
     <string name="shows_hidden_messages">Εμφανίζει τα κρυμμένα μηνύματα</string>
     <string name="full_link">Πλήρης σύνδεσμος</string>
     <string name="event_all_day">Ολοήμερο</string>
-    <string name="copy_nimbra_link">Αντιγραφή συνδέσμου Nimbra</string>
+    <string name="copy_mirador_link">Αντιγραφή συνδέσμου Mirador</string>
     <string name="link_copied">Ο σύνδεσμος αντιγράφηκε</string>
-    <string name="link_not_found">Το Nimbra δεν βρήκε αυτό το email στους λογαριασμούς σας.</string>
-    <string name="link_not_understood">Το Nimbra δεν μπορεί να ανοίξει αυτόν τον σύνδεσμο.</string>
+    <string name="link_not_found">Το Mirador δεν βρήκε αυτό το email στους λογαριασμούς σας.</string>
+    <string name="link_not_understood">Το Mirador δεν μπορεί να ανοίξει αυτόν τον σύνδεσμο.</string>
     <string name="more_files">+%1$s ακόμη</string>
     <plurals name="more_files_label">
         <item quantity="one">Εμφάνιση %d ακόμη συνημμένου</item>

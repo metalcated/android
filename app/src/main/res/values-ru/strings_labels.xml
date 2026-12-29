@@ -70,6 +70,6 @@
     <string name="always_show_in">Всегда показывать в…</string>
     <string name="category_automatic">Автоматически</string>
     <string name="sender_sorted">Письма от %1$s теперь попадают сюда: %2$s.</string>
-    <string name="sender_sorted_gmail">Nimbra попросит Gmail помещать письма от %1$s сюда: %2$s.</string>
-    <string name="sender_sorted_automatic">Nimbra снова сама сортирует письма от %1$s.</string>
+    <string name="sender_sorted_gmail">Mirador попросит Gmail помещать письма от %1$s сюда: %2$s.</string>
+    <string name="sender_sorted_automatic">Mirador снова сам сортирует письма от %1$s.</string>
 </resources>

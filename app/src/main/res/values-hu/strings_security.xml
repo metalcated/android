@@ -18,8 +18,8 @@
     <string name="sign">Aláírás</string>
     <string name="encrypt">Titkosítás</string>
     <string name="attach_my_public_key">Nyilvános kulcsom csatolása</string>
-    <string name="openpgp_encrypt_footnote">Csak azok a címzettek olvashatják el őket, akiknek az OpenPGP-kulcsa megvan a Nimbrában.</string>
-    <string name="smime_encrypt_footnote">Csak a tanúsítvánnyal rendelkező címzettek olvashatják el őket. A Nimbra akkor kapja meg egy címzett tanúsítványát, amikor az aláírt levelet küld Önnek.</string>
+    <string name="openpgp_encrypt_footnote">Csak azok a címzettek olvashatják el őket, akiknek az OpenPGP-kulcsa megvan a Miradorban.</string>
+    <string name="smime_encrypt_footnote">Csak a tanúsítvánnyal rendelkező címzettek olvashatják el őket. A Mirador akkor kapja meg egy címzett tanúsítványát, amikor az aláírt levelet küld Önnek.</string>
     <string name="remove_key">Eltávolítás</string>
     <string name="remove_certificate">Eltávolítás</string>
     <string name="remove_key_ask">Eltávolítja ennek a címnek az OpenPGP-kulcsát: %1$s?</string>
@@ -37,11 +37,11 @@
     <string name="certificate_file_footnote">Egy .p12 vagy .pfx fájl a tanúsítvánnyal és a titkos kulcsával.</string>
     <string name="no_key_on_clipboard">Nincs kulcs a vágólapon.</string>
     <string name="passphrase">Jelmondat</string>
-    <string name="passphrase_footnote">Ezt a kulcsot jelmondat védi. A Nimbra egyszer kéri el, és a kulcsot az Android Keystore-ban tárolja, a fájlt és a jelmondatát soha.</string>
-    <string name="certificate_password_footnote">A jelszó, amellyel a fájlt exportálták. A Nimbra a tanúsítványt az Android Keystore-ban tárolja, a fájlt és a jelszavát soha.</string>
+    <string name="passphrase_footnote">Ezt a kulcsot jelmondat védi. A Mirador egyszer kéri el, és a kulcsot az Android Keystore-ban tárolja, a fájlt és a jelmondatát soha.</string>
+    <string name="certificate_password_footnote">A jelszó, amellyel a fájlt exportálták. A Mirador a tanúsítványt az Android Keystore-ban tárolja, a fájlt és a jelszavát soha.</string>
     <string name="import_button">Importálás</string>
     <string name="make_key_ask">Létrehoz egy OpenPGP-kulcsot?</string>
-    <string name="make_key_detail">A Nimbra létrehoz egy kulcsot ehhez: %1$s, és ezen a telefonon az Android Keystore-ban tárolja. Utána készítsen róla biztonsági mentést, hogy ne vesszen el.</string>
+    <string name="make_key_detail">A Mirador létrehoz egy kulcsot ehhez: %1$s, és ezen a telefonon az Android Keystore-ban tárolja. Utána készítsen róla biztonsági mentést, hogy ne vesszen el.</string>
     <string name="key_unreadable">Ez a fájl nem OpenPGP-kulcs.</string>
     <string name="key_wrong_passphrase">Ez a jelmondat nem oldja fel a kulcsot.</string>
     <string name="key_no_secret">Ez egy nyilvános kulcs. Importálja a titkos kulcsot az aláíráshoz és a titkosított levelek olvasásához.</string>
@@ -61,10 +61,10 @@
     <string name="key_file_not_saved">A fájlt nem sikerült menteni.</string>
     <string name="keys">Kulcsok</string>
     <string name="peoples_keys">Mások OpenPGP-kulcsai</string>
-    <string name="peoples_keys_footnote">A kulcsok, amelyekkel a Nimbra titkosítja a másoknak küldött leveleket, és ellenőrzi az aláírásaikat.</string>
+    <string name="peoples_keys_footnote">A kulcsok, amelyekkel a Mirador titkosítja a másoknak küldött leveleket, és ellenőrzi az aláírásaikat.</string>
     <string name="import_a_public_key">Nyilvános kulcs importálása</string>
     <string name="no_keys_yet">Még nincsenek kulcsok</string>
-    <string name="no_keys_yet_footnote">A Nimbra akkor ad hozzá egyet, amikor Ön importálja, írás közben megtalálja, vagy egy üzenetből hozzáadja.</string>
+    <string name="no_keys_yet_footnote">A Mirador akkor ad hozzá egyet, amikor Ön importálja, írás közben megtalálja, vagy egy üzenetből hozzáadja.</string>
     <plurals name="keys_added">
         <item quantity="one">%1$d kulcs hozzáadva.</item>
         <item quantity="other">%1$d kulcs hozzáadva.</item>
@@ -84,7 +84,7 @@
     <string name="mark_as_verified">Megjelölés ellenőrzöttként</string>
     <string name="verify_footnote">Vesse össze ezt az ujjlenyomatot vele: %1$s. Kérje meg, hogy olvassa fel Önnek a sajátját, személyesen vagy hívásban. Csak akkor jelölje ellenőrzöttnek, ha minden csoport egyezik.</string>
     <string name="remove_book_key_ask">Eltávolítja ennek a címnek a kulcsát: %1$s?</string>
-    <string name="remove_book_key_footnote">Nem lehet titkosítani a leveleket ide: %1$s, amíg a Nimbrának nem lesz újra kulcsa ehhez a címhez.</string>
+    <string name="remove_book_key_footnote">Nem lehet titkosítani a leveleket ide: %1$s, amíg a Miradornak nem lesz újra kulcsa ehhez a címhez.</string>
     <string name="key_changed">Ez a kulcs megváltozott</string>
     <string name="key_changed_detail">Megváltozott ennek a címnek az OpenPGP-kulcsa: %1$s. Mielőtt megbízna benne, ellenőrizze a tulajdonosával, hogy az új ujjlenyomat az övé.</string>
     <string name="key_before">Korábban</string>
@@ -153,6 +153,6 @@
     <string name="search_keyserver">Keresés a keys.openpgp.org oldalon</string>
     <string name="key_search_failed">A keresés nem sikerült: %1$s</string>
     <string name="keys_found">A kulcsok megvannak. Most már titkosítva küldheti el az üzenetet.</string>
-    <string name="key_not_in_book">Ez a kulcs már nincs a Nimbrában.</string>
+    <string name="key_not_in_book">Ez a kulcs már nincs a Miradorban.</string>
     <string name="key_backup_file">titkos</string>
 </resources>

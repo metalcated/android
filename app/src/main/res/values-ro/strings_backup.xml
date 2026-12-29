@@ -7,7 +7,7 @@
     <string name="backup_saved_as">Salvat ca „%1$s”. Păstrați-l într-un loc sigur.</string>
     <string name="backup_could_not_save">„%1$s” nu a putut fi salvat: %2$s</string>
     <string name="backup_could_not_open">Nu a putut fi deschis: %1$s</string>
-    <string name="backup_too_large">Fișierul este prea mare pentru a fi un backup al setărilor Nimbra.</string>
+    <string name="backup_too_large">Fișierul este prea mare pentru a fi un backup al setărilor Mirador.</string>
     <string name="backup_imported">Importat din „%1$s”.</string>
     <string name="backup_imported_add_one">Importat din „%1$s”. Adăugați %2$s, apoi importați din nou pentru a recupera semnăturile sale.</string>
     <string name="backup_imported_add_many">Importat din „%1$s”. Adăugați %2$s, apoi importați din nou pentru a recupera semnăturile lor.</string>

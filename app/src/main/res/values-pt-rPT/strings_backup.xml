@@ -7,7 +7,7 @@
     <string name="backup_saved_as">Guardado como “%1$s”. Mantenha-o num local seguro.</string>
     <string name="backup_could_not_save">Não foi possível guardar “%1$s”: %2$s</string>
     <string name="backup_could_not_open">Não foi possível abri-lo: %1$s</string>
-    <string name="backup_too_large">Este ficheiro é demasiado grande para ser uma cópia de segurança das definições do Nimbra.</string>
+    <string name="backup_too_large">Este ficheiro é demasiado grande para ser uma cópia de segurança das definições do Mirador.</string>
     <string name="backup_imported">Importado de “%1$s”.</string>
     <string name="backup_imported_add_one">Importado de “%1$s”. Adicione %2$s e volte a importar para recuperar as respetivas assinaturas.</string>
     <string name="backup_imported_add_many">Importado de “%1$s”. Adicione %2$s e volte a importar para recuperar as respetivas assinaturas.</string>

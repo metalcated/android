@@ -65,20 +65,20 @@
     <string name="send_later_tomorrow_morning">Tomorrow morning</string>
     <string name="send_later_monday_morning">Monday morning</string>
     <string name="send_at">Send at</string>
-    <string name="send_later_note">Nimbra sends it from this phone at that time, or as soon as it can run after. Until then it waits in Drafts.</string>
+    <string name="send_later_note">Mirador sends it from this phone at that time, or as soon as it can run after. Until then it waits in Drafts.</string>
 
     <!-- Sending: the composer's notice and the toasts -->
     <string name="not_sent_because">Not sent: %1$s</string>
     <string name="sending">Sending…</string>
     <string name="message_sent">Message sent.</string>
     <string name="offline_sent_when_back">You’re offline. It’s sent when you’re back.</string>
-    <string name="offline_keep_open">You’re offline. Keep Nimbra open until it’s sent: it can’t be kept on this phone.</string>
+    <string name="offline_keep_open">You’re offline. Keep Mirador open until it’s sent: it can’t be kept on this phone.</string>
     <string name="may_already_be_sent">%1$s may already be sent: check Sent before sending it again.</string>
     <string name="was_not_sent">%1$s was not sent.</string>
     <string name="not_sent_signed_out">%1$s was not sent: its account was signed out. Sign in again to send it.</string>
     <string name="sent_which_was_waiting">Sent %1$s, which was waiting.</string>
-    <string name="still_being_written">%1$s was still being written when Nimbra quit.</string>
-    <string name="quit_before_keeping">%1$s was to be sent later, and Nimbra quit before keeping it.</string>
+    <string name="still_being_written">%1$s was still being written when Mirador quit.</string>
+    <string name="quit_before_keeping">%1$s was to be sent later, and Mirador quit before keeping it.</string>
     <string name="it_is_in_drafts">It is in Drafts.</string>
     <string name="it_is_kept_here">It is kept on this phone.</string>
     <string name="draft_held_offline">You’re offline. Your draft is kept on this phone and saved to Drafts when you’re back.</string>
@@ -94,8 +94,8 @@
         <item quantity="other">%d scheduled messages were sent.</item>
     </plurals>
     <!-- Added after a toast that mail was sent, when its copy is not in Sent yet (IMAP): kept and filed later, or not checked -->
-    <string name="sent_copy_later">Nimbra keeps a copy and files it in Sent when the server allows it.</string>
-    <string name="sent_copy_unconfirmed">Nimbra could not check that Sent has a copy.</string>
+    <string name="sent_copy_later">Mirador keeps a copy and files it in Sent when the server allows it.</string>
+    <string name="sent_copy_unconfirmed">Mirador could not check that Sent has a copy.</string>
     <!-- Scheduled messages whose server never answered: they may have gone, so they are not sent again by themselves -->
     <plurals name="scheduled_maybe_sent">
         <item quantity="one">A scheduled message may already be sent: check Sent before sending it again. It is in Drafts.</item>
@@ -150,6 +150,6 @@
     <string name="protection_not_for_address">The key or certificate on this phone is not for %1$s, so the message was not sent.</string>
     <!-- Send later: a message that was due but can't be protected as asked. The notification never names it -->
     <string name="held_send_title">A scheduled message was not sent</string>
-    <string name="held_send_body">Open Nimbra to see why.</string>
-    <string name="held_send_unreadable">Nimbra can’t read its draft on this phone.</string>
+    <string name="held_send_body">Open Mirador to see why.</string>
+    <string name="held_send_unreadable">Mirador can’t read its draft on this phone.</string>
 </resources>

@@ -7,7 +7,7 @@
     <string name="backup_saved_as">Zapisano jako „%1$s”. Przechowuj go w bezpiecznym miejscu.</string>
     <string name="backup_could_not_save">Nie udało się zapisać „%1$s”: %2$s</string>
     <string name="backup_could_not_open">Nie udało się go otworzyć: %1$s</string>
-    <string name="backup_too_large">Ten plik jest za duży, aby był kopią zapasową ustawień Nimbry.</string>
+    <string name="backup_too_large">Ten plik jest za duży, aby był kopią zapasową ustawień Miradora.</string>
     <string name="backup_imported">Zaimportowano z „%1$s”.</string>
     <string name="backup_imported_add_one">Zaimportowano z „%1$s”. Dodaj %2$s, a potem zaimportuj ponownie, aby przywrócić jego podpisy.</string>
     <string name="backup_imported_add_many">Zaimportowano z „%1$s”. Dodaj %2$s, a potem zaimportuj ponownie, aby przywrócić ich podpisy.</string>

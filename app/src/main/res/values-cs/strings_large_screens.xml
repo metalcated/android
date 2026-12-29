@@ -10,7 +10,7 @@
     <string name="reply_to">Odpovědět: %1$s</string>
     <string name="hide_list">Skrýt seznam</string>
     <string name="show_list">Zobrazit seznam</string>
-    <string name="welcome_subtitle_tablet">Nimbra se přihlašuje u tvého poskytovatele. Tvá pošta zůstane v tomto tabletu, zašifrovaná.</string>
+    <string name="welcome_subtitle_tablet">Mirador se přihlašuje u tvého poskytovatele. Tvá pošta zůstane v tomto tabletu, zašifrovaná.</string>
     <string name="keyboard_file">Soubor</string>
     <string name="keyboard_message">Zpráva</string>
     <string name="keyboard_mailbox">Schránka</string>

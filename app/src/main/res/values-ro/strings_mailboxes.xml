@@ -60,5 +60,5 @@
     <string name="category_newsletters">Buletine informative</string>
     <string name="category_other">Altele</string>
     <string name="inbox_categories_of">CATEGORIILE CĂSUȚEI DE INTRARE · %1$s</string>
-    <string name="messages_unavailable">Aceste e-mailuri nu sunt păstrate pe telefon, iar Nimbra nu le-a putut prelua acum.</string>
+    <string name="messages_unavailable">Aceste e-mailuri nu sunt păstrate pe telefon, iar Mirador nu le-a putut prelua acum.</string>
 </resources>

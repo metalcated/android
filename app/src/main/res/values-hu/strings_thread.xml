@@ -99,7 +99,7 @@
     <string name="delete_forever_message">Véglegesen törlődik a szerverről. Ez nem vonható vissza.</string>
     <string name="continue_word">Folytatás</string>
     <string name="one_more_permission">Még egy engedély</string>
-    <string name="full_access_message">A végleges törléshez teljes Google-levélhozzáférés kell, amelyet a Nimbra csak akkor kér, amikor szükség van rá. Semmi sem törlődik, amíg nem engedélyezi.</string>
+    <string name="full_access_message">A végleges törléshez teljes Google-levélhozzáférés kell, amelyet a Mirador csak akkor kér, amikor szükség van rá. Semmi sem törlődik, amíg nem engedélyezi.</string>
     <string name="marked_done">Késznek jelölve</string>
     <string name="moved_to_trash">A Kukába helyezve</string>
     <string name="reported_as_spam">Spamként bejelentve</string>
@@ -134,10 +134,10 @@
     <string name="shows_hidden_messages">Megjeleníti a rejtett üzeneteket</string>
     <string name="full_link">Teljes hivatkozás</string>
     <string name="event_all_day">Egész nap</string>
-    <string name="copy_nimbra_link">Nimbra-hivatkozás másolása</string>
+    <string name="copy_mirador_link">Mirador-hivatkozás másolása</string>
     <string name="link_copied">Hivatkozás másolva</string>
-    <string name="link_not_found">A Nimbra nem találta ezt az e-mailt a fiókjaiban.</string>
-    <string name="link_not_understood">A Nimbra nem tudja megnyitni ezt a hivatkozást.</string>
+    <string name="link_not_found">A Mirador nem találta ezt az e-mailt a fiókjaiban.</string>
+    <string name="link_not_understood">A Mirador nem tudja megnyitni ezt a hivatkozást.</string>
     <string name="more_files">+%1$s további</string>
     <plurals name="more_files_label">
         <item quantity="one">%d további melléklet megjelenítése</item>

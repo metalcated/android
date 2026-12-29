@@ -18,8 +18,8 @@
     <string name="sign">Signieren</string>
     <string name="encrypt">Verschlüsseln</string>
     <string name="attach_my_public_key">Meinen öffentlichen Schlüssel anhängen</string>
-    <string name="openpgp_encrypt_footnote">Nur Empfänger, deren OpenPGP-Schlüssel Nimbra hat, können sie lesen.</string>
-    <string name="smime_encrypt_footnote">Nur Empfänger mit einem Zertifikat können sie lesen. Nimbra hat das Zertifikat eines Empfängers, sobald er dir eine signierte E-Mail schickt.</string>
+    <string name="openpgp_encrypt_footnote">Nur Empfänger, deren OpenPGP-Schlüssel Mirador hat, können sie lesen.</string>
+    <string name="smime_encrypt_footnote">Nur Empfänger mit einem Zertifikat können sie lesen. Mirador hat das Zertifikat eines Empfängers, sobald er dir eine signierte E-Mail schickt.</string>
     <string name="remove_key">Entfernen</string>
     <string name="remove_certificate">Entfernen</string>
     <string name="remove_key_ask">OpenPGP-Schlüssel für %1$s entfernen?</string>
@@ -37,11 +37,11 @@
     <string name="certificate_file_footnote">Eine .p12- oder .pfx-Datei mit deinem Zertifikat und seinem privaten Schlüssel.</string>
     <string name="no_key_on_clipboard">In der Zwischenablage ist kein Schlüssel.</string>
     <string name="passphrase">Passphrase</string>
-    <string name="passphrase_footnote">Dieser Schlüssel ist mit einer Passphrase geschützt. Nimbra fragt einmal danach und bewahrt den Schlüssel im Android Keystore auf, nie die Datei oder ihre Passphrase.</string>
-    <string name="certificate_password_footnote">Das Passwort, mit dem die Datei exportiert wurde. Nimbra bewahrt das Zertifikat im Android Keystore auf, nie die Datei oder ihr Passwort.</string>
+    <string name="passphrase_footnote">Dieser Schlüssel ist mit einer Passphrase geschützt. Mirador fragt einmal danach und bewahrt den Schlüssel im Android Keystore auf, nie die Datei oder ihre Passphrase.</string>
+    <string name="certificate_password_footnote">Das Passwort, mit dem die Datei exportiert wurde. Mirador bewahrt das Zertifikat im Android Keystore auf, nie die Datei oder ihr Passwort.</string>
     <string name="import_button">Importieren</string>
     <string name="make_key_ask">OpenPGP-Schlüssel erstellen?</string>
-    <string name="make_key_detail">Nimbra erstellt einen Schlüssel für %1$s und bewahrt ihn im Android Keystore auf diesem Smartphone auf. Sichere ihn danach, damit du ihn nicht verlierst.</string>
+    <string name="make_key_detail">Mirador erstellt einen Schlüssel für %1$s und bewahrt ihn im Android Keystore auf diesem Smartphone auf. Sichere ihn danach, damit du ihn nicht verlierst.</string>
     <string name="key_unreadable">Diese Datei ist kein OpenPGP-Schlüssel.</string>
     <string name="key_wrong_passphrase">Mit dieser Passphrase lässt sich der Schlüssel nicht entsperren.</string>
     <string name="key_no_secret">Das ist ein öffentlicher Schlüssel. Importiere den geheimen Schlüssel, um zu signieren und verschlüsselte E-Mails zu lesen.</string>
@@ -61,10 +61,10 @@
     <string name="key_file_not_saved">Die Datei konnte nicht gespeichert werden.</string>
     <string name="keys">Schlüssel</string>
     <string name="peoples_keys">OpenPGP-Schlüssel anderer Personen</string>
-    <string name="peoples_keys_footnote">Die Schlüssel, mit denen Nimbra E-Mails an andere verschlüsselt und ihre Signaturen prüft.</string>
+    <string name="peoples_keys_footnote">Die Schlüssel, mit denen Mirador E-Mails an andere verschlüsselt und ihre Signaturen prüft.</string>
     <string name="import_a_public_key">Öffentlichen Schlüssel importieren</string>
     <string name="no_keys_yet">Noch keine Schlüssel</string>
-    <string name="no_keys_yet_footnote">Nimbra fügt einen hinzu, wenn du ihn importierst, ihn beim Schreiben findest oder ihn aus einer Nachricht hinzufügst.</string>
+    <string name="no_keys_yet_footnote">Mirador fügt einen hinzu, wenn du ihn importierst, ihn beim Schreiben findest oder ihn aus einer Nachricht hinzufügst.</string>
     <plurals name="keys_added">
         <item quantity="one">%1$d Schlüssel hinzugefügt.</item>
         <item quantity="other">%1$d Schlüssel hinzugefügt.</item>
@@ -84,7 +84,7 @@
     <string name="mark_as_verified">Als verifiziert markieren</string>
     <string name="verify_footnote">Vergleiche diesen Fingerabdruck mit %1$s. Bitte die Person, dir ihren vorzulesen, persönlich oder bei einem Anruf. Markiere den Schlüssel nur als verifiziert, wenn jede Gruppe übereinstimmt.</string>
     <string name="remove_book_key_ask">Schlüssel für %1$s entfernen?</string>
-    <string name="remove_book_key_footnote">E-Mails an %1$s können erst wieder verschlüsselt werden, wenn Nimbra wieder einen Schlüssel für diese Adresse hat.</string>
+    <string name="remove_book_key_footnote">E-Mails an %1$s können erst wieder verschlüsselt werden, wenn Mirador wieder einen Schlüssel für diese Adresse hat.</string>
     <string name="key_changed">Dieser Schlüssel hat sich geändert</string>
     <string name="key_changed_detail">Der OpenPGP-Schlüssel für %1$s hat sich geändert. Bevor du ihm vertraust, kläre mit der Person, ob der neue Fingerabdruck wirklich ihrer ist.</string>
     <string name="key_before">Vorher</string>
@@ -153,6 +153,6 @@
     <string name="search_keyserver">Auf keys.openpgp.org suchen</string>
     <string name="key_search_failed">Die Suche hat nicht funktioniert: %1$s</string>
     <string name="keys_found">Schlüssel gefunden. Du kannst die Nachricht jetzt verschlüsselt senden.</string>
-    <string name="key_not_in_book">Dieser Schlüssel ist nicht mehr in Nimbra.</string>
+    <string name="key_not_in_book">Dieser Schlüssel ist nicht mehr in Mirador.</string>
     <string name="key_backup_file">geheim</string>
 </resources>

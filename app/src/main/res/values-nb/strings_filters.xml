@@ -57,7 +57,7 @@
     <string name="filters_or">eller</string>
     <string name="filters_and">og</string>
     <string name="filters_anyone">Alle hos %1$s</string>
-    <string name="filters_kept">E-post som kommer mens Nimbra er lukket, sorteres neste gang du åpner den. Filtre lagres på denne enheten.</string>
+    <string name="filters_kept">E-post som kommer mens Mirador er lukket, sorteres neste gang du åpner den. Filtre lagres på denne enheten.</string>
     <string name="filters_newest">De nyeste. Din egen e-post filtreres aldri.</string>
     <string name="filters_created">Filter opprettet</string>
     <string name="filters_saved">Filter lagret</string>

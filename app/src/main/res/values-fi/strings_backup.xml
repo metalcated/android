@@ -7,7 +7,7 @@
     <string name="backup_saved_as">Tallennettu nimellä ”%1$s”. Säilytä se turvallisessa paikassa.</string>
     <string name="backup_could_not_save">Tiedostoa ”%1$s” ei voitu tallentaa: %2$s</string>
     <string name="backup_could_not_open">Sitä ei voitu avata: %1$s</string>
-    <string name="backup_too_large">Tämä tiedosto on liian suuri ollakseen Nimbran asetusten varmuuskopio.</string>
+    <string name="backup_too_large">Tämä tiedosto on liian suuri ollakseen Miradorin asetusten varmuuskopio.</string>
     <string name="backup_imported">Tuotu tiedostosta ”%1$s”.</string>
     <string name="backup_imported_add_one">Tuotu tiedostosta ”%1$s”. Lisää tili %2$s ja tuo sitten uudelleen palauttaaksesi sen allekirjoitukset.</string>
     <string name="backup_imported_add_many">Tuotu tiedostosta ”%1$s”. Lisää tilit %2$s ja tuo sitten uudelleen palauttaaksesi niiden allekirjoitukset.</string>

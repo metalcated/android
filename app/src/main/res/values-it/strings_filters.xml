@@ -60,7 +60,7 @@
     <string name="filters_or">o</string>
     <string name="filters_and">e</string>
     <string name="filters_anyone">Chiunque di %1$s</string>
-    <string name="filters_kept">La posta che arriva mentre Nimbra è chiuso viene ordinata alla prossima apertura. I filtri sono salvati su questo dispositivo.</string>
+    <string name="filters_kept">La posta che arriva mentre Mirador è chiuso viene ordinata alla prossima apertura. I filtri sono salvati su questo dispositivo.</string>
     <string name="filters_newest">I più recenti. La tua posta non viene mai filtrata.</string>
     <string name="filters_created">Filtro creato</string>
     <string name="filters_saved">Filtro salvato</string>

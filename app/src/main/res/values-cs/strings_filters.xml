@@ -63,7 +63,7 @@
     <string name="filters_or">nebo</string>
     <string name="filters_and">a</string>
     <string name="filters_anyone">Kdokoli z %1$s</string>
-    <string name="filters_kept">Pošta doručená, když je Nimbra zavřená, se roztřídí, až ji příště otevřeš. Filtry jsou uložené v tomto zařízení.</string>
+    <string name="filters_kept">Pošta doručená, když je Mirador zavřený, se roztřídí, až ho příště otevřeš. Filtry jsou uložené v tomto zařízení.</string>
     <string name="filters_newest">Nejnovější z nich. Tvoje vlastní pošta se nikdy nefiltruje.</string>
     <string name="filters_created">Filtr vytvořen</string>
     <string name="filters_saved">Filtr uložen</string>

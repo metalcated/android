@@ -10,7 +10,7 @@
     <string name="reply_to">%1$sに返信</string>
     <string name="hide_list">リストを隠す</string>
     <string name="show_list">リストを表示</string>
-    <string name="welcome_subtitle_tablet">Nimbraはご利用のプロバイダでサインインします。メールは暗号化されてこのタブレットに保存されます。</string>
+    <string name="welcome_subtitle_tablet">Miradorはご利用のプロバイダでサインインします。メールは暗号化されてこのタブレットに保存されます。</string>
     <string name="keyboard_file">ファイル</string>
     <string name="keyboard_message">メッセージ</string>
     <string name="keyboard_mailbox">メールボックス</string>

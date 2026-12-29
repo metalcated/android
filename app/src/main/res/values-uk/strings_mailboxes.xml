@@ -61,5 +61,5 @@
     <string name="category_newsletters">Розсилки</string>
     <string name="category_other">Інше</string>
     <string name="inbox_categories_of">КАТЕГОРІЇ ВХІДНИХ · %1$s</string>
-    <string name="messages_unavailable">Ці листи не зберігаються на телефоні, і Nimbra зараз не змогла їх отримати.</string>
+    <string name="messages_unavailable">Ці листи не зберігаються на телефоні, і Mirador зараз не зміг їх отримати.</string>
 </resources>

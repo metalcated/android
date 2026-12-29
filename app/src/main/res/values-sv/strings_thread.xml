@@ -99,7 +99,7 @@
     <string name="delete_forever_message">Den raderas från servern för alltid. Det går inte att ångra.</string>
     <string name="continue_word">Fortsätt</string>
     <string name="one_more_permission">En behörighet till</string>
-    <string name="full_access_message">Att radera för alltid kräver full e-poståtkomst från Google, som Nimbra inte ber om förrän det behövs. Inget raderas förrän du tillåter det.</string>
+    <string name="full_access_message">Att radera för alltid kräver full e-poståtkomst från Google, som Mirador inte ber om förrän det behövs. Inget raderas förrän du tillåter det.</string>
     <string name="marked_done">Markerad som klar</string>
     <string name="moved_to_trash">Flyttad till papperskorgen</string>
     <string name="reported_as_spam">Rapporterad som skräppost</string>
@@ -134,10 +134,10 @@
     <string name="shows_hidden_messages">Visar de dolda meddelandena</string>
     <string name="full_link">Hela länken</string>
     <string name="event_all_day">Heldag</string>
-    <string name="copy_nimbra_link">Kopiera Nimbra-länk</string>
+    <string name="copy_mirador_link">Kopiera Mirador-länk</string>
     <string name="link_copied">Länken har kopierats</string>
-    <string name="link_not_found">Nimbra hittade inte det mejlet i dina konton.</string>
-    <string name="link_not_understood">Nimbra kan inte öppna den länken.</string>
+    <string name="link_not_found">Mirador hittade inte det mejlet i dina konton.</string>
+    <string name="link_not_understood">Mirador kan inte öppna den länken.</string>
     <string name="more_files">+%1$s till</string>
     <plurals name="more_files_label">
         <item quantity="one">Visa %d bilaga till</item>

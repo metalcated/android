@@ -6,7 +6,7 @@
     <string name="notifications">Notifications</string>
     <string name="setting_on">On</string>
     <string name="setting_off">Off</string>
-    <string name="check_for_mail_footnote">Nimbra checks this often while it’s open. When it’s closed, Android decides when to check.</string>
+    <string name="check_for_mail_footnote">Mirador checks this often while it’s open. When it’s closed, Android decides when to check.</string>
     <string name="composing_header">COMPOSING</string>
     <string name="send_new_messages_from">Send new messages from</string>
     <string name="undo_send">Undo send</string>
@@ -43,16 +43,16 @@
     <string name="choose_a_picture">Choose a picture</string>
     <string name="remove_picture">Remove picture</string>
     <string name="sign_in_again_button">Sign in again</string>
-    <string name="google_signed_out_footnote">Google ended this account’s sign-in. Nimbra opens Google to sign in again.</string>
-    <string name="microsoft_signed_out_footnote">Microsoft ended this account’s sign-in. Nimbra opens Microsoft to sign in again.</string>
+    <string name="google_signed_out_footnote">Google ended this account’s sign-in. Mirador opens Google to sign in again.</string>
+    <string name="microsoft_signed_out_footnote">Microsoft ended this account’s sign-in. Mirador opens Microsoft to sign in again.</string>
     <string name="microsoft_photo_title">Show your Microsoft photo</string>
     <string name="microsoft_photo_detail">Sign in again so Microsoft shares it. Until then, you can choose a picture of your own.</string>
     <string name="remove_account">Remove account</string>
     <string name="remove_account_footnote">Mail kept on this phone for this account is deleted. It stays on the server.</string>
     <string name="remove_account_title">Remove %1$s?</string>
-    <string name="remove_account_message">Nimbra signs out of it and deletes its mail from this phone. Its mail on the server, and your other accounts, stay as they are.</string>
-    <string name="picture_unreadable">Nimbra could not read that file. Choose another picture.</string>
-    <string name="picture_unopened">Nimbra could not open that file. Choose another picture.</string>
+    <string name="remove_account_message">Mirador signs out of it and deletes its mail from this phone. Its mail on the server, and your other accounts, stay as they are.</string>
+    <string name="picture_unreadable">Mirador could not read that file. Choose another picture.</string>
+    <string name="picture_unopened">Mirador could not open that file. Choose another picture.</string>
 
     <string name="signatures_header">SIGNATURES</string>
     <string name="default_value">Default</string>
@@ -134,7 +134,7 @@
     <string name="notifications_all_folders_badge_footnote">One for each new conversation in your inboxes and your own folders and labels, with the sender and subject. Never Spam, Trash or Sent, and blocked senders never notify. The badge counts your own folders and labels too.</string>
     <string name="from_header">FROM</string>
     <string name="notification_buttons_header">NOTIFICATION BUTTONS</string>
-    <string name="notification_actions_footnote">Press a notification to use its buttons without opening Nimbra.</string>
+    <string name="notification_actions_footnote">Press a notification to use its buttons without opening Mirador.</string>
 
     <!-- 08 · Settings · Appearance. -->
     <string name="theme_header">THEME</string>
@@ -220,9 +220,9 @@
     <string name="clear_kept_mail_title">Clear mail kept on this phone?</string>
     <string name="clear">Clear</string>
     <string name="clear_footnote">Your mail stays on the server and downloads again as needed.</string>
-    <string name="clear_footnote_contacts">Your mail stays on the server and downloads again as needed. What Nimbra keeps from Contacts is deleted too, and Contacts is turned off.</string>
-    <string name="clear_message">Nimbra deletes its copy of your mail from this phone. Your mail stays on the server and downloads again as needed. Blocked senders, address suggestions and profile pictures are deleted too.</string>
-    <string name="clear_message_contacts">Nimbra deletes its copy of your mail from this phone. Your mail stays on the server and downloads again as needed. Blocked senders, address suggestions and profile pictures are deleted too. What Nimbra keeps from Contacts is deleted too, and Contacts is turned off.</string>
+    <string name="clear_footnote_contacts">Your mail stays on the server and downloads again as needed. What Mirador keeps from Contacts is deleted too, and Contacts is turned off.</string>
+    <string name="clear_message">Mirador deletes its copy of your mail from this phone. Your mail stays on the server and downloads again as needed. Blocked senders, address suggestions and profile pictures are deleted too.</string>
+    <string name="clear_message_contacts">Mirador deletes its copy of your mail from this phone. Your mail stays on the server and downloads again as needed. Blocked senders, address suggestions and profile pictures are deleted too. What Mirador keeps from Contacts is deleted too, and Contacts is turned off.</string>
     <string name="contacts_header">CONTACTS</string>
     <string name="contacts">Contacts</string>
     <string name="contacts_detail">Suggests addresses, finds people in search and shows their photos, from the contacts on this phone. Nothing is sent anywhere.</string>
@@ -232,28 +232,29 @@
         <item quantity="one">%d contact with an email address.</item>
         <item quantity="other">%d contacts with an email address.</item>
     </plurals>
-    <string name="contacts_not_allowed">Nimbra is not allowed to read your contacts. You can allow it in Settings.</string>
+    <string name="contacts_not_allowed">Mirador is not allowed to read your contacts. You can allow it in Settings.</string>
     <string name="open_settings">Open Settings</string>
     <string name="contacts_read_failed">Your contacts could not be read.</string>
     <string name="try_again_title">Try Again</string>
     <string name="contacts_unavailable">Contacts is not available on this phone.</string>
     <string name="usage_header">USAGE</string>
     <string name="usage_counts">Anonymous usage counts</string>
-    <string name="usage_counts_footnote">Each time Nimbra opens it sends one count with the app and Android versions: no ID, no address, nothing about your mail. It tells us how many people use Nimbra.</string>
+    <string name="usage_counts_footnote">Each time Mirador opens it sends one count with the app and Android versions: no ID, no address, nothing about your mail. It tells us how many people use Mirador.</string>
     <string name="fact_encrypted">Encrypted on this phone</string>
     <string name="fact_encrypted_detail">Mail is locked with a key sealed by the Android Keystore.</string>
     <string name="fact_sign_ins">Sign-ins in the Keystore</string>
     <string name="fact_sign_ins_detail">Passwords and sign-ins are sealed with a key that never leaves the Android Keystore.</string>
     <string name="fact_only_needs">Only what it needs</string>
-    <string name="fact_only_needs_detail">Nimbra asks to read, organize and send. Deleting forever asks once.</string>
+    <string name="fact_only_needs_detail">Mirador asks to read, organize and send. Deleting forever asks once.</string>
     <string name="fact_shown_safely">Mail is shown safely</string>
-    <string name="fact_shown_safely_detail">Scripts never run and web links open outside Nimbra. Remote images, which can tell senders you opened their mail, are your choice in Settings › Appearance.</string>
+    <string name="fact_shown_safely_detail">Scripts never run and web links open outside Mirador. Remote images, which can tell senders you opened their mail, are your choice in Settings › Appearance.</string>
 
     <!-- 08 · Settings · About. -->
     <string name="version_and_engine">Version %1$s · Engine %2$s</string>
     <string name="visit_website">Visit website</string>
     <string name="privacy">Privacy</string>
     <string name="terms">Terms</string>
+    <string name="based_on">Based on Nimbra, © 2026 Luan Gjokaj.</string>
 
     <!-- Swipe Actions (iOS: SettingsView) -->
     <string name="swipe_actions_header">SWIPE ACTIONS</string>
@@ -299,7 +300,7 @@
     <string name="always_in_other">Always in Other</string>
     <!-- Settings › Notifications › Notification sound (iOS: NotificationSoundOption). -->
     <string name="notification_sound">Notification sound</string>
-    <string name="sound_nimbra_chime">Nimbra Chime (Default)</string>
+    <string name="sound_mirador_chime">Mirador Chime (Default)</string>
     <string name="sound_classic_bell">Classic Bell</string>
     <string name="sound_gentle_ping">Gentle Ping</string>
     <string name="sound_subtle_chord">Subtle Chord</string>
@@ -307,8 +308,8 @@
     <!-- An account's page: turning it off, Always Bcc -->
     <string name="turn_off_account">Turn off this account</string>
     <string name="turn_on_account">Turn on this account</string>
-    <string name="turn_off_account_footnote">Nimbra stops checking it and leaves it out of your inboxes. Its sign-in and mail stay on this phone.</string>
-    <string name="account_off_footnote">Nimbra isn’t checking this account. Its sign-in and mail are still on this phone.</string>
+    <string name="turn_off_account_footnote">Mirador stops checking it and leaves it out of your inboxes. Its sign-in and mail stay on this phone.</string>
+    <string name="account_off_footnote">Mirador isn’t checking this account. Its sign-in and mail are still on this phone.</string>
     <string name="account_last_on">At least one account stays on</string>
     <string name="account_still_sending">A message from this account is still being sent. Turn it off again in a moment.</string>
     <!-- %1$s: the account's address -->
@@ -356,7 +357,7 @@
     <string name="signature_picture_footnote">A logo or photo: PNG, JPEG, GIF or WebP. It goes inside each message, not as an attachment.</string>
     <string name="signature_picture_unreadable">The file couldn\'t be read.</string>
     <string name="signature_picture_too_large">That file is over 10 MB. Choose a smaller one.</string>
-    <string name="signature_picture_not_picture">Nimbra can\'t use that file. Choose a PNG, JPEG, GIF or WebP picture.</string>
+    <string name="signature_picture_not_picture">Mirador can\'t use that file. Choose a PNG, JPEG, GIF or WebP picture.</string>
     <string name="signature_picture_too_detailed">That picture is too detailed for a signature. A simpler logo works best.</string>
     <string name="signature_picture_not_saved">The picture couldn\'t be saved on this phone.</string>
     <!-- An account's page: how its inbox is divided -->
@@ -368,7 +369,7 @@
     <string name="sort_on_gmail">Sort on Gmail too</string>
     <string name="sort_on_gmail_footnote">Moves automated mail out of Primary in Gmail itself, and lets you pick where a sender\'s mail goes.</string>
     <string name="sort_on_gmail_question">Sort on Gmail too?</string>
-    <string name="sort_on_gmail_explained">Nimbra will move automated mail out of Primary in Gmail itself, so it moves on every device you use. Turning this off later doesn’t move it back.</string>
+    <string name="sort_on_gmail_explained">Mirador will move automated mail out of Primary in Gmail itself, so it moves on every device you use. Turning this off later doesn’t move it back.</string>
     <string name="important_only">Notify only for important mail</string>
     <string name="important_only_categories">Only People and Notifications.</string>
     <string name="important_only_important">Only Focused.</string>

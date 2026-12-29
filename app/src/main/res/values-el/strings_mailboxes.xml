@@ -59,5 +59,5 @@
     <string name="category_newsletters">Ενημερωτικά δελτία</string>
     <string name="category_other">Άλλα</string>
     <string name="inbox_categories_of">ΚΑΤΗΓΟΡΙΕΣ ΕΙΣΕΡΧΟΜΕΝΩΝ · %1$s</string>
-    <string name="messages_unavailable">Αυτά τα μηνύματα δεν φυλάσσονται στο τηλέφωνο και το Nimbra δεν μπόρεσε να τα λάβει τώρα.</string>
+    <string name="messages_unavailable">Αυτά τα μηνύματα δεν φυλάσσονται στο τηλέφωνο και το Mirador δεν μπόρεσε να τα λάβει τώρα.</string>
 </resources>

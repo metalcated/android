@@ -7,7 +7,7 @@
     <string name="backup_saved_as">U ruajt si “%1$s”. Mbajeni diku të sigurt.</string>
     <string name="backup_could_not_save">“%1$s” nuk u ruajt dot: %2$s</string>
     <string name="backup_could_not_open">Nuk u hap dot: %1$s</string>
-    <string name="backup_too_large">Ky skedar është shumë i madh për të qenë një kopje rezervë e preferencave të Nimbra.</string>
+    <string name="backup_too_large">Ky skedar është shumë i madh për të qenë një kopje rezervë e preferencave të Mirador.</string>
     <string name="backup_imported">U importua nga “%1$s”.</string>
     <string name="backup_imported_add_one">U importua nga “%1$s”. Shtoni %2$s, pastaj importoni përsëri për të rikthyer nënshkrimet e saj.</string>
     <string name="backup_imported_add_many">U importua nga “%1$s”. Shtoni %2$s, pastaj importoni përsëri për të rikthyer nënshkrimet e tyre.</string>

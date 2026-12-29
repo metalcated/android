@@ -68,6 +68,6 @@
     <string name="always_show_in">Afișează mereu în…</string>
     <string name="category_automatic">Automat</string>
     <string name="sender_sorted">E-mailurile de la %1$s ajung acum în %2$s.</string>
-    <string name="sender_sorted_gmail">Nimbra îi va cere Gmail să pună e-mailurile de la %1$s în %2$s.</string>
-    <string name="sender_sorted_automatic">Nimbra sortează din nou singur e-mailurile de la %1$s.</string>
+    <string name="sender_sorted_gmail">Mirador îi va cere Gmail să pună e-mailurile de la %1$s în %2$s.</string>
+    <string name="sender_sorted_automatic">Mirador sortează din nou singur e-mailurile de la %1$s.</string>
 </resources>

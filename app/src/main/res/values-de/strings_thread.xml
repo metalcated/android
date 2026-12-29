@@ -99,7 +99,7 @@
     <string name="delete_forever_message">Sie wird endgültig vom Server gelöscht. Das kann nicht rückgängig gemacht werden.</string>
     <string name="continue_word">Weiter</string>
     <string name="one_more_permission">Noch eine Berechtigung</string>
-    <string name="full_access_message">Endgültiges Löschen braucht den vollen E-Mail-Zugriff bei Google, den Nimbra erst anfragt, wenn er nötig ist. Bis du ihn erlaubst, wird nichts gelöscht.</string>
+    <string name="full_access_message">Endgültiges Löschen braucht den vollen E-Mail-Zugriff bei Google, den Mirador erst anfragt, wenn er nötig ist. Bis du ihn erlaubst, wird nichts gelöscht.</string>
     <string name="marked_done">Als erledigt markiert</string>
     <string name="moved_to_trash">In den Papierkorb gelegt</string>
     <string name="reported_as_spam">Als Spam gemeldet</string>
@@ -134,10 +134,10 @@
     <string name="shows_hidden_messages">Zeigt die ausgeblendeten Nachrichten</string>
     <string name="full_link">Vollständiger Link</string>
     <string name="event_all_day">Ganztägig</string>
-    <string name="copy_nimbra_link">Nimbra-Link kopieren</string>
+    <string name="copy_mirador_link">Mirador-Link kopieren</string>
     <string name="link_copied">Link kopiert</string>
-    <string name="link_not_found">Nimbra hat diese E-Mail in deinen Konten nicht gefunden.</string>
-    <string name="link_not_understood">Nimbra kann diesen Link nicht öffnen.</string>
+    <string name="link_not_found">Mirador hat diese E-Mail in deinen Konten nicht gefunden.</string>
+    <string name="link_not_understood">Mirador kann diesen Link nicht öffnen.</string>
     <string name="more_files">+%1$s weitere</string>
     <plurals name="more_files_label">
         <item quantity="one">%d weiteren Anhang zeigen</item>

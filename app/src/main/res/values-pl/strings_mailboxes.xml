@@ -61,5 +61,5 @@
     <string name="category_newsletters">Newslettery</string>
     <string name="category_other">Inne</string>
     <string name="inbox_categories_of">KATEGORIE ODEBRANYCH · %1$s</string>
-    <string name="messages_unavailable">Te wiadomości nie są przechowywane w telefonie, a Nimbra nie mogło ich teraz pobrać.</string>
+    <string name="messages_unavailable">Te wiadomości nie są przechowywane w telefonie, a Mirador nie mogło ich teraz pobrać.</string>
 </resources>

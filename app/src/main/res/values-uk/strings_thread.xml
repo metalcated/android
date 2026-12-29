@@ -113,7 +113,7 @@
     <string name="delete_forever_message">Її буде остаточно видалено із сервера. Цю дію не можна скасувати.</string>
     <string name="continue_word">Продовжити</string>
     <string name="one_more_permission">Ще один дозвіл</string>
-    <string name="full_access_message">Для остаточного видалення потрібен повний доступ до пошти Google, який Nimbra не запитує, доки він не знадобиться. Нічого не буде видалено, доки ви його не дозволите.</string>
+    <string name="full_access_message">Для остаточного видалення потрібен повний доступ до пошти Google, який Mirador не запитує, доки він не знадобиться. Нічого не буде видалено, доки ви його не дозволите.</string>
     <string name="marked_done">Позначено як готове</string>
     <string name="moved_to_trash">Переміщено в кошик</string>
     <string name="reported_as_spam">Позначено як спам</string>
@@ -152,10 +152,10 @@
     <string name="shows_hidden_messages">Показує приховані листи</string>
     <string name="full_link">Повне посилання</string>
     <string name="event_all_day">Увесь день</string>
-    <string name="copy_nimbra_link">Копіювати посилання Nimbra</string>
+    <string name="copy_mirador_link">Копіювати посилання Mirador</string>
     <string name="link_copied">Посилання скопійовано</string>
-    <string name="link_not_found">Nimbra не знайшла цей лист у ваших облікових записах.</string>
-    <string name="link_not_understood">Nimbra не може відкрити це посилання.</string>
+    <string name="link_not_found">Mirador не знайшов цей лист у ваших облікових записах.</string>
+    <string name="link_not_understood">Mirador не може відкрити це посилання.</string>
     <string name="more_files">Ще %1$s</string>
     <plurals name="more_files_label">
         <item quantity="one">Показати ще %d вкладення</item>

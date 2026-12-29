@@ -113,7 +113,7 @@
     <string name="delete_forever_message">Zostanie trwale usunięty z serwera. Tego nie można cofnąć.</string>
     <string name="continue_word">Dalej</string>
     <string name="one_more_permission">Jeszcze jedno uprawnienie</string>
-    <string name="full_access_message">Trwałe usuwanie wymaga pełnego dostępu Google do poczty, o który Nimbra prosi dopiero wtedy, gdy jest potrzebny. Nic nie zostanie usunięte, dopóki na to nie zezwolisz.</string>
+    <string name="full_access_message">Trwałe usuwanie wymaga pełnego dostępu Google do poczty, o który Mirador prosi dopiero wtedy, gdy jest potrzebny. Nic nie zostanie usunięte, dopóki na to nie zezwolisz.</string>
     <string name="marked_done">Oznaczono jako gotowe</string>
     <string name="moved_to_trash">Przeniesiono do kosza</string>
     <string name="reported_as_spam">Zgłoszono jako spam</string>
@@ -152,10 +152,10 @@
     <string name="shows_hidden_messages">Pokazuje ukryte wiadomości</string>
     <string name="full_link">Pełny link</string>
     <string name="event_all_day">Cały dzień</string>
-    <string name="copy_nimbra_link">Kopiuj link Nimbra</string>
+    <string name="copy_mirador_link">Kopiuj link Mirador</string>
     <string name="link_copied">Skopiowano link</string>
-    <string name="link_not_found">Nimbra nie znalazła tej wiadomości na Twoich kontach.</string>
-    <string name="link_not_understood">Nimbra nie może otworzyć tego linku.</string>
+    <string name="link_not_found">Mirador nie znalazł tej wiadomości na Twoich kontach.</string>
+    <string name="link_not_understood">Mirador nie może otworzyć tego linku.</string>
     <string name="more_files">+%1$s więcej</string>
     <plurals name="more_files_label">
         <item quantity="one">Pokaż %d załącznik więcej</item>

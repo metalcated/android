@@ -18,8 +18,8 @@
     <string name="sign">Signér</string>
     <string name="encrypt">Kryptér</string>
     <string name="attach_my_public_key">Vedhæft min offentlige nøgle</string>
-    <string name="openpgp_encrypt_footnote">Kun modtagere, hvis OpenPGP-nøgle Nimbra har, kan læse dem.</string>
-    <string name="smime_encrypt_footnote">Kun modtagere med et certifikat kan læse dem. Nimbra har en modtagers certifikat, når vedkommende har sendt dig signeret mail.</string>
+    <string name="openpgp_encrypt_footnote">Kun modtagere, hvis OpenPGP-nøgle Mirador har, kan læse dem.</string>
+    <string name="smime_encrypt_footnote">Kun modtagere med et certifikat kan læse dem. Mirador har en modtagers certifikat, når vedkommende har sendt dig signeret mail.</string>
     <string name="remove_key">Fjern</string>
     <string name="remove_certificate">Fjern</string>
     <string name="remove_key_ask">Fjern OpenPGP-nøglen for %1$s?</string>
@@ -37,11 +37,11 @@
     <string name="certificate_file_footnote">En .p12- eller .pfx-fil med dit certifikat og dets private nøgle.</string>
     <string name="no_key_on_clipboard">Der er ingen nøgle i udklipsholderen.</string>
     <string name="passphrase">Adgangssætning</string>
-    <string name="passphrase_footnote">Nøglen er beskyttet med en adgangssætning. Nimbra spørger om den én gang og gemmer nøglen i Android Keystore, aldrig filen eller dens adgangssætning.</string>
-    <string name="certificate_password_footnote">Den adgangskode, filen blev eksporteret med. Nimbra gemmer certifikatet i Android Keystore, aldrig filen eller dens adgangskode.</string>
+    <string name="passphrase_footnote">Nøglen er beskyttet med en adgangssætning. Mirador spørger om den én gang og gemmer nøglen i Android Keystore, aldrig filen eller dens adgangssætning.</string>
+    <string name="certificate_password_footnote">Den adgangskode, filen blev eksporteret med. Mirador gemmer certifikatet i Android Keystore, aldrig filen eller dens adgangskode.</string>
     <string name="import_button">Importér</string>
     <string name="make_key_ask">Opret en OpenPGP-nøgle?</string>
-    <string name="make_key_detail">Nimbra opretter en nøgle til %1$s og gemmer den i Android Keystore på denne telefon. Sikkerhedskopiér den bagefter, så du ikke mister den.</string>
+    <string name="make_key_detail">Mirador opretter en nøgle til %1$s og gemmer den i Android Keystore på denne telefon. Sikkerhedskopiér den bagefter, så du ikke mister den.</string>
     <string name="key_unreadable">Filen er ikke en OpenPGP-nøgle.</string>
     <string name="key_wrong_passphrase">Adgangssætningen låser ikke nøglen op.</string>
     <string name="key_no_secret">Det er en offentlig nøgle. Importér den hemmelige nøgle for at signere og læse krypteret mail.</string>
@@ -61,10 +61,10 @@
     <string name="key_file_not_saved">Filen kunne ikke gemmes.</string>
     <string name="keys">Nøgler</string>
     <string name="peoples_keys">Andres OpenPGP-nøgler</string>
-    <string name="peoples_keys_footnote">De nøgler, Nimbra krypterer mail til andre med og tjekker deres signaturer med.</string>
+    <string name="peoples_keys_footnote">De nøgler, Mirador krypterer mail til andre med og tjekker deres signaturer med.</string>
     <string name="import_a_public_key">Importér en offentlig nøgle</string>
     <string name="no_keys_yet">Ingen nøgler endnu</string>
-    <string name="no_keys_yet_footnote">Nimbra tilføjer en, når du importerer den, finder den, mens du skriver, eller tilføjer den fra en besked.</string>
+    <string name="no_keys_yet_footnote">Mirador tilføjer en, når du importerer den, finder den, mens du skriver, eller tilføjer den fra en besked.</string>
     <plurals name="keys_added">
         <item quantity="one">Tilføjede %1$d nøgle.</item>
         <item quantity="other">Tilføjede %1$d nøgler.</item>
@@ -84,7 +84,7 @@
     <string name="mark_as_verified">Markér som bekræftet</string>
     <string name="verify_footnote">Sammenlign dette fingeraftryk med %1$s. Bed personen læse sit op for dig, ansigt til ansigt eller i et opkald. Markér det kun som bekræftet, hvis hver gruppe passer.</string>
     <string name="remove_book_key_ask">Fjern nøglen for %1$s?</string>
-    <string name="remove_book_key_footnote">Mail til %1$s kan ikke krypteres, før Nimbra igen har en nøgle for adressen.</string>
+    <string name="remove_book_key_footnote">Mail til %1$s kan ikke krypteres, før Mirador igen har en nøgle for adressen.</string>
     <string name="key_changed">Denne nøgle er ændret</string>
     <string name="key_changed_detail">OpenPGP-nøglen for %1$s er ændret. Før du stoler på den, så bekræft med ejeren, at det nye fingeraftryk er deres.</string>
     <string name="key_before">Før</string>
@@ -153,6 +153,6 @@
     <string name="search_keyserver">Søg på keys.openpgp.org</string>
     <string name="key_search_failed">Søgningen mislykkedes: %1$s</string>
     <string name="keys_found">Nøglerne er fundet. Du kan nu sende beskeden krypteret.</string>
-    <string name="key_not_in_book">Denne nøgle er ikke længere i Nimbra.</string>
+    <string name="key_not_in_book">Denne nøgle er ikke længere i Mirador.</string>
     <string name="key_backup_file">hemmelig</string>
 </resources>

@@ -115,7 +115,7 @@
     <!-- A filter's From: everyone of the sender's domain. -->
     <string name="filters_anyone">Anyone at %1$s</string>
     <!-- Under the list of filters. -->
-    <string name="filters_kept">Mail that arrives while Nimbra is closed is sorted the next time you open it. Filters are kept on this device.</string>
+    <string name="filters_kept">Mail that arrives while Mirador is closed is sorted the next time you open it. Filters are kept on this device.</string>
     <!-- Under the mail a filter catches now, when not all of it is shown. -->
     <string name="filters_newest">The newest ones. Your own mail is never filtered.</string>
     <!-- After making a filter. -->

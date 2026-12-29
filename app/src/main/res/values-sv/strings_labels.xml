@@ -66,6 +66,6 @@
     <string name="always_show_in">Visa alltid i…</string>
     <string name="category_automatic">Automatiskt</string>
     <string name="sender_sorted">E-post från %1$s hamnar nu i %2$s.</string>
-    <string name="sender_sorted_gmail">Nimbra ber Gmail att lägga e-post från %1$s i %2$s.</string>
-    <string name="sender_sorted_automatic">Nimbra sorterar åter e-post från %1$s själv.</string>
+    <string name="sender_sorted_gmail">Mirador ber Gmail att lägga e-post från %1$s i %2$s.</string>
+    <string name="sender_sorted_automatic">Mirador sorterar åter e-post från %1$s själv.</string>
 </resources>

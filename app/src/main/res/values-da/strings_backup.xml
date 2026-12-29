@@ -7,7 +7,7 @@
     <string name="backup_saved_as">Gemt som “%1$s”. Opbevar den et sikkert sted.</string>
     <string name="backup_could_not_save">“%1$s” kunne ikke gemmes: %2$s</string>
     <string name="backup_could_not_open">Den kunne ikke åbnes: %1$s</string>
-    <string name="backup_too_large">Filen er for stor til at være en sikkerhedskopi af Nimbras indstillinger.</string>
+    <string name="backup_too_large">Filen er for stor til at være en sikkerhedskopi af Miradors indstillinger.</string>
     <string name="backup_imported">Importeret fra “%1$s”.</string>
     <string name="backup_imported_add_one">Importeret fra “%1$s”. Tilføj %2$s, og importér igen for at få dens signaturer tilbage.</string>
     <string name="backup_imported_add_many">Importeret fra “%1$s”. Tilføj %2$s, og importér igen for at få deres signaturer tilbage.</string>

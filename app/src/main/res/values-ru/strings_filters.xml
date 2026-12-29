@@ -63,7 +63,7 @@
     <string name="filters_or">или</string>
     <string name="filters_and">и</string>
     <string name="filters_anyone">Все с %1$s</string>
-    <string name="filters_kept">Почта, пришедшая, пока Nimbra закрыта, сортируется, когда вы откроете её снова. Фильтры хранятся на этом устройстве.</string>
+    <string name="filters_kept">Почта, пришедшая, пока Mirador закрыт, сортируется, когда вы откроете его снова. Фильтры хранятся на этом устройстве.</string>
     <string name="filters_newest">Самые новые. Ваши собственные письма никогда не фильтруются.</string>
     <string name="filters_created">Фильтр создан</string>
     <string name="filters_saved">Фильтр сохранён</string>

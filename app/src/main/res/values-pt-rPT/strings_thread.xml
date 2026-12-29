@@ -106,7 +106,7 @@
     <string name="delete_forever_message">É eliminada do servidor para sempre. Não é possível desfazer.</string>
     <string name="continue_word">Continuar</string>
     <string name="one_more_permission">Mais uma autorização</string>
-    <string name="full_access_message">Eliminar definitivamente exige acesso total ao correio da Google, que o Nimbra só pede quando é preciso. Nada é eliminado até o autorizar.</string>
+    <string name="full_access_message">Eliminar definitivamente exige acesso total ao correio da Google, que o Mirador só pede quando é preciso. Nada é eliminado até o autorizar.</string>
     <string name="marked_done">Marcada como concluída</string>
     <string name="moved_to_trash">Movida para o lixo</string>
     <string name="reported_as_spam">Denunciada como spam</string>
@@ -143,10 +143,10 @@
     <string name="shows_hidden_messages">Mostra as mensagens ocultas</string>
     <string name="full_link">Ligação completa</string>
     <string name="event_all_day">Todo o dia</string>
-    <string name="copy_nimbra_link">Copiar ligação do Nimbra</string>
+    <string name="copy_mirador_link">Copiar ligação do Mirador</string>
     <string name="link_copied">Ligação copiada</string>
-    <string name="link_not_found">O Nimbra não encontrou esse email nas suas contas.</string>
-    <string name="link_not_understood">O Nimbra não consegue abrir essa ligação.</string>
+    <string name="link_not_found">O Mirador não encontrou esse email nas suas contas.</string>
+    <string name="link_not_understood">O Mirador não consegue abrir essa ligação.</string>
     <string name="more_files">+%1$s mais</string>
     <plurals name="more_files_label">
         <item quantity="one">Mostrar mais %d anexo</item>

@@ -10,7 +10,7 @@
     <string name="reply_to">Răspunde lui %1$s</string>
     <string name="hide_list">Ascunde lista</string>
     <string name="show_list">Afișează lista</string>
-    <string name="welcome_subtitle_tablet">Nimbra se conectează prin furnizorul dvs. E-mailurile rămân pe această tabletă, criptate.</string>
+    <string name="welcome_subtitle_tablet">Mirador se conectează prin furnizorul dvs. E-mailurile rămân pe această tabletă, criptate.</string>
     <string name="keyboard_file">Fișier</string>
     <string name="keyboard_message">Mesaj</string>
     <string name="keyboard_mailbox">Căsuță poștală</string>

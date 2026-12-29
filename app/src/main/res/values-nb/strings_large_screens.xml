@@ -10,7 +10,7 @@
     <string name="reply_to">Svar %1$s</string>
     <string name="hide_list">Skjul listen</string>
     <string name="show_list">Vis listen</string>
-    <string name="welcome_subtitle_tablet">Nimbra logger på hos leverandøren din. E-posten din blir på dette nettbrettet, kryptert.</string>
+    <string name="welcome_subtitle_tablet">Mirador logger på hos leverandøren din. E-posten din blir på dette nettbrettet, kryptert.</string>
     <string name="keyboard_file">Fil</string>
     <string name="keyboard_message">Melding</string>
     <string name="keyboard_mailbox">Postboks</string>

@@ -52,18 +52,18 @@
     <string name="send_later_tomorrow_morning">Morgen früh</string>
     <string name="send_later_monday_morning">Montag früh</string>
     <string name="send_at">Senden um</string>
-    <string name="send_later_note">Nimbra sendet sie zu diesem Zeitpunkt von diesem Smartphone, oder sobald es danach laufen kann. Bis dahin wartet sie in den Entwürfen.</string>
+    <string name="send_later_note">Mirador sendet sie zu diesem Zeitpunkt von diesem Smartphone, oder sobald es danach laufen kann. Bis dahin wartet sie in den Entwürfen.</string>
     <string name="not_sent_because">Nicht gesendet: %1$s</string>
     <string name="sending">Wird gesendet …</string>
     <string name="message_sent">Nachricht gesendet.</string>
     <string name="offline_sent_when_back">Du bist offline. Die Nachricht wird gesendet, sobald du wieder online bist.</string>
-    <string name="offline_keep_open">Du bist offline. Lass Nimbra geöffnet, bis die Nachricht gesendet ist: Sie kann nicht auf diesem Smartphone behalten werden.</string>
+    <string name="offline_keep_open">Du bist offline. Lass Mirador geöffnet, bis die Nachricht gesendet ist: Sie kann nicht auf diesem Smartphone behalten werden.</string>
     <string name="may_already_be_sent">%1$s wurde eventuell schon gesendet: Sieh in Gesendet nach, bevor du sie erneut sendest.</string>
     <string name="was_not_sent">%1$s wurde nicht gesendet.</string>
     <string name="not_sent_signed_out">%1$s wurde nicht gesendet: Ihr Konto wurde abgemeldet. Melde dich erneut an, um sie zu senden.</string>
     <string name="sent_which_was_waiting">%1$s gesendet, die gewartet hat.</string>
-    <string name="still_being_written">%1$s wurde noch geschrieben, als Nimbra beendet wurde.</string>
-    <string name="quit_before_keeping">%1$s sollte später gesendet werden, aber Nimbra wurde beendet, bevor die Nachricht gespeichert war.</string>
+    <string name="still_being_written">%1$s wurde noch geschrieben, als Mirador beendet wurde.</string>
+    <string name="quit_before_keeping">%1$s sollte später gesendet werden, aber Mirador wurde beendet, bevor die Nachricht gespeichert war.</string>
     <string name="it_is_in_drafts">Sie liegt in den Entwürfen.</string>
     <string name="it_is_kept_here">Sie wird auf diesem Smartphone behalten.</string>
     <string name="draft_held_offline">Du bist offline. Dein Entwurf wird auf diesem Smartphone behalten und in den Entwürfen gesichert, sobald du wieder online bist.</string>
@@ -78,8 +78,8 @@
         <item quantity="one">%d geplante Nachricht wurde gesendet.</item>
         <item quantity="other">%d geplante Nachrichten wurden gesendet.</item>
     </plurals>
-    <string name="sent_copy_later">Nimbra behält eine Kopie und legt sie unter „Gesendet“ ab, sobald der Server es zulässt.</string>
-    <string name="sent_copy_unconfirmed">Nimbra konnte nicht prüfen, ob „Gesendet“ eine Kopie hat.</string>
+    <string name="sent_copy_later">Mirador behält eine Kopie und legt sie unter „Gesendet“ ab, sobald der Server es zulässt.</string>
+    <string name="sent_copy_unconfirmed">Mirador konnte nicht prüfen, ob „Gesendet“ eine Kopie hat.</string>
     <plurals name="scheduled_maybe_sent">
         <item quantity="one">Eine geplante Nachricht wurde eventuell schon gesendet: Sieh unter „Gesendet“ nach, bevor du sie erneut sendest. Sie liegt in den Entwürfen.</item>
         <item quantity="other">%d geplante Nachrichten wurden eventuell schon gesendet: Sieh unter „Gesendet“ nach, bevor du sie erneut sendest. Sie liegen in den Entwürfen.</item>
@@ -125,6 +125,6 @@
     <string name="draft_sent_elsewhere">Diese Nachricht wurde bereits von einem anderen Gerät gesendet. Schreib weiter, um deine Änderungen als neuen Entwurf zu speichern.</string>
     <string name="protection_not_for_address">Der Schlüssel oder das Zertifikat auf diesem Smartphone ist nicht für %1$s, daher wurde die Nachricht nicht gesendet.</string>
     <string name="held_send_title">Eine geplante Nachricht wurde nicht gesendet</string>
-    <string name="held_send_body">Öffne Nimbra, um den Grund zu sehen.</string>
-    <string name="held_send_unreadable">Nimbra kann ihren Entwurf auf diesem Smartphone nicht lesen.</string>
+    <string name="held_send_body">Öffne Mirador, um den Grund zu sehen.</string>
+    <string name="held_send_unreadable">Mirador kann ihren Entwurf auf diesem Smartphone nicht lesen.</string>
 </resources>

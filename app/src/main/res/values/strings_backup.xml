@@ -8,7 +8,7 @@
     <string name="backup_saved_as">Saved as “%1$s”. Keep it somewhere safe.</string>
     <string name="backup_could_not_save">“%1$s” could not be saved: %2$s</string>
     <string name="backup_could_not_open">It could not be opened: %1$s</string>
-    <string name="backup_too_large">This file is too large to be a Nimbra settings backup.</string>
+    <string name="backup_too_large">This file is too large to be a Mirador settings backup.</string>
     <string name="backup_imported">Imported from “%1$s”.</string>
     <string name="backup_imported_add_one">Imported from “%1$s”. Add %2$s, then import again to bring back its signatures.</string>
     <string name="backup_imported_add_many">Imported from “%1$s”. Add %2$s, then import again to bring back their signatures.</string>

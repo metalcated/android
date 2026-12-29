@@ -106,7 +106,7 @@
     <string name="delete_forever_message">Se șterge definitiv de pe server. Acțiunea nu poate fi anulată.</string>
     <string name="continue_word">Continuă</string>
     <string name="one_more_permission">Încă o permisiune</string>
-    <string name="full_access_message">Ștergerea definitivă necesită acces complet la e-mailurile Google, pe care Nimbra nu îl cere până nu este nevoie. Nu se șterge nimic până nu îl permiteți.</string>
+    <string name="full_access_message">Ștergerea definitivă necesită acces complet la e-mailurile Google, pe care Mirador nu îl cere până nu este nevoie. Nu se șterge nimic până nu îl permiteți.</string>
     <string name="marked_done">Marcată ca finalizată</string>
     <string name="moved_to_trash">Mutată la coș</string>
     <string name="reported_as_spam">Raportată ca spam</string>
@@ -143,10 +143,10 @@
     <string name="shows_hidden_messages">Afișează mesajele ascunse</string>
     <string name="full_link">Link complet</string>
     <string name="event_all_day">Toată ziua</string>
-    <string name="copy_nimbra_link">Copiază linkul Nimbra</string>
+    <string name="copy_mirador_link">Copiază linkul Mirador</string>
     <string name="link_copied">Link copiat</string>
-    <string name="link_not_found">Nimbra nu a găsit acest e-mail în conturile dvs.</string>
-    <string name="link_not_understood">Nimbra nu poate deschide acest link.</string>
+    <string name="link_not_found">Mirador nu a găsit acest e-mail în conturile dvs.</string>
+    <string name="link_not_understood">Mirador nu poate deschide acest link.</string>
     <string name="more_files">Încă %1$s</string>
     <plurals name="more_files_label">
         <item quantity="one">Arată încă %d atașament</item>

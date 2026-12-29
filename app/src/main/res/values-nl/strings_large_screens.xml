@@ -10,7 +10,7 @@
     <string name="reply_to">Antwoord aan %1$s</string>
     <string name="hide_list">Verberg lijst</string>
     <string name="show_list">Toon lijst</string>
-    <string name="welcome_subtitle_tablet">Nimbra logt in bij je provider. Je e-mail blijft versleuteld op deze tablet.</string>
+    <string name="welcome_subtitle_tablet">Mirador logt in bij je provider. Je e-mail blijft versleuteld op deze tablet.</string>
     <string name="keyboard_file">Bestand</string>
     <string name="keyboard_message">Bericht</string>
     <string name="keyboard_mailbox">Postbus</string>

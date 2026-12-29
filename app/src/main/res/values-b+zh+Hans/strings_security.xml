@@ -18,8 +18,8 @@
     <string name="sign">签名</string>
     <string name="encrypt">加密</string>
     <string name="attach_my_public_key">附上我的公钥</string>
-    <string name="openpgp_encrypt_footnote">只有 Nimbra 拥有其 OpenPGP 密钥的收件人才能阅读。</string>
-    <string name="smime_encrypt_footnote">只有拥有证书的收件人才能阅读。收件人给你发送签名邮件后，Nimbra 就会有其证书。</string>
+    <string name="openpgp_encrypt_footnote">只有 Mirador 拥有其 OpenPGP 密钥的收件人才能阅读。</string>
+    <string name="smime_encrypt_footnote">只有拥有证书的收件人才能阅读。收件人给你发送签名邮件后，Mirador 就会有其证书。</string>
     <string name="remove_key">移除</string>
     <string name="remove_certificate">移除</string>
     <string name="remove_key_ask">要移除 %1$s 的 OpenPGP 密钥吗？</string>
@@ -37,11 +37,11 @@
     <string name="certificate_file_footnote">包含你的证书及其私钥的 .p12 或 .pfx 文件。</string>
     <string name="no_key_on_clipboard">剪贴板中没有密钥。</string>
     <string name="passphrase">密码短语</string>
-    <string name="passphrase_footnote">此密钥受密码短语保护。Nimbra 只询问一次，并将密钥保存在 Android Keystore 中，从不保存文件或其密码短语。</string>
-    <string name="certificate_password_footnote">导出该文件时使用的密码。Nimbra 将证书保存在 Android Keystore 中，从不保存文件或其密码。</string>
+    <string name="passphrase_footnote">此密钥受密码短语保护。Mirador 只询问一次，并将密钥保存在 Android Keystore 中，从不保存文件或其密码短语。</string>
+    <string name="certificate_password_footnote">导出该文件时使用的密码。Mirador 将证书保存在 Android Keystore 中，从不保存文件或其密码。</string>
     <string name="import_button">导入</string>
     <string name="make_key_ask">要创建 OpenPGP 密钥吗？</string>
-    <string name="make_key_detail">Nimbra 会为 %1$s 创建密钥，并将其保存在这台手机的 Android Keystore 中。之后请备份，以免丢失。</string>
+    <string name="make_key_detail">Mirador 会为 %1$s 创建密钥，并将其保存在这台手机的 Android Keystore 中。之后请备份，以免丢失。</string>
     <string name="key_unreadable">该文件不是 OpenPGP 密钥。</string>
     <string name="key_wrong_passphrase">该密码短语无法解锁密钥。</string>
     <string name="key_no_secret">这是公钥。请导入私钥，以便签名和阅读加密邮件。</string>
@@ -61,10 +61,10 @@
     <string name="key_file_not_saved">无法存储文件。</string>
     <string name="keys">密钥</string>
     <string name="peoples_keys">他人的 OpenPGP 密钥</string>
-    <string name="peoples_keys_footnote">Nimbra 用这些密钥为发给他人的邮件加密，并核对他们的签名。</string>
+    <string name="peoples_keys_footnote">Mirador 用这些密钥为发给他人的邮件加密，并核对他们的签名。</string>
     <string name="import_a_public_key">导入公钥</string>
     <string name="no_keys_yet">还没有密钥</string>
-    <string name="no_keys_yet_footnote">当你导入密钥、在写邮件时找到密钥，或从邮件中添加密钥时，Nimbra 会添加它。</string>
+    <string name="no_keys_yet_footnote">当你导入密钥、在写邮件时找到密钥，或从邮件中添加密钥时，Mirador 会添加它。</string>
     <plurals name="keys_added">
         <item quantity="other">已添加 %1$d 个密钥。</item>
     </plurals>
@@ -83,7 +83,7 @@
     <string name="mark_as_verified">标记为已验证</string>
     <string name="verify_footnote">与 %1$s 核对此指纹。请对方当面或在通话中把他们的指纹读给你听。只有每一组都一致时，才标记为已验证。</string>
     <string name="remove_book_key_ask">要移除 %1$s 的密钥吗？</string>
-    <string name="remove_book_key_footnote">在 Nimbra 再次拥有对方的密钥之前，无法加密发给 %1$s 的邮件。</string>
+    <string name="remove_book_key_footnote">在 Mirador 再次拥有对方的密钥之前，无法加密发给 %1$s 的邮件。</string>
     <string name="key_changed">此密钥已更改</string>
     <string name="key_changed_detail">%1$s 的 OpenPGP 密钥已更改。在信任它之前，请向对方确认新指纹确实属于对方。</string>
     <string name="key_before">之前</string>
@@ -146,6 +146,6 @@
     <string name="search_keyserver">搜索 keys.openpgp.org</string>
     <string name="key_search_failed">搜索失败：%1$s</string>
     <string name="keys_found">已找到密钥。现在可以加密发送了。</string>
-    <string name="key_not_in_book">此密钥已不在 Nimbra 中。</string>
+    <string name="key_not_in_book">此密钥已不在 Mirador 中。</string>
     <string name="key_backup_file">secret</string>
 </resources>

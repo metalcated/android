@@ -18,8 +18,8 @@
     <string name="sign">Podepsat</string>
     <string name="encrypt">Šifrovat</string>
     <string name="attach_my_public_key">Přiložit můj veřejný klíč</string>
-    <string name="openpgp_encrypt_footnote">Číst je mohou jen příjemci, jejichž klíč OpenPGP Nimbra má.</string>
-    <string name="smime_encrypt_footnote">Číst je mohou jen příjemci s certifikátem. Nimbra má certifikát příjemce, jakmile ti pošle podepsanou poštu.</string>
+    <string name="openpgp_encrypt_footnote">Číst je mohou jen příjemci, jejichž klíč OpenPGP Mirador má.</string>
+    <string name="smime_encrypt_footnote">Číst je mohou jen příjemci s certifikátem. Mirador má certifikát příjemce, jakmile ti pošle podepsanou poštu.</string>
     <string name="remove_key">Odebrat</string>
     <string name="remove_certificate">Odebrat</string>
     <string name="remove_key_ask">Odebrat klíč OpenPGP pro %1$s?</string>
@@ -37,11 +37,11 @@
     <string name="certificate_file_footnote">Soubor .p12 nebo .pfx s tvým certifikátem a jeho soukromým klíčem.</string>
     <string name="no_key_on_clipboard">Ve schránce není žádný klíč.</string>
     <string name="passphrase">Heslo</string>
-    <string name="passphrase_footnote">Tento klíč je chráněný heslem. Nimbra se na něj zeptá jednou a uchovává klíč v Android Keystore, nikdy soubor ani jeho heslo.</string>
-    <string name="certificate_password_footnote">Heslo, se kterým byl soubor exportován. Nimbra uchovává certifikát v Android Keystore, nikdy soubor ani jeho heslo.</string>
+    <string name="passphrase_footnote">Tento klíč je chráněný heslem. Mirador se na něj zeptá jednou a uchovává klíč v Android Keystore, nikdy soubor ani jeho heslo.</string>
+    <string name="certificate_password_footnote">Heslo, se kterým byl soubor exportován. Mirador uchovává certifikát v Android Keystore, nikdy soubor ani jeho heslo.</string>
     <string name="import_button">Importovat</string>
     <string name="make_key_ask">Vytvořit klíč OpenPGP?</string>
-    <string name="make_key_detail">Nimbra vytvoří klíč pro %1$s a uchová ho v Android Keystore v tomto telefonu. Potom ho zálohuj, ať o něj nepřijdeš.</string>
+    <string name="make_key_detail">Mirador vytvoří klíč pro %1$s a uchová ho v Android Keystore v tomto telefonu. Potom ho zálohuj, ať o něj nepřijdeš.</string>
     <string name="key_unreadable">Ten soubor není klíč OpenPGP.</string>
     <string name="key_wrong_passphrase">Tímto heslem klíč nejde odemknout.</string>
     <string name="key_no_secret">To je veřejný klíč. Importuj tajný klíč, pak půjde podepisovat a číst šifrovanou poštu.</string>
@@ -61,10 +61,10 @@
     <string name="key_file_not_saved">Soubor se nepodařilo uložit.</string>
     <string name="keys">Klíče</string>
     <string name="peoples_keys">Klíče OpenPGP ostatních</string>
-    <string name="peoples_keys_footnote">Klíče, kterými Nimbra šifruje poštu pro ostatní a ověřuje jejich podpisy.</string>
+    <string name="peoples_keys_footnote">Klíče, kterými Mirador šifruje poštu pro ostatní a ověřuje jejich podpisy.</string>
     <string name="import_a_public_key">Importovat veřejný klíč</string>
     <string name="no_keys_yet">Zatím žádné klíče</string>
-    <string name="no_keys_yet_footnote">Nimbra klíč přidá, když ho importuješ, najdeš při psaní nebo přidáš ze zprávy.</string>
+    <string name="no_keys_yet_footnote">Mirador klíč přidá, když ho importuješ, najdeš při psaní nebo přidáš ze zprávy.</string>
     <plurals name="keys_added">
         <item quantity="one">Přidán %1$d klíč.</item>
         <item quantity="few">Přidány %1$d klíče.</item>
@@ -86,7 +86,7 @@
     <string name="mark_as_verified">Označit jako ověřený</string>
     <string name="verify_footnote">Porovnej tento otisk s %1$s. Popros majitele, ať ti přečte svůj, osobně nebo při hovoru. Jako ověřený ho označ, jen pokud se shoduje každá skupina.</string>
     <string name="remove_book_key_ask">Odebrat klíč pro %1$s?</string>
-    <string name="remove_book_key_footnote">Poštu pro %1$s nepůjde šifrovat, dokud Nimbra nebude mít pro tuto adresu znovu klíč.</string>
+    <string name="remove_book_key_footnote">Poštu pro %1$s nepůjde šifrovat, dokud Mirador nebude mít pro tuto adresu znovu klíč.</string>
     <string name="key_changed">Tento klíč se změnil</string>
     <string name="key_changed_detail">Klíč OpenPGP pro %1$s se změnil. Než mu budeš důvěřovat, ověř si s majitelem, že nový otisk je jeho.</string>
     <string name="key_before">Dříve</string>
@@ -167,6 +167,6 @@
     <string name="search_keyserver">Hledat na keys.openpgp.org</string>
     <string name="key_search_failed">Hledání se nepovedlo: %1$s</string>
     <string name="keys_found">Klíče jsou nalezené. Teď můžeš zprávu poslat zašifrovanou.</string>
-    <string name="key_not_in_book">Tento klíč už v Nimbře není.</string>
+    <string name="key_not_in_book">Tento klíč už v Miradoru není.</string>
     <string name="key_backup_file">tajný</string>
 </resources>

@@ -63,7 +63,7 @@
     <string name="filters_or">lub</string>
     <string name="filters_and">i</string>
     <string name="filters_anyone">Każdy z %1$s</string>
-    <string name="filters_kept">Poczta, która przyjdzie, gdy Nimbra jest zamknięta, zostanie uporządkowana przy następnym otwarciu. Filtry są przechowywane na tym urządzeniu.</string>
+    <string name="filters_kept">Poczta, która przyjdzie, gdy Mirador jest zamknięty, zostanie uporządkowana przy następnym otwarciu. Filtry są przechowywane na tym urządzeniu.</string>
     <string name="filters_newest">Najnowsze z nich. Twoja własna poczta nigdy nie jest filtrowana.</string>
     <string name="filters_created">Utworzono filtr</string>
     <string name="filters_saved">Zapisano filtr</string>

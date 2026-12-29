@@ -60,7 +60,7 @@
     <string name="filters_or">ou</string>
     <string name="filters_and">et</string>
     <string name="filters_anyone">Tout le monde chez %1$s</string>
-    <string name="filters_kept">Les e-mails reçus pendant que Nimbra est fermé sont triés à la prochaine ouverture. Les filtres sont conservés sur cet appareil.</string>
+    <string name="filters_kept">Les e-mails reçus pendant que Mirador est fermé sont triés à la prochaine ouverture. Les filtres sont conservés sur cet appareil.</string>
     <string name="filters_newest">Les plus récents. Vos propres e-mails ne sont jamais filtrés.</string>
     <string name="filters_created">Filtre créé</string>
     <string name="filters_saved">Filtre enregistré</string>

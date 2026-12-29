@@ -7,7 +7,7 @@
     <string name="backup_saved_as">Збережено як «%1$s». Зберігайте його в безпечному місці.</string>
     <string name="backup_could_not_save">Не вдалося зберегти «%1$s»: %2$s</string>
     <string name="backup_could_not_open">Не вдалося відкрити файл: %1$s</string>
-    <string name="backup_too_large">Цей файл завеликий для резервної копії параметрів Nimbra.</string>
+    <string name="backup_too_large">Цей файл завеликий для резервної копії параметрів Mirador.</string>
     <string name="backup_imported">Імпортовано з «%1$s».</string>
     <string name="backup_imported_add_one">Імпортовано з «%1$s». Додайте %2$s, а потім імпортуйте ще раз, щоб відновити її підписи.</string>
     <string name="backup_imported_add_many">Імпортовано з «%1$s». Додайте %2$s, а потім імпортуйте ще раз, щоб відновити їхні підписи.</string>

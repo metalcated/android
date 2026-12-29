@@ -18,8 +18,8 @@
     <string name="sign">Assinar</string>
     <string name="encrypt">Criptografar</string>
     <string name="attach_my_public_key">Anexar minha chave pública</string>
-    <string name="openpgp_encrypt_footnote">Só podem lê-las os destinatários cuja chave OpenPGP o Nimbra tem.</string>
-    <string name="smime_encrypt_footnote">Só destinatários com certificado podem lê-las. O Nimbra tem o certificado de um destinatário assim que ele envia a você um e-mail assinado.</string>
+    <string name="openpgp_encrypt_footnote">Só podem lê-las os destinatários cuja chave OpenPGP o Mirador tem.</string>
+    <string name="smime_encrypt_footnote">Só destinatários com certificado podem lê-las. O Mirador tem o certificado de um destinatário assim que ele envia a você um e-mail assinado.</string>
     <string name="remove_key">Remover</string>
     <string name="remove_certificate">Remover</string>
     <string name="remove_key_ask">Remover a chave OpenPGP de %1$s?</string>
@@ -37,11 +37,11 @@
     <string name="certificate_file_footnote">Um arquivo .p12 ou .pfx com seu certificado e a chave privada dele.</string>
     <string name="no_key_on_clipboard">Não há nenhuma chave na área de transferência.</string>
     <string name="passphrase">Frase secreta</string>
-    <string name="passphrase_footnote">Esta chave é protegida por uma frase secreta. O Nimbra pede a frase uma vez e guarda a chave no Android Keystore, nunca o arquivo nem a frase secreta dele.</string>
-    <string name="certificate_password_footnote">A senha com que o arquivo foi exportado. O Nimbra guarda o certificado no Android Keystore, nunca o arquivo nem a senha dele.</string>
+    <string name="passphrase_footnote">Esta chave é protegida por uma frase secreta. O Mirador pede a frase uma vez e guarda a chave no Android Keystore, nunca o arquivo nem a frase secreta dele.</string>
+    <string name="certificate_password_footnote">A senha com que o arquivo foi exportado. O Mirador guarda o certificado no Android Keystore, nunca o arquivo nem a senha dele.</string>
     <string name="import_button">Importar</string>
     <string name="make_key_ask">Criar uma chave OpenPGP?</string>
-    <string name="make_key_detail">O Nimbra cria uma chave para %1$s e a guarda no Android Keystore deste celular. Depois faça um backup para não perdê-la.</string>
+    <string name="make_key_detail">O Mirador cria uma chave para %1$s e a guarda no Android Keystore deste celular. Depois faça um backup para não perdê-la.</string>
     <string name="key_unreadable">Esse arquivo não é uma chave OpenPGP.</string>
     <string name="key_wrong_passphrase">Essa frase secreta não desbloqueia a chave.</string>
     <string name="key_no_secret">Essa é uma chave pública. Importe a chave secreta para assinar e ler e-mails criptografados.</string>
@@ -61,10 +61,10 @@
     <string name="key_file_not_saved">Não foi possível salvar o arquivo.</string>
     <string name="keys">Chaves</string>
     <string name="peoples_keys">Chaves OpenPGP de outras pessoas</string>
-    <string name="peoples_keys_footnote">As chaves com que o Nimbra criptografa e-mails para outras pessoas e verifica as assinaturas delas.</string>
+    <string name="peoples_keys_footnote">As chaves com que o Mirador criptografa e-mails para outras pessoas e verifica as assinaturas delas.</string>
     <string name="import_a_public_key">Importar uma chave pública</string>
     <string name="no_keys_yet">Nenhuma chave ainda</string>
-    <string name="no_keys_yet_footnote">O Nimbra adiciona uma quando você a importa, a encontra ao escrever ou a adiciona a partir de uma mensagem.</string>
+    <string name="no_keys_yet_footnote">O Mirador adiciona uma quando você a importa, a encontra ao escrever ou a adiciona a partir de uma mensagem.</string>
     <plurals name="keys_added">
         <item quantity="one">%1$d chave adicionada.</item>
         <item quantity="other">%1$d chaves adicionadas.</item>
@@ -84,7 +84,7 @@
     <string name="mark_as_verified">Marcar como verificada</string>
     <string name="verify_footnote">Compare esta impressão digital com %1$s. Peça que a pessoa leia a dela para você, pessoalmente ou em uma ligação. Marque como verificada só se todos os grupos forem iguais.</string>
     <string name="remove_book_key_ask">Remover a chave de %1$s?</string>
-    <string name="remove_book_key_footnote">Os e-mails para %1$s não podem ser criptografados até o Nimbra ter de novo uma chave para esse endereço.</string>
+    <string name="remove_book_key_footnote">Os e-mails para %1$s não podem ser criptografados até o Mirador ter de novo uma chave para esse endereço.</string>
     <string name="key_changed">Esta chave mudou</string>
     <string name="key_changed_detail">A chave OpenPGP de %1$s mudou. Antes de confiar nela, confirme com a pessoa que a nova impressão digital é dela.</string>
     <string name="key_before">Antes</string>
@@ -153,6 +153,6 @@
     <string name="search_keyserver">Buscar no keys.openpgp.org</string>
     <string name="key_search_failed">A busca não funcionou: %1$s</string>
     <string name="keys_found">Chaves encontradas. Agora você pode enviar a mensagem criptografada.</string>
-    <string name="key_not_in_book">Esta chave não está mais no Nimbra.</string>
+    <string name="key_not_in_book">Esta chave não está mais no Mirador.</string>
     <string name="key_backup_file">secreta</string>
 </resources>

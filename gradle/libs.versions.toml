@@ -19,7 +19,7 @@ window = "1.5.1"
 # The camera and the QR code in its picture (Scan code from computer): both on the phone, no Play services.
 camera = "1.7.0"
 zxing = "3.5.4"
-# The engine's Kotlin bindings (UniFFI) call into libnimbra_ffi.so through JNA.
+# The engine's Kotlin bindings (UniFFI) call into libmirador_ffi.so through JNA.
 jna = "5.19.1"
 junit = "4.13.2"
 testRunner = "1.7.0"

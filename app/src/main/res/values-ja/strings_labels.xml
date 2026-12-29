@@ -64,6 +64,6 @@
     <string name="always_show_in">常に表示する場所…</string>
     <string name="category_automatic">自動</string>
     <string name="sender_sorted">%1$sからのメールは今後「%2$s」に入ります。</string>
-    <string name="sender_sorted_gmail">%1$sからのメールを「%2$s」に入れるよう、NimbraがGmailに依頼します。</string>
-    <string name="sender_sorted_automatic">%1$sからのメールは、再びNimbraが自動で振り分けます。</string>
+    <string name="sender_sorted_gmail">%1$sからのメールを「%2$s」に入れるよう、MiradorがGmailに依頼します。</string>
+    <string name="sender_sorted_automatic">%1$sからのメールは、再びMiradorが自動で振り分けます。</string>
 </resources>

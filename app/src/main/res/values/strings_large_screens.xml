@@ -17,7 +17,7 @@
     <string name="show_list">Show list</string>
 
     <!-- 01 · Welcome on a tablet -->
-    <string name="welcome_subtitle_tablet">Nimbra signs in with your provider. Your mail stays on this tablet, encrypted.</string>
+    <string name="welcome_subtitle_tablet">Mirador signs in with your provider. Your mail stays on this tablet, encrypted.</string>
 
     <!-- The hardware keyboard's shortcuts, by iOS's menus (iOS: MailCommands) -->
     <string name="keyboard_file">File</string>
