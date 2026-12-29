@@ -364,7 +364,7 @@
     <string name="categories_lists_footnote">Lists of their own for People, Notifications and Newsletters. The Focused and Other tabs are turned on in Appearance, for all accounts or one.</string>
     <string name="focused_one_place_footnote">The Focused and Other tabs are set in one place, for all accounts or one.</string>
     <string name="categories_style">Categories</string>
-    <string name="categories_important_other">Focused &amp; Other</string>
+    <string name="categories_important_other">Focused and Other</string>
     <string name="sort_on_gmail">Sort on Gmail too</string>
     <string name="sort_on_gmail_footnote">Moves automated mail out of Primary in Gmail itself, and lets you pick where a sender\'s mail goes.</string>
     <string name="sort_on_gmail_question">Sort on Gmail too?</string>
