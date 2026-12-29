@@ -42,15 +42,19 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.SectionHeader
 import com.riangle.nimbra.model.Answer
 import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.InboxSplit
 import com.riangle.nimbra.model.LabelRequest
 import com.riangle.nimbra.model.RelatedMail
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.canFilterLike
 import com.riangle.nimbra.model.gmailUrl
+import com.riangle.nimbra.model.half
 import com.riangle.nimbra.model.hasFilesToAnswer
 import com.riangle.nimbra.model.hasLabels
 import com.riangle.nimbra.model.isInboxLike
 import com.riangle.nimbra.model.isOwnAddress
+import com.riangle.nimbra.model.movesSender
+import com.riangle.nimbra.model.otherHalf
 import com.riangle.nimbra.model.relatedPerson
 import com.riangle.nimbra.model.replyAllReachesOthers
 import com.riangle.nimbra.model.restoringAction
@@ -79,6 +83,8 @@ class ThreadRowActions(
     val copyLink: (ThreadKey) -> Unit,
     /** Always show in…: the category the sender's mail goes to. */
     val sortSender: (ThreadKey) -> Unit,
+    /** Always show in Focused, or in Other: the half of the inbox the sender's mail goes to. */
+    val alwaysShowIn: (ThreadKey, InboxSplit) -> Unit,
     /** Filter messages like this: a new filter, made from the thread's latest message. */
     val filterLike: (ThreadKey) -> Unit,
     val openInGmail: (String) -> Unit,
@@ -124,8 +130,8 @@ data class RowMenuItem(
  * then Forward as attachment and, where there are files, Reply with attachments. Mark: as read or
  * unread, Star or Remove star, Mark done (an inbox), and where the list can select, Select,
  * picking the row ([select]). Organize: Move to inbox (Done, Spam, Trash), Move to…, Label…
- * (accounts with labels), Always show in… (where Nimbra sorts the inbox) and Filter messages
- * like this. Find: mail from the other person, all mail with them, mail with the subject, each
+ * (accounts with labels), Always show in… (where Nimbra sorts the inbox; in Focused or Other, the
+ * other one by name) and Filter messages like this. Find: mail from the other person, all mail with them, mail with the subject, each
  * one the thread has what it needs for. Link: Copy Nimbra link, and Open in Gmail for a Gmail
  * account's thread. Remove, last: Report spam (not in Spam or Trash), then Move to trash
  * (Delete forever in Trash).
@@ -168,7 +174,13 @@ fun rowMenuItems(
     if (state.account(key.accountId)?.kind?.hasLabels != false) {
         item(RowSection.Organize, R.string.row_label) { actions.label(LabelRequest(key, LabelRequest.Mode.Label)) }
     }
-    if (state.sortsSender(key)) item(RowSection.Organize, R.string.always_show_in) { actions.sortSender(key) }
+    val other = InboxSplit.half(mailbox)?.takeIf { state.movesSender(key, it) }?.otherHalf
+    if (other != null) {
+        val text = if (other == InboxSplit.OTHER) R.string.always_show_in_other else R.string.always_show_in_focused
+        item(RowSection.Organize, text) { actions.alwaysShowIn(key, other) }
+    } else if (state.sortsSender(key)) {
+        item(RowSection.Organize, R.string.always_show_in) { actions.sortSender(key) }
+    }
     if (state.canFilterLike(key, mailbox)) item(RowSection.Organize, R.string.filters_like_this) { actions.filterLike(key) }
 
     val person = state.relatedPerson(key) ?: RelatedMail.person(row.senderAddress, emptyList(), state::isOwnAddress)

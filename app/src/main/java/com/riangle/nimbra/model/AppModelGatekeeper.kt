@@ -38,9 +38,15 @@ fun AppState.waiting(accountId: String?): List<ThreadRow> {
 /** The people who wait, each with their newest mail: one who wrote twice waits once. */
 fun AppState.waitingPeople(accountId: String?): List<ThreadRow> = waiting(accountId).distinctBy { it.waitingSender }
 
-/** Those who wait over a list: a whole inbox's only (an account's or every account's), not a category's. */
-fun AppState.waitingPeople(listing: ListingKey?): List<ThreadRow> =
-    if (listing?.mailbox != Mailbox.Inbox) emptyList() else waitingPeople(listing.accountId.ifEmpty { null })
+/**
+ * Those who wait over a list: a whole inbox's only (an account's or every account's), not a
+ * category's, but for Focused's where it stands first in the whole one's place.
+ */
+fun AppState.waitingPeople(listing: ListingKey?): List<ThreadRow> {
+    val takes = listing?.mailbox == Mailbox.Inbox ||
+        (listing?.mailbox == InboxSplit.IMPORTANT.mailbox && listing == inboxKey && isInboxHalved)
+    return if (!takes) emptyList() else waitingPeople(listing.accountId.ifEmpty { null })
+}
 
 /** The row of a thread that waits for an answer. */
 fun AppState.waitingRow(key: ThreadKey): ThreadRow? = waitingMail.firstOrNull { it.waitingKey == key }

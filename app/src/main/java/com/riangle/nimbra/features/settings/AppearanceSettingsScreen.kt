@@ -33,6 +33,7 @@ import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.Appearance
 import com.riangle.nimbra.model.PhoneNavigation
+import com.riangle.nimbra.model.pickFocusedInbox
 import com.riangle.nimbra.model.setAccountColors
 import com.riangle.nimbra.model.setAppearance
 import com.riangle.nimbra.model.InboxType
@@ -125,6 +126,7 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
                 onSelect = { model.setInboxType(it) },
                 icon = NimbraIcon.Star,
             )
+            ToggleRow(stringResource(R.string.focused_inbox), state.focusedInbox, { model.pickFocusedInbox(it) }, icon = NimbraIcon.Inbox)
             ToggleRow(
                 stringResource(R.string.group_conversations), preferences.conversations,
                 { on -> model.setPreference { it.copy(conversations = on) } }, icon = NimbraIcon.Mail,
@@ -149,6 +151,7 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
         }
         // The size applies to the text of emails only: the rest of the app follows the phone's font size.
         GroupFootnote(stringResource(R.string.text_size_footnote))
+        GroupFootnote(stringResource(R.string.focused_inbox_footnote))
         GroupFootnote(stringResource(R.string.group_conversations_footnote))
 
         SettingsHeader(stringResource(R.string.reading_header))

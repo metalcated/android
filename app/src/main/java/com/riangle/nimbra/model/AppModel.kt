@@ -108,6 +108,8 @@ data class AppState(
     val spaceLandings: Int = 0,
     /** The split inbox's category shown; null for the whole Inbox. */
     val split: InboxSplit? = null,
+    /** Settings › Appearance › Focused inbox: every account's inbox is Focused and Other, but for one set apart. */
+    val focusedInbox: Boolean = false,
     /** How each account's inbox is divided and which of it notifies, once asked (AppModelCategories). */
     val categories: Map<String, InboxCategories> = emptyMap(),
     val listings: Map<ListingKey, Listing> = emptyMap(),
@@ -341,7 +343,12 @@ data class AppState(
         val shown = (if (isInboxMerged) spaceAccounts.map { it.id } else listOfNotNull(accountId))
             // An account with no categories is in none, whatever was counted before.
             .filter { category == null || hasSplitInbox(it) }
-        return shown.sumOf { id -> labels.sumOf { unread[id]?.get(it) ?: 0 } }
+        return shown.sumOf { id ->
+            val counted = labels.sumOf { unread[id]?.get(it) ?: 0 }
+            // Focused is what of the inbox is not in Other, in a category or not.
+            if (category != InboxSplit.IMPORTANT) return@sumOf counted
+            maxOf(counted, inboxUnread(id) - InboxSplit.OTHER.labelIds.sumOf { unread[id]?.get(it) ?: 0 })
+        }
     }
 
     /** Unread threads in an account's inbox. */

@@ -48,6 +48,8 @@ internal fun AppModel.restoreSplit(place: Place?) {
     if (place != null && place.allInboxes && state.spaceAccounts.size > 1) {
         _state.update { it.copy(showsEveryAccount = true) }
     }
+    // Focused and Other open on Focused, wherever they were left.
+    _state.update { if (it.split == InboxSplit.OTHER && it.isInboxHalved) it.copy(split = null) else it }
     isPlaceRestored = true
     keepPlace()
 }

@@ -45,6 +45,16 @@ class GatekeeperTest {
         assertTrue(model.state.value.waitingPeople(null as ListingKey?).isEmpty())
     }
 
+    @Test fun whoWaitsIsOverFocusedWhereItStandsForTheInbox() = runTest {
+        val engine = engine(from("nora", "n1"))
+        engine.base.halved = true
+        val model = started(engine, this)
+        assertEquals(ListingKey("i1", Mailbox.Priority), model.state.value.inboxKey)
+        assertEquals(listOf("n1"), model.state.value.waitingPeople(model.state.value.inboxKey).map { it.id })
+        model.selectSplit(InboxSplit.OTHER)
+        assertTrue(model.state.value.waitingPeople(model.state.value.inboxKey).isEmpty())
+    }
+
     @Test fun theSamePersonWaitsInEachAccount() = runTest {
         val engine = GatekeeperEngine(FakeEngine(listOf(gmail, imap)))
         engine.waiting = listOf(from("nora", "n1"), from("nora", "g", account = "g1"))

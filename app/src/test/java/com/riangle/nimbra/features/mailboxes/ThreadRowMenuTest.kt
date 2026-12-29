@@ -1,13 +1,19 @@
 package com.riangle.nimbra.features.mailboxes
 
 import com.riangle.nimbra.R
+import com.riangle.nimbra.core.CategoryStyle
+import com.riangle.nimbra.core.InboxCategories
+import com.riangle.nimbra.core.InboxCategory
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.FakeEngine.Companion.gmail
 import com.riangle.nimbra.model.FakeEngine.Companion.imap
 import com.riangle.nimbra.model.FakeEngine.Companion.row
+import com.riangle.nimbra.model.InboxSplit
 import com.riangle.nimbra.model.LabelRequest
+import com.riangle.nimbra.model.Listing
+import com.riangle.nimbra.model.ListingKey
 import com.riangle.nimbra.model.ThreadKey
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -30,6 +36,7 @@ class ThreadRowMenuTest {
         reportSpam = { ran += "spam ${it.threadId}" },
         findRelated = { related, key, person -> ran += "related $related ${key.threadId} $person" },
         sortSender = { ran += "sort ${it.threadId}" },
+        alwaysShowIn = { key, half -> ran += "always ${key.threadId} $half" },
         filterLike = { ran += "filter ${it.threadId}" },
         copyLink = { ran += "link ${it.threadId}" },
         openInGmail = { ran += it },
@@ -71,6 +78,27 @@ class ThreadRowMenuTest {
         assertEquals(listOf(R.string.mark_as_unread, R.string.star, R.string.row_mark_done, R.string.select), items.filter { it.section == RowSection.Mark }.map { it.text })
         items.first { it.text == R.string.select }.run()
         assertEquals(listOf("select"), ran)
+    }
+
+    @Test fun focusedAndOtherOfferTheOtherOneByName() {
+        val halves = InboxCategories(CategoryStyle.IMPORTANT_OTHER, false, false, listOf(InboxCategory.UPDATES, InboxCategory.FORUMS))
+        val key = ThreadKey("i1", "t1")
+        val sorted = state.copy(
+            categories = mapOf("i1" to halves),
+            listings = InboxSplit.halves.associate { ListingKey("i1", it.mailbox) to Listing(listOf(row("t1"))) },
+        )
+        fun items(mailbox: Mailbox) = rowMenuItems(sorted, row("t1"), key, mailbox, actions)
+        for ((mailbox, text) in listOf(Mailbox.Priority to R.string.always_show_in_other, Mailbox.Other to R.string.always_show_in_focused)) {
+            val organize = items(mailbox).filter { it.section == RowSection.Organize }.map { it.text }
+            assertEquals(listOf(R.string.row_move_to, text, R.string.filters_like_this), organize)
+            items(mailbox).first { it.text == text }.run()
+        }
+        assertEquals(listOf("always t1 OTHER", "always t1 IMPORTANT"), ran)
+        // The whole inbox does not say which half it is in: the choice asks.
+        assertTrue(items(Mailbox.Inbox).any { it.text == R.string.always_show_in })
+        // An inbox that is not sorted has neither.
+        val plain = rowMenuItems(state, row("t1"), key, Mailbox.Inbox, actions).map { it.text }
+        assertTrue(plain.none { it == R.string.always_show_in || it == R.string.always_show_in_other || it == R.string.always_show_in_focused })
     }
 
     @Test fun findRelatedIsAboutTheSenderAndTheSubject() {

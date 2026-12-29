@@ -112,6 +112,7 @@ import com.riangle.nimbra.model.showListing
 import com.riangle.nimbra.model.showMailboxes
 import com.riangle.nimbra.model.showToday
 import com.riangle.nimbra.model.shownSpace
+import com.riangle.nimbra.model.shownSplit
 import com.riangle.nimbra.model.startCompose
 import com.riangle.nimbra.model.startEvent
 import com.riangle.nimbra.model.switchSpaceBy
@@ -384,7 +385,8 @@ private fun ListSide(
                 swipes = swipes,
                 // Only the title over the sky once the whole Inbox is empty (07 · Inbox zero · Open).
                 showsInboxZero = false,
-                showsChips = !isInboxZero,
+                // Focused empty has Other a tap away.
+                showsChips = !isInboxZero || state.shownSplit != null,
                 titleLeads = isNarrow,
                 onGatekeeper = onGatekeeper,
             )

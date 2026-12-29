@@ -6,12 +6,12 @@ import com.riangle.nimbra.core.SplitCategory
 
 /**
  * A category an inbox is divided in, in the order they are shown: People, Notifications and
- * Newsletters (Gmail's own three), or Important and Other,
+ * Newsletters (Gmail's own three), or Focused and Other,
  * as the account's style has it (`CategoryStyle`). [labelIds] are the labels whose unread
  * counts together are the category's, and [saved] names it where the place is kept.
  */
 enum class InboxSplit(val mailbox: Mailbox, val saved: String, val labelIds: List<String>) {
-    /** The engine's `Priority`: people and one-off system mail. Never Gmail's `Important`. */
+    /** Focused, the engine's `Priority`: people and one-off system mail. Never Gmail's `Important`. */
     IMPORTANT(Mailbox.Priority, "priority", listOf("CATEGORY_PERSONAL", "CATEGORY_UPDATES")),
     PRIMARY(Mailbox.Split(SplitCategory.PRIMARY), "CATEGORY_PERSONAL", listOf("CATEGORY_PERSONAL")),
     /** Forums' and Social's mail too: the engine lists it here. */
@@ -23,6 +23,9 @@ enum class InboxSplit(val mailbox: Mailbox, val saved: String, val labelIds: Lis
     companion object {
         /** People, Notifications and Newsletters: Gmail's own categories, and any account's in that style. */
         val gmail = listOf(PRIMARY, UPDATES, PROMOTIONS)
+
+        /** Focused and Other: the two halves of an inbox. */
+        val halves = listOf(IMPORTANT, OTHER)
 
         /** The category [mailbox] lists; null for any other mailbox. Social's mail is in Updates. */
         fun of(mailbox: Mailbox): InboxSplit? = when (mailbox) {
@@ -52,5 +55,25 @@ val AppState.inboxSplits: List<InboxSplit>
         return InboxSplit.entries.filter { it in any }
     }
 
-/** The category shown, while the inbox shown still has it; null: the whole inbox. */
-val AppState.shownSplit: InboxSplit? get() = split?.takeIf { it in inboxSplits }
+/**
+ * Whether the inbox shown is Focused and Other alone (the Mac's tabs): its account's, or for
+ * every account's together, all of theirs. It has no list of the whole inbox then. One account
+ * divided otherwise, or not at all, and the chips are the whole inbox and what any of them has.
+ */
+val AppState.isInboxHalved: Boolean
+    get() {
+        val shown = if (isInboxMerged) spaceAccounts.map { it.id } else listOfNotNull(accountId)
+        // An account just added has its mailboxes read in a moment.
+        val read = shown.filter { it in mailboxes }
+        return read.isNotEmpty() && read.all { splits(it) == InboxSplit.halves }
+    }
+
+/** The category shown, while the inbox shown still has it: Focused where there is no whole inbox to show; null: that. */
+val AppState.shownSplit: InboxSplit?
+    get() = split?.takeIf { it in inboxSplits } ?: InboxSplit.IMPORTANT.takeIf { isInboxHalved }
+
+/** The half of the inbox [mailbox] lists, where a sender's mail can go to the other one; null anywhere else. */
+fun InboxSplit.Companion.half(mailbox: Mailbox): InboxSplit? = of(mailbox)?.takeIf { it in halves }
+
+/** The other half: Other for Focused. */
+val InboxSplit.otherHalf: InboxSplit get() = if (this == InboxSplit.IMPORTANT) InboxSplit.OTHER else InboxSplit.IMPORTANT

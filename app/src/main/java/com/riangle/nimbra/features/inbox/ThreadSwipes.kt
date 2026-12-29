@@ -34,6 +34,7 @@ import com.riangle.nimbra.model.SwipeButtonKind
 import com.riangle.nimbra.model.Swipes
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.actOnSelection
+import com.riangle.nimbra.model.alwaysShowIn
 import com.riangle.nimbra.model.beginSelecting
 import com.riangle.nimbra.model.deleteForever
 import com.riangle.nimbra.model.deselectAll
@@ -225,6 +226,7 @@ fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
                 findRelated = { related, key, person -> model.findRelated(related, key, person) },
                 copyLink = { key -> scope.launch { model.messageLink(key)?.let { copyLink(context, model, it) } } },
                 sortSender = { sorting = it },
+                alwaysShowIn = { key, half -> model.alwaysShowIn(key, half) },
                 filterLike = { model.newFilterLike(it) },
                 openInGmail = { openInBrowser(context, it) },
             ),

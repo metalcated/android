@@ -18,12 +18,16 @@ import com.riangle.nimbra.design.ChipLabel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.InboxSplit
 import com.riangle.nimbra.model.inboxSplits
+import com.riangle.nimbra.model.isInboxHalved
 import com.riangle.nimbra.model.shownSplit
 
-/** The inbox's chips: Inbox (all of it) first, then its categories with their unread counts. */
+/**
+ * The inbox's chips: Inbox (all of it) first, then its categories with their unread counts; or
+ * Focused and Other alone, which are all of it.
+ */
 @Composable
 fun SplitChips(state: AppState, onSplit: (InboxSplit?) -> Unit, modifier: Modifier = Modifier) {
-    val chips = listOf<InboxSplit?>(null) + state.inboxSplits
+    val chips = if (state.isInboxHalved) InboxSplit.halves else listOf<InboxSplit?>(null) + state.inboxSplits
     LazyRow(
         contentPadding = PaddingValues(horizontal = 20.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -48,7 +52,7 @@ fun SplitChips(state: AppState, onSplit: (InboxSplit?) -> Unit, modifier: Modifi
 val InboxSplit?.title: Int
     get() = when (this) {
         null -> R.string.inbox
-        InboxSplit.IMPORTANT -> R.string.mailbox_important
+        InboxSplit.IMPORTANT -> R.string.category_focused
         InboxSplit.PRIMARY -> R.string.category_people
         InboxSplit.UPDATES -> R.string.category_notifications
         InboxSplit.PROMOTIONS -> R.string.category_newsletters

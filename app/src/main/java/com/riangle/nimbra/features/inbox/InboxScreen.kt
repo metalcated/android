@@ -171,7 +171,7 @@ fun InboxScreen(
                             menu = swipes?.let { swipes ->
                                 { row, thread ->
                                     val select = key?.let { key -> { swipes.selecting.begin(key, thread) } }
-                                    rowMenuItems(state, row, thread, Mailbox.Inbox, swipes.menu, select)
+                                    rowMenuItems(state, row, thread, state.inboxMailbox, swipes.menu, select)
                                 }
                             },
                             accountOf = { row -> row.accountId ?: key?.accountId.orEmpty() },
