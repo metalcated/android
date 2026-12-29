@@ -33,8 +33,8 @@
     <string name="imap_make_token">Créer un jeton d’API</string>
     <string name="imap_make_token_label">Créez un jeton d’API dans les réglages de Fastmail</string>
     <string name="imap_token_footnote">Le jeton est conservé dans le stockage sécurisé de ce téléphone.</string>
-    <string name="imap_google_review_title">Google examine encore Mirador</string>
-    <string name="imap_google_review_body">En attendant, ajoutez Gmail avec un mot de passe d’application. Cela prend une minute et nécessite la validation en deux étapes.</string>
+    <string name="imap_google_review_title">Ajoutez Gmail avec un mot de passe d’application</string>
+    <string name="imap_google_review_body">Cela prend une minute et nécessite la validation en deux étapes.</string>
     <string name="imap_make_app_password">Créer un mot de passe d’application</string>
     <string name="imap_step_by_step">Pas à pas</string>
     <string name="imap_incoming">ENTRANT (IMAP)</string>

@@ -33,8 +33,8 @@
     <string name="imap_make_token">Lag et API-token</string>
     <string name="imap_make_token_label">Lag et API-token i innstillingene til Fastmail</string>
     <string name="imap_token_footnote">Tokenet lagres i sikker lagring på denne telefonen.</string>
-    <string name="imap_google_review_title">Google vurderer fortsatt Mirador</string>
-    <string name="imap_google_review_body">Inntil da kan du legge til Gmail med et app-passord. Det tar et minutt og krever at totrinnsbekreftelse er på.</string>
+    <string name="imap_google_review_title">Legg til Gmail med et app-passord</string>
+    <string name="imap_google_review_body">Det tar et minutt og krever at totrinnsbekreftelse er på.</string>
     <string name="imap_make_app_password">Lag et app-passord</string>
     <string name="imap_step_by_step">Steg for steg</string>
     <string name="imap_incoming">INNKOMMENDE (IMAP)</string>

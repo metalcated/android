@@ -33,8 +33,8 @@
     <string name="imap_make_token">API belirteci oluştur</string>
     <string name="imap_make_token_label">Fastmail ayarlarında bir API belirteci oluşturun</string>
     <string name="imap_token_footnote">Belirteç bu telefondaki güvenli depolama alanında saklanır.</string>
-    <string name="imap_google_review_title">Google, Mirador’u hâlâ inceliyor</string>
-    <string name="imap_google_review_body">O zamana kadar Gmail’i bir uygulama parolasıyla ekleyin. Bir dakika sürer ve 2 Adımlı Doğrulama’nın açık olması gerekir.</string>
+    <string name="imap_google_review_title">Gmail’i bir uygulama parolasıyla ekleyin</string>
+    <string name="imap_google_review_body">Bir dakika sürer ve 2 Adımlı Doğrulama’nın açık olması gerekir.</string>
     <string name="imap_make_app_password">Uygulama parolası oluştur</string>
     <string name="imap_step_by_step">Adım adım</string>
     <string name="imap_incoming">GELEN (IMAP)</string>

@@ -33,8 +33,8 @@
     <string name="imap_make_token">创建 API 令牌</string>
     <string name="imap_make_token_label">在 Fastmail 的设置中创建 API 令牌</string>
     <string name="imap_token_footnote">令牌保存在这台手机的安全存储中。</string>
-    <string name="imap_google_review_title">Google 仍在审核 Mirador</string>
-    <string name="imap_google_review_body">在此之前，请使用 App 密码添加 Gmail。只需一分钟，但需要开启两步验证。</string>
+    <string name="imap_google_review_title">使用 App 密码添加 Gmail</string>
+    <string name="imap_google_review_body">只需一分钟，但需要开启两步验证。</string>
     <string name="imap_make_app_password">创建 App 密码</string>
     <string name="imap_step_by_step">分步说明</string>
     <string name="imap_incoming">收件（IMAP）</string>

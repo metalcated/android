@@ -33,8 +33,8 @@
     <string name="imap_make_token">Δημιουργία διακριτικού API</string>
     <string name="imap_make_token_label">Δημιουργήστε διακριτικό API στις ρυθμίσεις του Fastmail</string>
     <string name="imap_token_footnote">Το διακριτικό φυλάσσεται στον ασφαλή χώρο αποθήκευσης σε αυτό το τηλέφωνο.</string>
-    <string name="imap_google_review_title">Η Google εξετάζει ακόμη το Mirador</string>
-    <string name="imap_google_review_body">Μέχρι τότε, προσθέστε το Gmail με συνθηματικό εφαρμογής. Χρειάζεται ένα λεπτό και ενεργή επαλήθευση σε 2 βήματα.</string>
+    <string name="imap_google_review_title">Προσθέστε το Gmail με συνθηματικό εφαρμογής</string>
+    <string name="imap_google_review_body">Χρειάζεται ένα λεπτό και ενεργή επαλήθευση σε 2 βήματα.</string>
     <string name="imap_make_app_password">Δημιουργία συνθηματικού εφαρμογής</string>
     <string name="imap_step_by_step">Βήμα προς βήμα</string>
     <string name="imap_incoming">ΕΙΣΕΡΧΟΜΕΝΑ (IMAP)</string>

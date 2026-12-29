@@ -19,7 +19,6 @@
     <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-8b7cff?style=flat" alt="Jetpack Compose" />
     <img src="https://img.shields.io/badge/status-early-555?style=flat" alt="Early" />
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-3da639?style=flat" alt="GPL-3.0 license" /></a>
-    <a href="https://github.com/metalcated/mirador-desktop"><img src="https://img.shields.io/badge/chat-Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Discord" /></a>
   </p>
 
   <p>
@@ -28,8 +27,7 @@
     <a href="#privacy">Privacy</a> ·
     <a href="#telemetry">Telemetry</a> ·
     <a href="docs/development.md">Development</a> ·
-    <a href="CONTRIBUTING.md">Contributing</a> ·
-    <a href="https://github.com/metalcated/mirador-desktop">Discord</a>
+    <a href="CONTRIBUTING.md">Contributing</a>
   </p>
 </div>
 
@@ -126,10 +124,14 @@ Mirador counts two things, anonymously, as the Mac and iOS apps do: how many And
 
 Bug fixes are welcome; for anything bigger, start a discussion first. The app follows the iOS app, so a feature lands here the way it works there. [CONTRIBUTING.md](CONTRIBUTING.md) has how to run it, what a good change looks like, and the commit style ([Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)).
 Found a security problem? Report it privately: see [SECURITY.md](SECURITY.md).
-Questions or ideas? Talk to us on [Discord](https://github.com/metalcated/mirador-desktop).
+Questions or ideas? Talk to us on [GitHub](https://github.com/metalcated/mirador-desktop).
+
+## Credits
+
+Mirador for Android is a spin-off of [Nimbra](https://github.com/nimbra-mail/android), made by Luan Gjokaj and its contributors. Most of what is here is their work: thank you. Mirador is developed on its own, and the Nimbra project has no part in it.
 
 ## License
 
-Mirador is free software, licensed under the GNU General Public License v3.0 or later ([LICENSE](LICENSE)), with an additional permission for app stores ([APP_STORE_EXCEPTION.md](APP_STORE_EXCEPTION.md)): anyone may ship Mirador or a fork through the App Store, Google Play or the Microsoft Store, as long as its source stays available under the same license. Versions released before this change were MIT ([docs/license-history/MIT-LICENSE.txt](docs/license-history/MIT-LICENSE.txt)).
+Mirador is free software, licensed under the GNU General Public License v3.0 or later ([LICENSE](LICENSE)), with an additional permission for app stores ([APP_STORE_EXCEPTION.md](APP_STORE_EXCEPTION.md)): anyone may ship Mirador or a fork through the App Store, Google Play or the Microsoft Store, as long as its source stays available under the same license. Versions of Nimbra released before this change were MIT ([docs/license-history/MIT-LICENSE.txt](docs/license-history/MIT-LICENSE.txt)).
 
 Geist and Instrument Serif are under the [SIL Open Font License](licenses/).

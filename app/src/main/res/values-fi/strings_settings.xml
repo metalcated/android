@@ -194,6 +194,7 @@
     <string name="visit_website">Käy verkkosivustolla</string>
     <string name="privacy">Tietosuoja</string>
     <string name="terms">Ehdot</string>
+    <string name="based_on">Perustuu sovellukseen Nimbra, © 2026 Luan Gjokaj.</string>
     <string name="swipe_actions_header">PYYHKÄISYTOIMINNOT</string>
     <string name="swipe_right">Pyyhkäisy oikealle</string>
     <string name="swipe_left">Pyyhkäisy vasemmalle</string>

@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import dev.metalcated.mirador.BuildConfig
 import dev.metalcated.mirador.R
 import dev.metalcated.mirador.design.GroupCard
+import dev.metalcated.mirador.design.GroupFootnote
 import dev.metalcated.mirador.design.ListRow
 import dev.metalcated.mirador.design.ListRowChevron
 import dev.metalcated.mirador.design.ListRowValue
@@ -40,7 +41,7 @@ import dev.metalcated.mirador.design.SheetLeading
 import dev.metalcated.mirador.model.AppModel
 import dev.metalcated.mirador.model.coreVersion
 
-/** 08 · Settings · About (iOS: AboutView): the app and engine versions, the website, privacy and terms. */
+/** 08 · Settings · About (iOS: AboutView): the app and engine versions, its repository, privacy and terms, and the app it is made from. */
 @Composable
 fun AboutScreen(model: AppModel, onBack: () -> Unit) {
     val colors = MiradorTheme.colors
@@ -71,10 +72,11 @@ fun AboutScreen(model: AppModel, onBack: () -> Unit) {
             )
         }
         GroupCard {
-            LinkRow(stringResource(R.string.visit_website), MiradorIcon.Link, "https://github.com/metalcated/mirador-desktop", open, value = "github.com/metalcated/mirador-desktop", divider = false)
+            LinkRow(stringResource(R.string.visit_website), MiradorIcon.Link, "https://github.com/metalcated/mirador-desktop", open, value = "GitHub", divider = false)
             LinkRow(stringResource(R.string.privacy), MiradorIcon.Lock, "https://github.com/metalcated/mirador-desktop/blob/main/docs/privacy.md", open)
             LinkRow(stringResource(R.string.terms), MiradorIcon.File, "https://github.com/metalcated/mirador-desktop/blob/main/LICENSE", open)
         }
+        GroupFootnote(stringResource(R.string.based_on))
     }
 }
 

@@ -33,8 +33,8 @@
     <string name="imap_make_token">Vytvořit token API</string>
     <string name="imap_make_token_label">Vytvoř token API v nastavení Fastmailu</string>
     <string name="imap_token_footnote">Token se uchovává v zabezpečeném úložišti v tomto telefonu.</string>
-    <string name="imap_google_review_title">Google Mirador ještě posuzuje</string>
-    <string name="imap_google_review_body">Do té doby přidej Gmail s heslem aplikace. Zabere to minutu a vyžaduje zapnuté dvoufázové ověření.</string>
+    <string name="imap_google_review_title">Přidej Gmail s heslem aplikace</string>
+    <string name="imap_google_review_body">Zabere to minutu a vyžaduje zapnuté dvoufázové ověření.</string>
     <string name="imap_make_app_password">Vytvořit heslo aplikace</string>
     <string name="imap_step_by_step">Krok za krokem</string>
     <string name="imap_incoming">PŘÍCHOZÍ (IMAP)</string>

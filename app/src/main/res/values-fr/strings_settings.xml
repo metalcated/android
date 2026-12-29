@@ -195,6 +195,7 @@
     <string name="visit_website">Visiter le site web</string>
     <string name="privacy">Confidentialité</string>
     <string name="terms">Conditions</string>
+    <string name="based_on">Basé sur Nimbra, © 2026 Luan Gjokaj.</string>
     <string name="swipe_actions_header">ACTIONS DE BALAYAGE</string>
     <string name="swipe_right">Balayer vers la droite</string>
     <string name="swipe_left">Balayer vers la gauche</string>

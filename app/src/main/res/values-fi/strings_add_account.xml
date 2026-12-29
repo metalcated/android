@@ -33,8 +33,8 @@
     <string name="imap_make_token">Luo API-tunnus</string>
     <string name="imap_make_token_label">Luo API-tunnus Fastmailin asetuksissa</string>
     <string name="imap_token_footnote">Tunnus säilytetään tämän puhelimen suojatussa tallennustilassa.</string>
-    <string name="imap_google_review_title">Google tarkistaa vielä Miradoria</string>
-    <string name="imap_google_review_body">Siihen asti lisää Gmail sovellussalasanalla. Se vie minuutin ja vaatii, että kaksivaiheinen vahvistus on käytössä.</string>
+    <string name="imap_google_review_title">Lisää Gmail sovellussalasanalla</string>
+    <string name="imap_google_review_body">Se vie minuutin ja vaatii, että kaksivaiheinen vahvistus on käytössä.</string>
     <string name="imap_make_app_password">Luo sovellussalasana</string>
     <string name="imap_step_by_step">Vaihe vaiheelta</string>
     <string name="imap_incoming">SAAPUVA (IMAP)</string>

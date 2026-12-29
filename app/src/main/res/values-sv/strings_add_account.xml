@@ -33,8 +33,8 @@
     <string name="imap_make_token">Skapa en API-token</string>
     <string name="imap_make_token_label">Skapa en API-token i Fastmails inställningar</string>
     <string name="imap_token_footnote">Token sparas i säker lagring på den här telefonen.</string>
-    <string name="imap_google_review_title">Google granskar fortfarande Mirador</string>
-    <string name="imap_google_review_body">Lägg till Gmail med ett applösenord tills dess. Det tar en minut och kräver att tvåstegsverifiering är på.</string>
+    <string name="imap_google_review_title">Lägg till Gmail med ett applösenord</string>
+    <string name="imap_google_review_body">Det tar en minut och kräver att tvåstegsverifiering är på.</string>
     <string name="imap_make_app_password">Skapa ett applösenord</string>
     <string name="imap_step_by_step">Steg för steg</string>
     <string name="imap_incoming">INKOMMANDE (IMAP)</string>

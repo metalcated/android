@@ -33,8 +33,8 @@
     <string name="imap_make_token">Krijo një token API</string>
     <string name="imap_make_token_label">Krijoni një token API te cilësimet e Fastmail</string>
     <string name="imap_token_footnote">Tokeni ruhet në hapësirën e sigurt të ruajtjes në këtë telefon.</string>
-    <string name="imap_google_review_title">Google ende po e shqyrton Mirador-in</string>
-    <string name="imap_google_review_body">Deri atëherë, shtoni Gmail me një fjalëkalim aplikacioni. Zgjat një minutë dhe kërkon verifikimin me 2 hapa të aktivizuar.</string>
+    <string name="imap_google_review_title">Shtoni Gmail me një fjalëkalim aplikacioni</string>
+    <string name="imap_google_review_body">Zgjat një minutë dhe kërkon verifikimin me 2 hapa të aktivizuar.</string>
     <string name="imap_make_app_password">Krijo një fjalëkalim aplikacioni</string>
     <string name="imap_step_by_step">Hap pas hapi</string>
     <string name="imap_incoming">HYRËSE (IMAP)</string>

@@ -33,8 +33,8 @@
     <string name="imap_make_token">Maak een API-token aan</string>
     <string name="imap_make_token_label">Maak een API-token aan in de instellingen van Fastmail</string>
     <string name="imap_token_footnote">De token wordt bewaard in de beveiligde opslag op deze telefoon.</string>
-    <string name="imap_google_review_title">Google beoordeelt Mirador nog</string>
-    <string name="imap_google_review_body">Voeg tot die tijd Gmail toe met een appwachtwoord. Dat duurt een minuut en vereist dat verificatie in twee stappen aan staat.</string>
+    <string name="imap_google_review_title">Voeg Gmail toe met een appwachtwoord</string>
+    <string name="imap_google_review_body">Dat duurt een minuut en vereist dat verificatie in twee stappen aan staat.</string>
     <string name="imap_make_app_password">Maak een appwachtwoord aan</string>
     <string name="imap_step_by_step">Stap voor stap</string>
     <string name="imap_incoming">INKOMEND (IMAP)</string>

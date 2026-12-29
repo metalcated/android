@@ -125,7 +125,7 @@ private fun Buttons(
         verticalArrangement = Arrangement.spacedBy(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // While Google reviews Mirador, a new Gmail account comes in with an app password
+        // Until Google has reviewed Mirador, a new Gmail account comes in with an app password
         // (`OAuthProvider.GOOGLE_SIGN_IN_FOR_NEW`).
         val google = { if (OAuthProvider.GOOGLE_SIGN_IN_FOR_NEW) onSignIn(OAuthProvider.Google) else onGmail() }
         ProviderButton(stringResource(R.string.continue_with_google), google, enabled = !isSigningIn) {

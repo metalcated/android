@@ -193,6 +193,7 @@
     <string name="visit_website">웹 사이트 방문</string>
     <string name="privacy">개인정보 처리방침</string>
     <string name="terms">이용 약관</string>
+    <string name="based_on">Nimbra(© 2026 Luan Gjokaj)를 기반으로 만들었습니다.</string>
     <string name="swipe_actions_header">쓸어넘기기 동작</string>
     <string name="swipe_right">오른쪽으로 쓸어넘기기</string>
     <string name="swipe_left">왼쪽으로 쓸어넘기기</string>

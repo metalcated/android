@@ -33,8 +33,8 @@
     <string name="imap_make_token">API-token létrehozása</string>
     <string name="imap_make_token_label">Hozzon létre API-tokent a Fastmail beállításaiban</string>
     <string name="imap_token_footnote">A token a telefon biztonságos tárolójában tárolódik.</string>
-    <string name="imap_google_review_title">A Google még ellenőrzi a Miradort</string>
-    <string name="imap_google_review_body">Addig alkalmazásjelszóval adja hozzá a Gmailt. Egy percig tart, és be kell hozzá kapcsolni a kétlépcsős azonosítást.</string>
+    <string name="imap_google_review_title">Adja hozzá a Gmailt alkalmazásjelszóval</string>
+    <string name="imap_google_review_body">Egy percig tart, és be kell hozzá kapcsolni a kétlépcsős azonosítást.</string>
     <string name="imap_make_app_password">Alkalmazásjelszó létrehozása</string>
     <string name="imap_step_by_step">Lépésről lépésre</string>
     <string name="imap_incoming">BEJÖVŐ (IMAP)</string>

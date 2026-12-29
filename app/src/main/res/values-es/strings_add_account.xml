@@ -33,8 +33,8 @@
     <string name="imap_make_token">Crear un token de API</string>
     <string name="imap_make_token_label">Crea un token de API en los ajustes de Fastmail</string>
     <string name="imap_token_footnote">El token se guarda en el almacenamiento seguro de este teléfono.</string>
-    <string name="imap_google_review_title">Google aún está revisando Mirador</string>
-    <string name="imap_google_review_body">Mientras tanto, añade Gmail con una contraseña de aplicación. Lleva un minuto y requiere la verificación en dos pasos activada.</string>
+    <string name="imap_google_review_title">Añade Gmail con una contraseña de aplicación</string>
+    <string name="imap_google_review_body">Lleva un minuto y requiere la verificación en dos pasos activada.</string>
     <string name="imap_make_app_password">Crear una contraseña de aplicación</string>
     <string name="imap_step_by_step">Paso a paso</string>
     <string name="imap_incoming">ENTRANTE (IMAP)</string>

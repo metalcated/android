@@ -33,8 +33,8 @@
     <string name="imap_make_token">APIトークンを作成</string>
     <string name="imap_make_token_label">Fastmailの設定でAPIトークンを作成</string>
     <string name="imap_token_footnote">トークンはこのスマートフォンの安全なストレージに保存されます。</string>
-    <string name="imap_google_review_title">GoogleはまだMiradorを審査中です</string>
-    <string name="imap_google_review_body">それまでは、アプリパスワードでGmailを追加してください。1分ほどで済み、2段階認証プロセスをオンにする必要があります。</string>
+    <string name="imap_google_review_title">アプリパスワードでGmailを追加</string>
+    <string name="imap_google_review_body">1分ほどで済み、2段階認証プロセスをオンにする必要があります。</string>
     <string name="imap_make_app_password">アプリパスワードを作成</string>
     <string name="imap_step_by_step">手順を見る</string>
     <string name="imap_incoming">受信（IMAP）</string>

@@ -33,8 +33,8 @@
     <string name="imap_make_token">API 토큰 만들기</string>
     <string name="imap_make_token_label">Fastmail 설정에서 API 토큰 만들기</string>
     <string name="imap_token_footnote">토큰은 이 휴대전화의 보안 저장소에 보관됩니다.</string>
-    <string name="imap_google_review_title">Google에서 아직 Mirador를 검토 중입니다</string>
-    <string name="imap_google_review_body">그동안에는 앱 암호로 Gmail을 추가하십시오. 1분 정도 걸리며 2단계 인증이 켜져 있어야 합니다.</string>
+    <string name="imap_google_review_title">앱 암호로 Gmail 추가</string>
+    <string name="imap_google_review_body">1분 정도 걸리며 2단계 인증이 켜져 있어야 합니다.</string>
     <string name="imap_make_app_password">앱 암호 만들기</string>
     <string name="imap_step_by_step">단계별 안내</string>
     <string name="imap_incoming">수신(IMAP)</string>
