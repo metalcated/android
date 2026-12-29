@@ -59,5 +59,5 @@
     <string name="category_newsletters">Boletines</string>
     <string name="category_other">Otros</string>
     <string name="inbox_categories_of">CATEGORÍAS DE LA BANDEJA DE ENTRADA · %1$s</string>
-    <string name="messages_unavailable">Estos correos no se guardan en este teléfono y Nimbra no ha podido obtenerlos ahora.</string>
+    <string name="messages_unavailable">Estos correos no se guardan en este teléfono y Mirador no ha podido obtenerlos ahora.</string>
 </resources>

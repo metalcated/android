@@ -7,7 +7,7 @@
     <string name="backup_saved_as">Lagret som «%1$s». Oppbevar den på et trygt sted.</string>
     <string name="backup_could_not_save">«%1$s» kunne ikke lagres: %2$s</string>
     <string name="backup_could_not_open">Den kunne ikke åpnes: %1$s</string>
-    <string name="backup_too_large">Denne filen er for stor til å være en sikkerhetskopi av Nimbra-innstillinger.</string>
+    <string name="backup_too_large">Denne filen er for stor til å være en sikkerhetskopi av Mirador-innstillinger.</string>
     <string name="backup_imported">Importert fra «%1$s».</string>
     <string name="backup_imported_add_one">Importert fra «%1$s». Legg til %2$s, og importer på nytt for å få tilbake signaturene dens.</string>
     <string name="backup_imported_add_many">Importert fra «%1$s». Legg til %2$s, og importer på nytt for å få tilbake signaturene deres.</string>

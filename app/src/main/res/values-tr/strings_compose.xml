@@ -52,18 +52,18 @@
     <string name="send_later_tomorrow_morning">Yarın sabah</string>
     <string name="send_later_monday_morning">Pazartesi sabahı</string>
     <string name="send_at">Gönderme zamanı</string>
-    <string name="send_later_note">Nimbra bunu o saatte veya ardından çalışabildiği ilk anda bu telefondan gönderir. O zamana kadar Taslaklar’da bekler.</string>
+    <string name="send_later_note">Mirador bunu o saatte veya ardından çalışabildiği ilk anda bu telefondan gönderir. O zamana kadar Taslaklar’da bekler.</string>
     <string name="not_sent_because">Gönderilmedi: %1$s</string>
     <string name="sending">Gönderiliyor…</string>
     <string name="message_sent">İleti gönderildi.</string>
     <string name="offline_sent_when_back">Çevrimdışısınız. Yeniden bağlandığınızda gönderilir.</string>
-    <string name="offline_keep_open">Çevrimdışısınız. Gönderilene kadar Nimbra’yı açık tutun: bu telefonda saklanamaz.</string>
+    <string name="offline_keep_open">Çevrimdışısınız. Gönderilene kadar Mirador’u açık tutun: bu telefonda saklanamaz.</string>
     <string name="may_already_be_sent">%1$s zaten gönderilmiş olabilir: yeniden göndermeden önce Gönderilenler’e bakın.</string>
     <string name="was_not_sent">%1$s gönderilmedi.</string>
     <string name="not_sent_signed_out">%1$s gönderilmedi: hesabının oturumu kapatıldı. Göndermek için yeniden oturum açın.</string>
     <string name="sent_which_was_waiting">Bekleyen %1$s gönderildi.</string>
-    <string name="still_being_written">Nimbra kapandığında %1$s hâlâ yazılıyordu.</string>
-    <string name="quit_before_keeping">%1$s daha sonra gönderilecekti ve Nimbra onu saklayamadan kapandı.</string>
+    <string name="still_being_written">Mirador kapandığında %1$s hâlâ yazılıyordu.</string>
+    <string name="quit_before_keeping">%1$s daha sonra gönderilecekti ve Mirador onu saklayamadan kapandı.</string>
     <string name="it_is_in_drafts">Taslaklar’da.</string>
     <string name="it_is_kept_here">Bu telefonda saklanıyor.</string>
     <string name="draft_held_offline">Çevrimdışısınız. Taslağınız bu telefonda saklanıyor ve yeniden bağlandığınızda Taslaklar’a kaydedilir.</string>
@@ -78,8 +78,8 @@
         <item quantity="one">%d zamanlanmış ileti gönderildi.</item>
         <item quantity="other">%d zamanlanmış ileti gönderildi.</item>
     </plurals>
-    <string name="sent_copy_later">Nimbra bir kopyasını saklar ve sunucu izin verdiğinde Gönderilenler’e koyar.</string>
-    <string name="sent_copy_unconfirmed">Nimbra, Gönderilenler’de bir kopyası olup olmadığını denetleyemedi.</string>
+    <string name="sent_copy_later">Mirador bir kopyasını saklar ve sunucu izin verdiğinde Gönderilenler’e koyar.</string>
+    <string name="sent_copy_unconfirmed">Mirador, Gönderilenler’de bir kopyası olup olmadığını denetleyemedi.</string>
     <plurals name="scheduled_maybe_sent">
         <item quantity="one">Planlanan bir ileti gönderilmiş olabilir: yeniden göndermeden önce Gönderilenler’e bakın. Taslaklarda duruyor.</item>
         <item quantity="other">Planlanan %d ileti gönderilmiş olabilir: yeniden göndermeden önce Gönderilenler’e bakın. Taslaklarda duruyorlar.</item>
@@ -125,6 +125,6 @@
     <string name="draft_sent_elsewhere">Bu ileti başka bir cihazdan zaten gönderildi. Değişikliklerinizi yeni bir taslak olarak kaydetmek için yazmaya devam edin.</string>
     <string name="protection_not_for_address">Bu telefondaki anahtar veya sertifika %1$s için değil, bu yüzden ileti gönderilmedi.</string>
     <string name="held_send_title">Zamanlanmış bir ileti gönderilmedi</string>
-    <string name="held_send_body">Nedenini görmek için Nimbra’yı açın.</string>
-    <string name="held_send_unreadable">Nimbra bu telefonda taslağını okuyamıyor.</string>
+    <string name="held_send_body">Nedenini görmek için Mirador’u açın.</string>
+    <string name="held_send_unreadable">Mirador bu telefonda taslağını okuyamıyor.</string>
 </resources>

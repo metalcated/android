@@ -56,18 +56,18 @@
     <string name="send_later_tomorrow_morning">Завтра вранці</string>
     <string name="send_later_monday_morning">У понеділок уранці</string>
     <string name="send_at">Надіслати о</string>
-    <string name="send_later_note">Nimbra надішле лист із цього телефону у цей час або щойно зможе після нього. Доти він чекає в чернетках.</string>
+    <string name="send_later_note">Mirador надішле лист із цього телефону у цей час або щойно зможе після нього. Доти він чекає в чернетках.</string>
     <string name="not_sent_because">Не надіслано: %1$s</string>
     <string name="sending">Надсилання…</string>
     <string name="message_sent">Лист надіслано.</string>
     <string name="offline_sent_when_back">Ви не в мережі. Лист буде надіслано, щойно з’явиться зв’язок.</string>
-    <string name="offline_keep_open">Ви не в мережі. Не закривайте Nimbra, доки лист не буде надіслано: його не можна зберегти на цьому телефоні.</string>
+    <string name="offline_keep_open">Ви не в мережі. Не закривайте Mirador, доки лист не буде надіслано: його не можна зберегти на цьому телефоні.</string>
     <string name="may_already_be_sent">Лист %1$s, можливо, уже надіслано: перевірте «Надіслані», перш ніж надсилати знову.</string>
     <string name="was_not_sent">Лист %1$s не надіслано.</string>
     <string name="not_sent_signed_out">Лист %1$s не надіслано: з його облікового запису виконано вихід. Увійдіть знову, щоб надіслати його.</string>
     <string name="sent_which_was_waiting">Надіслано лист %1$s, який чекав.</string>
-    <string name="still_being_written">Лист %1$s ще писався, коли Nimbra закрилася.</string>
-    <string name="quit_before_keeping">Лист %1$s мав бути надісланий пізніше, але Nimbra закрилася, не встигнувши його зберегти.</string>
+    <string name="still_being_written">Лист %1$s ще писався, коли Mirador закрився.</string>
+    <string name="quit_before_keeping">Лист %1$s мав бути надісланий пізніше, але Mirador закрився, не встигнувши його зберегти.</string>
     <string name="it_is_in_drafts">Він у чернетках.</string>
     <string name="it_is_kept_here">Він зберігається на цьому телефоні.</string>
     <string name="draft_held_offline">Ви не в мережі. Чернетка зберігається на цьому телефоні і потрапить до чернеток, щойно з’явиться зв’язок.</string>
@@ -141,6 +141,6 @@
     <string name="draft_sent_elsewhere">Цей лист уже надіслано з іншого пристрою. Пишіть далі, щоб зберегти зміни як нову чернетку.</string>
     <string name="protection_not_for_address">Ключ або сертифікат на цьому телефоні не для %1$s, тому лист не надіслано.</string>
     <string name="held_send_title">Запланований лист не надіслано</string>
-    <string name="held_send_body">Відкрийте Nimbra, щоб дізнатися чому.</string>
-    <string name="held_send_unreadable">Nimbra не може прочитати його чернетку на цьому телефоні.</string>
+    <string name="held_send_body">Відкрийте Mirador, щоб дізнатися чому.</string>
+    <string name="held_send_unreadable">Mirador не може прочитати його чернетку на цьому телефоні.</string>
 </resources>

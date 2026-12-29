@@ -113,7 +113,7 @@
     <string name="delete_forever_message">Ze serveru se smaže natrvalo. Tuto akci nelze vrátit.</string>
     <string name="continue_word">Pokračovat</string>
     <string name="one_more_permission">Ještě jedno oprávnění</string>
-    <string name="full_access_message">Trvalé mazání vyžaduje úplný přístup k poště Google, o který Nimbra nežádá, dokud ho nepotřebuje. Nic se nesmaže, dokud ho nepovolíš.</string>
+    <string name="full_access_message">Trvalé mazání vyžaduje úplný přístup k poště Google, o který Mirador nežádá, dokud ho nepotřebuje. Nic se nesmaže, dokud ho nepovolíš.</string>
     <string name="marked_done">Označeno jako hotové</string>
     <string name="moved_to_trash">Přesunuto do koše</string>
     <string name="reported_as_spam">Nahlášeno jako spam</string>
@@ -152,10 +152,10 @@
     <string name="shows_hidden_messages">Zobrazí skryté zprávy</string>
     <string name="full_link">Celý odkaz</string>
     <string name="event_all_day">Celý den</string>
-    <string name="copy_nimbra_link">Kopírovat odkaz Nimbra</string>
+    <string name="copy_mirador_link">Kopírovat odkaz Mirador</string>
     <string name="link_copied">Odkaz zkopírován</string>
-    <string name="link_not_found">Nimbra ten e-mail ve vašich účtech nenašla.</string>
-    <string name="link_not_understood">Nimbra tento odkaz neumí otevřít.</string>
+    <string name="link_not_found">Mirador ten e-mail ve vašich účtech nenašel.</string>
+    <string name="link_not_understood">Mirador tento odkaz neumí otevřít.</string>
     <string name="more_files">+%1$s další</string>
     <plurals name="more_files_label">
         <item quantity="one">Zobrazit %d další přílohu</item>

@@ -18,8 +18,8 @@
     <string name="sign">Allekirjoita</string>
     <string name="encrypt">Salaa</string>
     <string name="attach_my_public_key">Liitä julkinen avaimeni</string>
-    <string name="openpgp_encrypt_footnote">Vain vastaanottajat, joiden OpenPGP-avain Nimbralla on, voivat lukea ne.</string>
-    <string name="smime_encrypt_footnote">Vain vastaanottajat, joilla on varmenne, voivat lukea ne. Nimbra saa vastaanottajan varmenteen, kun hän lähettää sinulle allekirjoitetun viestin.</string>
+    <string name="openpgp_encrypt_footnote">Vain vastaanottajat, joiden OpenPGP-avain Miradorilla on, voivat lukea ne.</string>
+    <string name="smime_encrypt_footnote">Vain vastaanottajat, joilla on varmenne, voivat lukea ne. Mirador saa vastaanottajan varmenteen, kun hän lähettää sinulle allekirjoitetun viestin.</string>
     <string name="remove_key">Poista</string>
     <string name="remove_certificate">Poista</string>
     <string name="remove_key_ask">Poistetaanko osoitteen %1$s OpenPGP-avain?</string>
@@ -37,11 +37,11 @@
     <string name="certificate_file_footnote">.p12- tai .pfx-tiedosto, jossa on varmenteesi ja sen yksityinen avain.</string>
     <string name="no_key_on_clipboard">Leikepöydällä ei ole avainta.</string>
     <string name="passphrase">Salalause</string>
-    <string name="passphrase_footnote">Tämä avain on suojattu salalauseella. Nimbra kysyy sen kerran ja säilyttää avaimen Android Keystoressa, ei koskaan tiedostoa tai sen salalausetta.</string>
-    <string name="certificate_password_footnote">Salasana, jolla tiedosto vietiin. Nimbra säilyttää varmenteen Android Keystoressa, ei koskaan tiedostoa tai sen salasanaa.</string>
+    <string name="passphrase_footnote">Tämä avain on suojattu salalauseella. Mirador kysyy sen kerran ja säilyttää avaimen Android Keystoressa, ei koskaan tiedostoa tai sen salalausetta.</string>
+    <string name="certificate_password_footnote">Salasana, jolla tiedosto vietiin. Mirador säilyttää varmenteen Android Keystoressa, ei koskaan tiedostoa tai sen salasanaa.</string>
     <string name="import_button">Tuo</string>
     <string name="make_key_ask">Luodaanko OpenPGP-avain?</string>
-    <string name="make_key_detail">Nimbra luo avaimen osoitteelle %1$s ja säilyttää sen tämän puhelimen Android Keystoressa. Varmuuskopioi se sen jälkeen, jotta et menetä sitä.</string>
+    <string name="make_key_detail">Mirador luo avaimen osoitteelle %1$s ja säilyttää sen tämän puhelimen Android Keystoressa. Varmuuskopioi se sen jälkeen, jotta et menetä sitä.</string>
     <string name="key_unreadable">Tiedosto ei ole OpenPGP-avain.</string>
     <string name="key_wrong_passphrase">Salalause ei avaa avainta.</string>
     <string name="key_no_secret">Tämä on julkinen avain. Tuo salainen avain, niin voit allekirjoittaa ja lukea salattuja viestejä.</string>
@@ -61,10 +61,10 @@
     <string name="key_file_not_saved">Tiedostoa ei voitu tallentaa.</string>
     <string name="keys">Avaimet</string>
     <string name="peoples_keys">Muiden OpenPGP-avaimet</string>
-    <string name="peoples_keys_footnote">Avaimet, joilla Nimbra salaa viestit muille ja tarkistaa heidän allekirjoituksensa.</string>
+    <string name="peoples_keys_footnote">Avaimet, joilla Mirador salaa viestit muille ja tarkistaa heidän allekirjoituksensa.</string>
     <string name="import_a_public_key">Tuo julkinen avain</string>
     <string name="no_keys_yet">Ei vielä avaimia</string>
-    <string name="no_keys_yet_footnote">Nimbra lisää avaimen, kun tuot sen, löydät sen kirjoittaessasi tai lisäät sen viestistä.</string>
+    <string name="no_keys_yet_footnote">Mirador lisää avaimen, kun tuot sen, löydät sen kirjoittaessasi tai lisäät sen viestistä.</string>
     <plurals name="keys_added">
         <item quantity="one">Lisättiin %1$d avain.</item>
         <item quantity="other">Lisättiin %1$d avainta.</item>
@@ -84,7 +84,7 @@
     <string name="mark_as_verified">Merkitse vahvistetuksi</string>
     <string name="verify_footnote">Vertaa tätä sormenjälkeä osoitteen %1$s kanssa. Pyydä häntä lukemaan omansa sinulle, kasvokkain tai puhelussa. Merkitse se vahvistetuksi vain, jos jokainen ryhmä täsmää.</string>
     <string name="remove_book_key_ask">Poistetaanko osoitteen %1$s avain?</string>
-    <string name="remove_book_key_footnote">Viestejä osoitteeseen %1$s ei voi salata, ennen kuin Nimbralla on taas avain sille.</string>
+    <string name="remove_book_key_footnote">Viestejä osoitteeseen %1$s ei voi salata, ennen kuin Miradorilla on taas avain sille.</string>
     <string name="key_changed">Tämä avain on vaihtunut</string>
     <string name="key_changed_detail">Osoitteen %1$s OpenPGP-avain vaihtui. Ennen kuin luotat siihen, tarkista omistajalta, että uusi sormenjälki on hänen.</string>
     <string name="key_before">Ennen</string>
@@ -153,6 +153,6 @@
     <string name="search_keyserver">Hae palvelusta keys.openpgp.org</string>
     <string name="key_search_failed">Haku ei onnistunut: %1$s</string>
     <string name="keys_found">Avaimet löytyivät. Voit nyt lähettää viestin salattuna.</string>
-    <string name="key_not_in_book">Tämä avain ei ole enää Nimbrassa.</string>
+    <string name="key_not_in_book">Tämä avain ei ole enää Miradorissa.</string>
     <string name="key_backup_file">salainen</string>
 </resources>

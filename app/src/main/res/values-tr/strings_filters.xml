@@ -57,7 +57,7 @@
     <string name="filters_or">veya</string>
     <string name="filters_and">ve</string>
     <string name="filters_anyone">%1$s adresindeki herkes</string>
-    <string name="filters_kept">Nimbra kapalıyken gelen postalar, bir sonraki açışında sıralanır. Filtreler bu cihazda saklanır.</string>
+    <string name="filters_kept">Mirador kapalıyken gelen postalar, bir sonraki açışında sıralanır. Filtreler bu cihazda saklanır.</string>
     <string name="filters_newest">En yenileri. Kendi postaların asla filtrelenmez.</string>
     <string name="filters_created">Filtre oluşturuldu</string>
     <string name="filters_saved">Filtre kaydedildi</string>

@@ -268,9 +268,9 @@
     <!-- Of an account whose address is that of one calendar. -->
     <string name="calendar_show_whole">Show all of its calendars</string>
     <string name="calendar_sign_in_again">Sign in again</string>
-    <string name="calendar_remove_source">Remove from Nimbra</string>
+    <string name="calendar_remove_source">Remove from Mirador</string>
     <string name="calendar_remove_title">Remove %1$s?</string>
-    <string name="calendar_remove_body">Its calendars leave Nimbra. Nothing changes on the server, but changes that have not synced yet are lost.</string>
+    <string name="calendar_remove_body">Its calendars leave Mirador. Nothing changes on the server, but changes that have not synced yet are lost.</string>
     <string name="calendar_remove">Remove</string>
     <string name="calendar_read_only">Read only</string>
 
@@ -279,13 +279,13 @@
     <!-- %1$s: an account, or several, just added for its mail. -->
     <string name="calendar_came_with_mail">The calendars of %1$s are in Calendar.</string>
     <!-- Under the address of a mail account, with the two buttons after it. -->
-    <string name="calendar_offer">Its mail is in Nimbra, but not its calendars. Microsoft asks you to allow them once.</string>
+    <string name="calendar_offer">Its mail is in Mirador, but not its calendars. Microsoft asks you to allow them once.</string>
     <!-- The same at Google, for an account that signs in with an app password. -->
-    <string name="calendar_offer_password">Its mail is in Nimbra, but not its calendars. The same app password opens them.</string>
+    <string name="calendar_offer_password">Its mail is in Mirador, but not its calendars. The same app password opens them.</string>
     <string name="calendar_offer_add">Add them</string>
     <string name="calendar_offer_no">No thanks</string>
     <!-- After a sign-in at Microsoft that did not work out, and the button after it. -->
-    <string name="calendar_mail_alone_about">Nimbra asked for your calendars too. Your organization may allow only the mail.</string>
+    <string name="calendar_mail_alone_about">Mirador asked for your calendars too. Your organization may allow only the mail.</string>
     <string name="calendar_mail_alone">Add the mail alone</string>
     <string name="calendar_use_login">The calendars of this mail account</string>
     <string name="calendar_add_microsoft">Microsoft 365 or Outlook.com</string>
@@ -322,13 +322,13 @@
     <string name="calendar_elsewhere_title">Sign in at %1$s?</string>
     <string name="calendar_elsewhere_body">The calendars are on another server than the one you entered. Your password is sent to %1$s only if you agree.</string>
     <!-- %1$s: Microsoft or Google. -->
-    <string name="calendar_browser_body">Your browser opens %1$s’s own page. Choose your account there and let Nimbra use its calendars. This sign-in is for your calendars only, not your mail.</string>
+    <string name="calendar_browser_body">Your browser opens %1$s’s own page. Choose your account there and let Mirador use its calendars. This sign-in is for your calendars only, not your mail.</string>
     <string name="calendar_browser_waiting">Waiting for your browser</string>
     <!-- Google by an app password, where there is no sign-in on its page. -->
     <string name="calendar_google_note">Google takes an app password here, not your Google password. Make one on Google’s page (it needs 2-Step Verification on), then paste it below.</string>
     <string name="calendar_google_address">Google address</string>
     <string name="calendar_google_refused">Google did not take that app password. Make a new one for this account and try again.</string>
-    <string name="calendar_google_closed">Google did not open this account’s calendars to Nimbra. You can still add one by its secret link.</string>
+    <string name="calendar_google_closed">Google did not open this account’s calendars to Mirador. You can still add one by its secret link.</string>
     <string name="calendar_google_by_link">No app password? Add one calendar by its secret link</string>
     <string name="calendar_google_link">Secret address</string>
     <string name="calendar_google_link_note">Google shows it only on a computer: at calendar.google.com, open Settings, choose your calendar on the left, then copy its “Secret address in iCal format”. A calendar added this way can be read, not changed.</string>
@@ -336,7 +336,7 @@
 
     <!-- What went wrong. -->
     <string name="calendar_failure_offline">The server cannot be reached.</string>
-    <string name="calendar_failure_later">The server is busy. Nimbra tries again soon.</string>
+    <string name="calendar_failure_later">The server is busy. Mirador tries again soon.</string>
     <string name="calendar_failure_sign_in">The server did not take the sign-in.</string>
     <string name="calendar_failure_gone">The calendar is not there any more.</string>
     <string name="calendar_failure_changed">It was changed somewhere else in the meantime.</string>

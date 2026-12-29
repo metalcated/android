@@ -18,8 +18,8 @@
     <string name="sign">İmzala</string>
     <string name="encrypt">Şifrele</string>
     <string name="attach_my_public_key">Açık anahtarımı ekle</string>
-    <string name="openpgp_encrypt_footnote">Bunları yalnızca Nimbra’da OpenPGP anahtarı bulunan alıcılar okuyabilir.</string>
-    <string name="smime_encrypt_footnote">Bunları yalnızca sertifikası olan alıcılar okuyabilir. Nimbra, bir alıcının sertifikasını o kişi size imzalı posta gönderdiğinde edinir.</string>
+    <string name="openpgp_encrypt_footnote">Bunları yalnızca Mirador’da OpenPGP anahtarı bulunan alıcılar okuyabilir.</string>
+    <string name="smime_encrypt_footnote">Bunları yalnızca sertifikası olan alıcılar okuyabilir. Mirador, bir alıcının sertifikasını o kişi size imzalı posta gönderdiğinde edinir.</string>
     <string name="remove_key">Kaldır</string>
     <string name="remove_certificate">Kaldır</string>
     <string name="remove_key_ask">%1$s için OpenPGP anahtarı kaldırılsın mı?</string>
@@ -37,11 +37,11 @@
     <string name="certificate_file_footnote">Sertifikanızı ve özel anahtarını içeren bir .p12 veya .pfx dosyası.</string>
     <string name="no_key_on_clipboard">Panoda anahtar yok.</string>
     <string name="passphrase">Parola ifadesi</string>
-    <string name="passphrase_footnote">Bu anahtar bir parola ifadesiyle korunuyor. Nimbra bunu bir kez sorar ve anahtarı Android Keystore içinde saklar; dosyayı ya da parola ifadesini asla saklamaz.</string>
-    <string name="certificate_password_footnote">Dosya dışa aktarılırken kullanılan parola. Nimbra sertifikayı Android Keystore içinde saklar; dosyayı ya da parolasını asla saklamaz.</string>
+    <string name="passphrase_footnote">Bu anahtar bir parola ifadesiyle korunuyor. Mirador bunu bir kez sorar ve anahtarı Android Keystore içinde saklar; dosyayı ya da parola ifadesini asla saklamaz.</string>
+    <string name="certificate_password_footnote">Dosya dışa aktarılırken kullanılan parola. Mirador sertifikayı Android Keystore içinde saklar; dosyayı ya da parolasını asla saklamaz.</string>
     <string name="import_button">İçe aktar</string>
     <string name="make_key_ask">OpenPGP anahtarı oluşturulsun mu?</string>
-    <string name="make_key_detail">Nimbra, %1$s için bir anahtar oluşturur ve bu telefondaki Android Keystore içinde saklar. Kaybetmemek için sonra yedekleyin.</string>
+    <string name="make_key_detail">Mirador, %1$s için bir anahtar oluşturur ve bu telefondaki Android Keystore içinde saklar. Kaybetmemek için sonra yedekleyin.</string>
     <string name="key_unreadable">Bu dosya bir OpenPGP anahtarı değil.</string>
     <string name="key_wrong_passphrase">Bu parola ifadesi anahtarın kilidini açmıyor.</string>
     <string name="key_no_secret">Bu bir açık anahtar. İmzalamak ve şifreli postaları okumak için gizli anahtarı içe aktarın.</string>
@@ -61,10 +61,10 @@
     <string name="key_file_not_saved">Dosya kaydedilemedi.</string>
     <string name="keys">Anahtarlar</string>
     <string name="peoples_keys">Kişilerin OpenPGP anahtarları</string>
-    <string name="peoples_keys_footnote">Nimbra’nın kişilere giden postaları şifrelemek ve imzalarını denetlemek için kullandığı anahtarlar.</string>
+    <string name="peoples_keys_footnote">Mirador’un kişilere giden postaları şifrelemek ve imzalarını denetlemek için kullandığı anahtarlar.</string>
     <string name="import_a_public_key">Açık anahtar içe aktar</string>
     <string name="no_keys_yet">Henüz anahtar yok</string>
-    <string name="no_keys_yet_footnote">Bir anahtarı içe aktardığınızda, yazarken bulduğunuzda ya da bir iletiden eklediğinizde Nimbra onu ekler.</string>
+    <string name="no_keys_yet_footnote">Bir anahtarı içe aktardığınızda, yazarken bulduğunuzda ya da bir iletiden eklediğinizde Mirador onu ekler.</string>
     <plurals name="keys_added">
         <item quantity="one">%1$d anahtar eklendi.</item>
         <item quantity="other">%1$d anahtar eklendi.</item>
@@ -84,7 +84,7 @@
     <string name="mark_as_verified">Doğrulandı olarak işaretle</string>
     <string name="verify_footnote">Bu parmak izini %1$s ile karşılaştırın. Kişiden kendi parmak izini size yüz yüze ya da bir aramada okumasını isteyin. Yalnızca her grup eşleşirse doğrulandı olarak işaretleyin.</string>
     <string name="remove_book_key_ask">%1$s için anahtar kaldırılsın mı?</string>
-    <string name="remove_book_key_footnote">Nimbra’da yeniden bir anahtar olana kadar %1$s adresine giden postalar şifrelenemez.</string>
+    <string name="remove_book_key_footnote">Mirador’da yeniden bir anahtar olana kadar %1$s adresine giden postalar şifrelenemez.</string>
     <string name="key_changed">Bu anahtar değişti</string>
     <string name="key_changed_detail">%1$s için OpenPGP anahtarı değişti. Güvenmeden önce yeni parmak izinin o kişiye ait olduğunu kendisiyle teyit edin.</string>
     <string name="key_before">Önce</string>
@@ -153,6 +153,6 @@
     <string name="search_keyserver">keys.openpgp.org’da ara</string>
     <string name="key_search_failed">Arama başarısız oldu: %1$s</string>
     <string name="keys_found">Anahtarlar bulundu. Artık şifreli gönderebilirsiniz.</string>
-    <string name="key_not_in_book">Bu anahtar artık Nimbra’da değil.</string>
+    <string name="key_not_in_book">Bu anahtar artık Mirador’da değil.</string>
     <string name="key_backup_file">gizli</string>
 </resources>

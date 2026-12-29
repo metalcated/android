@@ -10,25 +10,25 @@ plugins {
 }
 
 // Local settings, never committed (local.properties is gitignored):
-//   nimbra.core=local                  the engine from ../core (scripts/local-core.sh on)
-//   nimbra.applicationId=…             an id of your own, to run beside Nimbra (docs/development.md)
-//   nimbra.googleClientId=…            Google sign-in (docs/development.md)
-//   nimbra.microsoftClientId=…         Microsoft sign-in
-//   nimbra.gmailTopic=projects/<id>/topics/gmail-push   Gmail's push topic (not a secret)
-//   nimbra.firebase.projectId=… .appId=… .apiKey=… .senderId=…   push through FCM
+//   mirador.core=local                  the engine from ../core (scripts/local-core.sh on)
+//   mirador.applicationId=…             an id of your own, to run beside Mirador (docs/development.md)
+//   mirador.googleClientId=…            Google sign-in (docs/development.md)
+//   mirador.microsoftClientId=…         Microsoft sign-in
+//   mirador.gmailTopic=projects/<id>/topics/gmail-push   Gmail's push topic (not a secret)
+//   mirador.firebase.projectId=… .appId=… .apiKey=… .senderId=…   push through FCM
 //   (or app/google-services.json, gitignored too; without either, push is off)
 val local = Properties().apply {
     rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
 }
 
 /**
- * The app's id: Nimbra's, or one of your own from local.properties, for a build that is
- * installed beside Nimbra's. Microsoft's redirect (msauth.<id>://auth) follows it, as on iOS.
- * One of the wrong shape stops the build: it must not end up as Nimbra's.
+ * The app's id: Mirador's, or one of your own from local.properties, for a build that is
+ * installed beside Mirador's. Microsoft's redirect (msauth.<id>://auth) follows it, as on iOS.
+ * One of the wrong shape stops the build: it must not end up as Mirador's.
  */
-val nimbraId: String = local.getProperty("nimbra.applicationId")?.trim()?.takeIf { it.isNotEmpty() }
-    ?.also { require(Regex("^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$").matches(it)) { "nimbra.applicationId in local.properties is not an app id: $it" } }
-    ?: "com.riangle.nimbra"
+val miradorId: String = local.getProperty("mirador.applicationId")?.trim()?.takeIf { it.isNotEmpty() }
+    ?.also { require(Regex("^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$").matches(it)) { "mirador.applicationId in local.properties is not an app id: $it" } }
+    ?: "dev.metalcated.mirador"
 
 /** A client id from local.properties, or empty: then that sign-in says it isn't set up. */
 fun clientId(key: String): String =
@@ -36,20 +36,20 @@ fun clientId(key: String): String =
 
 /**
  * The anonymous usage counts' PostHog key (write-only), for release builds only, as the iOS
- * and Mac releases get it: NIMBRA_POSTHOG_KEY from the environment or a Gradle property, else
- * ~/.config/nimbra/build.env. Empty, nothing is counted (any build you make yourself).
+ * and Mac releases get it: MIRADOR_POSTHOG_KEY from the environment or a Gradle property, else
+ * ~/.config/mirador/build.env. Empty, nothing is counted (any build you make yourself).
  */
 fun posthogKey(): String {
-    val given = providers.environmentVariable("NIMBRA_POSTHOG_KEY").orNull
-        ?: providers.gradleProperty("NIMBRA_POSTHOG_KEY").orNull
-        ?: File(System.getProperty("user.home"), ".config/nimbra/build.env").takeIf { it.isFile }
-            ?.readLines()?.lastOrNull { it.startsWith("NIMBRA_POSTHOG_KEY=") }
+    val given = providers.environmentVariable("MIRADOR_POSTHOG_KEY").orNull
+        ?: providers.gradleProperty("MIRADOR_POSTHOG_KEY").orNull
+        ?: File(System.getProperty("user.home"), ".config/mirador/build.env").takeIf { it.isFile }
+            ?.readLines()?.lastOrNull { it.startsWith("MIRADOR_POSTHOG_KEY=") }
             ?.substringAfter('=')
     return given?.trim()?.trim('"', '\'')?.takeIf { Regex("^phc_[A-Za-z0-9]+$").matches(it) } ?: ""
 }
 
 /**
- * The Firebase app push (FCM) runs on: from local.properties' nimbra.firebase.*, else the
+ * The Firebase app push (FCM) runs on: from local.properties' mirador.firebase.*, else the
  * gitignored app/google-services.json (its first client for the app's id). Not secrets
  * (they ship in the app), but kept out of the repo with the rest of a build's own setup. All
  * four of the right shape, or none: then the build has no push and the app checks in the
@@ -58,7 +58,7 @@ fun posthogKey(): String {
 data class FirebaseSetup(val projectId: String, val appId: String, val apiKey: String, val senderId: String)
 
 fun firebaseSetup(): FirebaseSetup? {
-    fun prop(key: String) = local.getProperty("nimbra.firebase.$key")?.trim().orEmpty()
+    fun prop(key: String) = local.getProperty("mirador.firebase.$key")?.trim().orEmpty()
     var setup = FirebaseSetup(prop("projectId"), prop("appId"), prop("apiKey"), prop("senderId"))
     val json = file("google-services.json")
     if (setup.projectId.isEmpty() && json.isFile) {
@@ -66,7 +66,7 @@ fun firebaseSetup(): FirebaseSetup? {
         val root = groovy.json.JsonSlurper().parse(json) as Map<String, Any?>
         val info = root["project_info"] as? Map<String, Any?> ?: emptyMap()
         val client = (root["client"] as? List<Map<String, Any?>>).orEmpty().firstOrNull { client ->
-            ((client["client_info"] as? Map<*, *>)?.get("android_client_info") as? Map<*, *>)?.get("package_name") == nimbraId
+            ((client["client_info"] as? Map<*, *>)?.get("android_client_info") as? Map<*, *>)?.get("package_name") == miradorId
         }
         setup = FirebaseSetup(
             projectId = info["project_id"]?.toString().orEmpty(),
@@ -84,26 +84,26 @@ fun firebaseSetup(): FirebaseSetup? {
 
 val firebase = firebaseSetup()
 // Gmail's Pub/Sub topic (the relay's README): without it Gmail accounts stay on the background check.
-val gmailTopic = local.getProperty("nimbra.gmailTopic")?.trim()
+val gmailTopic = local.getProperty("mirador.gmailTopic")?.trim()
     ?.takeIf { Regex("^projects/[a-z][a-z0-9-]{4,29}/topics/gmail-push$").matches(it) } ?: ""
 
-val googleClientId = clientId("nimbra.googleClientId")
-val microsoftClientId = clientId("nimbra.microsoftClientId")
+val googleClientId = clientId("mirador.googleClientId")
+val microsoftClientId = clientId("mirador.microsoftClientId")
 // Google sends the sign-in back to the client id reversed (com.googleusercontent.apps.…).
 val googleRedirectScheme = googleClientId
     .removeSuffix(".apps.googleusercontent.com")
     .takeIf { it.isNotEmpty() }
     ?.let { "com.googleusercontent.apps.$it" }
-    ?: "com.riangle.nimbra.google"
+    ?: "dev.metalcated.mirador.google"
 
 android {
-    namespace = "com.riangle.nimbra"
+    namespace = "dev.metalcated.mirador"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
 
     defaultConfig {
-        applicationId = nimbraId
+        applicationId = miradorId
         // Android 10: android.net.DnsResolver, which discovery's MX lookups go through.
         minSdk = 29
         // At 37, a computer's code needs ACCESS_LOCAL_NETWORK too, asked for before it is used.
@@ -156,12 +156,12 @@ android {
 }
 
 /**
- * The mail engine for this build: the shared libraries (jniLibs/<abi>/libnimbra_ffi.so) and
- * the Kotlin API UniFFI generates over them (com.riangle.nimbra.core), as nimbra-core's
+ * The mail engine for this build: the shared libraries (jniLibs/<abi>/libmirador_ffi.so) and
+ * the Kotlin API UniFFI generates over them (dev.metalcated.mirador.core), as mirador-core's
  * scripts/build-android-core.sh lays them out. From the pinned GitHub release, checked
- * against its SHA-256, or from a local checkout's build (`nimbra.core=local`).
+ * against its SHA-256, or from a local checkout's build (`mirador.core=local`).
  */
-abstract class NimbraCoreTask : DefaultTask() {
+abstract class MiradorCoreTask : DefaultTask() {
     @get:Input abstract val version: Property<String>
     @get:Input abstract val sha256: Property<String>
     @get:Input abstract val useLocal: Property<Boolean>
@@ -203,21 +203,21 @@ abstract class NimbraCoreTask : DefaultTask() {
         val expected = sha256.get().trim().lowercase()
         if (!Regex("^[0-9a-f]{64}$").matches(expected)) {
             throw GradleException(
-                "nimbra.core.sha256 in gradle.properties is not set for nimbra-core $version. " +
-                    "Set it to the release's NimbraCoreAndroid.zip checksum, or build against a " +
+                "mirador.core.sha256 in gradle.properties is not set for mirador-core $version. " +
+                    "Set it to the release's MiradorCoreAndroid.zip checksum, or build against a " +
                     "local engine: scripts/local-core.sh on (docs/development.md).",
             )
         }
-        val zip = download.get().asFile.resolve("NimbraCoreAndroid-$version.zip")
+        val zip = download.get().asFile.resolve("MiradorCoreAndroid-$version.zip")
         if (!zip.isFile || digest(zip) != expected) {
-            val url = "https://github.com/metalcated/core/releases/download/v$version/NimbraCoreAndroid.zip"
+            val url = "https://github.com/metalcated/mirador-core/releases/download/v$version/MiradorCoreAndroid.zip"
             logger.lifecycle("Downloading the mail engine: $url")
             val part = zip.resolveSibling(zip.name + ".part")
             URI(url).toURL().openStream().use { input -> part.outputStream().use { input.copyTo(it) } }
             val actual = digest(part)
             if (actual != expected) {
                 part.delete()
-                throw GradleException("NimbraCoreAndroid.zip for $version is $actual, not $expected: refusing it.")
+                throw GradleException("MiradorCoreAndroid.zip for $version is $actual, not $expected: refusing it.")
             }
             part.renameTo(zip)
         }
@@ -238,21 +238,21 @@ abstract class NimbraCoreTask : DefaultTask() {
     }
 }
 
-val nimbraCore = tasks.register<NimbraCoreTask>("nimbraCore") {
-    version = providers.gradleProperty("nimbra.core.version")
-    sha256 = providers.gradleProperty("nimbra.core.sha256")
-    val isLocal = local.getProperty("nimbra.core")?.trim() == "local"
+val miradorCore = tasks.register<MiradorCoreTask>("miradorCore") {
+    version = providers.gradleProperty("mirador.core.version")
+    sha256 = providers.gradleProperty("mirador.core.sha256")
+    val isLocal = local.getProperty("mirador.core")?.trim() == "local"
     useLocal = isLocal
     if (isLocal) localBuild = rootProject.layout.projectDirectory.dir("../core/android")
-    download = layout.buildDirectory.dir("nimbra-core/download")
-    jniLibs = layout.buildDirectory.dir("nimbra-core/jniLibs")
-    kotlin = layout.buildDirectory.dir("nimbra-core/kotlin")
+    download = layout.buildDirectory.dir("mirador-core/download")
+    jniLibs = layout.buildDirectory.dir("mirador-core/jniLibs")
+    kotlin = layout.buildDirectory.dir("mirador-core/kotlin")
 }
 
 androidComponents {
     onVariants { variant ->
-        variant.sources.jniLibs?.addGeneratedSourceDirectory(nimbraCore, NimbraCoreTask::jniLibs)
-        variant.sources.kotlin?.addGeneratedSourceDirectory(nimbraCore, NimbraCoreTask::kotlin)
+        variant.sources.jniLibs?.addGeneratedSourceDirectory(miradorCore, MiradorCoreTask::jniLibs)
+        variant.sources.kotlin?.addGeneratedSourceDirectory(miradorCore, MiradorCoreTask::kotlin)
     }
 }
 

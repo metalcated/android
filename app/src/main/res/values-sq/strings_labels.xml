@@ -66,6 +66,6 @@
     <string name="always_show_in">Shfaq gjithmonë te…</string>
     <string name="category_automatic">Automatike</string>
     <string name="sender_sorted">Mesazhet nga %1$s shkojnë tani te %2$s.</string>
-    <string name="sender_sorted_gmail">Nimbra do t’i kërkojë Gmail-it t’i mbajë mesazhet nga %1$s te %2$s.</string>
-    <string name="sender_sorted_automatic">Nimbra i rendit përsëri vetë mesazhet nga %1$s.</string>
+    <string name="sender_sorted_gmail">Mirador do t’i kërkojë Gmail-it t’i mbajë mesazhet nga %1$s te %2$s.</string>
+    <string name="sender_sorted_automatic">Mirador i rendit përsëri vetë mesazhet nga %1$s.</string>
 </resources>

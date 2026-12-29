@@ -54,7 +54,7 @@
     <string name="filters_or">或</string>
     <string name="filters_and">且</string>
     <string name="filters_anyone">%1$s 的所有人</string>
-    <string name="filters_kept">Nimbra 关闭期间收到的邮件会在下次打开时整理。过滤器保存在这台设备上。</string>
+    <string name="filters_kept">Mirador 关闭期间收到的邮件会在下次打开时整理。过滤器保存在这台设备上。</string>
     <string name="filters_newest">以上为最新的邮件。你自己发出的邮件不会被过滤。</string>
     <string name="filters_created">已创建过滤器</string>
     <string name="filters_saved">已保存过滤器</string>

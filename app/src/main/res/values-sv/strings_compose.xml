@@ -52,18 +52,18 @@
     <string name="send_later_tomorrow_morning">I morgon bitti</string>
     <string name="send_later_monday_morning">Måndag morgon</string>
     <string name="send_at">Skicka</string>
-    <string name="send_later_note">Nimbra skickar det från den här telefonen vid den tiden, eller så snart den kan köras efteråt. Fram till dess väntar det i Utkast.</string>
+    <string name="send_later_note">Mirador skickar det från den här telefonen vid den tiden, eller så snart den kan köras efteråt. Fram till dess väntar det i Utkast.</string>
     <string name="not_sent_because">Inte skickat: %1$s</string>
     <string name="sending">Skickar…</string>
     <string name="message_sent">Meddelandet har skickats.</string>
     <string name="offline_sent_when_back">Du är offline. Det skickas när du är tillbaka.</string>
-    <string name="offline_keep_open">Du är offline. Håll Nimbra öppen tills det har skickats: det kan inte sparas på den här telefonen.</string>
+    <string name="offline_keep_open">Du är offline. Håll Mirador öppen tills det har skickats: det kan inte sparas på den här telefonen.</string>
     <string name="may_already_be_sent">%1$s kan redan ha skickats: titta i Skickat innan du skickar det igen.</string>
     <string name="was_not_sent">%1$s skickades inte.</string>
     <string name="not_sent_signed_out">%1$s skickades inte: kontot loggades ut. Logga in igen för att skicka det.</string>
     <string name="sent_which_was_waiting">Skickade %1$s, som väntade.</string>
-    <string name="still_being_written">%1$s höll fortfarande på att skrivas när Nimbra avslutades.</string>
-    <string name="quit_before_keeping">%1$s skulle skickas senare, och Nimbra avslutades innan det sparades.</string>
+    <string name="still_being_written">%1$s höll fortfarande på att skrivas när Mirador avslutades.</string>
+    <string name="quit_before_keeping">%1$s skulle skickas senare, och Mirador avslutades innan det sparades.</string>
     <string name="it_is_in_drafts">Det ligger i Utkast.</string>
     <string name="it_is_kept_here">Det sparas på den här telefonen.</string>
     <string name="draft_held_offline">Du är offline. Ditt utkast finns kvar på den här telefonen och sparas i Utkast när du är tillbaka.</string>
@@ -78,8 +78,8 @@
         <item quantity="one">%d schemalagt meddelande skickades.</item>
         <item quantity="other">%d schemalagda meddelanden skickades.</item>
     </plurals>
-    <string name="sent_copy_later">Nimbra sparar en kopia och lägger den i Skickat när servern tillåter det.</string>
-    <string name="sent_copy_unconfirmed">Nimbra kunde inte kontrollera att Skickat har en kopia.</string>
+    <string name="sent_copy_later">Mirador sparar en kopia och lägger den i Skickat när servern tillåter det.</string>
+    <string name="sent_copy_unconfirmed">Mirador kunde inte kontrollera att Skickat har en kopia.</string>
     <plurals name="scheduled_maybe_sent">
         <item quantity="one">Ett schemalagt meddelande kan redan ha skickats: titta i Skickat innan du skickar det igen. Det ligger i Utkast.</item>
         <item quantity="other">%d schemalagda meddelanden kan redan ha skickats: titta i Skickat innan du skickar dem igen. De ligger i Utkast.</item>
@@ -125,6 +125,6 @@
     <string name="draft_sent_elsewhere">Meddelandet har redan skickats från en annan enhet. Fortsätt skriva för att spara dina ändringar som ett nytt utkast.</string>
     <string name="protection_not_for_address">Nyckeln eller certifikatet på den här telefonen är inte för %1$s, så meddelandet skickades inte.</string>
     <string name="held_send_title">Ett schemalagt meddelande skickades inte</string>
-    <string name="held_send_body">Öppna Nimbra för att se varför.</string>
-    <string name="held_send_unreadable">Nimbra kan inte läsa utkastet på den här telefonen.</string>
+    <string name="held_send_body">Öppna Mirador för att se varför.</string>
+    <string name="held_send_unreadable">Mirador kan inte läsa utkastet på den här telefonen.</string>
 </resources>

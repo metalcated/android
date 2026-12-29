@@ -56,18 +56,18 @@
     <string name="send_later_tomorrow_morning">Завтра утром</string>
     <string name="send_later_monday_morning">В понедельник утром</string>
     <string name="send_at">Отправить в</string>
-    <string name="send_later_note">Nimbra отправит письмо с этого телефона в это время или как только сможет после него. До тех пор оно ждёт в черновиках.</string>
+    <string name="send_later_note">Mirador отправит письмо с этого телефона в это время или как только сможет после него. До тех пор оно ждёт в черновиках.</string>
     <string name="not_sent_because">Не отправлено: %1$s</string>
     <string name="sending">Отправка…</string>
     <string name="message_sent">Письмо отправлено.</string>
     <string name="offline_sent_when_back">Вы не в сети. Письмо будет отправлено, когда связь появится.</string>
-    <string name="offline_keep_open">Вы не в сети. Не закрывайте Nimbra, пока письмо не отправится: его нельзя сохранить на этом телефоне.</string>
+    <string name="offline_keep_open">Вы не в сети. Не закрывайте Mirador, пока письмо не отправится: его нельзя сохранить на этом телефоне.</string>
     <string name="may_already_be_sent">Письмо %1$s, возможно, уже отправлено: проверьте «Отправленные», прежде чем отправлять снова.</string>
     <string name="was_not_sent">Письмо %1$s не отправлено.</string>
     <string name="not_sent_signed_out">Письмо %1$s не отправлено: был выполнен выход из его аккаунта. Войдите снова, чтобы отправить его.</string>
     <string name="sent_which_was_waiting">Отправлено ожидавшее письмо %1$s.</string>
-    <string name="still_being_written">Письмо %1$s ещё писалось, когда Nimbra закрылась.</string>
-    <string name="quit_before_keeping">Письмо %1$s должно было уйти позже, но Nimbra закрылась, не успев его сохранить.</string>
+    <string name="still_being_written">Письмо %1$s ещё писалось, когда Mirador закрылся.</string>
+    <string name="quit_before_keeping">Письмо %1$s должно было уйти позже, но Mirador закрылся, не успев его сохранить.</string>
     <string name="it_is_in_drafts">Оно в черновиках.</string>
     <string name="it_is_kept_here">Оно хранится на этом телефоне.</string>
     <string name="draft_held_offline">Вы не в сети. Черновик хранится на этом телефоне и будет сохранён в черновиках, когда связь появится.</string>
@@ -141,6 +141,6 @@
     <string name="draft_sent_elsewhere">Это письмо уже отправлено с другого устройства. Продолжайте писать, чтобы сохранить изменения как новый черновик.</string>
     <string name="protection_not_for_address">Ключ или сертификат на этом телефоне не для %1$s, поэтому письмо не отправлено.</string>
     <string name="held_send_title">Запланированное письмо не отправлено</string>
-    <string name="held_send_body">Откройте Nimbra, чтобы узнать причину.</string>
-    <string name="held_send_unreadable">Nimbra не может прочитать его черновик на этом телефоне.</string>
+    <string name="held_send_body">Откройте Mirador, чтобы узнать причину.</string>
+    <string name="held_send_unreadable">Mirador не может прочитать его черновик на этом телефоне.</string>
 </resources>

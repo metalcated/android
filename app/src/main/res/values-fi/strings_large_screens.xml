@@ -10,7 +10,7 @@
     <string name="reply_to">Vastaa: %1$s</string>
     <string name="hide_list">Piilota luettelo</string>
     <string name="show_list">Näytä luettelo</string>
-    <string name="welcome_subtitle_tablet">Nimbra kirjautuu palveluntarjoajasi kautta. Sähköpostisi pysyy salattuna tässä tabletissa.</string>
+    <string name="welcome_subtitle_tablet">Mirador kirjautuu palveluntarjoajasi kautta. Sähköpostisi pysyy salattuna tässä tabletissa.</string>
     <string name="keyboard_file">Tiedosto</string>
     <string name="keyboard_message">Viesti</string>
     <string name="keyboard_mailbox">Postilaatikko</string>

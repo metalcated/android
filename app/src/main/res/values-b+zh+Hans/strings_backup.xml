@@ -7,7 +7,7 @@
     <string name="backup_saved_as">已存储为“%1$s”。请将其保存在安全的地方。</string>
     <string name="backup_could_not_save">无法存储“%1$s”：%2$s</string>
     <string name="backup_could_not_open">无法打开该文件：%1$s</string>
-    <string name="backup_too_large">此文件太大，不可能是 Nimbra 设置备份。</string>
+    <string name="backup_too_large">此文件太大，不可能是 Mirador 设置备份。</string>
     <string name="backup_imported">已从“%1$s”导入。</string>
     <string name="backup_imported_add_one">已从“%1$s”导入。请添加 %2$s，然后再次导入以恢复其签名。</string>
     <string name="backup_imported_add_many">已从“%1$s”导入。请添加 %2$s，然后再次导入以恢复其签名。</string>

@@ -50,18 +50,18 @@
     <string name="send_later_tomorrow_morning">明天早上</string>
     <string name="send_later_monday_morning">周一早上</string>
     <string name="send_at">发送时间</string>
-    <string name="send_later_note">Nimbra 会在该时间从这台手机发送，或在之后能运行时尽快发送。在此之前，它会在草稿中等待。</string>
+    <string name="send_later_note">Mirador 会在该时间从这台手机发送，或在之后能运行时尽快发送。在此之前，它会在草稿中等待。</string>
     <string name="not_sent_because">未发送：%1$s</string>
     <string name="sending">正在发送…</string>
     <string name="message_sent">邮件已发送。</string>
     <string name="offline_sent_when_back">你已离线。恢复联网后会发送。</string>
-    <string name="offline_keep_open">你已离线。请保持 Nimbra 打开直到发送完成：它无法保存在这台手机上。</string>
+    <string name="offline_keep_open">你已离线。请保持 Mirador 打开直到发送完成：它无法保存在这台手机上。</string>
     <string name="may_already_be_sent">%1$s可能已经发送：再次发送前请查看“已发送”。</string>
     <string name="was_not_sent">%1$s未发送。</string>
     <string name="not_sent_signed_out">%1$s未发送：其账户已退出登录。请重新登录以发送。</string>
     <string name="sent_which_was_waiting">已发送等待中的%1$s。</string>
-    <string name="still_being_written">Nimbra 退出时%1$s仍在撰写中。</string>
-    <string name="quit_before_keeping">%1$s原定稍后发送，但 Nimbra 在保存它之前退出了。</string>
+    <string name="still_being_written">Mirador 退出时%1$s仍在撰写中。</string>
+    <string name="quit_before_keeping">%1$s原定稍后发送，但 Mirador 在保存它之前退出了。</string>
     <string name="it_is_in_drafts">它在草稿中。</string>
     <string name="it_is_kept_here">它保存在这台手机上。</string>
     <string name="draft_held_offline">你已离线。草稿保存在这台手机上，恢复联网后会存入草稿。</string>
@@ -74,8 +74,8 @@
     <plurals name="scheduled_sent">
         <item quantity="other">%d 封定时邮件已发送。</item>
     </plurals>
-    <string name="sent_copy_later">Nimbra 会保留一份副本，并在服务器允许时放入“已发送”。</string>
-    <string name="sent_copy_unconfirmed">Nimbra 无法确认“已发送”中是否有副本。</string>
+    <string name="sent_copy_later">Mirador 会保留一份副本，并在服务器允许时放入“已发送”。</string>
+    <string name="sent_copy_unconfirmed">Mirador 无法确认“已发送”中是否有副本。</string>
     <plurals name="scheduled_maybe_sent">
         <item quantity="other">%d 封定时邮件可能已经发送：再次发送前请查看“已发送”。它们在草稿中。</item>
     </plurals>
@@ -117,6 +117,6 @@
     <string name="draft_sent_elsewhere">此邮件已从另一台设备发送。继续撰写即可将你的更改存储为新草稿。</string>
     <string name="protection_not_for_address">这台手机上的密钥或证书不适用于 %1$s，因此邮件未发送。</string>
     <string name="held_send_title">一封定时邮件未发送</string>
-    <string name="held_send_body">打开 Nimbra 查看原因。</string>
-    <string name="held_send_unreadable">Nimbra 无法在此手机上读取其草稿。</string>
+    <string name="held_send_body">打开 Mirador 查看原因。</string>
+    <string name="held_send_unreadable">Mirador 无法在此手机上读取其草稿。</string>
 </resources>

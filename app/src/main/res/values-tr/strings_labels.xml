@@ -66,6 +66,6 @@
     <string name="always_show_in">Her zaman şurada göster…</string>
     <string name="category_automatic">Otomatik</string>
     <string name="sender_sorted">%1$s postaları artık buraya gider: %2$s.</string>
-    <string name="sender_sorted_gmail">Nimbra, Gmail’den %1$s postalarını burada tutmasını isteyecek: %2$s.</string>
-    <string name="sender_sorted_automatic">Nimbra, %1$s postalarını yeniden kendisi sıralıyor.</string>
+    <string name="sender_sorted_gmail">Mirador, Gmail’den %1$s postalarını burada tutmasını isteyecek: %2$s.</string>
+    <string name="sender_sorted_automatic">Mirador, %1$s postalarını yeniden kendisi sıralıyor.</string>
 </resources>

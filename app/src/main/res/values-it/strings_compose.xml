@@ -54,18 +54,18 @@
     <string name="send_later_tomorrow_morning">Domattina</string>
     <string name="send_later_monday_morning">Lunedì mattina</string>
     <string name="send_at">Invia alle</string>
-    <string name="send_later_note">Nimbra lo invia da questo telefono a quell’ora, o appena può farlo dopo. Fino ad allora resta in Bozze.</string>
+    <string name="send_later_note">Mirador lo invia da questo telefono a quell’ora, o appena può farlo dopo. Fino ad allora resta in Bozze.</string>
     <string name="not_sent_because">Non inviato: %1$s</string>
     <string name="sending">Invio…</string>
     <string name="message_sent">Messaggio inviato.</string>
     <string name="offline_sent_when_back">Sei offline. Verrà inviato quando torni online.</string>
-    <string name="offline_keep_open">Sei offline. Tieni Nimbra aperto finché non viene inviato: non può essere salvato su questo telefono.</string>
+    <string name="offline_keep_open">Sei offline. Tieni Mirador aperto finché non viene inviato: non può essere salvato su questo telefono.</string>
     <string name="may_already_be_sent">%1$s potrebbe essere già stato inviato: controlla Inviati prima di inviarlo di nuovo.</string>
     <string name="was_not_sent">%1$s non è stato inviato.</string>
     <string name="not_sent_signed_out">%1$s non è stato inviato: il suo account è stato disconnesso. Accedi di nuovo per inviarlo.</string>
     <string name="sent_which_was_waiting">%1$s, che era in attesa, è stato inviato.</string>
-    <string name="still_being_written">%1$s era ancora in scrittura quando Nimbra si è chiuso.</string>
-    <string name="quit_before_keeping">%1$s doveva essere inviato più tardi, e Nimbra si è chiuso prima di salvarlo.</string>
+    <string name="still_being_written">%1$s era ancora in scrittura quando Mirador si è chiuso.</string>
+    <string name="quit_before_keeping">%1$s doveva essere inviato più tardi, e Mirador si è chiuso prima di salvarlo.</string>
     <string name="it_is_in_drafts">È in Bozze.</string>
     <string name="it_is_kept_here">È salvato su questo telefono.</string>
     <string name="draft_held_offline">Sei offline. La bozza è conservata su questo telefono e verrà salvata in Bozze quando torni online.</string>
@@ -82,8 +82,8 @@
         <item quantity="many">Sono stati inviati %d messaggi programmati.</item>
         <item quantity="other">Sono stati inviati %d messaggi programmati.</item>
     </plurals>
-    <string name="sent_copy_later">Nimbra ne tiene una copia e la mette in Inviati appena il server lo consente.</string>
-    <string name="sent_copy_unconfirmed">Nimbra non è riuscita a verificare che Inviati ne abbia una copia.</string>
+    <string name="sent_copy_later">Mirador ne tiene una copia e la mette in Inviati appena il server lo consente.</string>
+    <string name="sent_copy_unconfirmed">Mirador non è riuscita a verificare che Inviati ne abbia una copia.</string>
     <plurals name="scheduled_maybe_sent">
         <item quantity="one">Un messaggio programmato potrebbe essere già partito: controlla Inviati prima di inviarlo di nuovo. È in Bozze.</item>
         <item quantity="other">%d messaggi programmati potrebbero essere già partiti: controlla Inviati prima di inviarli di nuovo. Sono in Bozze.</item>
@@ -132,6 +132,6 @@
     <string name="draft_sent_elsewhere">Questo messaggio è già stato inviato da un altro dispositivo. Continua a scrivere per salvare le modifiche come nuova bozza.</string>
     <string name="protection_not_for_address">La chiave o il certificato su questo telefono non è per %1$s, quindi il messaggio non è stato inviato.</string>
     <string name="held_send_title">Un messaggio programmato non è stato inviato</string>
-    <string name="held_send_body">Apri Nimbra per sapere perché.</string>
-    <string name="held_send_unreadable">Nimbra non riesce a leggere la sua bozza su questo telefono.</string>
+    <string name="held_send_body">Apri Mirador per sapere perché.</string>
+    <string name="held_send_unreadable">Mirador non riesce a leggere la sua bozza su questo telefono.</string>
 </resources>

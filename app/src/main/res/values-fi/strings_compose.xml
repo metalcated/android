@@ -52,18 +52,18 @@
     <string name="send_later_tomorrow_morning">Huomenna aamulla</string>
     <string name="send_later_monday_morning">Maanantaiaamuna</string>
     <string name="send_at">Lähetä</string>
-    <string name="send_later_note">Nimbra lähettää sen tästä puhelimesta silloin, tai heti kun se voi sen jälkeen. Siihen asti se odottaa luonnoksissa.</string>
+    <string name="send_later_note">Mirador lähettää sen tästä puhelimesta silloin, tai heti kun se voi sen jälkeen. Siihen asti se odottaa luonnoksissa.</string>
     <string name="not_sent_because">Ei lähetetty: %1$s</string>
     <string name="sending">Lähetetään…</string>
     <string name="message_sent">Viesti lähetetty.</string>
     <string name="offline_sent_when_back">Olet offline-tilassa. Viesti lähtee, kun yhteys palaa.</string>
-    <string name="offline_keep_open">Olet offline-tilassa. Pidä Nimbra auki, kunnes viesti on lähetetty: sitä ei voi säilyttää tässä puhelimessa.</string>
+    <string name="offline_keep_open">Olet offline-tilassa. Pidä Mirador auki, kunnes viesti on lähetetty: sitä ei voi säilyttää tässä puhelimessa.</string>
     <string name="may_already_be_sent">%1$s on ehkä jo lähetetty: tarkista Lähetetyt ennen kuin lähetät sen uudelleen.</string>
     <string name="was_not_sent">%1$s jäi lähettämättä.</string>
     <string name="not_sent_signed_out">%1$s jäi lähettämättä: sen tililtä kirjauduttiin ulos. Kirjaudu uudelleen lähettääksesi sen.</string>
     <string name="sent_which_was_waiting">Odottanut viesti %1$s lähetettiin.</string>
-    <string name="still_being_written">%1$s oli vielä kesken, kun Nimbra lopetettiin.</string>
-    <string name="quit_before_keeping">%1$s piti lähettää myöhemmin, ja Nimbra lopetettiin ennen kuin se ehti tallentaa sen.</string>
+    <string name="still_being_written">%1$s oli vielä kesken, kun Mirador lopetettiin.</string>
+    <string name="quit_before_keeping">%1$s piti lähettää myöhemmin, ja Mirador lopetettiin ennen kuin se ehti tallentaa sen.</string>
     <string name="it_is_in_drafts">Se on luonnoksissa.</string>
     <string name="it_is_kept_here">Se säilytetään tässä puhelimessa.</string>
     <string name="draft_held_offline">Olet offline-tilassa. Luonnos säilytetään tässä puhelimessa ja tallennetaan luonnoksiin, kun yhteys palaa.</string>
@@ -125,6 +125,6 @@
     <string name="draft_sent_elsewhere">Tämä viesti lähetettiin jo toisella laitteella. Jatka kirjoittamista, niin muutoksesi tallennetaan uutena luonnoksena.</string>
     <string name="protection_not_for_address">Tämän puhelimen avain tai varmenne ei ole osoitteelle %1$s, joten viestiä ei lähetetty.</string>
     <string name="held_send_title">Ajastettua viestiä ei lähetetty</string>
-    <string name="held_send_body">Avaa Nimbra nähdäksesi syyn.</string>
-    <string name="held_send_unreadable">Nimbra ei pysty lukemaan sen luonnosta tällä puhelimella.</string>
+    <string name="held_send_body">Avaa Mirador nähdäksesi syyn.</string>
+    <string name="held_send_unreadable">Mirador ei pysty lukemaan sen luonnosta tällä puhelimella.</string>
 </resources>

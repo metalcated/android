@@ -54,18 +54,18 @@
     <string name="send_later_tomorrow_morning">Amanhã de manhã</string>
     <string name="send_later_monday_morning">Segunda de manhã</string>
     <string name="send_at">Enviar às</string>
-    <string name="send_later_note">O Nimbra a envia deste celular nesse horário, ou assim que puder rodar depois. Até lá, ela espera em Rascunhos.</string>
+    <string name="send_later_note">O Mirador a envia deste celular nesse horário, ou assim que puder rodar depois. Até lá, ela espera em Rascunhos.</string>
     <string name="not_sent_because">Não enviada: %1$s</string>
     <string name="sending">Enviando…</string>
     <string name="message_sent">Mensagem enviada.</string>
     <string name="offline_sent_when_back">Você está off-line. Ela será enviada quando você voltar.</string>
-    <string name="offline_keep_open">Você está off-line. Mantenha o Nimbra aberto até ela ser enviada: ela não pode ficar guardada neste celular.</string>
+    <string name="offline_keep_open">Você está off-line. Mantenha o Mirador aberto até ela ser enviada: ela não pode ficar guardada neste celular.</string>
     <string name="may_already_be_sent">%1$s talvez já tenha sido enviada: confira Enviados antes de enviá-la de novo.</string>
     <string name="was_not_sent">%1$s não foi enviada.</string>
     <string name="not_sent_signed_out">%1$s não foi enviada: a conta dela foi desconectada. Entre de novo para enviá-la.</string>
     <string name="sent_which_was_waiting">%1$s, que estava esperando, foi enviada.</string>
-    <string name="still_being_written">%1$s ainda estava sendo escrita quando o Nimbra fechou.</string>
-    <string name="quit_before_keeping">%1$s seria enviada mais tarde, e o Nimbra fechou antes de guardá-la.</string>
+    <string name="still_being_written">%1$s ainda estava sendo escrita quando o Mirador fechou.</string>
+    <string name="quit_before_keeping">%1$s seria enviada mais tarde, e o Mirador fechou antes de guardá-la.</string>
     <string name="it_is_in_drafts">Ela está em Rascunhos.</string>
     <string name="it_is_kept_here">Ela está guardada neste celular.</string>
     <string name="draft_held_offline">Você está off-line. Seu rascunho está guardado neste celular e será salvo em Rascunhos quando você voltar.</string>
@@ -82,8 +82,8 @@
         <item quantity="many">%d mensagens programadas foram enviadas.</item>
         <item quantity="other">%d mensagens programadas foram enviadas.</item>
     </plurals>
-    <string name="sent_copy_later">O Nimbra guarda uma cópia e a coloca em Enviados quando o servidor permitir.</string>
-    <string name="sent_copy_unconfirmed">O Nimbra não conseguiu verificar se Enviados tem uma cópia.</string>
+    <string name="sent_copy_later">O Mirador guarda uma cópia e a coloca em Enviados quando o servidor permitir.</string>
+    <string name="sent_copy_unconfirmed">O Mirador não conseguiu verificar se Enviados tem uma cópia.</string>
     <plurals name="scheduled_maybe_sent">
         <item quantity="one">Uma mensagem programada talvez já tenha sido enviada: veja em Enviados antes de enviar de novo. Ela está em Rascunhos.</item>
         <item quantity="other">%d mensagens programadas talvez já tenham sido enviadas: veja em Enviados antes de enviar de novo. Elas estão em Rascunhos.</item>
@@ -132,6 +132,6 @@
     <string name="draft_sent_elsewhere">Esta mensagem já foi enviada de outro dispositivo. Continue escrevendo para salvar suas alterações como um novo rascunho.</string>
     <string name="protection_not_for_address">A chave ou o certificado neste celular não é para %1$s, então a mensagem não foi enviada.</string>
     <string name="held_send_title">Uma mensagem programada não foi enviada</string>
-    <string name="held_send_body">Abra o Nimbra para ver o motivo.</string>
-    <string name="held_send_unreadable">O Nimbra não consegue ler o rascunho dela neste celular.</string>
+    <string name="held_send_body">Abra o Mirador para ver o motivo.</string>
+    <string name="held_send_unreadable">O Mirador não consegue ler o rascunho dela neste celular.</string>
 </resources>

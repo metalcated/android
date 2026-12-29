@@ -10,7 +10,7 @@
     <string name="reply_to">Yanıtla: %1$s</string>
     <string name="hide_list">Listeyi gizle</string>
     <string name="show_list">Listeyi göster</string>
-    <string name="welcome_subtitle_tablet">Nimbra, sağlayıcınız üzerinden oturum açar. Postanız bu tablette şifreli olarak kalır.</string>
+    <string name="welcome_subtitle_tablet">Mirador, sağlayıcınız üzerinden oturum açar. Postanız bu tablette şifreli olarak kalır.</string>
     <string name="keyboard_file">Dosya</string>
     <string name="keyboard_message">İleti</string>
     <string name="keyboard_mailbox">Posta Kutusu</string>

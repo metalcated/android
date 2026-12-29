@@ -54,7 +54,7 @@
     <string name="filters_or">或</string>
     <string name="filters_and">且</string>
     <string name="filters_anyone">%1$s 的所有人</string>
-    <string name="filters_kept">Nimbra 關閉期間收到的郵件會在下次開啟時整理。篩選器儲存在這部裝置上。</string>
+    <string name="filters_kept">Mirador 關閉期間收到的郵件會在下次開啟時整理。篩選器儲存在這部裝置上。</string>
     <string name="filters_newest">以上為最新的郵件。你自己寄出的郵件不會被篩選。</string>
     <string name="filters_created">已建立篩選器</string>
     <string name="filters_saved">已儲存篩選器</string>

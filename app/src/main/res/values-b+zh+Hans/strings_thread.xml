@@ -92,7 +92,7 @@
     <string name="delete_forever_message">它将从服务器上永久删除。此操作无法撤销。</string>
     <string name="continue_word">继续</string>
     <string name="one_more_permission">还需要一项权限</string>
-    <string name="full_access_message">永久删除需要 Google 的完整邮件访问权限，Nimbra 在需要之前不会请求此权限。在你允许之前，不会删除任何内容。</string>
+    <string name="full_access_message">永久删除需要 Google 的完整邮件访问权限，Mirador 在需要之前不会请求此权限。在你允许之前，不会删除任何内容。</string>
     <string name="marked_done">已标记为完成</string>
     <string name="moved_to_trash">已移到废纸篓</string>
     <string name="reported_as_spam">已报告为垃圾邮件</string>
@@ -125,10 +125,10 @@
     <string name="shows_hidden_messages">显示隐藏的邮件</string>
     <string name="full_link">完整链接</string>
     <string name="event_all_day">全天</string>
-    <string name="copy_nimbra_link">拷贝 Nimbra 链接</string>
+    <string name="copy_mirador_link">拷贝 Mirador 链接</string>
     <string name="link_copied">已拷贝链接</string>
-    <string name="link_not_found">Nimbra 在你的账户中找不到这封邮件。</string>
-    <string name="link_not_understood">Nimbra 无法打开该链接。</string>
+    <string name="link_not_found">Mirador 在你的账户中找不到这封邮件。</string>
+    <string name="link_not_understood">Mirador 无法打开该链接。</string>
     <string name="more_files">另外 %1$s 个</string>
     <plurals name="more_files_label">
         <item quantity="other">显示另外 %d 个附件</item>

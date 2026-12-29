@@ -22,8 +22,8 @@
     <string name="sign">Sign</string>
     <string name="encrypt">Encrypt</string>
     <string name="attach_my_public_key">Attach my public key</string>
-    <string name="openpgp_encrypt_footnote">Only recipients whose OpenPGP key Nimbra has can read encrypted mail. Change it for one message in Compose.</string>
-    <string name="smime_encrypt_footnote">Only recipients with a certificate can read them. Nimbra has a recipient’s certificate once they send you signed mail.</string>
+    <string name="openpgp_encrypt_footnote">Only recipients whose OpenPGP key Mirador has can read encrypted mail. Change it for one message in Compose.</string>
+    <string name="smime_encrypt_footnote">Only recipients with a certificate can read them. Mirador has a recipient’s certificate once they send you signed mail.</string>
     <string name="remove_key">Remove key</string>
     <string name="remove_certificate">Remove certificate</string>
     <string name="remove_key_ask">Remove the OpenPGP key for %1$s?</string>
@@ -42,11 +42,11 @@
     <string name="certificate_file_footnote">A .p12 or .pfx file with your certificate and its private key.</string>
     <string name="no_key_on_clipboard">There is no key on the clipboard.</string>
     <string name="passphrase">Passphrase</string>
-    <string name="passphrase_footnote">This key is protected with a passphrase. Nimbra asks for it once and keeps the key in the Android Keystore, never the file or its passphrase.</string>
-    <string name="certificate_password_footnote">The password the file was exported with. Nimbra keeps the certificate in the Android Keystore, never the file or its password.</string>
+    <string name="passphrase_footnote">This key is protected with a passphrase. Mirador asks for it once and keeps the key in the Android Keystore, never the file or its passphrase.</string>
+    <string name="certificate_password_footnote">The password the file was exported with. Mirador keeps the certificate in the Android Keystore, never the file or its password.</string>
     <string name="import_button">Import</string>
     <string name="make_key_ask">Make an OpenPGP key?</string>
-    <string name="make_key_detail">Nimbra makes a key for %1$s and keeps it in the Android Keystore on this phone. Back it up after, so you don’t lose it.</string>
+    <string name="make_key_detail">Mirador makes a key for %1$s and keeps it in the Android Keystore on this phone. Back it up after, so you don’t lose it.</string>
     <string name="key_unreadable">That file isn’t an OpenPGP key.</string>
     <string name="key_wrong_passphrase">That passphrase doesn’t unlock the key.</string>
     <string name="key_no_secret">That’s a public key. Import the secret key to sign and read encrypted mail.</string>
@@ -68,10 +68,10 @@
     <!-- People's keys. %1$s: an address -->
     <string name="keys">Keys</string>
     <string name="peoples_keys">People’s OpenPGP keys</string>
-    <string name="peoples_keys_footnote">The keys Nimbra encrypts mail to people with, and checks their signatures with.</string>
+    <string name="peoples_keys_footnote">The keys Mirador encrypts mail to people with, and checks their signatures with.</string>
     <string name="import_a_public_key">Import a public key</string>
     <string name="no_keys_yet">No keys yet</string>
-    <string name="no_keys_yet_footnote">Nimbra adds one when you import it, find it while writing, or add it from a message.</string>
+    <string name="no_keys_yet_footnote">Mirador adds one when you import it, find it while writing, or add it from a message.</string>
     <plurals name="keys_added">
         <item quantity="one">Added %1$d key.</item>
         <item quantity="other">Added %1$d keys.</item>
@@ -91,7 +91,7 @@
     <string name="mark_as_verified">Mark as verified</string>
     <string name="verify_footnote">Compare this fingerprint with %1$s. Ask them to read theirs to you, in person or on a call. Mark it verified only if every group matches.</string>
     <string name="remove_book_key_ask">Remove the key for %1$s?</string>
-    <string name="remove_book_key_footnote">Mail to %1$s can’t be encrypted until Nimbra has a key for them again.</string>
+    <string name="remove_book_key_footnote">Mail to %1$s can’t be encrypted until Mirador has a key for them again.</string>
     <string name="key_changed">This key changed</string>
     <string name="key_changed_detail">The OpenPGP key for %1$s changed. Before you trust it, check with them that the new fingerprint is theirs.</string>
     <string name="key_before">Before</string>
@@ -164,6 +164,6 @@
     <string name="key_search_failed">The search didn’t work: %1$s</string>
     <string name="keys_found">Found the keys. You can send it encrypted now.</string>
     <!-- A key taken out since; and what a backup’s file name ends with -->
-    <string name="key_not_in_book">This key is no longer in Nimbra.</string>
+    <string name="key_not_in_book">This key is no longer in Mirador.</string>
     <string name="key_backup_file">secret</string>
 </resources>

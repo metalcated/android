@@ -25,7 +25,7 @@
     </queries>
 
     <application
-        android:name=".NimbraApplication"
+        android:name=".MiradorApplication"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher_adaptive"
@@ -33,7 +33,7 @@
         android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
         android:usesCleartextTraffic="false"
-        android:theme="@style/Theme.Nimbra">
+        android:theme="@style/Theme.Mirador">
 
         <activity
             android:name=".MainActivity"
@@ -55,12 +55,12 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="mailto" />
             </intent-filter>
-            <!-- A link to an email (nimbra://message/…). Any other nimbra: link is a newer version's: Nimbra says it cannot open it. -->
+            <!-- A link to an email (mirador://message/…). Any other mirador: link is a newer version's: Mirador says it cannot open it. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="nimbra" />
+                <data android:scheme="mirador" />
             </intent-filter>
             <!-- Microsoft's, to the redirect the iOS app registers too. -->
             <intent-filter>
@@ -73,7 +73,7 @@
 
         <!-- The launcher's entry, one for each icon (AppIcon): the one picked in Settings is on, the app's own until then. -->
         <activity-alias
-            android:name=".icon.nimbra"
+            android:name=".icon.mirador"
             android:targetActivity=".MainActivity"
             android:enabled="true"
             android:exported="true"
@@ -84,11 +84,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name=".icon.nimbra_dark"
+            android:name=".icon.mirador_dark"
             android:targetActivity=".MainActivity"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_app_nimbra_dark">
+            android:icon="@mipmap/ic_app_mirador_dark">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

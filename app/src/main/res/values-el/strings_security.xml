@@ -18,8 +18,8 @@
     <string name="sign">Υπογραφή</string>
     <string name="encrypt">Κρυπτογράφηση</string>
     <string name="attach_my_public_key">Επισύναψη του δημόσιου κλειδιού μου</string>
-    <string name="openpgp_encrypt_footnote">Μόνο οι παραλήπτες των οποίων το κλειδί OpenPGP έχει το Nimbra μπορούν να τα διαβάσουν.</string>
-    <string name="smime_encrypt_footnote">Μόνο παραλήπτες με πιστοποιητικό μπορούν να τα διαβάσουν. Το Nimbra έχει το πιστοποιητικό ενός παραλήπτη μόλις σας στείλει υπογεγραμμένο μήνυμα.</string>
+    <string name="openpgp_encrypt_footnote">Μόνο οι παραλήπτες των οποίων το κλειδί OpenPGP έχει το Mirador μπορούν να τα διαβάσουν.</string>
+    <string name="smime_encrypt_footnote">Μόνο παραλήπτες με πιστοποιητικό μπορούν να τα διαβάσουν. Το Mirador έχει το πιστοποιητικό ενός παραλήπτη μόλις σας στείλει υπογεγραμμένο μήνυμα.</string>
     <string name="remove_key">Αφαίρεση</string>
     <string name="remove_certificate">Αφαίρεση</string>
     <string name="remove_key_ask">Αφαίρεση του κλειδιού OpenPGP για %1$s;</string>
@@ -37,11 +37,11 @@
     <string name="certificate_file_footnote">Ένα αρχείο .p12 ή .pfx με το πιστοποιητικό σας και το ιδιωτικό του κλειδί.</string>
     <string name="no_key_on_clipboard">Δεν υπάρχει κλειδί στο πρόχειρο.</string>
     <string name="passphrase">Φράση πρόσβασης</string>
-    <string name="passphrase_footnote">Αυτό το κλειδί προστατεύεται με φράση πρόσβασης. Το Nimbra τη ζητά μία φορά και φυλάσσει το κλειδί στο Android Keystore, ποτέ το αρχείο ή τη φράση πρόσβασής του.</string>
-    <string name="certificate_password_footnote">Το συνθηματικό με το οποίο εξήχθη το αρχείο. Το Nimbra φυλάσσει το πιστοποιητικό στο Android Keystore, ποτέ το αρχείο ή το συνθηματικό του.</string>
+    <string name="passphrase_footnote">Αυτό το κλειδί προστατεύεται με φράση πρόσβασης. Το Mirador τη ζητά μία φορά και φυλάσσει το κλειδί στο Android Keystore, ποτέ το αρχείο ή τη φράση πρόσβασής του.</string>
+    <string name="certificate_password_footnote">Το συνθηματικό με το οποίο εξήχθη το αρχείο. Το Mirador φυλάσσει το πιστοποιητικό στο Android Keystore, ποτέ το αρχείο ή το συνθηματικό του.</string>
     <string name="import_button">Εισαγωγή</string>
     <string name="make_key_ask">Δημιουργία κλειδιού OpenPGP;</string>
-    <string name="make_key_detail">Το Nimbra δημιουργεί ένα κλειδί για το %1$s και το φυλάσσει στο Android Keystore σε αυτό το τηλέφωνο. Δημιουργήστε μετά αντίγραφο ασφαλείας, για να μην το χάσετε.</string>
+    <string name="make_key_detail">Το Mirador δημιουργεί ένα κλειδί για το %1$s και το φυλάσσει στο Android Keystore σε αυτό το τηλέφωνο. Δημιουργήστε μετά αντίγραφο ασφαλείας, για να μην το χάσετε.</string>
     <string name="key_unreadable">Αυτό το αρχείο δεν είναι κλειδί OpenPGP.</string>
     <string name="key_wrong_passphrase">Αυτή η φράση πρόσβασης δεν ξεκλειδώνει το κλειδί.</string>
     <string name="key_no_secret">Αυτό είναι δημόσιο κλειδί. Εισαγάγετε το μυστικό κλειδί για να υπογράφετε και να διαβάζετε κρυπτογραφημένα μηνύματα.</string>
@@ -61,10 +61,10 @@
     <string name="key_file_not_saved">Δεν ήταν δυνατή η αποθήκευση του αρχείου.</string>
     <string name="keys">Κλειδιά</string>
     <string name="peoples_keys">Κλειδιά OpenPGP άλλων</string>
-    <string name="peoples_keys_footnote">Τα κλειδιά με τα οποία το Nimbra κρυπτογραφεί μηνύματα προς άλλους και ελέγχει τις υπογραφές τους.</string>
+    <string name="peoples_keys_footnote">Τα κλειδιά με τα οποία το Mirador κρυπτογραφεί μηνύματα προς άλλους και ελέγχει τις υπογραφές τους.</string>
     <string name="import_a_public_key">Εισαγωγή δημόσιου κλειδιού</string>
     <string name="no_keys_yet">Δεν υπάρχουν ακόμα κλειδιά</string>
-    <string name="no_keys_yet_footnote">Το Nimbra προσθέτει ένα όταν το εισαγάγετε, το βρείτε ενώ γράφετε ή το προσθέσετε από ένα μήνυμα.</string>
+    <string name="no_keys_yet_footnote">Το Mirador προσθέτει ένα όταν το εισαγάγετε, το βρείτε ενώ γράφετε ή το προσθέσετε από ένα μήνυμα.</string>
     <plurals name="keys_added">
         <item quantity="one">Προστέθηκε %1$d κλειδί.</item>
         <item quantity="other">Προστέθηκαν %1$d κλειδιά.</item>
@@ -84,7 +84,7 @@
     <string name="mark_as_verified">Επισήμανση ως επαληθευμένο</string>
     <string name="verify_footnote">Συγκρίνετε αυτό το αποτύπωμα με %1$s. Ζητήστε από τον κάτοχο να σας διαβάσει το δικό του, από κοντά ή σε κλήση. Επισημάνετέ το ως επαληθευμένο μόνο αν ταιριάζει κάθε ομάδα.</string>
     <string name="remove_book_key_ask">Αφαίρεση του κλειδιού για %1$s;</string>
-    <string name="remove_book_key_footnote">Τα μηνύματα προς %1$s δεν μπορούν να κρυπτογραφηθούν μέχρι το Nimbra να έχει ξανά κλειδί για αυτή τη διεύθυνση.</string>
+    <string name="remove_book_key_footnote">Τα μηνύματα προς %1$s δεν μπορούν να κρυπτογραφηθούν μέχρι το Mirador να έχει ξανά κλειδί για αυτή τη διεύθυνση.</string>
     <string name="key_changed">Αυτό το κλειδί άλλαξε</string>
     <string name="key_changed_detail">Το κλειδί OpenPGP για %1$s άλλαξε. Πριν το εμπιστευτείτε, επιβεβαιώστε με τον κάτοχό του ότι το νέο αποτύπωμα είναι δικό του.</string>
     <string name="key_before">Πριν</string>
@@ -153,6 +153,6 @@
     <string name="search_keyserver">Αναζήτηση στο keys.openpgp.org</string>
     <string name="key_search_failed">Η αναζήτηση απέτυχε: %1$s</string>
     <string name="keys_found">Τα κλειδιά βρέθηκαν. Μπορείτε τώρα να στείλετε το μήνυμα κρυπτογραφημένο.</string>
-    <string name="key_not_in_book">Αυτό το κλειδί δεν υπάρχει πλέον στο Nimbra.</string>
+    <string name="key_not_in_book">Αυτό το κλειδί δεν υπάρχει πλέον στο Mirador.</string>
     <string name="key_backup_file">secret</string>
 </resources>

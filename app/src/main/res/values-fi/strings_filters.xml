@@ -57,7 +57,7 @@
     <string name="filters_or">tai</string>
     <string name="filters_and">ja</string>
     <string name="filters_anyone">Kaikki osoitteesta %1$s</string>
-    <string name="filters_kept">Viestit, jotka saapuvat Nimbran ollessa suljettuna, lajitellaan, kun avaat sen seuraavan kerran. Suodattimet tallennetaan tälle laitteelle.</string>
+    <string name="filters_kept">Viestit, jotka saapuvat Miradorin ollessa suljettuna, lajitellaan, kun avaat sen seuraavan kerran. Suodattimet tallennetaan tälle laitteelle.</string>
     <string name="filters_newest">Uusimmat. Omia viestejäsi ei koskaan suodateta.</string>
     <string name="filters_created">Suodatin luotu</string>
     <string name="filters_saved">Suodatin tallennettu</string>

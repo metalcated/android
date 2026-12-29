@@ -18,8 +18,8 @@
     <string name="sign">署名</string>
     <string name="encrypt">暗号化</string>
     <string name="attach_my_public_key">自分の公開鍵を添付</string>
-    <string name="openpgp_encrypt_footnote">NimbraがOpenPGP鍵を持っている受信者だけが読めます。</string>
-    <string name="smime_encrypt_footnote">証明書を持つ受信者だけが読めます。受信者から署名付きメールが届くと、Nimbraはその受信者の証明書を取得します。</string>
+    <string name="openpgp_encrypt_footnote">MiradorがOpenPGP鍵を持っている受信者だけが読めます。</string>
+    <string name="smime_encrypt_footnote">証明書を持つ受信者だけが読めます。受信者から署名付きメールが届くと、Miradorはその受信者の証明書を取得します。</string>
     <string name="remove_key">削除</string>
     <string name="remove_certificate">削除</string>
     <string name="remove_key_ask">%1$sのOpenPGP鍵を削除しますか？</string>
@@ -37,11 +37,11 @@
     <string name="certificate_file_footnote">証明書とその秘密鍵が入った.p12または.pfxファイル。</string>
     <string name="no_key_on_clipboard">クリップボードに鍵がありません。</string>
     <string name="passphrase">パスフレーズ</string>
-    <string name="passphrase_footnote">この鍵はパスフレーズで保護されています。Nimbraはパスフレーズを一度だけ尋ね、鍵をAndroid Keystoreに保管します。ファイルやそのパスフレーズは保管しません。</string>
-    <string name="certificate_password_footnote">ファイルを書き出したときのパスワードです。Nimbraは証明書をAndroid Keystoreに保管し、ファイルやそのパスワードは保管しません。</string>
+    <string name="passphrase_footnote">この鍵はパスフレーズで保護されています。Miradorはパスフレーズを一度だけ尋ね、鍵をAndroid Keystoreに保管します。ファイルやそのパスフレーズは保管しません。</string>
+    <string name="certificate_password_footnote">ファイルを書き出したときのパスワードです。Miradorは証明書をAndroid Keystoreに保管し、ファイルやそのパスワードは保管しません。</string>
     <string name="import_button">読み込む</string>
     <string name="make_key_ask">OpenPGP鍵を作成しますか？</string>
-    <string name="make_key_detail">Nimbraは%1$sの鍵を作成し、このスマートフォンのAndroid Keystoreに保管します。失わないよう、作成後にバックアップしてください。</string>
+    <string name="make_key_detail">Miradorは%1$sの鍵を作成し、このスマートフォンのAndroid Keystoreに保管します。失わないよう、作成後にバックアップしてください。</string>
     <string name="key_unreadable">このファイルはOpenPGP鍵ではありません。</string>
     <string name="key_wrong_passphrase">このパスフレーズでは鍵のロックを解除できません。</string>
     <string name="key_no_secret">これは公開鍵です。署名したり暗号化されたメールを読んだりするには、秘密鍵を読み込んでください。</string>
@@ -61,10 +61,10 @@
     <string name="key_file_not_saved">ファイルを保存できませんでした。</string>
     <string name="keys">鍵</string>
     <string name="peoples_keys">他の人のOpenPGP鍵</string>
-    <string name="peoples_keys_footnote">Nimbraが相手宛てのメールを暗号化し、相手の署名を確認するのに使う鍵です。</string>
+    <string name="peoples_keys_footnote">Miradorが相手宛てのメールを暗号化し、相手の署名を確認するのに使う鍵です。</string>
     <string name="import_a_public_key">公開鍵を読み込む</string>
     <string name="no_keys_yet">鍵はまだありません</string>
-    <string name="no_keys_yet_footnote">鍵を読み込んだとき、メール作成中に見つけたとき、またはメッセージから追加したときに、Nimbraが鍵を追加します。</string>
+    <string name="no_keys_yet_footnote">鍵を読み込んだとき、メール作成中に見つけたとき、またはメッセージから追加したときに、Miradorが鍵を追加します。</string>
     <plurals name="keys_added">
         <item quantity="other">%1$d個の鍵を追加しました。</item>
     </plurals>
@@ -83,7 +83,7 @@
     <string name="mark_as_verified">検証済みにする</string>
     <string name="verify_footnote">このフィンガープリントを%1$sと照合。直接会うか通話で、相手に自分のフィンガープリントを読み上げてもらってください。すべてのグループが一致した場合のみ、検証済みにしてください。</string>
     <string name="remove_book_key_ask">%1$sの鍵を削除しますか？</string>
-    <string name="remove_book_key_footnote">Nimbraが再び鍵を持つまで、%1$s宛てのメールは暗号化できません。</string>
+    <string name="remove_book_key_footnote">Miradorが再び鍵を持つまで、%1$s宛てのメールは暗号化できません。</string>
     <string name="key_changed">この鍵は変更されました</string>
     <string name="key_changed_detail">%1$sのOpenPGP鍵が変更されました。信頼する前に、新しいフィンガープリントが本人のものか相手に確認してください。</string>
     <string name="key_before">変更前</string>
@@ -146,6 +146,6 @@
     <string name="search_keyserver">keys.openpgp.orgを検索</string>
     <string name="key_search_failed">検索できませんでした：%1$s</string>
     <string name="keys_found">鍵が見つかりました。暗号化して送信できます。</string>
-    <string name="key_not_in_book">この鍵はもうNimbraにありません。</string>
+    <string name="key_not_in_book">この鍵はもうMiradorにありません。</string>
     <string name="key_backup_file">secret</string>
 </resources>

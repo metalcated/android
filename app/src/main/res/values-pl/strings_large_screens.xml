@@ -10,7 +10,7 @@
     <string name="reply_to">Odpowiedz: %1$s</string>
     <string name="hide_list">Ukryj listę</string>
     <string name="show_list">Pokaż listę</string>
-    <string name="welcome_subtitle_tablet">Nimbra loguje się u twojego dostawcy. Twoja poczta zostaje na tym tablecie, zaszyfrowana.</string>
+    <string name="welcome_subtitle_tablet">Mirador loguje się u twojego dostawcy. Twoja poczta zostaje na tym tablecie, zaszyfrowana.</string>
     <string name="keyboard_file">Plik</string>
     <string name="keyboard_message">Wiadomość</string>
     <string name="keyboard_mailbox">Skrzynka</string>

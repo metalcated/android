@@ -66,6 +66,6 @@
     <string name="always_show_in">Εμφάνιση πάντα σε…</string>
     <string name="category_automatic">Αυτόματα</string>
     <string name="sender_sorted">Τα μηνύματα από %1$s πηγαίνουν πλέον εδώ: %2$s.</string>
-    <string name="sender_sorted_gmail">Το Nimbra θα ζητήσει από το Gmail να βάζει τα μηνύματα από %1$s εδώ: %2$s.</string>
-    <string name="sender_sorted_automatic">Το Nimbra ταξινομεί ξανά μόνο του τα μηνύματα από %1$s.</string>
+    <string name="sender_sorted_gmail">Το Mirador θα ζητήσει από το Gmail να βάζει τα μηνύματα από %1$s εδώ: %2$s.</string>
+    <string name="sender_sorted_automatic">Το Mirador ταξινομεί ξανά μόνο του τα μηνύματα από %1$s.</string>
 </resources>

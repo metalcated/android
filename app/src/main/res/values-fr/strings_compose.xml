@@ -54,18 +54,18 @@
     <string name="send_later_tomorrow_morning">Demain matin</string>
     <string name="send_later_monday_morning">Lundi matin</string>
     <string name="send_at">Envoyer à</string>
-    <string name="send_later_note">Nimbra l’envoie depuis ce téléphone à ce moment-là, ou dès qu’il peut s’exécuter ensuite. D’ici là, il attend dans Brouillons.</string>
+    <string name="send_later_note">Mirador l’envoie depuis ce téléphone à ce moment-là, ou dès qu’il peut s’exécuter ensuite. D’ici là, il attend dans Brouillons.</string>
     <string name="not_sent_because">Non envoyé : %1$s</string>
     <string name="sending">Envoi…</string>
     <string name="message_sent">Message envoyé.</string>
     <string name="offline_sent_when_back">Vous êtes hors ligne. Il sera envoyé à votre retour en ligne.</string>
-    <string name="offline_keep_open">Vous êtes hors ligne. Gardez Nimbra ouvert jusqu’à l’envoi : il ne peut pas être conservé sur ce téléphone.</string>
+    <string name="offline_keep_open">Vous êtes hors ligne. Gardez Mirador ouvert jusqu’à l’envoi : il ne peut pas être conservé sur ce téléphone.</string>
     <string name="may_already_be_sent">%1$s a peut-être déjà été envoyé : vérifiez Envoyés avant de le renvoyer.</string>
     <string name="was_not_sent">%1$s n’a pas été envoyé.</string>
     <string name="not_sent_signed_out">%1$s n’a pas été envoyé : son compte a été déconnecté. Reconnectez-vous pour l’envoyer.</string>
     <string name="sent_which_was_waiting">%1$s, en attente, a été envoyé.</string>
-    <string name="still_being_written">%1$s était encore en cours de rédaction quand Nimbra s’est fermé.</string>
-    <string name="quit_before_keeping">%1$s devait être envoyé plus tard, et Nimbra s’est fermé avant de le conserver.</string>
+    <string name="still_being_written">%1$s était encore en cours de rédaction quand Mirador s’est fermé.</string>
+    <string name="quit_before_keeping">%1$s devait être envoyé plus tard, et Mirador s’est fermé avant de le conserver.</string>
     <string name="it_is_in_drafts">Il est dans Brouillons.</string>
     <string name="it_is_kept_here">Il est conservé sur ce téléphone.</string>
     <string name="draft_held_offline">Vous êtes hors ligne. Votre brouillon est conservé sur ce téléphone et sera enregistré dans Brouillons à votre retour en ligne.</string>
@@ -82,8 +82,8 @@
         <item quantity="many">%d messages programmés ont été envoyés.</item>
         <item quantity="other">%d messages programmés ont été envoyés.</item>
     </plurals>
-    <string name="sent_copy_later">Nimbra garde une copie et la range dans Envoyés dès que le serveur le permet.</string>
-    <string name="sent_copy_unconfirmed">Nimbra n’a pas pu vérifier qu’Envoyés en a une copie.</string>
+    <string name="sent_copy_later">Mirador garde une copie et la range dans Envoyés dès que le serveur le permet.</string>
+    <string name="sent_copy_unconfirmed">Mirador n’a pas pu vérifier qu’Envoyés en a une copie.</string>
     <plurals name="scheduled_maybe_sent">
         <item quantity="one">Un message programmé a peut-être déjà été envoyé : vérifiez Envoyés avant de le renvoyer. Il est dans Brouillons.</item>
         <item quantity="other">%d messages programmés ont peut-être déjà été envoyés : vérifiez Envoyés avant de les renvoyer. Ils sont dans Brouillons.</item>
@@ -132,6 +132,6 @@
     <string name="draft_sent_elsewhere">Ce message a déjà été envoyé depuis un autre appareil. Continuez à écrire pour enregistrer vos modifications comme nouveau brouillon.</string>
     <string name="protection_not_for_address">La clé ou le certificat de ce téléphone n’est pas pour %1$s : le message n’a donc pas été envoyé.</string>
     <string name="held_send_title">Un message programmé n’a pas été envoyé</string>
-    <string name="held_send_body">Ouvrez Nimbra pour savoir pourquoi.</string>
-    <string name="held_send_unreadable">Nimbra ne peut pas lire son brouillon sur ce téléphone.</string>
+    <string name="held_send_body">Ouvrez Mirador pour savoir pourquoi.</string>
+    <string name="held_send_unreadable">Mirador ne peut pas lire son brouillon sur ce téléphone.</string>
 </resources>

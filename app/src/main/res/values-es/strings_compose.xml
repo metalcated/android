@@ -54,18 +54,18 @@
     <string name="send_later_tomorrow_morning">Mañana por la mañana</string>
     <string name="send_later_monday_morning">El lunes por la mañana</string>
     <string name="send_at">Enviar a las</string>
-    <string name="send_later_note">Nimbra lo envía desde este teléfono a esa hora, o en cuanto pueda ejecutarse después. Mientras tanto, espera en Borradores.</string>
+    <string name="send_later_note">Mirador lo envía desde este teléfono a esa hora, o en cuanto pueda ejecutarse después. Mientras tanto, espera en Borradores.</string>
     <string name="not_sent_because">No se envió: %1$s</string>
     <string name="sending">Enviando…</string>
     <string name="message_sent">Mensaje enviado.</string>
     <string name="offline_sent_when_back">No tienes conexión. Se enviará cuando vuelvas a estar en línea.</string>
-    <string name="offline_keep_open">No tienes conexión. Mantén Nimbra abierto hasta que se envíe: no se puede guardar en este teléfono.</string>
+    <string name="offline_keep_open">No tienes conexión. Mantén Mirador abierto hasta que se envíe: no se puede guardar en este teléfono.</string>
     <string name="may_already_be_sent">Puede que %1$s ya se haya enviado: revisa Enviados antes de volver a enviarlo.</string>
     <string name="was_not_sent">No se envió %1$s.</string>
     <string name="not_sent_signed_out">No se envió %1$s: se cerró la sesión de su cuenta. Vuelve a iniciar sesión para enviarlo.</string>
     <string name="sent_which_was_waiting">Se envió %1$s, que estaba en espera.</string>
-    <string name="still_being_written">%1$s aún se estaba escribiendo cuando Nimbra se cerró.</string>
-    <string name="quit_before_keeping">%1$s iba a enviarse más tarde, y Nimbra se cerró antes de guardarlo.</string>
+    <string name="still_being_written">%1$s aún se estaba escribiendo cuando Mirador se cerró.</string>
+    <string name="quit_before_keeping">%1$s iba a enviarse más tarde, y Mirador se cerró antes de guardarlo.</string>
     <string name="it_is_in_drafts">Está en Borradores.</string>
     <string name="it_is_kept_here">Se guarda en este teléfono.</string>
     <string name="draft_held_offline">No tienes conexión. Tu borrador se guarda en este teléfono y pasará a Borradores cuando vuelvas a estar en línea.</string>
@@ -82,8 +82,8 @@
         <item quantity="many">Se enviaron %d mensajes programados.</item>
         <item quantity="other">Se enviaron %d mensajes programados.</item>
     </plurals>
-    <string name="sent_copy_later">Nimbra guarda una copia y la deja en Enviados cuando el servidor lo permita.</string>
-    <string name="sent_copy_unconfirmed">Nimbra no pudo comprobar que Enviados tenga una copia.</string>
+    <string name="sent_copy_later">Mirador guarda una copia y la deja en Enviados cuando el servidor lo permita.</string>
+    <string name="sent_copy_unconfirmed">Mirador no pudo comprobar que Enviados tenga una copia.</string>
     <plurals name="scheduled_maybe_sent">
         <item quantity="one">Puede que un mensaje programado ya se haya enviado: revisa Enviados antes de volver a enviarlo. Está en Borradores.</item>
         <item quantity="other">Puede que %d mensajes programados ya se hayan enviado: revisa Enviados antes de volver a enviarlos. Están en Borradores.</item>
@@ -132,6 +132,6 @@
     <string name="draft_sent_elsewhere">Este mensaje ya se envió desde otro dispositivo. Sigue escribiendo para guardar tus cambios como un borrador nuevo.</string>
     <string name="protection_not_for_address">La clave o el certificado de este teléfono no es para %1$s, así que el mensaje no se envió.</string>
     <string name="held_send_title">No se ha enviado un mensaje programado</string>
-    <string name="held_send_body">Abre Nimbra para ver por qué.</string>
-    <string name="held_send_unreadable">Nimbra no puede leer su borrador en este teléfono.</string>
+    <string name="held_send_body">Abre Mirador para ver por qué.</string>
+    <string name="held_send_unreadable">Mirador no puede leer su borrador en este teléfono.</string>
 </resources>

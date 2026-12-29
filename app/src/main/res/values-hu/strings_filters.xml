@@ -57,7 +57,7 @@
     <string name="filters_or">vagy</string>
     <string name="filters_and">és</string>
     <string name="filters_anyone">Bárki innen: %1$s</string>
-    <string name="filters_kept">A Nimbra bezárt állapotában érkező leveleket a következő megnyitáskor rendezi. A szűrők ezen az eszközön tárolódnak.</string>
+    <string name="filters_kept">A Mirador bezárt állapotában érkező leveleket a következő megnyitáskor rendezi. A szűrők ezen az eszközön tárolódnak.</string>
     <string name="filters_newest">A legújabbak. A saját leveleidet soha nem szűri.</string>
     <string name="filters_created">Szűrő létrehozva</string>
     <string name="filters_saved">Szűrő mentve</string>

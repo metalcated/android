@@ -18,8 +18,8 @@
     <string name="sign">Підписати</string>
     <string name="encrypt">Зашифрувати</string>
     <string name="attach_my_public_key">Долучити мій відкритий ключ</string>
-    <string name="openpgp_encrypt_footnote">Прочитати їх зможуть лише одержувачі, чий ключ OpenPGP є в Nimbra.</string>
-    <string name="smime_encrypt_footnote">Прочитати їх зможуть лише одержувачі із сертифікатом. Сертифікат одержувача з’являється в Nimbra, коли він надсилає вам підписаний лист.</string>
+    <string name="openpgp_encrypt_footnote">Прочитати їх зможуть лише одержувачі, чий ключ OpenPGP є в Mirador.</string>
+    <string name="smime_encrypt_footnote">Прочитати їх зможуть лише одержувачі із сертифікатом. Сертифікат одержувача з’являється в Mirador, коли він надсилає вам підписаний лист.</string>
     <string name="remove_key">Вилучити</string>
     <string name="remove_certificate">Вилучити</string>
     <string name="remove_key_ask">Вилучити ключ OpenPGP для %1$s?</string>
@@ -37,11 +37,11 @@
     <string name="certificate_file_footnote">Файл .p12 або .pfx з вашим сертифікатом і його закритим ключем.</string>
     <string name="no_key_on_clipboard">У буфері обміну немає ключа.</string>
     <string name="passphrase">Парольна фраза</string>
-    <string name="passphrase_footnote">Цей ключ захищено парольною фразою. Nimbra запитає її один раз і збереже ключ в Android Keystore, але ніколи не зберігає сам файл чи його парольну фразу.</string>
-    <string name="certificate_password_footnote">Пароль, з яким файл було експортовано. Nimbra зберігає сертифікат в Android Keystore, але ніколи не зберігає сам файл чи його пароль.</string>
+    <string name="passphrase_footnote">Цей ключ захищено парольною фразою. Mirador запитає її один раз і збереже ключ в Android Keystore, але ніколи не зберігає сам файл чи його парольну фразу.</string>
+    <string name="certificate_password_footnote">Пароль, з яким файл було експортовано. Mirador зберігає сертифікат в Android Keystore, але ніколи не зберігає сам файл чи його пароль.</string>
     <string name="import_button">Імпортувати</string>
     <string name="make_key_ask">Створити ключ OpenPGP?</string>
-    <string name="make_key_detail">Nimbra створить ключ для %1$s і збереже його в Android Keystore на цьому телефоні. Потім зробіть резервну копію, щоб не втратити його.</string>
+    <string name="make_key_detail">Mirador створить ключ для %1$s і збереже його в Android Keystore на цьому телефоні. Потім зробіть резервну копію, щоб не втратити його.</string>
     <string name="key_unreadable">Цей файл не є ключем OpenPGP.</string>
     <string name="key_wrong_passphrase">Ця парольна фраза не відмикає ключ.</string>
     <string name="key_no_secret">Це відкритий ключ. Імпортуйте секретний ключ, щоб підписувати листи й читати зашифровану пошту.</string>
@@ -61,10 +61,10 @@
     <string name="key_file_not_saved">Не вдалося зберегти файл.</string>
     <string name="keys">Ключі</string>
     <string name="peoples_keys">Ключі OpenPGP інших людей</string>
-    <string name="peoples_keys_footnote">Ключі, якими Nimbra шифрує пошту для інших людей і перевіряє їхні підписи.</string>
+    <string name="peoples_keys_footnote">Ключі, якими Mirador шифрує пошту для інших людей і перевіряє їхні підписи.</string>
     <string name="import_a_public_key">Імпорт відкритого ключа</string>
     <string name="no_keys_yet">Ключів ще немає</string>
-    <string name="no_keys_yet_footnote">Nimbra додає ключ, коли ви його імпортуєте, знаходите під час написання листа або додаєте з листа.</string>
+    <string name="no_keys_yet_footnote">Mirador додає ключ, коли ви його імпортуєте, знаходите під час написання листа або додаєте з листа.</string>
     <plurals name="keys_added">
         <item quantity="one">Додано %1$d ключ.</item>
         <item quantity="few">Додано %1$d ключі.</item>
@@ -86,7 +86,7 @@
     <string name="mark_as_verified">Позначити як перевірений</string>
     <string name="verify_footnote">Звірте цей відбиток із %1$s. Попросіть власника прочитати вам свій відбиток особисто або під час дзвінка. Позначайте ключ як перевірений, лише якщо збігається кожна група.</string>
     <string name="remove_book_key_ask">Вилучити ключ для %1$s?</string>
-    <string name="remove_book_key_footnote">Пошту для %1$s не вдасться зашифрувати, доки в Nimbra знову не з’явиться ключ для цієї адреси.</string>
+    <string name="remove_book_key_footnote">Пошту для %1$s не вдасться зашифрувати, доки в Mirador знову не з’явиться ключ для цієї адреси.</string>
     <string name="key_changed">Цей ключ змінився</string>
     <string name="key_changed_detail">Ключ OpenPGP для %1$s змінився. Перш ніж довіряти йому, уточніть у власника адреси, що новий відбиток справді його.</string>
     <string name="key_before">Було</string>
@@ -167,6 +167,6 @@
     <string name="search_keyserver">Шукати на keys.openpgp.org</string>
     <string name="key_search_failed">Пошук не вдався: %1$s</string>
     <string name="keys_found">Ключі знайдено. Тепер лист можна надіслати зашифрованим.</string>
-    <string name="key_not_in_book">Цього ключа більше немає в Nimbra.</string>
+    <string name="key_not_in_book">Цього ключа більше немає в Mirador.</string>
     <string name="key_backup_file">secret</string>
 </resources>

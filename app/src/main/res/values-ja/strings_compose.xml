@@ -50,18 +50,18 @@
     <string name="send_later_tomorrow_morning">明日の朝</string>
     <string name="send_later_monday_morning">月曜日の朝</string>
     <string name="send_at">送信日時</string>
-    <string name="send_later_note">Nimbraはそのときにこのスマートフォンから送信します。できない場合は、その後できるだけ早く送信します。それまでは下書きで待機します。</string>
+    <string name="send_later_note">Miradorはそのときにこのスマートフォンから送信します。できない場合は、その後できるだけ早く送信します。それまでは下書きで待機します。</string>
     <string name="not_sent_because">送信されませんでした：%1$s</string>
     <string name="sending">送信中…</string>
     <string name="message_sent">メッセージを送信しました。</string>
     <string name="offline_sent_when_back">オフラインです。オンラインに戻ると送信されます。</string>
-    <string name="offline_keep_open">オフラインです。送信されるまでNimbraを開いたままにしてください。このスマートフォンには保存できません。</string>
+    <string name="offline_keep_open">オフラインです。送信されるまでMiradorを開いたままにしてください。このスマートフォンには保存できません。</string>
     <string name="may_already_be_sent">%1$sはすでに送信された可能性があります。もう一度送信する前に送信済みを確認してください。</string>
     <string name="was_not_sent">%1$sは送信されませんでした。</string>
     <string name="not_sent_signed_out">%1$sは送信されませんでした。アカウントからサインアウトされています。送信するにはもう一度サインインしてください。</string>
     <string name="sent_which_was_waiting">待機中だった%1$sを送信しました。</string>
-    <string name="still_being_written">%1$sはNimbraの終了時に作成中でした。</string>
-    <string name="quit_before_keeping">%1$sは後で送信する予定でしたが、保存する前にNimbraが終了しました。</string>
+    <string name="still_being_written">%1$sはMiradorの終了時に作成中でした。</string>
+    <string name="quit_before_keeping">%1$sは後で送信する予定でしたが、保存する前にMiradorが終了しました。</string>
     <string name="it_is_in_drafts">下書きにあります。</string>
     <string name="it_is_kept_here">このスマートフォンに保存されています。</string>
     <string name="draft_held_offline">オフラインです。下書きはこのスマートフォンに保存され、オンラインに戻ると「下書き」に保存されます。</string>
@@ -117,6 +117,6 @@
     <string name="draft_sent_elsewhere">このメッセージはすでに別のデバイスから送信されました。入力を続けると、変更は新しい下書きとして保存されます。</string>
     <string name="protection_not_for_address">このスマートフォンの鍵または証明書は%1$s用ではないため、メッセージは送信されませんでした。</string>
     <string name="held_send_title">送信予定のメッセージが送信されませんでした</string>
-    <string name="held_send_body">Nimbraを開いて理由を確認してください。</string>
-    <string name="held_send_unreadable">このスマートフォンでは Nimbra が下書きを読み取れません。</string>
+    <string name="held_send_body">Miradorを開いて理由を確認してください。</string>
+    <string name="held_send_unreadable">このスマートフォンでは Mirador が下書きを読み取れません。</string>
 </resources>

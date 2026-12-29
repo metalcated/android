@@ -10,7 +10,7 @@
     <string name="reply_to">%1$s에게 답장</string>
     <string name="hide_list">목록 가리기</string>
     <string name="show_list">목록 보기</string>
-    <string name="welcome_subtitle_tablet">Nimbra는 사용 중인 제공업체로 로그인합니다. 메일은 암호화되어 이 태블릿에 보관됩니다.</string>
+    <string name="welcome_subtitle_tablet">Mirador는 사용 중인 제공업체로 로그인합니다. 메일은 암호화되어 이 태블릿에 보관됩니다.</string>
     <string name="keyboard_file">파일</string>
     <string name="keyboard_message">메시지</string>
     <string name="keyboard_mailbox">메일상자</string>

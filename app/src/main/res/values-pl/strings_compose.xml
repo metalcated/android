@@ -56,18 +56,18 @@
     <string name="send_later_tomorrow_morning">Jutro rano</string>
     <string name="send_later_monday_morning">W poniedziałek rano</string>
     <string name="send_at">Wyślij o</string>
-    <string name="send_later_note">Nimbra wyśle ją z tego telefonu o tej porze lub zaraz potem, gdy będzie mogła działać. Do tego czasu czeka w wersjach roboczych.</string>
+    <string name="send_later_note">Mirador wyśle ją z tego telefonu o tej porze lub zaraz potem, gdy będzie mógł działać. Do tego czasu czeka w wersjach roboczych.</string>
     <string name="not_sent_because">Nie wysłano: %1$s</string>
     <string name="sending">Wysyłanie…</string>
     <string name="message_sent">Wiadomość wysłana.</string>
     <string name="offline_sent_when_back">Jesteś offline. Wiadomość zostanie wysłana, gdy wrócisz do sieci.</string>
-    <string name="offline_keep_open">Jesteś offline. Nie zamykaj Nimbry, dopóki wiadomość nie zostanie wysłana: nie można jej zachować na tym telefonie.</string>
+    <string name="offline_keep_open">Jesteś offline. Nie zamykaj Miradora, dopóki wiadomość nie zostanie wysłana: nie można jej zachować na tym telefonie.</string>
     <string name="may_already_be_sent">%1$s mogła już zostać wysłana: sprawdź Wysłane, zanim wyślesz ją ponownie.</string>
     <string name="was_not_sent">%1$s nie została wysłana.</string>
     <string name="not_sent_signed_out">%1$s nie została wysłana: jej konto zostało wylogowane. Zaloguj się ponownie, aby ją wysłać.</string>
     <string name="sent_which_was_waiting">Wysłano oczekującą wiadomość %1$s.</string>
-    <string name="still_being_written">%1$s była w trakcie pisania, gdy Nimbra została zamknięta.</string>
-    <string name="quit_before_keeping">%1$s miała zostać wysłana później, a Nimbra została zamknięta, zanim ją zachowała.</string>
+    <string name="still_being_written">%1$s była w trakcie pisania, gdy Mirador został zamknięty.</string>
+    <string name="quit_before_keeping">%1$s miała zostać wysłana później, a Mirador został zamknięty, zanim ją zachował.</string>
     <string name="it_is_in_drafts">Jest w wersjach roboczych.</string>
     <string name="it_is_kept_here">Jest zachowana na tym telefonie.</string>
     <string name="draft_held_offline">Jesteś offline. Szkic jest zachowany na tym telefonie i trafi do wersji roboczych, gdy wrócisz do sieci.</string>
@@ -141,6 +141,6 @@
     <string name="draft_sent_elsewhere">Ta wiadomość została już wysłana z innego urządzenia. Pisz dalej, aby zapisać zmiany jako nową wersję roboczą.</string>
     <string name="protection_not_for_address">Klucz lub certyfikat na tym telefonie nie jest dla %1$s, więc wiadomość nie została wysłana.</string>
     <string name="held_send_title">Zaplanowana wiadomość nie została wysłana</string>
-    <string name="held_send_body">Otwórz Nimbrę, by poznać powód.</string>
-    <string name="held_send_unreadable">Nimbra nie może odczytać jej szkicu na tym telefonie.</string>
+    <string name="held_send_body">Otwórz Mirador, by poznać powód.</string>
+    <string name="held_send_unreadable">Mirador nie może odczytać jej szkicu na tym telefonie.</string>
 </resources>

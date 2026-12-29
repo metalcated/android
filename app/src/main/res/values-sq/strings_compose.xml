@@ -52,18 +52,18 @@
     <string name="send_later_tomorrow_morning">Nesër në mëngjes</string>
     <string name="send_later_monday_morning">Të hënën në mëngjes</string>
     <string name="send_at">Dërgo në</string>
-    <string name="send_later_note">Nimbra e dërgon nga ky telefon në atë orë, ose sapo të mund të punojë më pas. Deri atëherë pret te Skicat.</string>
+    <string name="send_later_note">Mirador e dërgon nga ky telefon në atë orë, ose sapo të mund të punojë më pas. Deri atëherë pret te Skicat.</string>
     <string name="not_sent_because">Nuk u dërgua: %1$s</string>
     <string name="sending">Po dërgohet…</string>
     <string name="message_sent">Mesazhi u dërgua.</string>
     <string name="offline_sent_when_back">Jeni jashtë linje. Do të dërgohet kur të ktheheni.</string>
-    <string name="offline_keep_open">Jeni jashtë linje. Mbajeni Nimbra të hapur derisa të dërgohet: nuk mund të mbahet në këtë telefon.</string>
+    <string name="offline_keep_open">Jeni jashtë linje. Mbajeni Mirador të hapur derisa të dërgohet: nuk mund të mbahet në këtë telefon.</string>
     <string name="may_already_be_sent">%1$s mund të jetë dërguar tashmë: kontrolloni Të dërguarat para se ta dërgoni përsëri.</string>
     <string name="was_not_sent">%1$s nuk u dërgua.</string>
     <string name="not_sent_signed_out">%1$s nuk u dërgua: llogaria e tij doli. Hyni përsëri për ta dërguar.</string>
     <string name="sent_which_was_waiting">U dërgua %1$s, që ishte në pritje.</string>
-    <string name="still_being_written">%1$s ende po shkruhej kur Nimbra u mbyll.</string>
-    <string name="quit_before_keeping">%1$s do të dërgohej më vonë, dhe Nimbra u mbyll para se ta ruante.</string>
+    <string name="still_being_written">%1$s ende po shkruhej kur Mirador u mbyll.</string>
+    <string name="quit_before_keeping">%1$s do të dërgohej më vonë, dhe Mirador u mbyll para se ta ruante.</string>
     <string name="it_is_in_drafts">Është te Skicat.</string>
     <string name="it_is_kept_here">Mbahet në këtë telefon.</string>
     <string name="draft_held_offline">Jeni jashtë linje. Skica juaj mbahet në këtë telefon dhe do të ruhet te Skicat kur të ktheheni.</string>
@@ -78,8 +78,8 @@
         <item quantity="one">U dërgua %d mesazh i planifikuar.</item>
         <item quantity="other">U dërguan %d mesazhe të planifikuara.</item>
     </plurals>
-    <string name="sent_copy_later">Nimbra ruan një kopje dhe e vendos te Të dërguarat kur serveri e lejon.</string>
-    <string name="sent_copy_unconfirmed">Nimbra nuk mundi të kontrollonte nëse Të dërguarat kanë një kopje.</string>
+    <string name="sent_copy_later">Mirador ruan një kopje dhe e vendos te Të dërguarat kur serveri e lejon.</string>
+    <string name="sent_copy_unconfirmed">Mirador nuk mundi të kontrollonte nëse Të dërguarat kanë një kopje.</string>
     <plurals name="scheduled_maybe_sent">
         <item quantity="one">Një mesazh i planifikuar mund të jetë dërguar tashmë: kontrolloni Të dërguarat para se ta dërgoni sërish. Është te Skicat.</item>
         <item quantity="other">%d mesazhe të planifikuara mund të jenë dërguar tashmë: kontrolloni Të dërguarat para se t’i dërgoni sërish. Janë te Skicat.</item>
@@ -125,6 +125,6 @@
     <string name="draft_sent_elsewhere">Ky mesazh është dërguar tashmë nga një pajisje tjetër. Vazhdoni të shkruani për t’i ruajtur ndryshimet si skicë të re.</string>
     <string name="protection_not_for_address">Çelësi ose certifikata në këtë telefon nuk është për %1$s, prandaj mesazhi nuk u dërgua.</string>
     <string name="held_send_title">Një mesazh i planifikuar nuk u dërgua</string>
-    <string name="held_send_body">Hapni Nimbra për të parë pse.</string>
-    <string name="held_send_unreadable">Nimbra nuk mund ta lexojë draftin e tij në këtë telefon.</string>
+    <string name="held_send_body">Hapni Mirador për të parë pse.</string>
+    <string name="held_send_unreadable">Mirador nuk mund ta lexojë draftin e tij në këtë telefon.</string>
 </resources>

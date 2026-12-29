@@ -56,18 +56,18 @@
     <string name="send_later_tomorrow_morning">Zítra ráno</string>
     <string name="send_later_monday_morning">V pondělí ráno</string>
     <string name="send_at">Odeslat v</string>
-    <string name="send_later_note">Nimbra ji odešle z tohoto telefonu v daný čas, nebo hned, jak to potom půjde. Do té doby čeká v Konceptech.</string>
+    <string name="send_later_note">Mirador ji odešle z tohoto telefonu v daný čas, nebo hned, jak to potom půjde. Do té doby čeká v Konceptech.</string>
     <string name="not_sent_because">Neodesláno: %1$s</string>
     <string name="sending">Odesílání…</string>
     <string name="message_sent">Zpráva odeslána.</string>
     <string name="offline_sent_when_back">Jsi offline. Odešle se, až budeš zase online.</string>
-    <string name="offline_keep_open">Jsi offline. Nech Nimbru otevřenou, dokud se zpráva neodešle: v tomto telefonu ji nelze uchovat.</string>
+    <string name="offline_keep_open">Jsi offline. Nech Mirador otevřený, dokud se zpráva neodešle: v tomto telefonu ji nelze uchovat.</string>
     <string name="may_already_be_sent">Zpráva %1$s už možná byla odeslána: před dalším odesláním zkontroluj Odeslané.</string>
     <string name="was_not_sent">Zpráva %1$s nebyla odeslána.</string>
     <string name="not_sent_signed_out">Zpráva %1$s nebyla odeslána: její účet byl odhlášen. Přihlas se znovu a odešli ji.</string>
     <string name="sent_which_was_waiting">Čekající zpráva %1$s byla odeslána.</string>
-    <string name="still_being_written">Zpráva %1$s se ještě psala, když se Nimbra ukončila.</string>
-    <string name="quit_before_keeping">Zpráva %1$s se měla odeslat později a Nimbra se ukončila dřív, než ji uložila.</string>
+    <string name="still_being_written">Zpráva %1$s se ještě psala, když se Mirador ukončil.</string>
+    <string name="quit_before_keeping">Zpráva %1$s se měla odeslat později a Mirador se ukončil dřív, než ji uložil.</string>
     <string name="it_is_in_drafts">Je v Konceptech.</string>
     <string name="it_is_kept_here">Je uložená v tomto telefonu.</string>
     <string name="draft_held_offline">Jsi offline. Koncept je uložený v tomto telefonu a do Konceptů se uloží, až budeš zase online.</string>
@@ -141,6 +141,6 @@
     <string name="draft_sent_elsewhere">Tato zpráva už byla odeslána z jiného zařízení. Piš dál a změny se uloží jako nový koncept.</string>
     <string name="protection_not_for_address">Klíč nebo certifikát v tomto telefonu není pro %1$s, takže zpráva nebyla odeslána.</string>
     <string name="held_send_title">Naplánovaná zpráva nebyla odeslána</string>
-    <string name="held_send_body">Důvod zjistíte v Nimbře.</string>
-    <string name="held_send_unreadable">Nimbra nemůže na tomto telefonu přečíst její koncept.</string>
+    <string name="held_send_body">Důvod zjistíte v Miradoru.</string>
+    <string name="held_send_unreadable">Mirador nemůže na tomto telefonu přečíst její koncept.</string>
 </resources>

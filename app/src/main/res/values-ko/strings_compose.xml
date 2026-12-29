@@ -50,18 +50,18 @@
     <string name="send_later_tomorrow_morning">내일 아침</string>
     <string name="send_later_monday_morning">월요일 아침</string>
     <string name="send_at">보낼 시간</string>
-    <string name="send_later_note">Nimbra가 그 시간에, 또는 그 후 실행할 수 있는 즉시 이 휴대전화에서 보냅니다. 그때까지는 임시 보관함에서 대기합니다.</string>
+    <string name="send_later_note">Mirador가 그 시간에, 또는 그 후 실행할 수 있는 즉시 이 휴대전화에서 보냅니다. 그때까지는 임시 보관함에서 대기합니다.</string>
     <string name="not_sent_because">보내지 못함: %1$s</string>
     <string name="sending">보내는 중…</string>
     <string name="message_sent">메시지를 보냈습니다.</string>
     <string name="offline_sent_when_back">오프라인 상태입니다. 다시 연결되면 전송됩니다.</string>
-    <string name="offline_keep_open">오프라인 상태입니다. 전송될 때까지 Nimbra를 열어 두십시오. 이 휴대전화에 보관할 수 없습니다.</string>
+    <string name="offline_keep_open">오프라인 상태입니다. 전송될 때까지 Mirador를 열어 두십시오. 이 휴대전화에 보관할 수 없습니다.</string>
     <string name="may_already_be_sent">%1$s이(가) 이미 전송되었을 수 있습니다. 다시 보내기 전에 보낸 편지함을 확인하십시오.</string>
     <string name="was_not_sent">%1$s을(를) 보내지 못했습니다.</string>
     <string name="not_sent_signed_out">%1$s을(를) 보내지 못했습니다. 해당 계정이 로그아웃되었습니다. 보내려면 다시 로그인하십시오.</string>
     <string name="sent_which_was_waiting">대기 중이던 %1$s을(를) 보냈습니다.</string>
-    <string name="still_being_written">Nimbra가 종료될 때 %1$s을(를) 작성하고 있었습니다.</string>
-    <string name="quit_before_keeping">%1$s은(는) 나중에 보낼 예정이었지만 Nimbra가 보관하기 전에 종료되었습니다.</string>
+    <string name="still_being_written">Mirador가 종료될 때 %1$s을(를) 작성하고 있었습니다.</string>
+    <string name="quit_before_keeping">%1$s은(는) 나중에 보낼 예정이었지만 Mirador가 보관하기 전에 종료되었습니다.</string>
     <string name="it_is_in_drafts">임시 보관함에 있습니다.</string>
     <string name="it_is_kept_here">이 휴대전화에 보관되어 있습니다.</string>
     <string name="draft_held_offline">오프라인 상태입니다. 초안은 이 휴대전화에 보관되며, 다시 연결되면 임시 보관함에 저장됩니다.</string>
@@ -117,6 +117,6 @@
     <string name="draft_sent_elsewhere">이 메시지는 이미 다른 기기에서 전송되었습니다. 계속 작성하면 변경 사항이 새 임시 저장 메일로 저장됩니다.</string>
     <string name="protection_not_for_address">이 휴대전화의 키 또는 인증서가 %1$s용이 아니어서 메시지를 보내지 않았습니다.</string>
     <string name="held_send_title">예약된 메시지가 전송되지 않았습니다</string>
-    <string name="held_send_body">Nimbra를 열어 이유를 확인하세요.</string>
-    <string name="held_send_unreadable">이 휴대전화에서 Nimbra가 초안을 읽을 수 없습니다.</string>
+    <string name="held_send_body">Mirador를 열어 이유를 확인하세요.</string>
+    <string name="held_send_unreadable">이 휴대전화에서 Mirador가 초안을 읽을 수 없습니다.</string>
 </resources>

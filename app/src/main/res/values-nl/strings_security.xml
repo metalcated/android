@@ -18,8 +18,8 @@
     <string name="sign">Ondertekenen</string>
     <string name="encrypt">Versleutelen</string>
     <string name="attach_my_public_key">Mijn openbare sleutel bijvoegen</string>
-    <string name="openpgp_encrypt_footnote">Alleen ontvangers van wie Nimbra de OpenPGP-sleutel heeft, kunnen ze lezen.</string>
-    <string name="smime_encrypt_footnote">Alleen ontvangers met een certificaat kunnen ze lezen. Nimbra heeft het certificaat van een ontvanger zodra die je ondertekende e-mail stuurt.</string>
+    <string name="openpgp_encrypt_footnote">Alleen ontvangers van wie Mirador de OpenPGP-sleutel heeft, kunnen ze lezen.</string>
+    <string name="smime_encrypt_footnote">Alleen ontvangers met een certificaat kunnen ze lezen. Mirador heeft het certificaat van een ontvanger zodra die je ondertekende e-mail stuurt.</string>
     <string name="remove_key">Verwijder</string>
     <string name="remove_certificate">Verwijder</string>
     <string name="remove_key_ask">OpenPGP-sleutel voor %1$s verwijderen?</string>
@@ -37,11 +37,11 @@
     <string name="certificate_file_footnote">Een .p12- of .pfx-bestand met je certificaat en de bijbehorende privésleutel.</string>
     <string name="no_key_on_clipboard">Er staat geen sleutel op het klembord.</string>
     <string name="passphrase">Wachtwoordzin</string>
-    <string name="passphrase_footnote">Deze sleutel is beveiligd met een wachtwoordzin. Nimbra vraagt er één keer om en bewaart de sleutel in de Android Keystore, nooit het bestand of de wachtwoordzin.</string>
-    <string name="certificate_password_footnote">Het wachtwoord waarmee het bestand is geëxporteerd. Nimbra bewaart het certificaat in de Android Keystore, nooit het bestand of het wachtwoord.</string>
+    <string name="passphrase_footnote">Deze sleutel is beveiligd met een wachtwoordzin. Mirador vraagt er één keer om en bewaart de sleutel in de Android Keystore, nooit het bestand of de wachtwoordzin.</string>
+    <string name="certificate_password_footnote">Het wachtwoord waarmee het bestand is geëxporteerd. Mirador bewaart het certificaat in de Android Keystore, nooit het bestand of het wachtwoord.</string>
     <string name="import_button">Importeer</string>
     <string name="make_key_ask">OpenPGP-sleutel maken?</string>
-    <string name="make_key_detail">Nimbra maakt een sleutel voor %1$s en bewaart die in de Android Keystore op deze telefoon. Maak daarna een reservekopie, zodat je hem niet kwijtraakt.</string>
+    <string name="make_key_detail">Mirador maakt een sleutel voor %1$s en bewaart die in de Android Keystore op deze telefoon. Maak daarna een reservekopie, zodat je hem niet kwijtraakt.</string>
     <string name="key_unreadable">Dat bestand is geen OpenPGP-sleutel.</string>
     <string name="key_wrong_passphrase">Die wachtwoordzin ontgrendelt de sleutel niet.</string>
     <string name="key_no_secret">Dat is een openbare sleutel. Importeer de geheime sleutel om te ondertekenen en versleutelde e-mail te lezen.</string>
@@ -61,10 +61,10 @@
     <string name="key_file_not_saved">Het bestand kon niet worden bewaard.</string>
     <string name="keys">Sleutels</string>
     <string name="peoples_keys">OpenPGP-sleutels van anderen</string>
-    <string name="peoples_keys_footnote">De sleutels waarmee Nimbra e-mail aan anderen versleutelt en hun handtekeningen controleert.</string>
+    <string name="peoples_keys_footnote">De sleutels waarmee Mirador e-mail aan anderen versleutelt en hun handtekeningen controleert.</string>
     <string name="import_a_public_key">Importeer een openbare sleutel</string>
     <string name="no_keys_yet">Nog geen sleutels</string>
-    <string name="no_keys_yet_footnote">Nimbra voegt er een toe als je hem importeert, tijdens het schrijven vindt of vanuit een bericht toevoegt.</string>
+    <string name="no_keys_yet_footnote">Mirador voegt er een toe als je hem importeert, tijdens het schrijven vindt of vanuit een bericht toevoegt.</string>
     <plurals name="keys_added">
         <item quantity="one">%1$d sleutel toegevoegd.</item>
         <item quantity="other">%1$d sleutels toegevoegd.</item>
@@ -84,7 +84,7 @@
     <string name="mark_as_verified">Markeer als geverifieerd</string>
     <string name="verify_footnote">Vergelijk deze vingerafdruk met %1$s. Vraag of ze de hunne aan je voorlezen, persoonlijk of tijdens een gesprek. Markeer hem alleen als geverifieerd als elke groep overeenkomt.</string>
     <string name="remove_book_key_ask">Sleutel voor %1$s verwijderen?</string>
-    <string name="remove_book_key_footnote">E-mail aan %1$s kan niet worden versleuteld tot Nimbra weer een sleutel voor dit adres heeft.</string>
+    <string name="remove_book_key_footnote">E-mail aan %1$s kan niet worden versleuteld tot Mirador weer een sleutel voor dit adres heeft.</string>
     <string name="key_changed">Deze sleutel is gewijzigd</string>
     <string name="key_changed_detail">De OpenPGP-sleutel van %1$s is veranderd. Controleer met hen of de nieuwe vingerafdruk van hen is voordat je hem vertrouwt.</string>
     <string name="key_before">Voorheen</string>
@@ -153,6 +153,6 @@
     <string name="search_keyserver">Zoek op keys.openpgp.org</string>
     <string name="key_search_failed">Het zoeken is mislukt: %1$s</string>
     <string name="keys_found">Sleutels gevonden. Je kunt het nu versleuteld versturen.</string>
-    <string name="key_not_in_book">Deze sleutel staat niet meer in Nimbra.</string>
+    <string name="key_not_in_book">Deze sleutel staat niet meer in Mirador.</string>
     <string name="key_backup_file">geheim</string>
 </resources>

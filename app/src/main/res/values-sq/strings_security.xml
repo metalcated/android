@@ -18,8 +18,8 @@
     <string name="sign">Nënshkruaj</string>
     <string name="encrypt">Enkripto</string>
     <string name="attach_my_public_key">Bashkëngjit çelësin tim publik</string>
-    <string name="openpgp_encrypt_footnote">Vetëm marrësit, çelësin OpenPGP të të cilëve e ka Nimbra, mund t’i lexojnë.</string>
-    <string name="smime_encrypt_footnote">Vetëm marrësit me certifikatë mund t’i lexojnë. Nimbra e ka certifikatën e një marrësi sapo ai t’ju dërgojë postë të nënshkruar.</string>
+    <string name="openpgp_encrypt_footnote">Vetëm marrësit, çelësin OpenPGP të të cilëve e ka Mirador, mund t’i lexojnë.</string>
+    <string name="smime_encrypt_footnote">Vetëm marrësit me certifikatë mund t’i lexojnë. Mirador e ka certifikatën e një marrësi sapo ai t’ju dërgojë postë të nënshkruar.</string>
     <string name="remove_key">Hiqe</string>
     <string name="remove_certificate">Hiqe</string>
     <string name="remove_key_ask">Të hiqet çelësi OpenPGP për %1$s?</string>
@@ -37,11 +37,11 @@
     <string name="certificate_file_footnote">Një skedar .p12 ose .pfx me certifikatën tuaj dhe çelësin e saj privat.</string>
     <string name="no_key_on_clipboard">Nuk ka asnjë çelës në kujtesë.</string>
     <string name="passphrase">Frazëkalimi</string>
-    <string name="passphrase_footnote">Ky çelës mbrohet me një frazëkalim. Nimbra e kërkon një herë dhe e ruan çelësin te Android Keystore, kurrë skedarin ose frazëkalimin e tij.</string>
-    <string name="certificate_password_footnote">Fjalëkalimi me të cilin u eksportua skedari. Nimbra e ruan certifikatën te Android Keystore, kurrë skedarin ose fjalëkalimin e tij.</string>
+    <string name="passphrase_footnote">Ky çelës mbrohet me një frazëkalim. Mirador e kërkon një herë dhe e ruan çelësin te Android Keystore, kurrë skedarin ose frazëkalimin e tij.</string>
+    <string name="certificate_password_footnote">Fjalëkalimi me të cilin u eksportua skedari. Mirador e ruan certifikatën te Android Keystore, kurrë skedarin ose fjalëkalimin e tij.</string>
     <string name="import_button">Importo</string>
     <string name="make_key_ask">Të krijohet një çelës OpenPGP?</string>
-    <string name="make_key_detail">Nimbra krijon një çelës për %1$s dhe e ruan te Android Keystore në këtë telefon. Më pas ruani një kopje, që të mos e humbni.</string>
+    <string name="make_key_detail">Mirador krijon një çelës për %1$s dhe e ruan te Android Keystore në këtë telefon. Më pas ruani një kopje, që të mos e humbni.</string>
     <string name="key_unreadable">Ai skedar nuk është çelës OpenPGP.</string>
     <string name="key_wrong_passphrase">Ai frazëkalim nuk e shkyç çelësin.</string>
     <string name="key_no_secret">Ky është një çelës publik. Importoni çelësin sekret për të nënshkruar dhe për të lexuar postë të enkriptuar.</string>
@@ -61,10 +61,10 @@
     <string name="key_file_not_saved">Skedari nuk mund të ruhej.</string>
     <string name="keys">Çelësat</string>
     <string name="peoples_keys">Çelësat OpenPGP të njerëzve</string>
-    <string name="peoples_keys_footnote">Çelësat me të cilët Nimbra u enkripton postë njerëzve dhe u kontrollon nënshkrimet.</string>
+    <string name="peoples_keys_footnote">Çelësat me të cilët Mirador u enkripton postë njerëzve dhe u kontrollon nënshkrimet.</string>
     <string name="import_a_public_key">Importoni një çelës publik</string>
     <string name="no_keys_yet">Ende pa çelësa</string>
-    <string name="no_keys_yet_footnote">Nimbra shton një kur e importoni, e gjeni gjatë shkrimit, ose e shtoni nga një mesazh.</string>
+    <string name="no_keys_yet_footnote">Mirador shton një kur e importoni, e gjeni gjatë shkrimit, ose e shtoni nga një mesazh.</string>
     <plurals name="keys_added">
         <item quantity="one">U shtua %1$d çelës.</item>
         <item quantity="other">U shtuan %1$d çelësa.</item>
@@ -84,7 +84,7 @@
     <string name="mark_as_verified">Shëno si të verifikuar</string>
     <string name="verify_footnote">Krahasojeni këtë shenjë gishti me %1$s. Kërkojini t’jua lexojë të vetën, ballë për ballë ose në telefonatë. Shënojeni si të verifikuar vetëm nëse përputhet çdo grup.</string>
     <string name="remove_book_key_ask">Të hiqet çelësi për %1$s?</string>
-    <string name="remove_book_key_footnote">Posta për %1$s nuk mund të enkriptohet derisa Nimbra të ketë sërish një çelës për të.</string>
+    <string name="remove_book_key_footnote">Posta për %1$s nuk mund të enkriptohet derisa Mirador të ketë sërish një çelës për të.</string>
     <string name="key_changed">Ky çelës ka ndryshuar</string>
     <string name="key_changed_detail">Çelësi OpenPGP për %1$s ndryshoi. Para se t’i besoni, verifikoni me pronarin që shenja e re e gishtit është e tij.</string>
     <string name="key_before">Më parë</string>
@@ -153,6 +153,6 @@
     <string name="search_keyserver">Kërko te keys.openpgp.org</string>
     <string name="key_search_failed">Kërkimi nuk funksionoi: %1$s</string>
     <string name="keys_found">Çelësat u gjetën. Tani mund ta dërgoni të enkriptuar.</string>
-    <string name="key_not_in_book">Ky çelës nuk është më në Nimbra.</string>
+    <string name="key_not_in_book">Ky çelës nuk është më në Mirador.</string>
     <string name="key_backup_file">sekret</string>
 </resources>

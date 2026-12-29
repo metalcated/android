@@ -113,7 +113,7 @@
     <string name="delete_forever_message">Цепочка будет удалена с сервера навсегда. Это действие нельзя отменить.</string>
     <string name="continue_word">Продолжить</string>
     <string name="one_more_permission">Ещё одно разрешение</string>
-    <string name="full_access_message">Для удаления навсегда нужен полный доступ к почте Google, который Nimbra не запрашивает, пока он не понадобится. Ничего не удаляется, пока вы его не разрешите.</string>
+    <string name="full_access_message">Для удаления навсегда нужен полный доступ к почте Google, который Mirador не запрашивает, пока он не понадобится. Ничего не удаляется, пока вы его не разрешите.</string>
     <string name="marked_done">Отмечено готовым</string>
     <string name="moved_to_trash">Перемещено в корзину</string>
     <string name="reported_as_spam">Отмечено как спам</string>
@@ -152,10 +152,10 @@
     <string name="shows_hidden_messages">Показывает скрытые письма</string>
     <string name="full_link">Полная ссылка</string>
     <string name="event_all_day">Весь день</string>
-    <string name="copy_nimbra_link">Скопировать ссылку Nimbra</string>
+    <string name="copy_mirador_link">Скопировать ссылку Mirador</string>
     <string name="link_copied">Ссылка скопирована</string>
-    <string name="link_not_found">Nimbra не нашла это письмо в ваших аккаунтах.</string>
-    <string name="link_not_understood">Nimbra не может открыть эту ссылку.</string>
+    <string name="link_not_found">Mirador не нашёл это письмо в ваших аккаунтах.</string>
+    <string name="link_not_understood">Mirador не может открыть эту ссылку.</string>
     <string name="more_files">Ещё %1$s</string>
     <plurals name="more_files_label">
         <item quantity="one">Показать ещё %d вложение</item>

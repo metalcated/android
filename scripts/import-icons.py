@@ -4,8 +4,8 @@
     scripts/import-icons.py path/to/icon.svg ...            -> res/drawable/ic_<name>.xml
     scripts/import-icons.py --keep-colors path/to/google.svg  -> colors kept (Google's G)
 
-The SVGs are the ones the iOS app keeps (ios/Nimbra/Resources/Assets.xcassets/Icons):
-    scripts/import-icons.py ../ios/Nimbra/Resources/Assets.xcassets/Icons/*/*.svg
+The SVGs are the ones the iOS app keeps (ios/Mirador/Resources/Assets.xcassets/Icons):
+    scripts/import-icons.py ../ios/Mirador/Resources/Assets.xcassets/Icons/*/*.svg
 
 Icons are drawn black and tinted by `Icon` at runtime, like iOS template images.
 Handles what Figma and Lucide export: <path>, <rect>, <circle>, <ellipse>, <line>,

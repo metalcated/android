@@ -1,7 +1,7 @@
-# Contributing to Nimbra for Android
+# Contributing to Mirador for Android
 
-Nimbra for Android is the Android companion to [Nimbra for Mac](https://github.com/nimbra-mail/desktop) and
-[Nimbra for iOS](https://github.com/nimbra-mail/ios), written in Kotlin and Jetpack Compose. It follows the iOS app: same
+Mirador for Android is the Android companion to [Mirador for Mac](https://github.com/metalcated/mirador-desktop) and
+[Mirador for iOS](https://github.com/metalcated/mirador-ios), written in Kotlin and Jetpack Compose. It follows the iOS app: same
 features, same copy, same behaviour, so a change usually starts there.
 It's small on purpose: fast, private, and nothing in it you didn't ask for. Thanks for wanting to help. This page is
 the rules, and the things review keeps asking for, written down so you don't have to learn them there.
@@ -9,7 +9,7 @@ the rules, and the things review keeps asking for, written down so you don't hav
 ## What we take
 
 Bug fixes are always welcome. For anything else (a new feature, a setting, a gesture, a restyle, a new provider),
-open a [discussion](https://github.com/nimbra-mail/android/discussions) first and wait for a yes. Reviewing a pull
+open a [discussion](https://github.com/metalcated/mirador-android/discussions) first and wait for a yes. Reviewing a pull
 request takes longer than writing one, and a feature that doesn't fit gets declined however good the code is.
 
 A crash, a regression, and something that shipped and behaves wrong are bugs. A new setting, a new gesture and a
@@ -23,7 +23,7 @@ The best help often isn't a pull request:
 
 ### Out of scope
 
-- **Accounts, servers or sync of our own.** Nimbra talks straight to your mail provider. Nothing goes through a
+- **Accounts, servers or sync of our own.** Mirador talks straight to your mail provider. Nothing goes through a
   server of ours.
 - **AI features in the base app.** Not now; open a discussion if you want to argue for one.
 - **Bloat.** Anything that makes the app slower to open or heavier to use needs a very good reason.
@@ -35,10 +35,10 @@ You need JDK 17 and the Android SDK (Android Studio installs both).
 
 ```sh
 ./gradlew installDebug          # on a running emulator or device
-adb shell am start -n com.riangle.nimbra/.MainActivity --ez signedIn true   # sample mail
+adb shell am start -n dev.metalcated.mirador/.MainActivity --ez signedIn true   # sample mail
 ```
 
-The engine comes prebuilt from a nimbra-core release; no Rust is needed unless you change the engine. Never commit a
+The engine comes prebuilt from a mirador-core release; no Rust is needed unless you change the engine. Never commit a
 client id, a secret or a token: they go in the gitignored `local.properties`.
 
 Where things live is in [Layout](docs/development.md#layout).
@@ -47,10 +47,10 @@ Where things live is in [Layout](docs/development.md#layout).
 
 ### It matches the design and the iOS app
 
-Every screen is drawn in [Figma](https://www.figma.com/design/s6tsR2l2X4MKmoA1dNlm4I/Nimbra?node-id=7409-376) first,
+Every screen is drawn in [Figma](https://www.figma.com/design/s6tsR2l2X4MKmoA1dNlm4I/Mirador?node-id=7409-376) first,
 on the iOS page, and the Android app takes its frames with Android's own system pieces (Material sheets, predictive
-back, the system bars and keyboard). A UI change looks like it was always there. Use `NimbraTheme.colors`, the
-`NimbraTextStyle` styles and the building blocks in `design/` rather than new values, and match the spacing of the
+back, the system bars and keyboard). A UI change looks like it was always there. Use `MiradorTheme.colors`, the
+`MiradorTextStyle` styles and the building blocks in `design/` rather than new values, and match the spacing of the
 screens next to it. "Looks close" isn't a match: compare screenshots at the same size, in light and dark, beside the
 iOS app's.
 
@@ -58,7 +58,7 @@ Things review checks on every UI change:
 
 - **Both themes.** Light and dark.
 - **Font size.** Text is in sp and follows the size set on the phone; check the largest sizes too.
-- **Kit icons.** The Figma kit's Lucide glyphs through `Icon(NimbraIcon.Name)`, never a Material icon in their place.
+- **Kit icons.** The Figma kit's Lucide glyphs through `Icon(MiradorIcon.Name)`, never a Material icon in their place.
 - **Accessibility.** Every icon-only control has a content description, rows read as one element, and selection is
   a state as well as a color.
 - **Nothing snaps.** State changes animate, and respect the system's animation setting.
@@ -142,7 +142,7 @@ Conventional Commit too. CI checks it.
 ## Reporting a bug
 
 Use the bug report form; blank issues are off, and feature ideas go to
-[Discussions](https://github.com/nimbra-mail/android/discussions). The fastest bug to fix is one with a screen
+[Discussions](https://github.com/metalcated/mirador-android/discussions). The fastest bug to fix is one with a screen
 recording. Include:
 
 - the commit or version,

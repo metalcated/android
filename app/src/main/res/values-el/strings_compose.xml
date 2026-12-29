@@ -52,18 +52,18 @@
     <string name="send_later_tomorrow_morning">Αύριο το πρωί</string>
     <string name="send_later_monday_morning">Δευτέρα πρωί</string>
     <string name="send_at">Αποστολή στις</string>
-    <string name="send_later_note">Το Nimbra το στέλνει από αυτό το τηλέφωνο εκείνη την ώρα ή μόλις μπορέσει να εκτελεστεί μετά. Μέχρι τότε περιμένει στα Πρόχειρα.</string>
+    <string name="send_later_note">Το Mirador το στέλνει από αυτό το τηλέφωνο εκείνη την ώρα ή μόλις μπορέσει να εκτελεστεί μετά. Μέχρι τότε περιμένει στα Πρόχειρα.</string>
     <string name="not_sent_because">Δεν στάλθηκε: %1$s</string>
     <string name="sending">Αποστολή…</string>
     <string name="message_sent">Το μήνυμα στάλθηκε.</string>
     <string name="offline_sent_when_back">Είστε εκτός σύνδεσης. Θα σταλεί όταν επανέλθει η σύνδεση.</string>
-    <string name="offline_keep_open">Είστε εκτός σύνδεσης. Κρατήστε το Nimbra ανοιχτό μέχρι να σταλεί: δεν μπορεί να φυλαχτεί σε αυτό το τηλέφωνο.</string>
+    <string name="offline_keep_open">Είστε εκτός σύνδεσης. Κρατήστε το Mirador ανοιχτό μέχρι να σταλεί: δεν μπορεί να φυλαχτεί σε αυτό το τηλέφωνο.</string>
     <string name="may_already_be_sent">Το %1$s μπορεί να έχει ήδη σταλεί: ελέγξτε τα Απεσταλμένα πριν το στείλετε ξανά.</string>
     <string name="was_not_sent">Το %1$s δεν στάλθηκε.</string>
     <string name="not_sent_signed_out">Το %1$s δεν στάλθηκε: ο λογαριασμός του αποσυνδέθηκε. Συνδεθείτε ξανά για να το στείλετε.</string>
     <string name="sent_which_was_waiting">Στάλθηκε το %1$s, που περίμενε.</string>
-    <string name="still_being_written">Το %1$s γραφόταν ακόμη όταν έκλεισε το Nimbra.</string>
-    <string name="quit_before_keeping">Το %1$s επρόκειτο να σταλεί αργότερα και το Nimbra έκλεισε πριν το φυλάξει.</string>
+    <string name="still_being_written">Το %1$s γραφόταν ακόμη όταν έκλεισε το Mirador.</string>
+    <string name="quit_before_keeping">Το %1$s επρόκειτο να σταλεί αργότερα και το Mirador έκλεισε πριν το φυλάξει.</string>
     <string name="it_is_in_drafts">Βρίσκεται στα Πρόχειρα.</string>
     <string name="it_is_kept_here">Φυλάσσεται σε αυτό το τηλέφωνο.</string>
     <string name="draft_held_offline">Είστε εκτός σύνδεσης. Το πρόχειρό σας φυλάσσεται σε αυτό το τηλέφωνο και θα αποθηκευτεί στα Πρόχειρα όταν επανέλθει η σύνδεση.</string>
@@ -125,6 +125,6 @@
     <string name="draft_sent_elsewhere">Αυτό το μήνυμα έχει ήδη σταλεί από άλλη συσκευή. Συνεχίστε να γράφετε για να αποθηκεύσετε τις αλλαγές σας ως νέο πρόχειρο.</string>
     <string name="protection_not_for_address">Το κλειδί ή πιστοποιητικό σε αυτό το τηλέφωνο δεν είναι για %1$s, οπότε το μήνυμα δεν στάλθηκε.</string>
     <string name="held_send_title">Ένα προγραμματισμένο μήνυμα δεν στάλθηκε</string>
-    <string name="held_send_body">Ανοίξτε το Nimbra για να δείτε γιατί.</string>
-    <string name="held_send_unreadable">Το Nimbra δεν μπορεί να διαβάσει το πρόχειρό του σε αυτό το τηλέφωνο.</string>
+    <string name="held_send_body">Ανοίξτε το Mirador για να δείτε γιατί.</string>
+    <string name="held_send_unreadable">Το Mirador δεν μπορεί να διαβάσει το πρόχειρό του σε αυτό το τηλέφωνο.</string>
 </resources>

@@ -57,7 +57,7 @@
     <string name="filters_or">oder</string>
     <string name="filters_and">und</string>
     <string name="filters_anyone">Alle bei %1$s</string>
-    <string name="filters_kept">E-Mails, die eintreffen, während Nimbra geschlossen ist, werden beim nächsten Öffnen sortiert. Filter werden auf diesem Gerät gespeichert.</string>
+    <string name="filters_kept">E-Mails, die eintreffen, während Mirador geschlossen ist, werden beim nächsten Öffnen sortiert. Filter werden auf diesem Gerät gespeichert.</string>
     <string name="filters_newest">Die neuesten. Deine eigenen E-Mails werden nie gefiltert.</string>
     <string name="filters_created">Filter erstellt</string>
     <string name="filters_saved">Filter gespeichert</string>

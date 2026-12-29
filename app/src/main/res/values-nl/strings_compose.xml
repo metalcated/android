@@ -52,18 +52,18 @@
     <string name="send_later_tomorrow_morning">Morgenochtend</string>
     <string name="send_later_monday_morning">Maandagochtend</string>
     <string name="send_at">Verstuur om</string>
-    <string name="send_later_note">Nimbra verstuurt het vanaf deze telefoon op dat moment, of zodra het daarna kan. Tot die tijd wacht het in Concepten.</string>
+    <string name="send_later_note">Mirador verstuurt het vanaf deze telefoon op dat moment, of zodra het daarna kan. Tot die tijd wacht het in Concepten.</string>
     <string name="not_sent_because">Niet verstuurd: %1$s</string>
     <string name="sending">Versturen…</string>
     <string name="message_sent">Bericht verstuurd.</string>
     <string name="offline_sent_when_back">Je bent offline. Het wordt verstuurd zodra je weer online bent.</string>
-    <string name="offline_keep_open">Je bent offline. Houd Nimbra open tot het verstuurd is: het kan niet op deze telefoon worden bewaard.</string>
+    <string name="offline_keep_open">Je bent offline. Houd Mirador open tot het verstuurd is: het kan niet op deze telefoon worden bewaard.</string>
     <string name="may_already_be_sent">%1$s is misschien al verstuurd: kijk in Verstuurd voordat je het opnieuw verstuurt.</string>
     <string name="was_not_sent">%1$s is niet verstuurd.</string>
     <string name="not_sent_signed_out">%1$s is niet verstuurd: het account is uitgelogd. Log opnieuw in om het te versturen.</string>
     <string name="sent_which_was_waiting">%1$s verstuurd, dat stond te wachten.</string>
-    <string name="still_being_written">%1$s werd nog geschreven toen Nimbra stopte.</string>
-    <string name="quit_before_keeping">%1$s zou later worden verstuurd, en Nimbra stopte voordat het werd bewaard.</string>
+    <string name="still_being_written">%1$s werd nog geschreven toen Mirador stopte.</string>
+    <string name="quit_before_keeping">%1$s zou later worden verstuurd, en Mirador stopte voordat het werd bewaard.</string>
     <string name="it_is_in_drafts">Het staat in Concepten.</string>
     <string name="it_is_kept_here">Het wordt bewaard op deze telefoon.</string>
     <string name="draft_held_offline">Je bent offline. Je concept wordt bewaard op deze telefoon en in Concepten opgeslagen zodra je weer online bent.</string>
@@ -78,8 +78,8 @@
         <item quantity="one">%d gepland bericht is verstuurd.</item>
         <item quantity="other">%d geplande berichten zijn verstuurd.</item>
     </plurals>
-    <string name="sent_copy_later">Nimbra bewaart een kopie en zet die in Verstuurd zodra de server dat toestaat.</string>
-    <string name="sent_copy_unconfirmed">Nimbra kon niet controleren of Verstuurd een kopie heeft.</string>
+    <string name="sent_copy_later">Mirador bewaart een kopie en zet die in Verstuurd zodra de server dat toestaat.</string>
+    <string name="sent_copy_unconfirmed">Mirador kon niet controleren of Verstuurd een kopie heeft.</string>
     <plurals name="scheduled_maybe_sent">
         <item quantity="one">Een gepland bericht is misschien al verstuurd: kijk in Verstuurd voordat je het opnieuw verstuurt. Het staat in Concepten.</item>
         <item quantity="other">%d geplande berichten zijn misschien al verstuurd: kijk in Verstuurd voordat je ze opnieuw verstuurt. Ze staan in Concepten.</item>
@@ -125,6 +125,6 @@
     <string name="draft_sent_elsewhere">Dit bericht is al vanaf een ander apparaat verstuurd. Schrijf verder om je wijzigingen als nieuw concept te bewaren.</string>
     <string name="protection_not_for_address">De sleutel of het certificaat op deze telefoon is niet voor %1$s, dus het bericht is niet verzonden.</string>
     <string name="held_send_title">Een gepland bericht is niet verzonden</string>
-    <string name="held_send_body">Open Nimbra om te zien waarom.</string>
-    <string name="held_send_unreadable">Nimbra kan het concept op deze telefoon niet lezen.</string>
+    <string name="held_send_body">Open Mirador om te zien waarom.</string>
+    <string name="held_send_unreadable">Mirador kan het concept op deze telefoon niet lezen.</string>
 </resources>

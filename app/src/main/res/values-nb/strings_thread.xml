@@ -99,7 +99,7 @@
     <string name="delete_forever_message">Den slettes permanent fra tjeneren. Dette kan ikke angres.</string>
     <string name="continue_word">Fortsett</string>
     <string name="one_more_permission">Én tillatelse til</string>
-    <string name="full_access_message">Permanent sletting krever full e-posttilgang fra Google, som Nimbra ikke ber om før det trengs. Ingenting slettes før du tillater det.</string>
+    <string name="full_access_message">Permanent sletting krever full e-posttilgang fra Google, som Mirador ikke ber om før det trengs. Ingenting slettes før du tillater det.</string>
     <string name="marked_done">Markert som ferdig</string>
     <string name="moved_to_trash">Flyttet til papirkurven</string>
     <string name="reported_as_spam">Rapportert som søppelpost</string>
@@ -134,10 +134,10 @@
     <string name="shows_hidden_messages">Viser de skjulte meldingene</string>
     <string name="full_link">Hele lenken</string>
     <string name="event_all_day">Hele dagen</string>
-    <string name="copy_nimbra_link">Kopier Nimbra-lenke</string>
+    <string name="copy_mirador_link">Kopier Mirador-lenke</string>
     <string name="link_copied">Lenken er kopiert</string>
-    <string name="link_not_found">Nimbra fant ikke den e-posten i kontoene dine.</string>
-    <string name="link_not_understood">Nimbra kan ikke åpne den lenken.</string>
+    <string name="link_not_found">Mirador fant ikke den e-posten i kontoene dine.</string>
+    <string name="link_not_understood">Mirador kan ikke åpne den lenken.</string>
     <string name="more_files">+%1$s til</string>
     <plurals name="more_files_label">
         <item quantity="one">Vis %d vedlegg til</item>

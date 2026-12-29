@@ -54,7 +54,7 @@
     <string name="filters_or">または</string>
     <string name="filters_and">かつ</string>
     <string name="filters_anyone">%1$s の全員</string>
-    <string name="filters_kept">Nimbra を閉じている間に届いたメールは、次に開いたときに振り分けられます。フィルタはこのデバイスに保存されます。</string>
+    <string name="filters_kept">Mirador を閉じている間に届いたメールは、次に開いたときに振り分けられます。フィルタはこのデバイスに保存されます。</string>
     <string name="filters_newest">新しいものを表示しています。自分が送ったメールは振り分けられません。</string>
     <string name="filters_created">フィルタを作成しました</string>
     <string name="filters_saved">フィルタを保存しました</string>

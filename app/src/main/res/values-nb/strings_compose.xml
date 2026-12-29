@@ -52,18 +52,18 @@
     <string name="send_later_tomorrow_morning">I morgen tidlig</string>
     <string name="send_later_monday_morning">Mandag morgen</string>
     <string name="send_at">Send kl.</string>
-    <string name="send_later_note">Nimbra sender den fra denne telefonen på det tidspunktet, eller så snart den kan kjøre etterpå. Inntil da venter den i Utkast.</string>
+    <string name="send_later_note">Mirador sender den fra denne telefonen på det tidspunktet, eller så snart den kan kjøre etterpå. Inntil da venter den i Utkast.</string>
     <string name="not_sent_because">Ikke sendt: %1$s</string>
     <string name="sending">Sender…</string>
     <string name="message_sent">Meldingen er sendt.</string>
     <string name="offline_sent_when_back">Du er frakoblet. Den sendes når du er tilbake.</string>
-    <string name="offline_keep_open">Du er frakoblet. Hold Nimbra åpen til den er sendt: den kan ikke lagres på denne telefonen.</string>
+    <string name="offline_keep_open">Du er frakoblet. Hold Mirador åpen til den er sendt: den kan ikke lagres på denne telefonen.</string>
     <string name="may_already_be_sent">%1$s kan allerede være sendt: sjekk Sendt før du sender den igjen.</string>
     <string name="was_not_sent">%1$s ble ikke sendt.</string>
     <string name="not_sent_signed_out">%1$s ble ikke sendt: kontoen ble logget av. Logg på igjen for å sende den.</string>
     <string name="sent_which_was_waiting">Sendte %1$s, som ventet.</string>
-    <string name="still_being_written">%1$s var fortsatt under arbeid da Nimbra ble avsluttet.</string>
-    <string name="quit_before_keeping">%1$s skulle sendes senere, og Nimbra ble avsluttet før den ble lagret.</string>
+    <string name="still_being_written">%1$s var fortsatt under arbeid da Mirador ble avsluttet.</string>
+    <string name="quit_before_keeping">%1$s skulle sendes senere, og Mirador ble avsluttet før den ble lagret.</string>
     <string name="it_is_in_drafts">Den ligger i Utkast.</string>
     <string name="it_is_kept_here">Den er lagret på denne telefonen.</string>
     <string name="draft_held_offline">Du er frakoblet. Utkastet er lagret på denne telefonen og legges i Utkast når du er tilbake.</string>
@@ -78,8 +78,8 @@
         <item quantity="one">%d planlagt melding ble sendt.</item>
         <item quantity="other">%d planlagte meldinger ble sendt.</item>
     </plurals>
-    <string name="sent_copy_later">Nimbra tar vare på en kopi og legger den i Sendt når serveren tillater det.</string>
-    <string name="sent_copy_unconfirmed">Nimbra kunne ikke sjekke at Sendt har en kopi.</string>
+    <string name="sent_copy_later">Mirador tar vare på en kopi og legger den i Sendt når serveren tillater det.</string>
+    <string name="sent_copy_unconfirmed">Mirador kunne ikke sjekke at Sendt har en kopi.</string>
     <plurals name="scheduled_maybe_sent">
         <item quantity="one">En planlagt melding kan allerede være sendt: sjekk Sendt før du sender den igjen. Den ligger i Utkast.</item>
         <item quantity="other">%d planlagte meldinger kan allerede være sendt: sjekk Sendt før du sender dem igjen. De ligger i Utkast.</item>
@@ -125,6 +125,6 @@
     <string name="draft_sent_elsewhere">Denne meldingen er allerede sendt fra en annen enhet. Fortsett å skrive for å lagre endringene som et nytt utkast.</string>
     <string name="protection_not_for_address">Nøkkelen eller sertifikatet på denne telefonen er ikke for %1$s, så meldingen ble ikke sendt.</string>
     <string name="held_send_title">En planlagt melding ble ikke sendt</string>
-    <string name="held_send_body">Åpne Nimbra for å se hvorfor.</string>
-    <string name="held_send_unreadable">Nimbra kan ikke lese utkastet på denne telefonen.</string>
+    <string name="held_send_body">Åpne Mirador for å se hvorfor.</string>
+    <string name="held_send_unreadable">Mirador kan ikke lese utkastet på denne telefonen.</string>
 </resources>

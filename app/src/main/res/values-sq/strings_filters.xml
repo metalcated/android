@@ -57,7 +57,7 @@
     <string name="filters_or">ose</string>
     <string name="filters_and">dhe</string>
     <string name="filters_anyone">Kushdo nga %1$s</string>
-    <string name="filters_kept">Posta që mbërrin ndërsa Nimbra është e mbyllur renditet herën tjetër që e hap. Filtrat ruhen në këtë pajisje.</string>
+    <string name="filters_kept">Posta që mbërrin ndërsa Mirador është i mbyllur renditet herën tjetër që e hap. Filtrat ruhen në këtë pajisje.</string>
     <string name="filters_newest">Më të rejat. Posta jote nuk filtrohet kurrë.</string>
     <string name="filters_created">Filtri u krijua</string>
     <string name="filters_saved">Filtri u ruajt</string>

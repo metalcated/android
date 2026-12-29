@@ -99,7 +99,7 @@
     <string name="delete_forever_message">Se poistetaan palvelimelta pysyvästi. Tätä ei voi kumota.</string>
     <string name="continue_word">Jatka</string>
     <string name="one_more_permission">Vielä yksi lupa</string>
-    <string name="full_access_message">Pysyvä poistaminen vaatii Googlen täyden pääsyn sähköpostiin, jota Nimbra pyytää vasta, kun sitä tarvitaan. Mitään ei poisteta ennen kuin sallit sen.</string>
+    <string name="full_access_message">Pysyvä poistaminen vaatii Googlen täyden pääsyn sähköpostiin, jota Mirador pyytää vasta, kun sitä tarvitaan. Mitään ei poisteta ennen kuin sallit sen.</string>
     <string name="marked_done">Merkitty valmiiksi</string>
     <string name="moved_to_trash">Siirretty roskakoriin</string>
     <string name="reported_as_spam">Ilmoitettu roskapostiksi</string>
@@ -134,10 +134,10 @@
     <string name="shows_hidden_messages">Näyttää piilotetut viestit</string>
     <string name="full_link">Koko linkki</string>
     <string name="event_all_day">Koko päivä</string>
-    <string name="copy_nimbra_link">Kopioi Nimbra-linkki</string>
+    <string name="copy_mirador_link">Kopioi Mirador-linkki</string>
     <string name="link_copied">Linkki kopioitu</string>
-    <string name="link_not_found">Nimbra ei löytänyt sitä sähköpostia tileiltäsi.</string>
-    <string name="link_not_understood">Nimbra ei voi avata sitä linkkiä.</string>
+    <string name="link_not_found">Mirador ei löytänyt sitä sähköpostia tileiltäsi.</string>
+    <string name="link_not_understood">Mirador ei voi avata sitä linkkiä.</string>
     <string name="more_files">+%1$s lisää</string>
     <plurals name="more_files_label">
         <item quantity="one">Näytä %d liite lisää</item>

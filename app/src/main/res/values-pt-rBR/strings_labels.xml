@@ -68,6 +68,6 @@
     <string name="always_show_in">Sempre mostrar em…</string>
     <string name="category_automatic">Automático</string>
     <string name="sender_sorted">Os e-mails de %1$s agora vão para %2$s.</string>
-    <string name="sender_sorted_gmail">O Nimbra vai pedir ao Gmail que coloque os e-mails de %1$s em %2$s.</string>
-    <string name="sender_sorted_automatic">O Nimbra voltou a organizar sozinho os e-mails de %1$s.</string>
+    <string name="sender_sorted_gmail">O Mirador vai pedir ao Gmail que coloque os e-mails de %1$s em %2$s.</string>
+    <string name="sender_sorted_automatic">O Mirador voltou a organizar sozinho os e-mails de %1$s.</string>
 </resources>

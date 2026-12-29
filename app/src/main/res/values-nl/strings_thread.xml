@@ -99,7 +99,7 @@
     <string name="delete_forever_message">Het wordt definitief van de server verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
     <string name="continue_word">Ga door</string>
     <string name="one_more_permission">Nog één toestemming</string>
-    <string name="full_access_message">Definitief verwijderen vereist volledige e-mailtoegang van Google, en daar vraagt Nimbra pas om als het nodig is. Er wordt niets verwijderd tot je het toestaat.</string>
+    <string name="full_access_message">Definitief verwijderen vereist volledige e-mailtoegang van Google, en daar vraagt Mirador pas om als het nodig is. Er wordt niets verwijderd tot je het toestaat.</string>
     <string name="marked_done">Gemarkeerd als klaar</string>
     <string name="moved_to_trash">Naar prullenmand verplaatst</string>
     <string name="reported_as_spam">Gemeld als spam</string>
@@ -134,10 +134,10 @@
     <string name="shows_hidden_messages">Toont de verborgen berichten</string>
     <string name="full_link">Volledige link</string>
     <string name="event_all_day">Hele dag</string>
-    <string name="copy_nimbra_link">Kopieer Nimbra-link</string>
+    <string name="copy_mirador_link">Kopieer Mirador-link</string>
     <string name="link_copied">Link gekopieerd</string>
-    <string name="link_not_found">Nimbra kon die e-mail niet vinden in je accounts.</string>
-    <string name="link_not_understood">Nimbra kan die link niet openen.</string>
+    <string name="link_not_found">Mirador kon die e-mail niet vinden in je accounts.</string>
+    <string name="link_not_understood">Mirador kan die link niet openen.</string>
     <string name="more_files">+%1$s meer</string>
     <plurals name="more_files_label">
         <item quantity="one">Nog %d bijlage tonen</item>

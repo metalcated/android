@@ -10,7 +10,7 @@
     <string name="reply_to">Ответ для %1$s</string>
     <string name="hide_list">Скрыть список</string>
     <string name="show_list">Показать список</string>
-    <string name="welcome_subtitle_tablet">Nimbra выполняет вход через вашего провайдера. Ваша почта остаётся на этом планшете в зашифрованном виде.</string>
+    <string name="welcome_subtitle_tablet">Mirador выполняет вход через вашего провайдера. Ваша почта остаётся на этом планшете в зашифрованном виде.</string>
     <string name="keyboard_file">Файл</string>
     <string name="keyboard_message">Письмо</string>
     <string name="keyboard_mailbox">Почтовый ящик</string>

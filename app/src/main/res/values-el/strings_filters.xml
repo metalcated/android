@@ -57,7 +57,7 @@
     <string name="filters_or">ή</string>
     <string name="filters_and">και</string>
     <string name="filters_anyone">Όλοι στο %1$s</string>
-    <string name="filters_kept">Τα μηνύματα που φτάνουν όσο το Nimbra είναι κλειστό ταξινομούνται την επόμενη φορά που θα το ανοίξετε. Τα φίλτρα αποθηκεύονται σε αυτή τη συσκευή.</string>
+    <string name="filters_kept">Τα μηνύματα που φτάνουν όσο το Mirador είναι κλειστό ταξινομούνται την επόμενη φορά που θα το ανοίξετε. Τα φίλτρα αποθηκεύονται σε αυτή τη συσκευή.</string>
     <string name="filters_newest">Τα πιο πρόσφατα. Τα δικά σας μηνύματα δεν φιλτράρονται ποτέ.</string>
     <string name="filters_created">Το φίλτρο δημιουργήθηκε</string>
     <string name="filters_saved">Το φίλτρο αποθηκεύτηκε</string>

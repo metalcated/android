@@ -99,7 +99,7 @@
     <string name="delete_forever_message">Fshihet nga serveri përgjithmonë. Ky veprim nuk mund të zhbëhet.</string>
     <string name="continue_word">Vazhdo</string>
     <string name="one_more_permission">Edhe një leje</string>
-    <string name="full_access_message">Fshirja përgjithmonë kërkon qasje të plotë në postën e Google, të cilën Nimbra nuk e kërkon derisa të duhet. Asgjë nuk fshihet derisa ta lejoni.</string>
+    <string name="full_access_message">Fshirja përgjithmonë kërkon qasje të plotë në postën e Google, të cilën Mirador nuk e kërkon derisa të duhet. Asgjë nuk fshihet derisa ta lejoni.</string>
     <string name="marked_done">U shënua si e kryer</string>
     <string name="moved_to_trash">U zhvendos në kosh</string>
     <string name="reported_as_spam">U raportua si spam</string>
@@ -134,10 +134,10 @@
     <string name="shows_hidden_messages">Shfaq mesazhet e fshehura</string>
     <string name="full_link">Lidhja e plotë</string>
     <string name="event_all_day">Gjithë ditën</string>
-    <string name="copy_nimbra_link">Kopjo lidhjen e Nimbra</string>
+    <string name="copy_mirador_link">Kopjo lidhjen e Mirador</string>
     <string name="link_copied">Lidhja u kopjua</string>
-    <string name="link_not_found">Nimbra nuk e gjeti këtë email në llogaritë tuaja.</string>
-    <string name="link_not_understood">Nimbra nuk mund ta hapë këtë lidhje.</string>
+    <string name="link_not_found">Mirador nuk e gjeti këtë email në llogaritë tuaja.</string>
+    <string name="link_not_understood">Mirador nuk mund ta hapë këtë lidhje.</string>
     <string name="more_files">+%1$s të tjera</string>
     <plurals name="more_files_label">
         <item quantity="one">Shfaq edhe %d bashkëngjitje</item>

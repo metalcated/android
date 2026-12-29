@@ -60,7 +60,7 @@
     <string name="filters_or">sau</string>
     <string name="filters_and">și</string>
     <string name="filters_anyone">Oricine de la %1$s</string>
-    <string name="filters_kept">E-mailurile care sosesc cât Nimbra este închis sunt sortate data viitoare când îl deschizi. Filtrele sunt păstrate pe acest dispozitiv.</string>
+    <string name="filters_kept">E-mailurile care sosesc cât Mirador este închis sunt sortate data viitoare când îl deschizi. Filtrele sunt păstrate pe acest dispozitiv.</string>
     <string name="filters_newest">Cele mai noi. E-mailurile tale nu sunt filtrate niciodată.</string>
     <string name="filters_created">Filtru creat</string>
     <string name="filters_saved">Filtru salvat</string>

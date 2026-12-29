@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Scan code from computer: the QR code Nimbra shows on a computer, and what came from there (iOS: ComputerScanView). -->
+    <!-- Scan code from computer: the QR code Mirador shows on a computer, and what came from there (iOS: ComputerScanView). -->
     <string name="computer_scan">Scan code from computer</string>
-    <string name="computer_scan_detail">The accounts Nimbra has on your Mac or PC</string>
+    <string name="computer_scan_detail">The accounts Mirador has on your Mac or PC</string>
     <!-- The camera's page. -->
     <string name="computer_camera">Camera</string>
-    <string name="computer_how">In Nimbra on your computer, open Settings › Accounts and choose Show QR code under Set up your phone. Then point the camera at the code.</string>
+    <string name="computer_how">In Mirador on your computer, open Settings › Accounts and choose Show QR code under Set up your phone. Then point the camera at the code.</string>
     <string name="computer_same_network">Both must be on the same network.</string>
-    <string name="computer_camera_denied">Nimbra needs the camera to read the code.</string>
-    <string name="computer_camera_none">This device has no camera Nimbra can use.</string>
+    <string name="computer_camera_denied">Mirador needs the camera to read the code.</string>
+    <string name="computer_camera_none">This device has no camera Mirador can use.</string>
     <string name="computer_camera_allow">Allow camera</string>
     <!-- While the computer asks its user. -->
     <string name="computer_connecting">Connecting to your computer…</string>
@@ -17,8 +17,8 @@
     <!-- What went wrong. -->
     <string name="computer_failed">Your accounts did not come over</string>
     <string name="computer_scan_again">Scan again</string>
-    <string name="computer_not_a_code">That is not a code from Nimbra on a computer.</string>
-    <string name="computer_newer">The computer has a newer version of Nimbra. Update Nimbra here, then scan again.</string>
+    <string name="computer_not_a_code">That is not a code from Mirador on a computer.</string>
+    <string name="computer_newer">The computer has a newer version of Mirador. Update Mirador here, then scan again.</string>
     <string name="computer_not_found">The computer did not answer. Connect both to the same Wi-Fi, then scan a new code.</string>
     <string name="computer_interrupted">The computer sent nothing: someone chose Don’t send there, the code was used already, or the connection was lost. Scan a new code to try again.</string>
     <string name="computer_cancelled">The scan was cancelled.</string>
@@ -27,10 +27,10 @@
     <string name="computer_calendars">Calendars</string>
     <string name="computer_sign_in_after">You sign in to it here after this</string>
     <string name="computer_calendar_signed_out">Its sign-in can’t come along</string>
-    <string name="computer_preferences">Nimbra’s preferences on your computer come too, in place of the ones here.</string>
+    <string name="computer_preferences">Mirador’s preferences on your computer come too, in place of the ones here.</string>
     <string name="computer_only_new">Only what is new is added. Your settings and accounts here stay as they are.</string>
     <string name="computer_here">Already here, stays as it is</string>
-    <string name="computer_stays">This version of Nimbra has no way to sign in to %1$s, so it stays on the computer.</string>
+    <string name="computer_stays">This version of Mirador has no way to sign in to %1$s, so it stays on the computer.</string>
     <string name="computer_add">Add</string>
     <string name="computer_adding">Adding…</string>
     <string name="computer_signed_in">Signed in</string>
@@ -48,7 +48,7 @@
     <string name="computer_unnamed">your computer</string>
     <string name="computer_will_pair">This phone stays paired with %1$s, so an account you add there later can come here too. The computer asks you first.</string>
     <string name="computer_paired">Paired with %1$s</string>
-    <string name="computer_paired_detail">When you add an account there, it asks whether this phone should have it too. It comes here while Nimbra is open, on the same network.</string>
+    <string name="computer_paired_detail">When you add an account there, it asks whether this phone should have it too. It comes here while Mirador is open, on the same network.</string>
     <string name="computer_paired_where">Paired with %1$s. You can change that in Settings › Paired computers.</string>
     <!-- What a paired computer sent later: the computer, then the accounts and calendars. -->
     <string name="computer_added_from">Added from %1$s: %2$s.</string>
@@ -58,12 +58,12 @@
     <!-- Settings › Paired computers. -->
     <string name="computers">Paired computers</string>
     <string name="computers_none">No computers</string>
-    <string name="computers_none_footnote">Scan the code Nimbra shows on a computer, in Settings › Accounts, and that computer is paired with this phone.</string>
+    <string name="computers_none_footnote">Scan the code Mirador shows on a computer, in Settings › Accounts, and that computer is paired with this phone.</string>
     <string name="computers_name">Computer</string>
-    <string name="computers_footnote">Add an account in Nimbra on one of these, and it asks whether this phone should have it too. It comes here while Nimbra is open, on the same network.</string>
+    <string name="computers_footnote">Add an account in Mirador on one of these, and it asks whether this phone should have it too. It comes here while Mirador is open, on the same network.</string>
     <string name="computers_check">Check now</string>
     <string name="computers_checking">Checking…</string>
-    <string name="computers_nothing">Nothing new. A computer has to be on, with Nimbra open, on this network.</string>
+    <string name="computers_nothing">Nothing new. A computer has to be on, with Mirador open, on this network.</string>
     <string name="computers_remove">Remove</string>
     <string name="computers_remove_named">Remove %1$s</string>
     <string name="computers_remove_title">Remove %1$s?</string>

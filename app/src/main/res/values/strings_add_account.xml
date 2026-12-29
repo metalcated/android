@@ -6,14 +6,14 @@
     <string name="add_account_title">Add another inbox</string>
     <!-- The word of add_account_title set in italic. -->
     <string name="add_account_title_word">inbox</string>
-    <string name="add_account_subtitle">Nimbra signs in with your provider. Your mail stays on this phone, encrypted.</string>
+    <string name="add_account_subtitle">Mirador signs in with your provider. Your mail stays on this phone, encrypted.</string>
     <string name="add_account_google">Google</string>
     <string name="add_account_google_detail">Gmail and Google Workspace. You sign in on Google’s page.</string>
     <string name="add_account_google_app_password">Gmail, with an app password from your Google Account.</string>
     <string name="add_account_microsoft">Microsoft</string>
     <string name="add_account_microsoft_detail">Outlook.com, Hotmail and Microsoft 365. You sign in on Microsoft’s page.</string>
     <string name="another_address">Another address</string>
-    <string name="add_account_other_detail">Zoho, iCloud, Fastmail, Yahoo or your own domain. Nimbra finds the servers.</string>
+    <string name="add_account_other_detail">Zoho, iCloud, Fastmail, Yahoo or your own domain. Mirador finds the servers.</string>
 
     <!-- 10 · IMAP setup -->
     <string name="imap_email">Email</string>
@@ -36,11 +36,11 @@
     <string name="imap_use_jmap">Use JMAP instead</string>
     <string name="imap_use_google_sign_in">Use Google sign-in</string>
     <string name="imap_enter_servers">Enter the servers yourself</string>
-    <string name="imap_token_help">Fastmail signs in with an API token, not your password. Make one in Fastmail’s settings and give it Mail access, and Email submission so Nimbra can send.</string>
+    <string name="imap_token_help">Fastmail signs in with an API token, not your password. Make one in Fastmail’s settings and give it Mail access, and Email submission so Mirador can send.</string>
     <string name="imap_make_token">Make an API token</string>
     <string name="imap_make_token_label">Make an API token in Fastmail’s settings</string>
     <string name="imap_token_footnote">The token is kept in secure storage on this phone.</string>
-    <string name="imap_google_review_title">Google is still reviewing Nimbra</string>
+    <string name="imap_google_review_title">Google is still reviewing Mirador</string>
     <string name="imap_google_review_body">Until then, add Gmail with an app password. It takes a minute and needs 2-Step Verification on.</string>
     <string name="imap_make_app_password">Make an app password</string>
     <string name="imap_step_by_step">Step by step</string>
@@ -59,7 +59,7 @@
     <string name="imap_checking_token">Checking the API token…</string>
     <string name="imap_checking_password">Finding the servers and checking the password…</string>
     <string name="imap_notice_use_token">This address signs in with an API token instead of a password.</string>
-    <string name="imap_not_found">Nimbra could not find this account’s servers. Check them below.</string>
+    <string name="imap_not_found">Mirador could not find this account’s servers. Check them below.</string>
     <string name="imap_how">How?</string>
     <string name="imap_how_label">How to make an app password</string>
 
@@ -70,17 +70,17 @@
     <string name="imap_app_password_yahoo">Yahoo takes only an app password here, not your Yahoo password. Make one in Yahoo’s Account security settings and paste it in.</string>
     <string name="imap_app_password_aol">AOL takes only an app password here, not your AOL password. Make one in AOL’s Account security settings and paste it in.</string>
     <string name="imap_app_password_apple">iCloud takes only an app-specific password here, not your Apple Account password. Make one at account.apple.com, under Sign-In and Security, and paste it in.</string>
-    <string name="imap_offline">Nimbra could not reach the server. Check your connection and the server’s name.</string>
+    <string name="imap_offline">Mirador could not reach the server. Check your connection and the server’s name.</string>
     <string name="imap_token_refused">The server did not take that API token. Check it, or make a new one.</string>
-    <string name="imap_token_offline">Nimbra could not reach the server. Check your connection and try again.</string>
+    <string name="imap_token_offline">Mirador could not reach the server. Check your connection and try again.</string>
     <string name="imap_needs_microsoft">This address signs in with Microsoft. Go back and choose Continue with Microsoft.</string>
-    <string name="imap_needs_oauth">%1$s only lets mail apps in through its own sign-in, which Nimbra does not have yet.</string>
+    <string name="imap_needs_oauth">%1$s only lets mail apps in through its own sign-in, which Mirador does not have yet.</string>
 
     <!-- IMAP setup: a server's certificate is for another name. The argument is a server name it is for, that works (offered with Use). -->
-    <string name="certificate_offer_incoming">The incoming (IMAP) server’s certificate is for another name: %1$s. Nimbra can use that name, and checks the certificate as usual.</string>
-    <string name="certificate_offer_outgoing">The outgoing (SMTP) server’s certificate is for another name: %1$s. Nimbra can use that name, and checks the certificate as usual.</string>
+    <string name="certificate_offer_incoming">The incoming (IMAP) server’s certificate is for another name: %1$s. Mirador can use that name, and checks the certificate as usual.</string>
+    <string name="certificate_offer_outgoing">The outgoing (SMTP) server’s certificate is for another name: %1$s. Mirador can use that name, and checks the certificate as usual.</string>
     <!-- IMAP setup and Sign in again: a server's certificate is for other names, with none to offer. The arguments are the server's name and the names, as a list. -->
-    <string name="certificate_names">%1$s’s certificate is for %2$s, so Nimbra did not connect.</string>
+    <string name="certificate_names">%1$s’s certificate is for %2$s, so Mirador did not connect.</string>
     <!-- IMAP setup: the button that puts the name the certificate is for in its field, and the confirmation's button. -->
     <string name="certificate_use">Use %1$s</string>
     <!-- IMAP setup: the title of the confirmation before using the name the certificate is for. -->
@@ -88,7 +88,7 @@
 
     <!-- Settings, Account: Sign in again -->
     <string name="sign_in_again">SIGN IN AGAIN</string>
-    <string name="sign_in_again_token">Fastmail stopped taking this account’s API token. Make a new one with Mail access, and Email submission so Nimbra can send.</string>
+    <string name="sign_in_again_token">Fastmail stopped taking this account’s API token. Make a new one with Mail access, and Email submission so Mirador can send.</string>
     <string name="sign_in_again_jmap_footnote">The server stopped taking this account’s password. Enter it again, or an app password or API key if your mail service makes them. It is kept in secure storage on this phone.</string>
     <string name="sign_in_again_footnote">The server stopped taking this account’s password. Enter the new one, or an app password. It is kept in secure storage on this phone.</string>
     <!-- %1$s: the address's domain, %2$s: the server -->

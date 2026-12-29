@@ -18,8 +18,8 @@
     <string name="sign">Firma</string>
     <string name="encrypt">Cifra</string>
     <string name="attach_my_public_key">Allega la mia chiave pubblica</string>
-    <string name="openpgp_encrypt_footnote">Possono leggerli solo i destinatari di cui Nimbra ha la chiave OpenPGP.</string>
-    <string name="smime_encrypt_footnote">Solo i destinatari con un certificato possono leggerli. Nimbra ha il certificato di un destinatario non appena ti invia posta firmata.</string>
+    <string name="openpgp_encrypt_footnote">Possono leggerli solo i destinatari di cui Mirador ha la chiave OpenPGP.</string>
+    <string name="smime_encrypt_footnote">Solo i destinatari con un certificato possono leggerli. Mirador ha il certificato di un destinatario non appena ti invia posta firmata.</string>
     <string name="remove_key">Rimuovi</string>
     <string name="remove_certificate">Rimuovi</string>
     <string name="remove_key_ask">Rimuovere la chiave OpenPGP per %1$s?</string>
@@ -37,11 +37,11 @@
     <string name="certificate_file_footnote">Un file .p12 o .pfx con il tuo certificato e la sua chiave privata.</string>
     <string name="no_key_on_clipboard">Non c’è nessuna chiave negli appunti.</string>
     <string name="passphrase">Passphrase</string>
-    <string name="passphrase_footnote">Questa chiave è protetta da una passphrase. Nimbra la chiede una volta e conserva la chiave nell’Android Keystore, mai il file o la sua passphrase.</string>
-    <string name="certificate_password_footnote">La password con cui è stato esportato il file. Nimbra conserva il certificato nell’Android Keystore, mai il file o la sua password.</string>
+    <string name="passphrase_footnote">Questa chiave è protetta da una passphrase. Mirador la chiede una volta e conserva la chiave nell’Android Keystore, mai il file o la sua passphrase.</string>
+    <string name="certificate_password_footnote">La password con cui è stato esportato il file. Mirador conserva il certificato nell’Android Keystore, mai il file o la sua password.</string>
     <string name="import_button">Importa</string>
     <string name="make_key_ask">Creare una chiave OpenPGP?</string>
-    <string name="make_key_detail">Nimbra crea una chiave per %1$s e la conserva nell’Android Keystore di questo telefono. Poi fanne un backup, così non la perdi.</string>
+    <string name="make_key_detail">Mirador crea una chiave per %1$s e la conserva nell’Android Keystore di questo telefono. Poi fanne un backup, così non la perdi.</string>
     <string name="key_unreadable">Quel file non è una chiave OpenPGP.</string>
     <string name="key_wrong_passphrase">Quella passphrase non sblocca la chiave.</string>
     <string name="key_no_secret">Questa è una chiave pubblica. Importa la chiave segreta per firmare e leggere la posta cifrata.</string>
@@ -61,10 +61,10 @@
     <string name="key_file_not_saved">Impossibile salvare il file.</string>
     <string name="keys">Chiavi</string>
     <string name="peoples_keys">Chiavi OpenPGP delle persone</string>
-    <string name="peoples_keys_footnote">Le chiavi con cui Nimbra cifra la posta per le persone e verifica le loro firme.</string>
+    <string name="peoples_keys_footnote">Le chiavi con cui Mirador cifra la posta per le persone e verifica le loro firme.</string>
     <string name="import_a_public_key">Importa una chiave pubblica</string>
     <string name="no_keys_yet">Ancora nessuna chiave</string>
-    <string name="no_keys_yet_footnote">Nimbra ne aggiunge una quando la importi, la trovi mentre scrivi o la aggiungi da un messaggio.</string>
+    <string name="no_keys_yet_footnote">Mirador ne aggiunge una quando la importi, la trovi mentre scrivi o la aggiungi da un messaggio.</string>
     <plurals name="keys_added">
         <item quantity="one">%1$d chiave aggiunta.</item>
         <item quantity="other">%1$d chiavi aggiunte.</item>
@@ -84,7 +84,7 @@
     <string name="mark_as_verified">Contrassegna come verificata</string>
     <string name="verify_footnote">Confronta questa impronta con %1$s. Chiedi di leggerti la sua, di persona o durante una chiamata. Contrassegnala come verificata solo se ogni gruppo corrisponde.</string>
     <string name="remove_book_key_ask">Rimuovere la chiave per %1$s?</string>
-    <string name="remove_book_key_footnote">La posta per %1$s non può essere cifrata finché Nimbra non avrà di nuovo una chiave per quell’indirizzo.</string>
+    <string name="remove_book_key_footnote">La posta per %1$s non può essere cifrata finché Mirador non avrà di nuovo una chiave per quell’indirizzo.</string>
     <string name="key_changed">Questa chiave è cambiata</string>
     <string name="key_changed_detail">La chiave OpenPGP di %1$s è cambiata. Prima di fidarti, verifica con questa persona che la nuova impronta sia la sua.</string>
     <string name="key_before">Prima</string>
@@ -153,6 +153,6 @@
     <string name="search_keyserver">Cerca su keys.openpgp.org</string>
     <string name="key_search_failed">La ricerca non ha funzionato: %1$s</string>
     <string name="keys_found">Chiavi trovate. Ora puoi inviarlo cifrato.</string>
-    <string name="key_not_in_book">Questa chiave non è più in Nimbra.</string>
+    <string name="key_not_in_book">Questa chiave non è più in Mirador.</string>
     <string name="key_backup_file">segreta</string>
 </resources>

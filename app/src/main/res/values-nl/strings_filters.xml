@@ -57,7 +57,7 @@
     <string name="filters_or">of</string>
     <string name="filters_and">en</string>
     <string name="filters_anyone">Iedereen bij %1$s</string>
-    <string name="filters_kept">Mail die binnenkomt terwijl Nimbra gesloten is, wordt gesorteerd de volgende keer dat je het opent. Filters worden op dit apparaat bewaard.</string>
+    <string name="filters_kept">Mail die binnenkomt terwijl Mirador gesloten is, wordt gesorteerd de volgende keer dat je het opent. Filters worden op dit apparaat bewaard.</string>
     <string name="filters_newest">De nieuwste. Je eigen mail wordt nooit gefilterd.</string>
     <string name="filters_created">Filter gemaakt</string>
     <string name="filters_saved">Filter bewaard</string>

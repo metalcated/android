@@ -10,7 +10,7 @@
     <string name="reply_to">Répondre à %1$s</string>
     <string name="hide_list">Masquer la liste</string>
     <string name="show_list">Afficher la liste</string>
-    <string name="welcome_subtitle_tablet">Nimbra se connecte auprès de votre fournisseur. Votre courrier reste sur cette tablette, chiffré.</string>
+    <string name="welcome_subtitle_tablet">Mirador se connecte auprès de votre fournisseur. Votre courrier reste sur cette tablette, chiffré.</string>
     <string name="keyboard_file">Fichier</string>
     <string name="keyboard_message">Message</string>
     <string name="keyboard_mailbox">Boîte aux lettres</string>

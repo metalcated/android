@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Nimbra</string>
+    <string name="app_name">Mirador</string>
     <string name="connect_your_inbox">Conectați un inbox</string>
     <string name="connect_your_inbox_word">inbox</string>
-    <string name="welcome_subtitle">Nimbra se conectează prin furnizorul dvs. E-mailurile rămân pe acest telefon, criptate.</string>
+    <string name="welcome_subtitle">Mirador se conectează prin furnizorul dvs. E-mailurile rămân pe acest telefon, criptate.</string>
     <string name="continue_with_google">Continuă cu Google</string>
     <string name="continue_with_microsoft">Continuă cu Microsoft</string>
     <string name="use_another_address">Folosiți altă adresă</string>
@@ -20,19 +20,19 @@
     <string name="error_title_offline">Sunteți offline</string>
     <string name="error_title_failed">Nu a funcționat</string>
     <string name="error_signed_out">Acest cont a fost deconectat. Conectați-vă din nou pentru a primi în continuare e-mailuri.</string>
-    <string name="error_offline">Sunteți offline. Nimbra arată ce este pe acest telefon și recuperează când reveniți online.</string>
+    <string name="error_offline">Sunteți offline. Mirador arată ce este pe acest telefon și recuperează când reveniți online.</string>
     <string name="error_not_found">Nu mai este acolo.</string>
     <string name="error_history_expired">Căsuța poștală este listată din nou.</string>
     <string name="error_needs_full_access">Ștergerea definitivă necesită încă o permisiune de la Google.</string>
     <string name="error_busy">Serviciul de e-mail este ocupat acum. Încercați din nou peste un minut.</string>
-    <string name="error_secret_store">Nimbra nu a putut citi spațiul de stocare securizat. Deblocați telefonul și încercați din nou.</string>
+    <string name="error_secret_store">Mirador nu a putut citi spațiul de stocare securizat. Deblocați telefonul și încercați din nou.</string>
     <string name="error_needs_consent">Conectați-vă din nou la acest cont pentru a primi e-mailurile noi imediat ce sosesc.</string>
     <string name="error_unsupported">Acest cont nu poate face asta.</string>
     <string name="error_failed">Ceva nu a mers. Încercați din nou.</string>
-    <string name="sign_in_google_not_set_up">Conectarea cu Google nu este configurată în această versiune Nimbra.</string>
-    <string name="sign_in_microsoft_not_set_up">Conectarea cu Microsoft nu este configurată în această versiune Nimbra.</string>
+    <string name="sign_in_google_not_set_up">Conectarea cu Google nu este configurată în această versiune Mirador.</string>
+    <string name="sign_in_microsoft_not_set_up">Conectarea cu Microsoft nu este configurată în această versiune Mirador.</string>
     <string name="sign_in_page_failed">Pagina de conectare nu s-a putut deschide. Încercați din nou.</string>
-    <string name="still_opening">Nimbra încă se deschide. Încercați din nou.</string>
-    <!-- The quiet notification Android shows while a push wakes Nimbra to check (Android 10 and 11). -->
+    <string name="still_opening">Mirador încă se deschide. Încercați din nou.</string>
+    <!-- The quiet notification Android shows while a push wakes Mirador to check (Android 10 and 11). -->
     <string name="push_checking">Se verifică mesajele noi…</string>
 </resources>

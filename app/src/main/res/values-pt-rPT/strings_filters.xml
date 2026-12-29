@@ -60,7 +60,7 @@
     <string name="filters_or">ou</string>
     <string name="filters_and">e</string>
     <string name="filters_anyone">Qualquer pessoa de %1$s</string>
-    <string name="filters_kept">O correio que chega com o Nimbra fechado é organizado da próxima vez que o abrir. Os filtros são guardados neste dispositivo.</string>
+    <string name="filters_kept">O correio que chega com o Mirador fechado é organizado da próxima vez que o abrir. Os filtros são guardados neste dispositivo.</string>
     <string name="filters_newest">Os mais recentes. O seu próprio correio nunca é filtrado.</string>
     <string name="filters_created">Filtro criado</string>
     <string name="filters_saved">Filtro guardado</string>
