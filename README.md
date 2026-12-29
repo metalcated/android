@@ -32,7 +32,7 @@
 </div>
 
 <p align="center">
-  <img src=".github/assets/showcase.png" alt="Mirador on Android: three screens under the line Blazing fast mail, no bloat. A conversation with the subject in its header, the inbox with its split inbox chips and unread counts, and Welcome with Connect your inbox." />
+  <img src=".github/assets/showcase.png" alt="Mirador for Android phones and tablets: three phones coming out of an open envelope, with a conversation in light mode, All inboxes in light and dark at once, and the calendar's month in dark mode." />
 </p>
 
 ## Features
