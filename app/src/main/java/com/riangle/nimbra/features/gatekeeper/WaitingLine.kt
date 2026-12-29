@@ -86,14 +86,15 @@ fun LazyListScope.waitingLine(state: AppState, listing: ListingKey?, onOpen: (ac
 }
 
 /**
- * Keeps an inbox at its top there when [waitingLine] comes in over it, which is read after the
- * mail: a list otherwise stays on the row it showed first, with the line out of sight above.
+ * Keeps an inbox at its top there when something comes in over its rows ([isShown]:
+ * [waitingLine], which is read after the mail; [hasChips]: Focused and Other, just turned on):
+ * a list otherwise stays on the row it showed first, with that out of sight above.
  */
 @Composable
-fun KeepsTopForWaitingLine(list: LazyListState, isShown: Boolean) {
+fun KeepsTopForWaitingLine(list: LazyListState, isShown: Boolean, hasChips: Boolean = false) {
     // Before the list is measured with the line in it, where an effect launched is too late.
-    DisposableEffect(isShown) {
-        if (isShown && list.firstVisibleItemIndex == 0 && list.firstVisibleItemScrollOffset == 0) list.requestScrollToItem(0)
+    DisposableEffect(isShown, hasChips) {
+        if ((isShown || hasChips) && list.firstVisibleItemIndex == 0 && list.firstVisibleItemScrollOffset == 0) list.requestScrollToItem(0)
         onDispose {}
     }
 }
