@@ -212,7 +212,7 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
         val splits = when (categoriesOf(accountId).style) {
             CategoryStyle.OFF -> emptyList()
             CategoryStyle.CATEGORIES -> InboxSplit.gmail
-            CategoryStyle.IMPORTANT_OTHER -> listOf(InboxSplit.IMPORTANT, InboxSplit.OTHER)
+            CategoryStyle.IMPORTANT_OTHER -> InboxSplit.halves
         }
         val split = if (splits.isEmpty()) emptyList() else {
             listOf(MailboxEntry(Mailbox.Inbox, MailboxSection.SPLIT, null)) + splits.map { MailboxEntry(it.mailbox, MailboxSection.SPLIT, null) }
@@ -232,7 +232,21 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
     }
 
     private fun categoriesOf(accountId: String): InboxCategories =
-        categories[accountId] ?: InboxCategories(CategoryStyle.OFF, false, false, emptyList())
+        categories[accountId] ?: InboxCategories(if (halved) CategoryStyle.IMPORTANT_OTHER else CategoryStyle.OFF, false, false, emptyList())
+
+    /** Every account's inbox in Focused and Other, but for those in [categories]. */
+    var halved = false
+
+    override fun focusedInbox(): Boolean = halved
+
+    override fun setFocusedInbox(on: Boolean) {
+        called("setFocusedInbox", on)
+        halved = on
+        categories.replaceAll { _, kept ->
+            if (!on && kept.style == CategoryStyle.CATEGORIES) kept
+            else kept.copy(style = if (on) CategoryStyle.IMPORTANT_OTHER else CategoryStyle.OFF)
+        }
+    }
 
     override fun inboxCategories(accountId: String): InboxCategories = categoriesOf(accountId)
 

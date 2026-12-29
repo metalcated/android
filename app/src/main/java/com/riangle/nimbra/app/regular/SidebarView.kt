@@ -66,6 +66,7 @@ import com.riangle.nimbra.model.everyCount
 import com.riangle.nimbra.model.hasLabels
 import com.riangle.nimbra.model.id
 import com.riangle.nimbra.model.inboxMailbox
+import com.riangle.nimbra.model.isInboxHalved
 import com.riangle.nimbra.model.labels
 import com.riangle.nimbra.model.mailboxes
 import com.riangle.nimbra.model.scheduled
@@ -267,7 +268,7 @@ private fun LazyListScope.sections(
                         model.selectSplit(category)
                     },
                     count = state.unreadCount(category),
-                    isSelected = list == ListChoice.Inbox && state.shownSplit == category,
+                    isSelected = list == ListChoice.Inbox && (state.isInboxHalved || state.shownSplit == category),
                     onLongClick = if (folder != null) ({ menu = true }) else null,
                 )
                 if (folder != null) DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
@@ -280,7 +281,8 @@ private fun LazyListScope.sections(
         }
         if (category == null) labels(state, account, inside, list, onList, onEditLabel)
     }
-    if (state.hasSplitInbox(account.id)) {
+    // Focused and Other are over the list, and the inbox is one row.
+    if (state.hasSplitInbox(account.id) && !state.isInboxHalved) {
         header("split") { stringResource(R.string.inbox_categories_of, name) }
         inbox(null)
         for (category in state.splits(account.id)) inbox(category)

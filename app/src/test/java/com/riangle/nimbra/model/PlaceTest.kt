@@ -41,6 +41,15 @@ class PlaceTest {
         assertEquals(Mailbox.Split(SplitCategory.PROMOTIONS), again.state.value.inboxMailbox)
     }
 
+    @Test fun focusedAndOtherOpenOnFocusedWhereverTheyWereLeft() = runTest {
+        val engine = FakeEngine(listOf(gmail, gmail2)).apply { halved = true }
+        val settings = DeviceSettings()
+        model(engine, settings, this).also { it.start() }.selectSplit(InboxSplit.OTHER)
+        assertEquals(InboxSplit.OTHER, settings.place?.split)
+        val again = model(engine, settings, this).also { it.start() }
+        assertEquals(InboxSplit.IMPORTANT, again.state.value.shownSplit)
+    }
+
     @Test fun aPlaceWhoseAccountIsGoneOpensTheDefault() = runTest {
         val engine = FakeEngine(listOf(gmail, imap))
         val settings = DeviceSettings()

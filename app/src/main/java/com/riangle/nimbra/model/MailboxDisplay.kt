@@ -13,6 +13,9 @@ import com.riangle.nimbra.core.ThreadRow
 val Mailbox.isInboxLike: Boolean
     get() = this == Mailbox.Inbox || InboxSplit.of(this) != null
 
+/** Focused or Other: with it on screen, the whole inbox is kept up to date too (`refresh`). */
+val Mailbox.isInboxHalf: Boolean get() = InboxSplit.halves.any { it.mailbox == this }
+
 /**
  * What takes a thread out of this mailbox and back to the inbox, where the Mac's Done does
  * that instead of archiving: Done, Spam, Trash. Null elsewhere.

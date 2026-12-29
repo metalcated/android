@@ -41,7 +41,7 @@ import com.riangle.nimbra.model.senderSorting
 fun InboxCategory.title(style: CategoryStyle?): Int = when (this) {
     InboxCategory.PEOPLE -> R.string.category_people
     InboxCategory.NEWSLETTERS -> R.string.category_newsletters
-    InboxCategory.UPDATES -> if (style == CategoryStyle.IMPORTANT_OTHER) R.string.mailbox_important else R.string.category_notifications
+    InboxCategory.UPDATES -> if (style == CategoryStyle.IMPORTANT_OTHER) R.string.category_focused else R.string.category_notifications
     InboxCategory.FORUMS -> if (style == CategoryStyle.IMPORTANT_OTHER) R.string.category_other else R.string.category_notifications
 }
 

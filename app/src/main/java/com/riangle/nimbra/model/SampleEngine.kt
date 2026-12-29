@@ -396,18 +396,21 @@ class SampleEngine(
 
     /** How each account's inbox is divided: off until chosen, as the sample Gmail account has. */
     private val categories = mutableMapOf(SampleData.work.id to InboxCategories(CategoryStyle.CATEGORIES, false, false, emptyList()))
+    /** Every account's inbox in Focused and Other, but for those set apart since. */
+    private var halved = false
     private val senderCategories = mutableMapOf<Pair<String, String>, InboxCategory>()
     private val messages = SampleMessages()
 
     private fun splits(accountId: String): List<InboxSplit> = when (inboxCategories(accountId).style) {
         CategoryStyle.OFF -> emptyList()
         CategoryStyle.CATEGORIES -> InboxSplit.gmail
-        CategoryStyle.IMPORTANT_OTHER -> listOf(InboxSplit.IMPORTANT, InboxSplit.OTHER)
+        CategoryStyle.IMPORTANT_OTHER -> InboxSplit.halves
     }
 
     override fun inboxCategories(accountId: String): InboxCategories = synchronized(lock) {
         val gmail = account(accountId).kind == AccountKind.GMAIL
-        val kept = categories[accountId] ?: InboxCategories(CategoryStyle.OFF, false, false, emptyList())
+        val kept = categories[accountId]
+            ?: InboxCategories(if (halved) CategoryStyle.IMPORTANT_OTHER else CategoryStyle.OFF, false, false, emptyList())
         val choices = when {
             gmail && !kept.sortOnGmail -> emptyList()
             kept.style == CategoryStyle.CATEGORIES -> listOf(InboxCategory.PEOPLE, InboxCategory.FORUMS, InboxCategory.NEWSLETTERS)
@@ -419,6 +422,16 @@ class SampleEngine(
 
     override fun setCategoryStyle(accountId: String, style: CategoryStyle) = synchronized(lock) {
         categories[accountId] = inboxCategories(accountId).copy(style = style)
+    }
+
+    override fun focusedInbox(): Boolean = synchronized(lock) { halved }
+
+    override fun setFocusedInbox(on: Boolean) = synchronized(lock) {
+        halved = on
+        val apart = categories.filterValues { !on && it.style == CategoryStyle.CATEGORIES }.keys
+        categories.replaceAll { id, kept ->
+            if (id in apart) kept else kept.copy(style = if (on) CategoryStyle.IMPORTANT_OTHER else CategoryStyle.OFF)
+        }
     }
 
     override fun setSortOnGmail(accountId: String, on: Boolean) = synchronized(lock) {

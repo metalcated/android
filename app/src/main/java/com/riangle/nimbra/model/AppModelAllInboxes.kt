@@ -186,7 +186,7 @@ private suspend fun AppModel.loadCachedEvery(mailbox: Mailbox) {
     if (generation != spaceGeneration || _state.value.listings[key] != null) return
     val shown = keepingOutLeft(rows, key, fresh = false)
     val accounts = _state.value.spaceAccounts
-    val kept = mailbox == Mailbox.Inbox && accounts.isNotEmpty() && accounts.all { device.settings.loadedOnce(it.id) }
+    val kept = (mailbox == Mailbox.Inbox || mailbox.isInboxHalf) && accounts.isNotEmpty() && accounts.all { device.settings.loadedOnce(it.id) }
     var applied = false
     _state.update { state ->
         if (state.listings[key] != null) return@update state

@@ -139,7 +139,7 @@ fun InboxScreen(
         }
         PullToCheckBox(onCheck = onRefresh, modifier = Modifier.weight(1f), state = pull) {
             val isLineShown = onGatekeeper != null && !isSelecting && state.waitingPeople(key).isNotEmpty()
-            KeepsTopForWaitingLine(list, isLineShown)
+            KeepsTopForWaitingLine(list, isLineShown, chips)
             LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = bottomInset)) {
                 if (chips) {
                     item(key = "chips") { SplitChips(state, onSplit, Modifier.padding(top = 12.dp, bottom = 16.dp)) }
@@ -171,7 +171,7 @@ fun InboxScreen(
                             menu = swipes?.let { swipes ->
                                 { row, thread ->
                                     val select = key?.let { key -> { swipes.selecting.begin(key, thread) } }
-                                    rowMenuItems(state, row, thread, Mailbox.Inbox, swipes.menu, select)
+                                    rowMenuItems(state, row, thread, state.inboxMailbox, swipes.menu, select)
                                 }
                             },
                             accountOf = { row -> row.accountId ?: key?.accountId.orEmpty() },

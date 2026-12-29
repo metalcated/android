@@ -72,6 +72,7 @@ import com.riangle.nimbra.model.ListChoice
 import com.riangle.nimbra.model.MailDate
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.displayName
+import com.riangle.nimbra.model.isInboxHalved
 import com.riangle.nimbra.model.isSelecting
 import com.riangle.nimbra.model.listShown
 import com.riangle.nimbra.model.loadMoreInbox
@@ -150,7 +151,8 @@ fun ListColumn(
                     list = rows,
                     swipes = swipes,
                     bar = bar,
-                    showsChips = isSidebarHidden,
+                    // Focused and Other have no rows in the sidebar.
+                    showsChips = isSidebarHidden || state.isInboxHalved,
                     showsInboxZero = false,
                     onGatekeeper = onGatekeeper,
                 )

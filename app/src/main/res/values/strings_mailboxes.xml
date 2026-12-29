@@ -74,6 +74,8 @@
         <item quantity="one">%1$s and %2$d more</item>
         <item quantity="other">%1$s and %2$d more</item>
     </plurals>
+    <!-- The two halves of an inbox: people and what is about the user's own, and newsletters, offers and mailing lists (category_other) -->
+    <string name="category_focused">Focused</string>
     <!-- The inbox categories, as the Mac names them; %1$s: the account -->
     <string name="category_people">People</string>
     <string name="category_notifications">Notifications</string>

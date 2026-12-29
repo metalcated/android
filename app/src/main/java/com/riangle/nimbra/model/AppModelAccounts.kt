@@ -71,6 +71,7 @@ internal suspend fun AppModel.reloadAccounts() {
     // Every-account loads still on their way were another Space's: they keep nothing.
     if (changedScope) spaceGeneration++
     if (rescoped.isNotEmpty()) everyListingsRescoped(rescoped)
+    loadFocusedInbox()
     for (account in accounts) {
         loadMailboxes(account.id)
         loadCategories(account.id)

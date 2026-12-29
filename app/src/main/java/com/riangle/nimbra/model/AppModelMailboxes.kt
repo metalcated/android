@@ -94,7 +94,7 @@ internal suspend fun AppModel.loadCached(key: ListingKey) {
     // Only while nothing lists it yet: a second reader, or a refresh, came first.
     if (generation != rowsGeneration || _state.value.listings[key] != null) return
     val rows = keepingOutLeft(cached, key, fresh = false)
-    val kept = key.mailbox == Mailbox.Inbox && device.settings.loadedOnce(key.accountId)
+    val kept = (key.mailbox == Mailbox.Inbox || key.mailbox.isInboxHalf) && device.settings.loadedOnce(key.accountId)
     var applied = false
     _state.update { state ->
         if (state.listings[key] != null) return@update state
@@ -124,7 +124,10 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
     try {
         val started = upkeep.now()
         val labelIds = countedLabels(key.accountId)
+        // Half of the inbox: all of it too, which notifications and the copies in Sent go by.
+        val whole = key.mailbox == Mailbox.Inbox || key.mailbox.isInboxHalf
         val fetched = engine(key.accountId) { engine ->
+            if (key.mailbox.isInboxHalf) engine.refreshKept(key.accountId, Mailbox.Inbox)
             val page = engine.refreshKept(key.accountId, key.mailbox)
             val rows = engine.cachedThreads(key.accountId, key.mailbox)
             val boxes = engine.mailboxes(key.accountId)
@@ -136,7 +139,7 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
             return
         }
         reached(key.accountId)
-        if (key.mailbox == Mailbox.Inbox) {
+        if (whole) {
             upkeep.inboxCurrentSince[key.accountId] = started
             // A check got through: the copies in Sent an IMAP account kept can be filed now.
             fileKeptCopies(key.accountId, checked = true)
@@ -178,14 +181,15 @@ private fun MailEngine.countsNow(accountId: String, labelIds: List<String>): Lis
 internal suspend fun AppModel.refreshBehindMessages(key: ListingKey) {
     val started = upkeep.now()
     val labelIds = countedLabels(key.accountId)
+    val whole = key.mailbox == Mailbox.Inbox || key.mailbox.isInboxHalf
     val fetched = engine(key.accountId) { engine ->
-        if (key.mailbox == Mailbox.Inbox) engine.refreshKept(key.accountId, key.mailbox)
+        if (whole) engine.refreshKept(key.accountId, Mailbox.Inbox)
         engine.mailboxes(key.accountId) to engine.countsNow(key.accountId, labelIds)
     }
     if (key.mailbox.isInboxLike) firstSyncEnded(key.accountId, succeeded = fetched != null)
     if (fetched == null) return
     reached(key.accountId)
-    if (key.mailbox == Mailbox.Inbox) {
+    if (whole) {
         upkeep.inboxCurrentSince[key.accountId] = started
         fileKeptCopies(key.accountId, checked = true)
     }
@@ -226,7 +230,11 @@ internal suspend fun AppModel.loadMore(key: ListingKey) {
 /** An account's mailboxes as last fetched. Disk. */
 internal suspend fun AppModel.loadMailboxes(accountId: String) {
     val (boxes, inbox) = engine(accountId) { it.mailboxes(accountId) to it.inboxFolder(accountId) } ?: return
+    val shown = _state.value.inboxKey
     _state.update { it.copy(mailboxes = it.mailboxes + (accountId to boxes)).withInboxFolder(accountId, inbox) }
+    // An account just added, or divided otherwise: the Inbox can list another part of it now.
+    val key = _state.value.inboxKey
+    if (isPlaceRestored && key != shown && key != null && _state.value.listings[key] == null) showInbox()
 }
 
 /** An account's counts as last fetched. Disk. */
