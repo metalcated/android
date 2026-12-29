@@ -246,6 +246,8 @@ data class AppState(
     val themeColors: ThemeColors = ThemeColors.Nimbra,
     /** Settings › Appearance › Label icons: each in a color of its own, or all in the text's. */
     val labelIcons: LabelIcons = LabelIcons.Theme,
+    /** Settings › Appearance › App icon: the launcher's. */
+    val appIcon: AppIcon = AppIcon.Sealed,
     /** What a swipe on a thread's row does (Settings › Swipe Actions), kept on this phone. */
     val swipes: Swipes = Swipes.standard,
     /** Settings › Appearance › Inbox type: Starred first puts the starred threads above the rest. */
@@ -392,6 +394,7 @@ class AppModel(
             appearance = device.settings.appearance,
             themeColors = device.settings.themeColors,
             labelIcons = device.settings.labelIcons,
+            appIcon = device.settings.appIcon,
             swipes = device.settings.swipes,
             inboxType = device.settings.inboxType,
             zeroLook = device.settings.zeroLook,

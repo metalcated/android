@@ -49,7 +49,7 @@ import com.riangle.nimbra.model.standardPreferences
 
 /**
  * 08 · Settings · Appearance (iOS: AppearanceSettingsView): the theme (the phone's, light or
- * dark, for the whole app), its colors and those of labels' icons, what Inbox zero shows (the sun and the moon, or
+ * dark, for the whole app), its colors and those of labels' icons, the app's icon, what Inbox zero shows (the sun and the moon, or
  * Classic), on a phone what gets around the mailboxes, the layout (the size of mail text, Inbox type, the order of a conversation, the
  * subject's line in a list, account colors, senders' pictures) and how mail is shown: its
  * original formatting, dark emails, remote images, and when a thread counts as read.
@@ -95,6 +95,14 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
             )
         }
         GroupFootnote(stringResource(R.string.label_icons_footnote))
+
+        SettingsHeader(stringResource(R.string.app_icon_header))
+        GroupCard {
+            ListRow(stringResource(R.string.app_icon), icon = NimbraIcon.Mail, divider = false, onClick = { open(SettingsPage.AppIcon) }) {
+                ListRowValue(stringResource(state.appIcon.label))
+                ListRowChevron()
+            }
+        }
 
         SettingsHeader(stringResource(R.string.inbox_zero_header))
         Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {

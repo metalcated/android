@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the app icons are drawn on, made by the desktop's scripts/app-icons.py. -->
+<resources>
+    <color name="ic_app_cloud">#ECEAF7</color>
+    <color name="ic_app_coast">#1F7FD6</color>
+    <color name="ic_app_fern">#1E7F5C</color>
+    <color name="ic_app_horizon_night">#1B2350</color>
+    <color name="ic_app_horizon">#FFB65C</color>
+    <color name="ic_app_ink">#17181C</color>
+    <color name="ic_app_letter_dark">#1D163B</color>
+    <color name="ic_app_letter">#E9E4FD</color>
+    <color name="ic_app_outline_dark">#17112F</color>
+    <color name="ic_app_outline">#F1EEFD</color>
+    <color name="ic_app_rose">#E0547F</color>
+    <color name="ic_app_swift_dark">#2A1226</color>
+    <color name="ic_app_swift">#FF6A5C</color>
+</resources>

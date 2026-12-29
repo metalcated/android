@@ -58,6 +58,7 @@ class PhoneSettingsBackupTest {
         setAppearance(Appearance.Dark)
         setThemeColors(ThemeColors.Nord)
         setLabelIcons(LabelIcons.OneColor)
+        setAppIcon(AppIcon.HorizonNight)
         setSwipes(Swipes(right = SwipeChoice.Star, left = SwipeChoice.Read, leftFull = SwipeChoice.None))
         setInboxType(InboxType.StarredFirst)
         setZeroLook(ZeroLook.Classic)
@@ -90,7 +91,7 @@ class PhoneSettingsBackupTest {
         assertEquals(Json.parseToJsonElement("""{"swipes":{"right":"trash"}}"""), app["macos"])
         assertEquals(
             Json.parseToJsonElement(
-                """{"appearance":"Dark","themeColors":"nord","labelIcons":"one_color","inboxType":"starred-first","inboxZero":"classic","accountColors":true,
+                """{"appearance":"Dark","themeColors":"nord","labelIcons":"one_color","appIcon":"horizon-night","inboxType":"starred-first","inboxZero":"classic","accountColors":true,
                 "phoneNavigation":"bottom-bar","sidebarAccounts":false,
                 "swipes":{"right":"star","left":"read","leftFull":"none"},"contacts":true,"usageCounts":false,
                 "notificationButtons":["read","trash"],"notificationSound":"chord"}""",
@@ -113,6 +114,7 @@ class PhoneSettingsBackupTest {
         assertEquals(Appearance.Dark, state.appearance)
         assertEquals(ThemeColors.Nord, state.themeColors)
         assertEquals(LabelIcons.OneColor, state.labelIcons)
+        assertEquals(AppIcon.HorizonNight, state.appIcon)
         assertEquals(Swipes(SwipeChoice.Star, SwipeChoice.Read, SwipeChoice.None), state.swipes)
         assertEquals(InboxType.StarredFirst, state.inboxType)
         assertEquals(ZeroLook.Classic, state.zeroLook)
@@ -144,7 +146,7 @@ class PhoneSettingsBackupTest {
         val before = to.model.phoneSettings()
         to.model.import(
             backupWith(
-                """{"appearance":"Purple","themeColors":7,"labelIcons":"plaid","inboxType":null,"inboxZero":["classic"],"accountColors":"false",
+                """{"appearance":"Purple","themeColors":7,"labelIcons":"plaid","appIcon":"full-moon","inboxType":null,"inboxZero":["classic"],"accountColors":"false",
                 "phoneNavigation":"tabs","sidebarAccounts":"on",
                 "swipes":{"right":"fling","left":true},"contacts":0,"usageCounts":"yes",
                 "notificationButtons":["done","explode"],"notificationSound":"siren","notifies":{"ana@example.org":"on","nobody@example.com":true}}""",
@@ -194,12 +196,12 @@ class PhoneSettingsBackupTest {
 
     @Test fun encodingRoundTrips() {
         val settings = PhoneSettings(
-            Appearance.Light, ThemeColors.Meridian, LabelIcons.Multicolor, Swipes(SwipeChoice.Trash, SwipeChoice.Done, SwipeChoice.Snooze), InboxType.StarredFirst,
+            Appearance.Light, ThemeColors.Meridian, LabelIcons.Multicolor, AppIcon.Fern, Swipes(SwipeChoice.Trash, SwipeChoice.Done, SwipeChoice.Snooze), InboxType.StarredFirst,
             ZeroLook.Classic, accountColors = true, phoneNavigation = PhoneNavigation.Sidebar, sidebarAccounts = false, contacts = true, usageCounts = false,
             notificationButtons = listOf(NotificationButton.Trash),
         )
         val defaults = PhoneSettings(
-            Appearance.System, ThemeColors.Nimbra, LabelIcons.Theme, Swipes.standard, InboxType.Standard, ZeroLook.SunAndMoon,
+            Appearance.System, ThemeColors.Nimbra, LabelIcons.Theme, AppIcon.Sealed, Swipes.standard, InboxType.Standard, ZeroLook.SunAndMoon,
             accountColors = false, phoneNavigation = PhoneNavigation.SlimSidebar, sidebarAccounts = true, contacts = false, usageCounts = true,
             notificationButtons = NotificationButton.standard,
         )
