@@ -147,6 +147,24 @@
     <string name="label_icons_one_color">One color</string>
     <string name="label_icons_footnote">Labels each in their own color, or all in the text’s. A color you gave a label stays.</string>
     <!-- What Inbox zero shows: the sun or the moon as the clock puts them, or Classic's big headline. -->
+    <string name="app_icon_header">APP ICON</string>
+    <string name="app_icon">App icon</string>
+    <string name="app_icon_footnote">Your home screen shows it in a moment. With themed icons on, your phone draws it in its own colors.</string>
+    <string name="app_icon_sealed">Sealed</string>
+    <string name="app_icon_sealed_dark">Sealed Dark</string>
+    <string name="app_icon_ink">Ink</string>
+    <string name="app_icon_coast">Coast</string>
+    <string name="app_icon_fern">Fern</string>
+    <string name="app_icon_cloud">Cloud</string>
+    <string name="app_icon_rose">Rose</string>
+    <string name="app_icon_horizon">Horizon</string>
+    <string name="app_icon_horizon_night">Horizon Night</string>
+    <string name="app_icon_letter">Letter</string>
+    <string name="app_icon_letter_dark">Letter Dark</string>
+    <string name="app_icon_outline">Outline</string>
+    <string name="app_icon_outline_dark">Outline Dark</string>
+    <string name="app_icon_swift">Swift</string>
+    <string name="app_icon_swift_dark">Swift Dark</string>
     <string name="inbox_zero_header">INBOX ZERO</string>
     <string name="inbox_zero_sun_and_moon">Sun and moon</string>
     <string name="inbox_zero_classic">Classic</string>

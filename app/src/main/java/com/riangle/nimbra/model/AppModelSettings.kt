@@ -216,6 +216,13 @@ fun AppModel.setLabelIcons(icons: LabelIcons) {
     _state.update { it.copy(labelIcons = icons) }
 }
 
+/** Settings › Appearance › App icon, kept on this phone: the launcher follows by itself. */
+fun AppModel.setAppIcon(icon: AppIcon) {
+    device.settings.appIcon = icon
+    device.launcher.show(icon)
+    _state.update { it.copy(appIcon = icon) }
+}
+
 /** Settings › Swipe Actions, kept on this phone: every list's rows swipe so at once. */
 fun AppModel.setSwipes(swipes: Swipes) {
     device.settings.swipes = swipes

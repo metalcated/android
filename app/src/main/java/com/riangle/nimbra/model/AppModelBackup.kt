@@ -105,6 +105,7 @@ internal fun AppModel.phoneSettings(): PhoneSettings = PhoneSettings(
     appearance = device.settings.appearance,
     themeColors = device.settings.themeColors,
     labelIcons = device.settings.labelIcons,
+    appIcon = device.settings.appIcon,
     swipes = device.settings.swipes,
     inboxType = device.settings.inboxType,
     zeroLook = device.settings.zeroLook,
@@ -126,6 +127,7 @@ internal fun AppModel.applyPhoneSettings(settings: PhoneSettings) {
     if (settings.appearance != now.appearance) setAppearance(settings.appearance)
     if (settings.themeColors != now.themeColors) setThemeColors(settings.themeColors)
     if (settings.labelIcons != now.labelIcons) setLabelIcons(settings.labelIcons)
+    if (settings.appIcon != now.appIcon) setAppIcon(settings.appIcon)
     if (settings.swipes != now.swipes) setSwipes(settings.swipes)
     if (settings.inboxType != now.inboxType) setInboxType(settings.inboxType)
     if (settings.zeroLook != now.zeroLook) setZeroLook(settings.zeroLook)
