@@ -10,8 +10,8 @@ import org.junit.Test
 /** Everything the app draws is one flat color, and what sits on it reads. */
 class FlatColorsTest {
     @Test fun nothingIsDrawnInAGradient() {
-        // A mask that lets a row run out of sight at its ends, and the app's icon.
-        val allowed = setOf("SpacesBar.kt", "ic_launcher_background.xml")
+        // A mask that lets a row run out of sight at its ends, and the app's icon, light and dark.
+        val allowed = setOf("SpacesBar.kt", "ic_launcher_background.xml", "ic_app_nimbra_dark_background.xml")
         val drawn = Regex("""\b(linear|radial|sweep|horizontal|vertical)Gradient\b|\b(Linear|Radial|Sweep)Gradient\(|<gradient|-gradient\(""")
         val found = File("src/main").walk()
             .filter { it.isFile && it.extension in setOf("kt", "xml", "css", "html", "js") && it.name !in allowed }

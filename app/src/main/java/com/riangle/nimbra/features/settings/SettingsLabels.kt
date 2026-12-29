@@ -1,5 +1,6 @@
 package com.riangle.nimbra.features.settings
 
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Account
@@ -9,6 +10,7 @@ import com.riangle.nimbra.core.MarkReadChoice
 import com.riangle.nimbra.core.TextSize
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.engine.OAuthProvider
+import com.riangle.nimbra.model.AppIcon
 import com.riangle.nimbra.model.Appearance
 import com.riangle.nimbra.model.CheckInterval
 import com.riangle.nimbra.model.FoldersChoice
@@ -81,6 +83,47 @@ val ZeroLook.label: Int
     get() = when (this) {
         ZeroLook.SunAndMoon -> R.string.inbox_zero_sun_and_moon
         ZeroLook.Classic -> R.string.inbox_zero_classic
+    }
+
+@get:StringRes
+val AppIcon.label: Int
+    get() = when (this) {
+        AppIcon.Sealed -> R.string.app_icon_sealed
+        AppIcon.SealedDark -> R.string.app_icon_sealed_dark
+        AppIcon.Ink -> R.string.app_icon_ink
+        AppIcon.Coast -> R.string.app_icon_coast
+        AppIcon.Fern -> R.string.app_icon_fern
+        AppIcon.Cloud -> R.string.app_icon_cloud
+        AppIcon.Rose -> R.string.app_icon_rose
+        AppIcon.Horizon -> R.string.app_icon_horizon
+        AppIcon.HorizonNight -> R.string.app_icon_horizon_night
+        AppIcon.Letter -> R.string.app_icon_letter
+        AppIcon.LetterDark -> R.string.app_icon_letter_dark
+        AppIcon.Outline -> R.string.app_icon_outline
+        AppIcon.OutlineDark -> R.string.app_icon_outline_dark
+        AppIcon.Swift -> R.string.app_icon_swift
+        AppIcon.SwiftDark -> R.string.app_icon_swift_dark
+    }
+
+/** The icon as the launcher draws it. */
+@get:DrawableRes
+val AppIcon.picture: Int
+    get() = when (this) {
+        AppIcon.Sealed -> R.mipmap.ic_launcher_adaptive
+        AppIcon.SealedDark -> R.mipmap.ic_app_nimbra_dark
+        AppIcon.Ink -> R.mipmap.ic_app_ink
+        AppIcon.Coast -> R.mipmap.ic_app_coast
+        AppIcon.Fern -> R.mipmap.ic_app_fern
+        AppIcon.Cloud -> R.mipmap.ic_app_cloud
+        AppIcon.Rose -> R.mipmap.ic_app_rose
+        AppIcon.Horizon -> R.mipmap.ic_app_horizon
+        AppIcon.HorizonNight -> R.mipmap.ic_app_horizon_night
+        AppIcon.Letter -> R.mipmap.ic_app_letter
+        AppIcon.LetterDark -> R.mipmap.ic_app_letter_dark
+        AppIcon.Outline -> R.mipmap.ic_app_outline
+        AppIcon.OutlineDark -> R.mipmap.ic_app_outline_dark
+        AppIcon.Swift -> R.mipmap.ic_app_swift
+        AppIcon.SwiftDark -> R.mipmap.ic_app_swift_dark
     }
 
 @get:StringRes

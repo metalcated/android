@@ -48,6 +48,11 @@ class DeviceSettings(
         get() = LabelIcons.of(string(LABEL_ICONS))
         set(value) = put(preferences, LABEL_ICONS, value.key)
 
+    /** Settings › Appearance › App icon. */
+    var appIcon: AppIcon
+        get() = AppIcon.of(string(APP_ICON))
+        set(value) = put(preferences, APP_ICON, value.key)
+
     /** Settings › Swipe Actions, each place under its own key ([Swipes.read]). */
     var swipes: Swipes
         get() = Swipes.read(::string)
@@ -204,6 +209,7 @@ class DeviceSettings(
         internal const val APPEARANCE = "appearance"
         internal const val THEME_COLORS = "themeColors"
         internal const val LABEL_ICONS = "labelIcons"
+        internal const val APP_ICON = "appIcon"
         internal const val CONTACTS = "contacts"
         /** iOS's `@AppStorage` key. */
         private const val INBOX_TYPE = "InboxType"
@@ -258,6 +264,8 @@ data class PhoneSettings(
     val themeColors: ThemeColors,
     /** Settings › Appearance › Label icons. */
     val labelIcons: LabelIcons,
+    /** Settings › Appearance › App icon. */
+    val appIcon: AppIcon,
     val swipes: Swipes,
     val inboxType: InboxType,
     val zeroLook: ZeroLook,
@@ -281,6 +289,7 @@ data class PhoneSettings(
         put(Key.APPEARANCE, appearance.name)
         put(Key.THEME_COLORS, themeColors.key)
         put(Key.LABEL_ICONS, labelIcons.key)
+        put(Key.APP_ICON, appIcon.key)
         put(Key.INBOX_TYPE, inboxType.key)
         put(Key.INBOX_ZERO, zeroLook.key)
         put(Key.ACCOUNT_COLORS, accountColors)
@@ -309,6 +318,7 @@ data class PhoneSettings(
             appearance = backup.text(Key.APPEARANCE)?.let { name -> Appearance.entries.firstOrNull { it.name == name } } ?: appearance,
             themeColors = backup.text(Key.THEME_COLORS)?.let { key -> ThemeColors.entries.firstOrNull { it.key == key } } ?: themeColors,
             labelIcons = backup.text(Key.LABEL_ICONS)?.let { key -> LabelIcons.entries.firstOrNull { it.key == key } } ?: labelIcons,
+            appIcon = backup.text(Key.APP_ICON)?.let { key -> AppIcon.entries.firstOrNull { it.key == key } } ?: appIcon,
             swipes = Swipes(swipe(Key.SWIPE_RIGHT, swipes.right), swipe(Key.SWIPE_LEFT, swipes.left), swipe(Key.SWIPE_LEFT_FULL, swipes.leftFull)),
             inboxType = backup.text(Key.INBOX_TYPE)?.let { key -> InboxType.entries.firstOrNull { it.key == key } } ?: inboxType,
             zeroLook = backup.text(Key.INBOX_ZERO)?.let { key -> ZeroLook.entries.firstOrNull { it.key == key } } ?: zeroLook,
@@ -327,6 +337,7 @@ data class PhoneSettings(
         const val APPEARANCE = DeviceSettings.APPEARANCE
         const val THEME_COLORS = DeviceSettings.THEME_COLORS
         const val LABEL_ICONS = DeviceSettings.LABEL_ICONS
+        const val APP_ICON = DeviceSettings.APP_ICON
         const val INBOX_TYPE = "inboxType"
         const val INBOX_ZERO = "inboxZero"
         const val ACCOUNT_COLORS = "accountColors"
