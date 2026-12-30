@@ -76,8 +76,8 @@ fun AboutScreen(model: AppModel, onBack: () -> Unit) {
         }
         GroupCard {
             LinkRow(stringResource(R.string.visit_website), MiradorIcon.Link, "https://metalcated.dev/mirador", open, value = "metalcated.dev", divider = false)
-            LinkRow(stringResource(R.string.privacy), MiradorIcon.Lock, "https://github.com/metalcated/mirador-desktop/blob/main/docs/privacy.md", open)
-            LinkRow(stringResource(R.string.terms), MiradorIcon.File, "https://github.com/metalcated/mirador-desktop/blob/main/LICENSE", open)
+            LinkRow(stringResource(R.string.privacy), MiradorIcon.Lock, "https://metalcated.dev/mirador/privacy", open)
+            LinkRow(stringResource(R.string.terms), MiradorIcon.File, "https://metalcated.dev/mirador/terms", open)
             LinkRow(stringResource(R.string.source_code), MiradorIcon.Code, "https://github.com/metalcated/mirador-android", open, value = "GitHub")
         }
         Column {
