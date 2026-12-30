@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_available">Mirador %1$s è disponibile.</string>
+    <string name="update_available_unnamed">È disponibile una nuova versione di Mirador.</string>
+    <string name="update_action">Aggiorna</string>
+    <string name="update_check">Verifica aggiornamenti</string>
+    <string name="update_checking">Verifica…</string>
+    <string name="update_current">Mirador è aggiornato.</string>
+    <string name="update_failed">Impossibile verificare gli aggiornamenti.</string>
+</resources>

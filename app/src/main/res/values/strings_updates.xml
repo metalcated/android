@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The new version card over the tab bar and in Settings; %1$s is its version, such as 0.1.1201 -->
+    <string name="update_available">Mirador %1$s is available.</string>
+    <!-- The same, when Google Play has a new version and doesn’t say which -->
+    <string name="update_available_unnamed">A new version of Mirador is available.</string>
+    <!-- Opens Mirador’s page in the store, or its download page -->
+    <string name="update_action">Update</string>
+    <!-- Settings, About: looks for a new version now -->
+    <string name="update_check">Check for updates</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_current">Mirador is up to date.</string>
+    <string name="update_failed">Couldn’t check for updates.</string>
+</resources>

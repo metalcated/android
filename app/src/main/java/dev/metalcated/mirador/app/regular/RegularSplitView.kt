@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import dev.metalcated.mirador.R
 import dev.metalcated.mirador.app.FirstSyncHost
 import dev.metalcated.mirador.app.ToastHost
+import dev.metalcated.mirador.app.UpdateHost
 import dev.metalcated.mirador.app.WindowShape
 import dev.metalcated.mirador.app.keyboard.LocalMailKeys
 import dev.metalcated.mirador.design.GlassIconButton
@@ -324,6 +325,7 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
         // Over the selection's actions at the list's foot while selecting.
         val noticeBottom = if (state.selection != null) 12.dp + SelectionActionBarHeight + 8.dp else 12.dp
         FirstSyncHost(state, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = noticeBottom).widthIn(max = 480.dp))
+        UpdateHost(state, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = noticeBottom).widthIn(max = 480.dp))
         AnimatedContent(
             targetState = state.toast,
             modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = noticeBottom).widthIn(max = 480.dp),

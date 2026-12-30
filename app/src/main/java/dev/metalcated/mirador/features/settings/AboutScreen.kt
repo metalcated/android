@@ -74,6 +74,7 @@ fun AboutScreen(model: AppModel, onBack: () -> Unit) {
                 color = colors.textTertiary,
             )
         }
+        UpdateRow()
         GroupCard {
             LinkRow(stringResource(R.string.visit_website), MiradorIcon.Link, "https://metalcated.dev/mirador", open, value = "metalcated.dev", divider = false)
             LinkRow(stringResource(R.string.privacy), MiradorIcon.Lock, "https://metalcated.dev/mirador/privacy", open)

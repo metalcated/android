@@ -278,6 +278,8 @@ dependencies {
     implementation(libs.androidx.work.runtime)
     // Push: FCM's data messages wake the app to check (no analytics, auto-init off).
     implementation(libs.firebase.messaging)
+    // Whether Play has a newer version, for a copy that Play installed (UpdateCheck).
+    implementation(libs.play.app.update)
     // A foldable's hinge (book and tabletop postures) for the two-column layout.
     implementation(libs.androidx.window)
     // Scan code from computer: the camera's picture, and the QR code in it.

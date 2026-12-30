@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_available">Το Mirador %1$s είναι διαθέσιμο.</string>
+    <string name="update_available_unnamed">Είναι διαθέσιμη μια νέα έκδοση του Mirador.</string>
+    <string name="update_action">Ενημέρωση</string>
+    <string name="update_check">Έλεγχος για ενημερώσεις</string>
+    <string name="update_checking">Έλεγχος…</string>
+    <string name="update_current">Το Mirador είναι ενημερωμένο.</string>
+    <string name="update_failed">Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις.</string>
+</resources>

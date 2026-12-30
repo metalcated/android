@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_available">Доступна Mirador %1$s.</string>
+    <string name="update_available_unnamed">Доступна нова версія Mirador.</string>
+    <string name="update_action">Оновити</string>
+    <string name="update_check">Перевірити оновлення</string>
+    <string name="update_checking">Перевірка…</string>
+    <string name="update_current">Mirador оновлено.</string>
+    <string name="update_failed">Не вдалося перевірити оновлення.</string>
+</resources>

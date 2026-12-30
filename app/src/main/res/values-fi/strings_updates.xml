@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_available">Mirador %1$s on saatavilla.</string>
+    <string name="update_available_unnamed">Miradorista on saatavilla uusi versio.</string>
+    <string name="update_action">Päivitä</string>
+    <string name="update_check">Tarkista päivitykset</string>
+    <string name="update_checking">Tarkistetaan…</string>
+    <string name="update_current">Mirador on ajan tasalla.</string>
+    <string name="update_failed">Päivityksiä ei voitu tarkistaa.</string>
+</resources>
