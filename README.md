@@ -134,4 +134,4 @@ Mirador for Android is a spin-off of [Nimbra](https://github.com/nimbra-mail/and
 
 Mirador is free software, licensed under the GNU General Public License v3.0 or later ([LICENSE](LICENSE)), with an additional permission for app stores ([APP_STORE_EXCEPTION.md](APP_STORE_EXCEPTION.md)): anyone may ship Mirador or a fork through the App Store, Google Play or the Microsoft Store, as long as its source stays available under the same license. Versions of Nimbra released before this change were MIT ([docs/license-history/MIT-LICENSE.txt](docs/license-history/MIT-LICENSE.txt)).
 
-Geist and Instrument Serif are under the [SIL Open Font License](licenses/).
+Geist and the heading font, a cut of Geologica, are under the [SIL Open Font License](licenses/).
