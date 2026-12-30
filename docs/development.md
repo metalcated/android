@@ -46,9 +46,9 @@ Build again after changing them. A value left empty, or of the wrong shape, keep
 
 ### Push
 
-Mirador has no push relay: the phone registers nowhere, and every account keeps the background check.
+Mirador has no push relay: the phone registers nowhere, and every account keeps the background check. The code used to name Nimbra's (`push.nimbra.me`): Mirador removed it, and `PushTest.withoutAPushServerNothingIsMade` keeps it out.
 
-The code for push is Nimbra's and stays in the app, for a relay of Mirador's own one day ([push](https://github.com/nimbra-mail/push) is Nimbra's; the engine's side is `docs/push.md` in mirador-core, which also names the only server it accepts). Change `docs/privacy.md` in mirador-desktop before a build has one: it says that there is none. Such a build pushes through the relay and Firebase Cloud Messaging. It needs the relay's address and the Firebase app's four public values; they are not in the repo. Put them in the gitignored `local.properties`:
+The code for push is Nimbra's and stays in the app, unused ([push](https://github.com/nimbra-mail/push) is Nimbra's; the engine's side is `docs/push.md` in mirador-core, which also names the only server it accepts). Change `docs/privacy.md` in mirador-desktop before a build has one: it says that there is none. Such a build pushes through the relay and Firebase Cloud Messaging. It needs the relay's address and the Firebase app's four public values; they are not in the repo. Put them in the gitignored `local.properties`:
 
 ```properties
 mirador.pushServer=https://push.example.com

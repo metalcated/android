@@ -84,7 +84,7 @@ adb shell am start -n dev.metalcated.mirador/.MainActivity --ez signedIn true
 - **Secrets sealed by the Keystore.** Sign-ins and passwords are encrypted with AES-256-GCM under a key that lives in the Android Keystore and never leaves it, and kept in the app's own storage. Mail lives in the engine's encrypted store. Neither is ever in a backup or a device transfer, in logs or in the repo.
 - **Your own resolver.** Finding an address's servers asks the system's DNS (Private DNS included), never a DNS-over-HTTPS service of ours.
 - **Sign-in pages in your browser.** Google's and Microsoft's pages open in a Custom Tab, never in a web view the app could read. The answer comes back only to a sign-in the app started, and only once.
-- **No push server.** Your phone checks your accounts itself in the background, so an alert can come a little later than the mail, and no one else is told that you have mail.
+- **No push server: we removed Nimbra's.** Nimbra, the app Mirador is based on, can register your phone and accounts with a server its makers run (`push.nimbra.me`), to hear of new mail at once. Mirador took that server out and has none of its own. Your phone checks your accounts itself in the background, so an alert can come a little later than the mail, and no one else is told that you have mail.
 - **Checked connections.** Every connection is TLS, with certificates checked against Mozilla's roots; cleartext traffic is off for the whole app.
 
 ## Telemetry

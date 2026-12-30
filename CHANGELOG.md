@@ -88,6 +88,9 @@ Mirador is a spin-off of [Nimbra](https://github.com/nimbra-mail/android). What 
 - **Encrypted DNS, and who answers it.** Settings › Privacy & Security › Profile Pictures has the switch the Mac has: with it on, your network can't see whose pictures are looked up. Pick who answers, Cloudflare, Google, Quad9, AdGuard, Control D, DNS4EU or OpenDNS, or add a server of your own over HTTPS or TLS; Nimbra says whether it answers from where you are (core 0.1.132002).
 - **Label icons in one color or several, in every theme.** Settings › Appearance › Label icons picks it: each label's tag in Mailboxes, the sidebar and lists of labels in a color of its own, or all in the text's. Until you pick, Mono has them in one color and the other themes in several, as before; a color you gave a label stays. A settings backup carries the choice.
 
+### Removed
+- **Nimbra's push server.** Nimbra can register your phone and your accounts with a server its makers run (`push.nimbra.me`), to hear of new mail at once. Mirador no longer names that server and has none of its own, so the push told above under Nimbra's name is off: your phone checks for new mail itself in the background, and an alert can come a little later than the mail.
+
 ### Fixed
 - **Focused and Other open on your mail.** Just after the inbox was split, they could say there was no mail until the server answered. They start from the mail already on the device (core 0.1.132009).
 - **The Inbox is in the sidebar once.** On tablets, an account whose inbox has no categories had it twice.
