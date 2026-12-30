@@ -6,7 +6,7 @@
 
   <h1>Mirador for Android</h1>
 
-  <p><strong>Blazing fast mail. No bloat.</strong></p>
+  <p><strong>Email can do better.</strong></p>
 
   <p>
     A native email app for Android phones, and the companion to <a href="https://github.com/metalcated/mirador-desktop">Mirador for Mac</a> and <a href="https://github.com/metalcated/mirador-ios">Mirador for iOS</a>, written in Kotlin and Jetpack Compose.<br />
