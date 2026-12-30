@@ -180,9 +180,6 @@
     <string name="contacts_read_failed">Vos contacts n’ont pas pu être lus.</string>
     <string name="try_again_title">Réessayer</string>
     <string name="contacts_unavailable">Contacts n’est pas disponible sur ce téléphone.</string>
-    <string name="usage_header">UTILISATION</string>
-    <string name="usage_counts">Comptage d’utilisation anonyme</string>
-    <string name="usage_counts_footnote">À chaque ouverture, Mirador envoie un comptage avec les versions de l’app et d’Android : aucun identifiant, aucune adresse, rien sur votre courrier. Cela nous indique combien de personnes utilisent Mirador.</string>
     <string name="fact_encrypted">Chiffré sur ce téléphone</string>
     <string name="fact_encrypted_detail">Le courrier est verrouillé par une clé scellée par l’Android Keystore.</string>
     <string name="fact_sign_ins">Connexions dans le Keystore</string>

@@ -179,9 +179,6 @@
     <string name="contacts_read_failed">Δεν ήταν δυνατή η ανάγνωση των επαφών σας.</string>
     <string name="try_again_title">Δοκιμάστε ξανά</string>
     <string name="contacts_unavailable">Οι Επαφές δεν είναι διαθέσιμες σε αυτό το τηλέφωνο.</string>
-    <string name="usage_header">ΧΡΗΣΗ</string>
-    <string name="usage_counts">Ανώνυμες μετρήσεις χρήσης</string>
-    <string name="usage_counts_footnote">Κάθε φορά που ανοίγει, το Mirador στέλνει μία καταμέτρηση με την έκδοση της εφαρμογής και του Android: χωρίς αναγνωριστικό, χωρίς διεύθυνση, τίποτα για την αλληλογραφία σας. Μας λέει πόσοι άνθρωποι χρησιμοποιούν το Mirador.</string>
     <string name="fact_encrypted">Κρυπτογραφημένη σε αυτό το τηλέφωνο</string>
     <string name="fact_encrypted_detail">Η αλληλογραφία κλειδώνεται με κλειδί σφραγισμένο από το Android Keystore.</string>
     <string name="fact_sign_ins">Συνδέσεις στο Keystore</string>

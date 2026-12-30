@@ -179,9 +179,6 @@
     <string name="contacts_read_failed">Je contacten konden niet worden gelezen.</string>
     <string name="try_again_title">Probeer opnieuw</string>
     <string name="contacts_unavailable">Contacten is niet beschikbaar op deze telefoon.</string>
-    <string name="usage_header">GEBRUIK</string>
-    <string name="usage_counts">Anonieme gebruikstelling</string>
-    <string name="usage_counts_footnote">Elke keer dat Mirador opent, stuurt het één telling met de versies van de app en Android: geen ID, geen adres, niets over je e-mail. Zo weten we hoeveel mensen Mirador gebruiken.</string>
     <string name="fact_encrypted">Versleuteld op deze telefoon</string>
     <string name="fact_encrypted_detail">E-mail is vergrendeld met een sleutel die door de Android Keystore is verzegeld.</string>
     <string name="fact_sign_ins">Inloggegevens in de Keystore</string>

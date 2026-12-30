@@ -181,9 +181,6 @@
     <string name="contacts_read_failed">Не удалось прочитать ваши контакты.</string>
     <string name="try_again_title">Повторить</string>
     <string name="contacts_unavailable">Контакты недоступны на этом телефоне.</string>
-    <string name="usage_header">СТАТИСТИКА</string>
-    <string name="usage_counts">Анонимная статистика использования</string>
-    <string name="usage_counts_footnote">При каждом запуске Mirador отправляет одну отметку с версиями приложения и Android: без ID, без адреса, ничего о вашей почте. Так мы знаем, сколько людей пользуются Mirador.</string>
     <string name="fact_encrypted">Зашифровано на этом телефоне</string>
     <string name="fact_encrypted_detail">Почта заперта ключом, защищённым Android Keystore.</string>
     <string name="fact_sign_ins">Данные входа в Keystore</string>

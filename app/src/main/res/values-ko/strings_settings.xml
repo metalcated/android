@@ -178,9 +178,6 @@
     <string name="contacts_read_failed">연락처를 읽을 수 없습니다.</string>
     <string name="try_again_title">다시 시도</string>
     <string name="contacts_unavailable">이 휴대전화에서는 연락처를 사용할 수 없습니다.</string>
-    <string name="usage_header">사용 현황</string>
-    <string name="usage_counts">익명 사용 횟수</string>
-    <string name="usage_counts_footnote">Mirador를 열 때마다 앱 및 Android 버전과 함께 횟수 하나만 보냅니다. ID, 주소, 메일에 관한 정보는 보내지 않습니다. Mirador 사용자 수를 파악하는 데 사용됩니다.</string>
     <string name="fact_encrypted">이 휴대전화에서 암호화됨</string>
     <string name="fact_encrypted_detail">메일은 Android Keystore가 봉인한 키로 잠겨 있습니다.</string>
     <string name="fact_sign_ins">로그인 정보는 Keystore에</string>

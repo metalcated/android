@@ -179,9 +179,6 @@
     <string name="contacts_read_failed">Kontaktet tuaja nuk u lexuan dot.</string>
     <string name="try_again_title">Provo përsëri</string>
     <string name="contacts_unavailable">Kontaktet nuk janë të disponueshme në këtë telefon.</string>
-    <string name="usage_header">PËRDORIMI</string>
-    <string name="usage_counts">Numërime anonime përdorimi</string>
-    <string name="usage_counts_footnote">Sa herë që hapet, Mirador dërgon një numërim të vetëm me versionet e aplikacionit dhe të Android: pa ID, pa adresë, asgjë për postën tuaj. Na tregon sa njerëz e përdorin Mirador.</string>
     <string name="fact_encrypted">E enkriptuar në këtë telefon</string>
     <string name="fact_encrypted_detail">Posta kyçet me një çelës të vulosur nga Android Keystore.</string>
     <string name="fact_sign_ins">Hyrjet në Keystore</string>

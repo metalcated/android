@@ -44,7 +44,6 @@ import dev.metalcated.mirador.design.MiradorTextStyle
 import dev.metalcated.mirador.design.MiradorTheme
 import dev.metalcated.mirador.design.NoticeRow
 import dev.metalcated.mirador.design.SheetLeading
-import dev.metalcated.mirador.design.ToggleRow
 import dev.metalcated.mirador.model.AppModel
 import dev.metalcated.mirador.model.AppState
 import dev.metalcated.mirador.model.ContactsState
@@ -52,14 +51,13 @@ import dev.metalcated.mirador.model.clearKeptMail
 import dev.metalcated.mirador.model.contactsAreOn
 import dev.metalcated.mirador.model.retrySystemContacts
 import dev.metalcated.mirador.model.setSystemContactsOn
-import dev.metalcated.mirador.model.setUsageCounts
 import dev.metalcated.mirador.model.showContactsSettings
 
 /**
  * 08 · Settings · Privacy & Security (iOS: PrivacySettingsView), as on the Mac: Gatekeeper, the mail kept on
  * this phone and clearing it (a dialog asks first, and says what goes with it), Contacts with
  * its switch and, under it, what keeps it from working with the way to fix it, who answers the
- * lookups behind senders' pictures, Anonymous usage counts, then what Mirador keeps and how.
+ * lookups behind senders' pictures, then what Mirador keeps and how.
  */
 @Composable
 fun PrivacySettingsScreen(model: AppModel, state: AppState, open: (SettingsPage) -> Unit, onBack: () -> Unit) {
@@ -121,12 +119,6 @@ fun PrivacySettingsScreen(model: AppModel, state: AppState, open: (SettingsPage)
         }
 
         EncryptedDnsSettings(model, state)
-
-        SettingsHeader(stringResource(R.string.usage_header))
-        GroupCard {
-            ToggleRow(stringResource(R.string.usage_counts), state.settings.usageCounts, { model.setUsageCounts(it) }, icon = MiradorIcon.Activity, divider = false)
-        }
-        GroupFootnote(stringResource(R.string.usage_counts_footnote))
 
         Spacer(Modifier.height(8.dp))
         GroupCard {

@@ -181,9 +181,6 @@
     <string name="contacts_read_failed">Tvé kontakty nešlo načíst.</string>
     <string name="try_again_title">Zkusit znovu</string>
     <string name="contacts_unavailable">Kontakty nejsou v tomto telefonu k dispozici.</string>
-    <string name="usage_header">POUŽÍVÁNÍ</string>
-    <string name="usage_counts">Anonymní počty použití</string>
-    <string name="usage_counts_footnote">Při každém spuštění Mirador odešle jeden počet s verzí aplikace a Androidu: žádné ID, žádnou adresu, nic o tvé poště. Říká nám, kolik lidí Mirador používá.</string>
     <string name="fact_encrypted">Šifrováno v tomto telefonu</string>
     <string name="fact_encrypted_detail">Pošta je zamčená klíčem zapečetěným v Android Keystore.</string>
     <string name="fact_sign_ins">Přihlášení v Keystore</string>

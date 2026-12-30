@@ -8,7 +8,7 @@ import kotlinx.coroutines.launch
 
 // Settings (iOS: AppModel+Settings.swift and PreferenceBinding.swift): the engine's
 // preferences, Settings opening and closing, removing an account from it, and what Settings
-// keeps on this phone (the theme and its colors, usage counts).
+// keeps on this phone (the theme and its colors).
 
 /**
  * Reads the engine's preferences, Load remote images on only once someone turned it on here
@@ -265,12 +265,6 @@ fun AppModel.setPhoneNavigation(navigation: PhoneNavigation) {
 fun AppModel.setSidebarAccounts(on: Boolean) {
     device.settings.sidebarAccounts = on
     _state.update { it.copy(sidebarAccounts = on) }
-}
-
-/** Settings › Privacy & Security › Anonymous usage counts. */
-fun AppModel.setUsageCounts(on: Boolean) {
-    device.settings.usageCounts = on
-    _state.update { it.copy(settings = it.settings.copy(usageCounts = on)) }
 }
 
 /** The engine's version, for About; empty until the engine is open. */

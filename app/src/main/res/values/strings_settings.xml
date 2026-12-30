@@ -237,9 +237,6 @@
     <string name="contacts_read_failed">Your contacts could not be read.</string>
     <string name="try_again_title">Try Again</string>
     <string name="contacts_unavailable">Contacts is not available on this phone.</string>
-    <string name="usage_header">USAGE</string>
-    <string name="usage_counts">Anonymous usage counts</string>
-    <string name="usage_counts_footnote">Each time Mirador opens it sends one count with the app and Android versions: no ID, no address, nothing about your mail. It tells us how many people use Mirador.</string>
     <string name="fact_encrypted">Encrypted on this phone</string>
     <string name="fact_encrypted_detail">Mail is locked with a key sealed by the Android Keystore.</string>
     <string name="fact_sign_ins">Sign-ins in the Keystore</string>

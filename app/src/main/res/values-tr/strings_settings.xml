@@ -179,9 +179,6 @@
     <string name="contacts_read_failed">Kişileriniz okunamadı.</string>
     <string name="try_again_title">Yeniden Dene</string>
     <string name="contacts_unavailable">Kişiler bu telefonda kullanılamıyor.</string>
-    <string name="usage_header">KULLANIM</string>
-    <string name="usage_counts">Anonim kullanım sayıları</string>
-    <string name="usage_counts_footnote">Mirador her açıldığında uygulama ve Android sürümüyle birlikte tek bir sayım gönderir: kimlik yok, adres yok, postanızla ilgili hiçbir şey yok. Bu, Mirador’u kaç kişinin kullandığını bize söyler.</string>
     <string name="fact_encrypted">Bu telefonda şifreli</string>
     <string name="fact_encrypted_detail">Postalar, Android Keystore tarafından mühürlenen bir anahtarla kilitlenir.</string>
     <string name="fact_sign_ins">Oturumlar Keystore’da</string>

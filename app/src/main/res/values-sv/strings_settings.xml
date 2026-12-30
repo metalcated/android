@@ -179,9 +179,6 @@
     <string name="contacts_read_failed">Dina kontakter kunde inte läsas.</string>
     <string name="try_again_title">Försök igen</string>
     <string name="contacts_unavailable">Kontakter är inte tillgängligt på den här telefonen.</string>
-    <string name="usage_header">ANVÄNDNING</string>
-    <string name="usage_counts">Anonym användningsstatistik</string>
-    <string name="usage_counts_footnote">Varje gång Mirador öppnas skickas en räkning med appens och Androids versioner: inget ID, ingen adress, inget om din e-post. Den visar oss hur många som använder Mirador.</string>
     <string name="fact_encrypted">Krypterad på den här telefonen</string>
     <string name="fact_encrypted_detail">E-posten låses med en nyckel som förseglas av Android Keystore.</string>
     <string name="fact_sign_ins">Inloggningar i Keystore</string>
