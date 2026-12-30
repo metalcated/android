@@ -65,7 +65,7 @@ import kotlinx.coroutines.withContext
  * sky in the list's color with the Figma frame's stars, a falling star now and then and the
  * stars glinting ([NightSky]), and the day's line over it ([DailyLine]). Over the sky, the sun or the moon ([DaylightView]) as high as the time of day
  * puts it, the stars fading as the sun climbs and the day's line in the date's small capitals;
- * or Classic's serif headline under the whole starry sky, the day's line in the serif's italic.
+ * or Classic's headline under the whole starry sky, the day's line in the heading font's italic.
  * Laid out on the whole screen as in the 402 × 874 frame (or the tablet's), and arriving as on
  * the Mac: the stars come out, the sun or the moon rises from the horizon, and the words settle
  * into place (still with animations off).
@@ -252,8 +252,8 @@ private fun InboxZeroScene(
 }
 
 /**
- * Classic's "Inbox zero." in the serif, its last word in italic, on one line: as large as the
- * display type, or smaller where the words are longer. Scripts the serif lacks fall back to
+ * Classic's "Inbox zero." in the heading font, its last word in italic, on one line: as large as the
+ * display type, or smaller where the words are longer. Scripts the font lacks fall back to
  * the system's.
  */
 @Composable

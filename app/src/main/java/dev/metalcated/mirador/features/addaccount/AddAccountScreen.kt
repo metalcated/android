@@ -69,7 +69,7 @@ import dev.metalcated.mirador.design.MiradorTheme
 import dev.metalcated.mirador.engine.OAuthProvider
 
 /**
- * 09 · Add account: a welcome in Welcome's voice (the fan of providers, the serif title), then Google,
+ * 09 · Add account: a welcome in Welcome's voice (the fan of providers, the heading font), then Google,
  * Microsoft, another address and a computer's accounts as cards, each saying what it covers.
  */
 @Composable

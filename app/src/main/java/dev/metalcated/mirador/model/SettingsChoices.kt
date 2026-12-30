@@ -77,7 +77,7 @@ enum class PhoneNavigation(val key: String) {
 
 /**
  * What Inbox zero shows (Settings › Appearance › Inbox Zero), as on the Mac (`ZeroLook`): the
- * sun or the moon where the clock puts it, or the Classic "Inbox zero." headline in the serif
+ * sun or the moon where the clock puts it, or the Classic "Inbox zero." headline in the heading font
  * under the starry sky, with the line of the day in its italic. Kept on this phone.
  */
 enum class ZeroLook(val key: String) {
