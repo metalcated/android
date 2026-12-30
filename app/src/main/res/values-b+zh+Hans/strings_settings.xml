@@ -193,6 +193,7 @@
     <string name="visit_website">访问网站</string>
     <string name="privacy">隐私</string>
     <string name="terms">条款</string>
+    <string name="source_code">源代码</string>
     <string name="based_on">基于 Nimbra（© 2026 Luan Gjokaj）。</string>
     <string name="swipe_actions_header">轻扫操作</string>
     <string name="swipe_right">向右轻扫</string>
