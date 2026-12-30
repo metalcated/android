@@ -178,9 +178,6 @@
     <string name="contacts_read_failed">連絡先を読み取れませんでした。</string>
     <string name="try_again_title">もう一度試す</string>
     <string name="contacts_unavailable">このスマートフォンでは連絡先を利用できません。</string>
-    <string name="usage_header">利用状況</string>
-    <string name="usage_counts">匿名の利用カウント</string>
-    <string name="usage_counts_footnote">Miradorを開くたびに、アプリとAndroidのバージョンを添えたカウントを1つ送信します。ID、アドレス、メールに関する情報は一切含まれません。Miradorの利用者数を知るためのものです。</string>
     <string name="fact_encrypted">このスマートフォン上で暗号化</string>
     <string name="fact_encrypted_detail">メールは、Android Keystoreで保護された鍵でロックされます。</string>
     <string name="fact_sign_ins">サインイン情報はKeystoreに</string>

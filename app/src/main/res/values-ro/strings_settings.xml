@@ -180,9 +180,6 @@
     <string name="contacts_read_failed">Contactele nu au putut fi citite.</string>
     <string name="try_again_title">Încearcă din nou</string>
     <string name="contacts_unavailable">Contacte nu este disponibil pe acest telefon.</string>
-    <string name="usage_header">UTILIZARE</string>
-    <string name="usage_counts">Statistici anonime de utilizare</string>
-    <string name="usage_counts_footnote">La fiecare deschidere, Mirador trimite o singură numărare cu versiunile aplicației și Android: fără ID, fără adresă, nimic despre e-mailurile dvs. Ne spune câte persoane folosesc Mirador.</string>
     <string name="fact_encrypted">Criptat pe acest telefon</string>
     <string name="fact_encrypted_detail">E-mailurile sunt blocate cu o cheie sigilată de Android Keystore.</string>
     <string name="fact_sign_ins">Conectări în Keystore</string>

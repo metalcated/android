@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.SharedPreferences
 import dev.metalcated.mirador.background.NotificationButton
 import dev.metalcated.mirador.background.NotificationSound
-import dev.metalcated.mirador.background.UsageCounts
 import dev.metalcated.mirador.design.LabelIcons
 import dev.metalcated.mirador.design.ThemeColors
 import kotlinx.serialization.json.JsonArray
@@ -19,7 +18,7 @@ import kotlinx.serialization.json.putJsonObject
 
 /**
  * What the app keeps on this phone beside the engine's preferences (iOS: its `@AppStorage`
- * keys): the theme and its colors, the swipe actions, Inbox type and Inbox zero's look, the Contacts switch, Anonymous usage counts, where the
+ * keys): the theme and its colors, the swipe actions, Inbox type and Inbox zero's look, the Contacts switch, where the
  * inbox was left (an account id and a category), and which accounts' inboxes were listed once. Nothing about mail. [preferences] null keeps it all in memory (the tests and previews).
  *
  * Every setting a person changes in Settings goes in Settings › Backup too: a new one here is
@@ -28,8 +27,6 @@ import kotlinx.serialization.json.putJsonObject
  */
 class DeviceSettings(
     private val preferences: SharedPreferences? = null,
-    /** Where [UsageCounts] reads its switch. */
-    private val usage: SharedPreferences? = null,
 ) {
     private val memory = mutableMapOf<String, Any>()
 
@@ -110,11 +107,6 @@ class DeviceSettings(
     var contactsOn: Boolean
         get() = flag(preferences, CONTACTS, false)
         set(value) = put(preferences, CONTACTS, value)
-
-    /** Settings › Privacy & Security › Anonymous usage counts: on unless turned off. */
-    var usageCounts: Boolean
-        get() = flag(usage, UsageCounts.ON_KEY, true)
-        set(value) = put(usage, UsageCounts.ON_KEY, value)
 
     /**
      * Settings › Appearance › Load remote images was turned on here, and not off since: the
@@ -237,7 +229,6 @@ class DeviceSettings(
         /** This phone's. The demo keeps its own, away from a real install's. */
         fun live(context: Context, demo: Boolean = false) = DeviceSettings(
             preferences = context.getSharedPreferences(if (demo) "settings-demo" else "settings", Context.MODE_PRIVATE),
-            usage = context.getSharedPreferences("usage", Context.MODE_PRIVATE),
         )
     }
 }
@@ -278,7 +269,6 @@ data class PhoneSettings(
      * way: Android is asked when it never was, and it stays off when access is refused.
      */
     val contacts: Boolean,
-    val usageCounts: Boolean,
     /** Settings › Notifications › Notification buttons. */
     val notificationButtons: List<NotificationButton>,
     /** Settings › Notifications › Notification sound. */
@@ -301,7 +291,6 @@ data class PhoneSettings(
             put(Key.SWIPE_LEFT_FULL, swipes.leftFull.key)
         }
         put(Key.CONTACTS, contacts)
-        put(Key.USAGE_COUNTS, usageCounts)
         putJsonArray(Key.NOTIFICATION_BUTTONS) { notificationButtons.forEach { add(JsonPrimitive(it.saved)) } }
         put(Key.NOTIFICATION_SOUND, notificationSound.saved)
     }
@@ -326,7 +315,6 @@ data class PhoneSettings(
             phoneNavigation = backup.text(Key.PHONE_NAVIGATION)?.let { key -> PhoneNavigation.entries.firstOrNull { it.key == key } } ?: phoneNavigation,
             sidebarAccounts = backup.flag(Key.SIDEBAR_ACCOUNTS) ?: sidebarAccounts,
             contacts = backup.flag(Key.CONTACTS) ?: contacts,
-            usageCounts = backup.flag(Key.USAGE_COUNTS) ?: usageCounts,
             notificationButtons = buttons(backup[Key.NOTIFICATION_BUTTONS]) ?: notificationButtons,
             notificationSound = NotificationSound.known(backup.text(Key.NOTIFICATION_SOUND)) ?: notificationSound,
         )
@@ -348,7 +336,6 @@ data class PhoneSettings(
         const val SWIPE_LEFT = "left"
         const val SWIPE_LEFT_FULL = "leftFull"
         const val CONTACTS = DeviceSettings.CONTACTS
-        const val USAGE_COUNTS = UsageCounts.ON_KEY
         const val NOTIFICATION_BUTTONS = "notificationButtons"
         const val NOTIFICATION_SOUND = "notificationSound"
         const val NOTIFIES = "notifies"

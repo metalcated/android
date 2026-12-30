@@ -89,7 +89,7 @@ adb shell am start -n dev.metalcated.mirador/.MainActivity --ez signedIn true
 
 ## Telemetry
 
-Mirador sends none. The code it is based on can count how often the app is opened, but only in a build made with a PostHog key (`MIRADOR_POSTHOG_KEY`), and metalcated builds Mirador without one. [`UsageCounts.kt`](app/src/main/java/dev/metalcated/mirador/background/UsageCounts.kt) is all of that code.
+Mirador has none: we removed Nimbra's. Nimbra, the app it is based on, counts how often it is opened: each time, its releases send the app's and Android's versions to PostHog, an analytics service, unless **Anonymous usage counts** is turned off. Mirador took all of that out: the code, the switch in Settings › Privacy & Security, and the key a build could be given for it.
 
 The [privacy policy](https://metalcated.dev/mirador/privacy) has every detail, and the [terms](https://metalcated.dev/mirador/terms) cover using the app.
 

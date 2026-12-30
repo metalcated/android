@@ -65,7 +65,6 @@ class PhoneSettingsBackupTest {
         setAccountColors(true)
         setPhoneNavigation(PhoneNavigation.BottomBar)
         setSidebarAccounts(false)
-        setUsageCounts(false)
         setSystemContactsOn(true)
         setNotificationButton(NotificationButton.Done, false)
         setNotificationButton(NotificationButton.Trash, true)
@@ -93,7 +92,7 @@ class PhoneSettingsBackupTest {
             Json.parseToJsonElement(
                 """{"appearance":"Dark","themeColors":"nord","labelIcons":"one_color","appIcon":"horizon-night","inboxType":"starred-first","inboxZero":"classic","accountColors":true,
                 "phoneNavigation":"bottom-bar","sidebarAccounts":false,
-                "swipes":{"right":"star","left":"read","leftFull":"none"},"contacts":true,"usageCounts":false,
+                "swipes":{"right":"star","left":"read","leftFull":"none"},"contacts":true,
                 "notificationButtons":["read","trash"],"notificationSound":"chord"}""",
             ),
             app["android"],
@@ -121,8 +120,6 @@ class PhoneSettingsBackupTest {
         assertTrue(state.accountColors)
         assertEquals(PhoneNavigation.BottomBar, state.phoneNavigation)
         assertFalse(state.sidebarAccounts)
-        assertFalse(state.settings.usageCounts)
-        assertFalse(to.settings.usageCounts)
         assertEquals(listOf(NotificationButton.MarkRead, NotificationButton.Trash), state.notifications.buttons)
         assertEquals(NotificationSound.Chord, state.notifications.sound)
         assertEquals(NotificationSound.Chord, to.store.sound)
@@ -148,7 +145,7 @@ class PhoneSettingsBackupTest {
             backupWith(
                 """{"appearance":"Purple","themeColors":7,"labelIcons":"plaid","appIcon":"full-moon","inboxType":null,"inboxZero":["classic"],"accountColors":"false",
                 "phoneNavigation":"tabs","sidebarAccounts":"on",
-                "swipes":{"right":"fling","left":true},"contacts":0,"usageCounts":"yes",
+                "swipes":{"right":"fling","left":true},"contacts":0,
                 "notificationButtons":["done","explode"],"notificationSound":"siren","notifies":{"ana@example.org":"on","nobody@example.com":true}}""",
             ),
         )
@@ -174,6 +171,14 @@ class PhoneSettingsBackupTest {
         assertEquals(ThemeColors.One, to.model.state.value.themeColors)
     }
 
+    /** A file from before the telemetry was removed has its switch: the rest is read, and it goes out without it. */
+    @Test fun theRemovedUsageCountsInAnOlderBackupAreLeftOut() = runTest {
+        val to = phone(this)
+        to.model.import(backupWith("""{"usageCounts":true,"appearance":"Dark"}"""))
+        assertEquals(Appearance.Dark, to.model.phoneSettings().appearance)
+        assertFalse(to.model.makeSettingsBackup()!!.bytes.decodeToString().contains("usage"))
+    }
+
     @Test fun aBackupWithoutAppAndroidChangesNothingOnThePhone() = runTest {
         val to = phone(this)
         to.model.changeEverything()
@@ -197,12 +202,12 @@ class PhoneSettingsBackupTest {
     @Test fun encodingRoundTrips() {
         val settings = PhoneSettings(
             Appearance.Light, ThemeColors.Meridian, LabelIcons.Multicolor, AppIcon.Fern, Swipes(SwipeChoice.Trash, SwipeChoice.Done, SwipeChoice.Snooze), InboxType.StarredFirst,
-            ZeroLook.Classic, accountColors = true, phoneNavigation = PhoneNavigation.Sidebar, sidebarAccounts = false, contacts = true, usageCounts = false,
+            ZeroLook.Classic, accountColors = true, phoneNavigation = PhoneNavigation.Sidebar, sidebarAccounts = false, contacts = true,
             notificationButtons = listOf(NotificationButton.Trash),
         )
         val defaults = PhoneSettings(
             Appearance.System, ThemeColors.Mirador, LabelIcons.Theme, AppIcon.Sealed, Swipes.standard, InboxType.Standard, ZeroLook.SunAndMoon,
-            accountColors = false, phoneNavigation = PhoneNavigation.SlimSidebar, sidebarAccounts = true, contacts = false, usageCounts = true,
+            accountColors = false, phoneNavigation = PhoneNavigation.SlimSidebar, sidebarAccounts = true, contacts = false,
             notificationButtons = NotificationButton.standard,
         )
         assertEquals(settings, defaults.updated(settings.encoded()))

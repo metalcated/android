@@ -63,10 +63,6 @@ or drop the Firebase console's `google-services.json` (gitignored too) into `app
 
 The relay must have FCM turned on (`FCM_*` in its README) and the Android Google client id in `GOOGLE_CLIENT_IDS`. The server takes 30 registrations a day from a phone, accounts included, so the app registers only when the FCM token changed or a day passed, and counts what it spends (`PushStore.spendRegistration`).
 
-### Usage counts
-
-Release builds count opens anonymously (README, "Telemetry") when they are made with the PostHog key: `MIRADOR_POSTHOG_KEY` from the environment or a Gradle property, else the line `MIRADOR_POSTHOG_KEY=phc_…` in `~/.config/mirador/build.env`, as the iOS and Mac releases get it. Debug builds never send anything.
-
 ## An app id of your own
 
 A phone keeps one app per id and only updates it from the same signer, so a build of yours can't replace the Mirador from Mirador's releases. To have both, give yours an id of its own in the gitignored `local.properties`:
@@ -114,7 +110,7 @@ Unit tests run the app model on `SampleEngine` (no engine library is loaded), an
   - `features/`: one folder per screen (Welcome, Inbox, Thread)
   - `model/`: app state (`AppModel`), the sample mail and `SampleEngine`, dates and names as shown
   - `engine/`: the engine's host (its threads, folders, Keystore secret store, DNS resolver, OAuth config and errors), and `SharedEngine`, the process's one
-  - `background/`: what runs outside a screen: notifications (`SystemNotifier`, their ledger `NotificationStore`, their answers), the background refresh (WorkManager) and usage counts
+  - `background/`: what runs outside a screen: notifications (`SystemNotifier`, their ledger `NotificationStore`, their answers), and the background refresh (WorkManager)
   - `design/`: colors, text styles, icons, avatars, pills and buttons, from the Figma kit
 - `app/src/main/res/`: strings, fonts, and the kit's icons as vector drawables (`scripts/import-icons.py`)
 - `app/src/test/`, `app/src/androidTest/`: unit and device tests

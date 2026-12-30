@@ -180,9 +180,6 @@
     <string name="contacts_read_failed">Não foi possível ler seus contatos.</string>
     <string name="try_again_title">Tentar de novo</string>
     <string name="contacts_unavailable">Os Contatos não estão disponíveis neste celular.</string>
-    <string name="usage_header">USO</string>
-    <string name="usage_counts">Contagem de uso anônima</string>
-    <string name="usage_counts_footnote">Sempre que abre, o Mirador envia uma contagem com as versões do app e do Android: sem ID, sem endereço, nada sobre seus e-mails. Isso nos diz quantas pessoas usam o Mirador.</string>
     <string name="fact_encrypted">Criptografado neste celular</string>
     <string name="fact_encrypted_detail">Os e-mails são protegidos por uma chave selada pelo Android Keystore.</string>
     <string name="fact_sign_ins">Logins no Keystore</string>

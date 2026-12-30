@@ -179,9 +179,6 @@
     <string name="contacts_read_failed">Yhteystietojasi ei voitu lukea.</string>
     <string name="try_again_title">Yritä uudelleen</string>
     <string name="contacts_unavailable">Yhteystiedot ei ole käytettävissä tässä puhelimessa.</string>
-    <string name="usage_header">KÄYTTÖ</string>
-    <string name="usage_counts">Nimettömät käyttömäärät</string>
-    <string name="usage_counts_footnote">Aina kun Mirador avataan, se lähettää yhden laskennan sovelluksen ja Androidin versioiden kanssa: ei tunnistetta, ei osoitetta, ei mitään sähköposteistasi. Siitä näemme, kuinka moni käyttää Miradoria.</string>
     <string name="fact_encrypted">Salattu tässä puhelimessa</string>
     <string name="fact_encrypted_detail">Viestit on lukittu avaimella, jonka Android Keystore on sinetöinyt.</string>
     <string name="fact_sign_ins">Kirjautumiset Keystoressa</string>

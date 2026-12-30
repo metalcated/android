@@ -180,9 +180,6 @@
     <string name="contacts_read_failed">Não foi possível ler os contactos.</string>
     <string name="try_again_title">Tentar novamente</string>
     <string name="contacts_unavailable">Os Contactos não estão disponíveis neste telemóvel.</string>
-    <string name="usage_header">UTILIZAÇÃO</string>
-    <string name="usage_counts">Contagens de utilização anónimas</string>
-    <string name="usage_counts_footnote">Sempre que abre, o Mirador envia uma contagem com as versões da app e do Android: sem ID, sem endereço, nada sobre o seu e-mail. Assim sabemos quantas pessoas usam o Mirador.</string>
     <string name="fact_encrypted">Encriptado neste telemóvel</string>
     <string name="fact_encrypted_detail">O e-mail está protegido por uma chave selada pelo Android Keystore.</string>
     <string name="fact_sign_ins">Credenciais no Keystore</string>
