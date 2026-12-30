@@ -612,6 +612,7 @@ fun MainTabs(model: AppModel, state: AppState) {
         val noticeBottom = if (overBar) TabBarMeasures.bottomGap + TabBarMeasures.height + 12.dp else ToastGap
         // The first sync's card where the toast floats, giving it the place while it shows.
         FirstSyncHost(state, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = besideNotices, bottom = noticeBottom))
+        UpdateHost(state, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = besideNotices, bottom = noticeBottom))
         AnimatedContent(
             targetState = state.toast,
             modifier = Modifier

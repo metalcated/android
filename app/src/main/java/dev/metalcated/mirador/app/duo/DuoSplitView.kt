@@ -42,6 +42,7 @@ import dev.metalcated.mirador.R
 import dev.metalcated.mirador.app.AppTab
 import dev.metalcated.mirador.app.FirstSyncHost
 import dev.metalcated.mirador.app.ToastHost
+import dev.metalcated.mirador.app.UpdateHost
 import dev.metalcated.mirador.app.WindowShape
 import dev.metalcated.mirador.app.keyboard.LocalMailKeys
 import dev.metalcated.mirador.core.Mailbox
@@ -520,6 +521,7 @@ private fun Detail(
 private fun Toasts(model: AppModel, state: AppState, modifier: Modifier, above: Dp) {
     // The first sync's card in the toast's place.
     FirstSyncHost(state, modifier.navigationBarsPadding().padding(bottom = above))
+    UpdateHost(state, modifier.navigationBarsPadding().padding(bottom = above))
     AnimatedContent(
         targetState = state.toast,
         modifier = modifier.navigationBarsPadding().padding(bottom = above),

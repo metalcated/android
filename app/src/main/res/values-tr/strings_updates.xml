@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_available">Mirador %1$s kullanılabilir.</string>
+    <string name="update_available_unnamed">Mirador’un yeni bir sürümü var.</string>
+    <string name="update_action">Güncelle</string>
+    <string name="update_check">Güncellemeleri denetle</string>
+    <string name="update_checking">Denetleniyor…</string>
+    <string name="update_current">Mirador güncel.</string>
+    <string name="update_failed">Güncellemeler denetlenemedi.</string>
+</resources>

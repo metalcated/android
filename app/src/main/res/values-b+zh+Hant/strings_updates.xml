@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_available">有可用的 Mirador %1$s。</string>
+    <string name="update_available_unnamed">Mirador 有新版本。</string>
+    <string name="update_action">更新</string>
+    <string name="update_check">檢查更新項目</string>
+    <string name="update_checking">正在檢查…</string>
+    <string name="update_current">Mirador 已是最新版本。</string>
+    <string name="update_failed">無法檢查更新項目。</string>
+</resources>

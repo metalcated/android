@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.metalcated.mirador.BuildConfig
 import dev.metalcated.mirador.R
+import dev.metalcated.mirador.app.updateText
 import dev.metalcated.mirador.core.Account
 import dev.metalcated.mirador.design.AccountAvatar
 import dev.metalcated.mirador.design.AccountColorDot
@@ -79,6 +80,14 @@ fun SettingsView(state: AppState, actions: SettingsActions, backup: @Composable 
     // Debug builds can start at the end, for screenshots of Backup (`--es settingsAt bottom`).
     LaunchedEffect(scroll.maxValue) { if (SettingsPage.startsAtBottom && scroll.maxValue > 0) scroll.scrollTo(scroll.maxValue) }
     SettingsScreen(stringResource(R.string.settings), SheetLeading.Close, actions.close, scroll) {
+        // A newer version, for as long as it is there to take.
+        updateFound()?.let { (version, open) ->
+            GroupCard {
+                ListRow(updateText(version), icon = MiradorIcon.Download, titleColor = MiradorTheme.colors.accent, divider = false, onClick = open) {
+                    ListRowChevron()
+                }
+            }
+        }
         SettingsHeader(stringResource(R.string.accounts_header))
         GroupCard {
             state.allAccounts.forEachIndexed { index, account ->
