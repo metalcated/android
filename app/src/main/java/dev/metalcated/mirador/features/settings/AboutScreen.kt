@@ -44,7 +44,7 @@ import dev.metalcated.mirador.design.SheetLeading
 import dev.metalcated.mirador.model.AppModel
 import dev.metalcated.mirador.model.coreVersion
 
-/** 08 · Settings · About (iOS: AboutView): the app and engine versions, its repository, privacy and terms, who makes it, and the app it is made from. */
+/** 08 · Settings · About (iOS: AboutView): the app and engine versions, its website, privacy, terms and source code, who makes it, and the app it is made from. */
 @Composable
 fun AboutScreen(model: AppModel, onBack: () -> Unit) {
     val colors = MiradorTheme.colors
@@ -75,9 +75,10 @@ fun AboutScreen(model: AppModel, onBack: () -> Unit) {
             )
         }
         GroupCard {
-            LinkRow(stringResource(R.string.visit_website), MiradorIcon.Link, "https://github.com/metalcated/mirador-desktop", open, value = "GitHub", divider = false)
+            LinkRow(stringResource(R.string.visit_website), MiradorIcon.Link, "https://metalcated.dev/mirador", open, value = "metalcated.dev", divider = false)
             LinkRow(stringResource(R.string.privacy), MiradorIcon.Lock, "https://github.com/metalcated/mirador-desktop/blob/main/docs/privacy.md", open)
             LinkRow(stringResource(R.string.terms), MiradorIcon.File, "https://github.com/metalcated/mirador-desktop/blob/main/LICENSE", open)
+            LinkRow(stringResource(R.string.source_code), MiradorIcon.Code, "https://github.com/metalcated/mirador-android", open, value = "GitHub")
         }
         Column {
             Credit(open)
