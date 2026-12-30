@@ -254,6 +254,7 @@
     <string name="visit_website">Visit website</string>
     <string name="privacy">Privacy</string>
     <string name="terms">Terms</string>
+    <string name="source_code">Source code</string>
     <string name="based_on">Based on Nimbra, © 2026 Luan Gjokaj.</string>
 
     <!-- Swipe Actions (iOS: SettingsView) -->
