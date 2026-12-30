@@ -195,24 +195,21 @@ class SettingsTest {
 
     // Kept on this phone
 
-    @Test fun theThemeItsColorsAndUsageCountsAreKeptOnThePhone() = runTest {
+    @Test fun theThemeAndItsColorsAreKeptOnThePhone() = runTest {
         val settings = DeviceSettings()
         val app = settingsModel(FakeEngine(), this, settings = settings)
         assertEquals(Appearance.System, app.state.value.appearance)
         assertEquals(ThemeColors.Mirador, app.state.value.themeColors)
         assertEquals(LabelIcons.Theme, app.state.value.labelIcons)
-        assertTrue(app.state.value.settings.usageCounts)
 
         app.setAppearance(Appearance.Dark)
         app.setThemeColors(ThemeColors.Nord)
         app.setLabelIcons(LabelIcons.OneColor)
-        app.setUsageCounts(false)
 
         val again = settingsModel(FakeEngine(), this, settings = settings)
         assertEquals(Appearance.Dark, again.state.value.appearance)
         assertEquals(ThemeColors.Nord, again.state.value.themeColors)
         assertEquals(LabelIcons.OneColor, again.state.value.labelIcons)
-        assertFalse(again.state.value.settings.usageCounts)
     }
 
     @Test fun aThemeKeyThisVersionDoesNotKnowIsMirador() {

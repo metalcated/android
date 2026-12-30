@@ -28,12 +28,10 @@ class Device(
     }
 }
 
-/** Settings' own state: the sources of senders' pictures, Anonymous usage counts, and Clear under way. */
+/** Settings' own state: the sources of senders' pictures, and Clear under way. */
 data class SettingsState(
     /** Where senders' pictures come from, in the order they are tried (Profile Pictures); empty until read. */
     val avatarSources: List<AvatarSource> = emptyList(),
-    /** Settings › Privacy & Security › Anonymous usage counts. */
-    val usageCounts: Boolean = true,
     /** Clear mail kept on this phone is under way. */
     val isClearingKeptMail: Boolean = false,
     /** What each account takes on this phone, in bytes (Settings › an account › Storage). */

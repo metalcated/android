@@ -113,7 +113,6 @@ internal fun AppModel.phoneSettings(): PhoneSettings = PhoneSettings(
     phoneNavigation = device.settings.phoneNavigation,
     sidebarAccounts = device.settings.sidebarAccounts,
     contacts = device.settings.contactsOn,
-    usageCounts = device.settings.usageCounts,
     notificationButtons = upkeep.store.buttons,
     notificationSound = upkeep.store.sound,
 )
@@ -134,7 +133,6 @@ internal fun AppModel.applyPhoneSettings(settings: PhoneSettings) {
     if (settings.accountColors != now.accountColors) setAccountColors(settings.accountColors)
     if (settings.phoneNavigation != now.phoneNavigation) setPhoneNavigation(settings.phoneNavigation)
     if (settings.sidebarAccounts != now.sidebarAccounts) setSidebarAccounts(settings.sidebarAccounts)
-    if (settings.usageCounts != now.usageCounts) setUsageCounts(settings.usageCounts)
     for (button in NotificationButton.entries) {
         val on = button in settings.notificationButtons
         if (on != (button in now.notificationButtons)) setNotificationButton(button, on)

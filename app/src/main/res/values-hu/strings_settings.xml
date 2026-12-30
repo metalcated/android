@@ -179,9 +179,6 @@
     <string name="contacts_read_failed">A névjegyeit nem sikerült beolvasni.</string>
     <string name="try_again_title">Újra</string>
     <string name="contacts_unavailable">A Névjegyek nem érhető el ezen a telefonon.</string>
-    <string name="usage_header">HASZNÁLAT</string>
-    <string name="usage_counts">Névtelen használati számlálás</string>
-    <string name="usage_counts_footnote">A Mirador minden megnyitáskor egyetlen számlálót küld az alkalmazás és az Android verziójával: nincs azonosító, nincs cím, semmi a leveleiről. Ebből tudjuk, hányan használják a Miradort.</string>
     <string name="fact_encrypted">Titkosítva ezen a telefonon</string>
     <string name="fact_encrypted_detail">A levelek egy kulccsal vannak zárolva, amelyet az Android Keystore véd.</string>
     <string name="fact_sign_ins">Bejelentkezések a Keystore-ban</string>

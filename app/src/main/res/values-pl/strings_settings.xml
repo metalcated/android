@@ -181,9 +181,6 @@
     <string name="contacts_read_failed">Nie udało się odczytać kontaktów.</string>
     <string name="try_again_title">Spróbuj ponownie</string>
     <string name="contacts_unavailable">Kontakty nie są dostępne na tym telefonie.</string>
-    <string name="usage_header">UŻYCIE</string>
-    <string name="usage_counts">Anonimowe statystyki użycia</string>
-    <string name="usage_counts_footnote">Przy każdym otwarciu Mirador wysyła jedno zliczenie z wersją aplikacji i Androida: bez identyfikatora, bez adresu, nic o twojej poczcie. Dzięki temu wiemy, ile osób używa Miradora.</string>
     <string name="fact_encrypted">Zaszyfrowane na tym telefonie</string>
     <string name="fact_encrypted_detail">Poczta jest zamknięta kluczem zabezpieczonym przez Android Keystore.</string>
     <string name="fact_sign_ins">Logowania w Keystore</string>

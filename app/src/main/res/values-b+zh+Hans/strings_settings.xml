@@ -178,9 +178,6 @@
     <string name="contacts_read_failed">无法读取你的通讯录。</string>
     <string name="try_again_title">重试</string>
     <string name="contacts_unavailable">这台手机上无法使用通讯录。</string>
-    <string name="usage_header">使用情况</string>
-    <string name="usage_counts">匿名使用计数</string>
-    <string name="usage_counts_footnote">每次打开 Mirador 时发送一次计数，附带 App 和 Android 的版本：不含 ID、不含地址、不含任何有关你邮件的信息。这能让我们知道有多少人在使用 Mirador。</string>
     <string name="fact_encrypted">在这台手机上加密</string>
     <string name="fact_encrypted_detail">邮件由 Android Keystore 密封的密钥锁定。</string>
     <string name="fact_sign_ins">登录信息保存在 Keystore 中</string>
