@@ -46,9 +46,12 @@ Build again after changing them. A value left empty, or of the wrong shape, keep
 
 ### Push
 
-New mail is pushed through [Mirador's push relay](https://github.com/nimbra-mail/push) and Firebase Cloud Messaging. The build needs the Firebase app's four public values; they are not in the repo. Put them in the gitignored `local.properties`:
+Mirador has no push relay: the phone registers nowhere, and every account keeps the background check. The code used to name Nimbra's (`push.nimbra.me`): Mirador removed it, and `PushTest.withoutAPushServerNothingIsMade` keeps it out.
+
+The code for push is Nimbra's and stays in the app, unused ([push](https://github.com/nimbra-mail/push) is Nimbra's; the engine's side is `docs/push.md` in mirador-core). Change `docs/privacy.md` in mirador-desktop before a build has one: it says that there is none. Such a build pushes through the relay and Firebase Cloud Messaging. It needs the relay's address and the Firebase app's four public values; they are not in the repo. Put them in the gitignored `local.properties`:
 
 ```properties
+mirador.pushServer=https://push.example.com
 mirador.firebase.projectId=mirador-mail
 mirador.firebase.appId=1:123456789012:android:0123456789abcdef
 mirador.firebase.apiKey=AIza...
@@ -56,7 +59,7 @@ mirador.firebase.senderId=123456789012
 mirador.gmailTopic=projects/<pub/sub project>/topics/gmail-push
 ```
 
-or drop the Firebase console's `google-services.json` (gitignored too) into `app/`: the build reads the client for `dev.metalcated.mirador` from it. There is no Google Services plugin: the app starts Firebase itself (`PushTokens`), only in a build that pushes, with token auto-init off, Firebase's own start provider removed, and nothing of Firebase but Messaging (no analytics). Without the values, or with any of the wrong shape, the push service is left out of the manifest, sign-in asks for nothing push needs, and every account keeps the background check. `mirador.gmailTopic` is the relay's Pub/Sub topic (its README); without it Gmail accounts stay on the background check while Microsoft's are pushed.
+or drop the Firebase console's `google-services.json` (gitignored too) into `app/`: the build reads the client for `dev.metalcated.mirador` from it. There is no Google Services plugin: the app starts Firebase itself (`PushTokens`), only in a build that pushes, with token auto-init off, Firebase's own start provider removed, and nothing of Firebase but Messaging (no analytics). Without the relay or the values, or with any of the wrong shape, the push service is left out of the manifest, sign-in asks for nothing push needs, and every account keeps the background check. `mirador.gmailTopic` is the relay's Pub/Sub topic (its README); without it Gmail accounts stay on the background check while Microsoft's are pushed.
 
 The relay must have FCM turned on (`FCM_*` in its README) and the Android Google client id in `GOOGLE_CLIENT_IDS`. The server takes 30 registrations a day from a phone, accounts included, so the app registers only when the FCM token changed or a day passed, and counts what it spends (`PushStore.spendRegistration`).
 

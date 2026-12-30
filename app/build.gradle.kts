@@ -14,6 +14,7 @@ plugins {
 //   mirador.applicationId=…             an id of your own, to run beside Mirador (docs/development.md)
 //   mirador.googleClientId=…            Google sign-in (docs/development.md)
 //   mirador.microsoftClientId=…         Microsoft sign-in
+//   mirador.pushServer=https://…        a push relay; Mirador has none, so push is off without it
 //   mirador.gmailTopic=projects/<id>/topics/gmail-push   Gmail's push topic (not a secret)
 //   mirador.firebase.projectId=… .appId=… .apiKey=… .senderId=…   push through FCM
 //   (or app/google-services.json, gitignored too; without either, push is off)
@@ -83,6 +84,10 @@ fun firebaseSetup(): FirebaseSetup? {
 }
 
 val firebase = firebaseSetup()
+// The push relay's address. Mirador has none of its own (its privacy policy says so): empty,
+// the phone registers nowhere and every account stays on the background check.
+val pushServer = local.getProperty("mirador.pushServer")?.trim()
+    ?.takeIf { Regex("^https://[a-z0-9-]+(\\.[a-z0-9-]+)+/?$").matches(it) } ?: ""
 // Gmail's Pub/Sub topic (the relay's README): without it Gmail accounts stay on the background check.
 val gmailTopic = local.getProperty("mirador.gmailTopic")?.trim()
     ?.takeIf { Regex("^projects/[a-z][a-z0-9-]{4,29}/topics/gmail-push$").matches(it) } ?: ""
@@ -123,8 +128,9 @@ android {
         buildConfigField("String", "FIREBASE_API_KEY", "\"${firebase?.apiKey.orEmpty()}\"")
         buildConfigField("String", "FIREBASE_SENDER_ID", "\"${firebase?.senderId.orEmpty()}\"")
         buildConfigField("String", "GMAIL_TOPIC", "\"$gmailTopic\"")
-        // The push service exists only in a build with Firebase set up.
-        manifestPlaceholders["pushEnabled"] = (firebase != null).toString()
+        buildConfigField("String", "PUSH_SERVER", "\"$pushServer\"")
+        // The push service exists only in a build with a relay and Firebase set up.
+        manifestPlaceholders["pushEnabled"] = (firebase != null && pushServer.isNotEmpty()).toString()
     }
 
     buildTypes {

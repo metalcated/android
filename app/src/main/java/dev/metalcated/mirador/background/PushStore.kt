@@ -19,12 +19,14 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /**
- * Push's settings for this build (iOS: `PushConfig`): Mirador's push server, and Gmail's
- * Pub/Sub topic from local.properties (`mirador.gmailTopic`, not a secret). Without a topic
- * Gmail accounts are not pushed and stay on the background check.
+ * Push's settings for this build (iOS: `PushConfig`), from local.properties: the push server
+ * (`mirador.pushServer`) and Gmail's Pub/Sub topic (`mirador.gmailTopic`, not a secret).
+ * Mirador has no push server, so without one every account stays on the background check;
+ * without a topic Gmail accounts do.
  */
 object PushConfig {
-    const val SERVER_URL = "https://push.nimbra.me"
+    /** The push server, or null: then the phone registers nowhere. */
+    val serverUrl: String? = BuildConfig.PUSH_SERVER.takeIf { it.isNotEmpty() }
 
     /** The device is registered again at least this often (the server allows 30 registrations a day, accounts included). */
     const val DEVICE_INTERVAL_MS = 24 * 3_600_000L
@@ -44,11 +46,12 @@ object PushConfig {
     val gmailTopic: String? = BuildConfig.GMAIL_TOPIC.takeIf { it.isNotEmpty() }
 
     /**
-     * Whether this build can push: Firebase is set up (local.properties or google-services.json).
+     * Whether this build can push: it has a push server, and Firebase is set up (local.properties
+     * or google-services.json).
      * Otherwise every account stays on the background check, as IMAP accounts always do, and
      * sign-in asks for nothing push needs.
      */
-    val available: Boolean get() = PushTokens.isSetUp
+    val available: Boolean get() = serverUrl != null && PushTokens.isSetUp
 }
 
 /**
@@ -94,20 +97,27 @@ fun interface PushDeviceRegistrar {
  * the Keystore-sealed secrets), the FCM token and when it was last registered, and each
  * account's opaque hint and registration. No mail, and the hint is random, never the address.
  * [preferences] null keeps the rest in memory (tests); [secrets] is opened at first use (disk).
+ * [serverUrl] null: this build has no push server, and then nothing is made or pushed.
  */
-class PushStore(private val preferences: SharedPreferences?, secrets: () -> SecretStore) {
+class PushStore(
+    private val preferences: SharedPreferences?,
+    private val serverUrl: String? = PushConfig.serverUrl,
+    secrets: () -> SecretStore,
+) {
     private val secrets by lazy(secrets)
     private val memory = mutableMapOf<String, String?>()
     private val json = Json { ignoreUnknownKeys = true }
 
     /**
      * This device at the push server: its id (a UUID v4) and secret (32 random bytes,
-     * base64url), made the first time. Null when the secrets cannot be kept.
+     * base64url), made the first time. Null when the build has no push server, or the secrets
+     * cannot be kept.
      */
     fun server(): PushServer? = synchronized(memory) {
+        val url = serverUrl ?: return null
         val id = secret(DEVICE_ID)
         val secret = secret(DEVICE_SECRET)
-        if (id != null && secret != null) return PushServer(PushConfig.SERVER_URL, id, secret)
+        if (id != null && secret != null) return PushServer(url, id, secret)
         val made = random(32)
         val madeId = UUID.randomUUID().toString().lowercase()
         try {
@@ -117,7 +127,7 @@ class PushStore(private val preferences: SharedPreferences?, secrets: () -> Secr
             return null
         }
         device = null
-        PushServer(PushConfig.SERVER_URL, madeId, made)
+        PushServer(url, madeId, made)
     }
 
     /** The server refused the device's key: a new id and secret at the next [server], registered again. */
@@ -279,7 +289,7 @@ class PushStore(private val preferences: SharedPreferences?, secrets: () -> Secr
 
         fun live(context: Context) = PushStore(
             context.getSharedPreferences("push", Context.MODE_PRIVATE),
-            { AppSecrets.of(context) },
+            secrets = { AppSecrets.of(context) },
         )
     }
 }
