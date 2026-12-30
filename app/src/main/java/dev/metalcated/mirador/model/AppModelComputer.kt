@@ -16,7 +16,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 // Setting this phone up from a computer (iOS: ComputerScan.swift, AppModel+ComputerScan.swift):
-// the QR code Mirador shows there (Settings › Accounts › Set up your phone) read with the camera,
+// the QR code Mirador shows there (Settings › Accounts › Set up a phone or computer) read with the camera,
 // what the computer gives over the local network once its user says yes, and its accounts added
 // here: its settings go in as a backup's do, then its sign-ins. Nothing changes here before
 // `addFromComputer`. The scan is the model's, so turning the phone does not end it. This phone
@@ -103,6 +103,7 @@ private fun AppModel.scanIs(step: ComputerScan) = _state.update { it.copy(comput
 fun AppModel.sawCode(text: String, deviceName: String) {
     val host = host ?: return
     if (_state.value.computerScan != ComputerScan.Looking || !host.functions.isPhoneSetupCode(text)) return
+    if (host.functions.isComputerRequestCode(text)) return scanIs(ComputerScan.Failed(Words.Resource(R.string.computer_asks_for_accounts)))
     val setup = host.functions.phoneSetup()
     phoneSetup = setup
     scanIs(ComputerScan.Asking())

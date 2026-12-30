@@ -65,6 +65,7 @@ import dev.metalcated.mirador.model.openMailto
 import dev.metalcated.mirador.model.openMessageLink
 import dev.metalcated.mirador.model.openNotification
 import dev.metalcated.mirador.model.openSettings
+import dev.metalcated.mirador.model.showComputerHandover
 import dev.metalcated.mirador.model.showComputerScan
 import dev.metalcated.mirador.model.signInPageClosed
 import dev.metalcated.mirador.model.signInPageFailed
@@ -229,6 +230,8 @@ class MainActivity : ComponentActivity() {
         SettingsPage.startsAtBottom = intent.getStringExtra(SETTINGS_AT) == "bottom"
         SettingsPage.showsBackupReview = intent.getBooleanExtra(BACKUP_REVIEW, false)
         model.openSettings()
+        // `--es handoverDemo asking`: a step of Set up a computer.
+        if (page == "set-up-computer") model.showComputerHandover(intent.getStringExtra(HANDOVER_DEMO))
         // `signed-out`: the account with its own servers, its password refused.
         if (page == "signed-out") {
             lifecycleScope.launch {
@@ -404,6 +407,9 @@ class MainActivity : ComponentActivity() {
 
         /** `--es scanDemo number|failed|review|new|added|paired`: a step of `--es present computer`, on the sample mail. */
         const val SCAN_DEMO = "scanDemo"
+
+        /** `--es handoverDemo asking|nothing-new|sent|lost|failed`: a step of `--es settings set-up-computer`, on the sample mail. */
+        const val HANDOVER_DEMO = "handoverDemo"
 
         /** `--ez emptyBin true`: the first Trash or Spam opened asks to be emptied. */
         const val EMPTY_BIN = "emptyBin"

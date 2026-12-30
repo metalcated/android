@@ -1,6 +1,7 @@
 package dev.metalcated.mirador.engine
 
 import dev.metalcated.mirador.core.Authenticity
+import dev.metalcated.mirador.core.ComputerSetup
 import dev.metalcated.mirador.core.DnsServer
 import dev.metalcated.mirador.core.DnsServerCheck
 import dev.metalcated.mirador.core.DraftParts
@@ -144,6 +145,12 @@ interface EngineFunctions {
     /** One scan of a computer's code: what fetches its accounts (`receive`, the local network). */
     fun phoneSetup(): PhoneSetup = PhoneSetup()
 
+    /** Whether such a code is of a computer without accounts, which asks for some: for [computerSetup], not [phoneSetup]. */
+    fun isComputerRequestCode(text: String): Boolean = false
+
+    /** One scan of such a code: what connects to its computer (`connect`, the local network). */
+    fun computerSetup(): ComputerSetup = ComputerSetup()
+
     /** Whether an attachment's type is an OpenPGP key someone sent. */
     fun isOpenpgpKeyFile(mime: String): Boolean = mime.trim().equals("application/pgp-keys", ignoreCase = true)
 
@@ -216,5 +223,6 @@ interface EngineFunctions {
         override fun spaceNameChars() = dev.metalcated.mirador.core.spaceNameChars()
         override fun settingsBackupFileName() = dev.metalcated.mirador.core.settingsBackupFileName()
         override fun isPhoneSetupCode(text: String) = dev.metalcated.mirador.core.isPhoneSetupCode(text)
+        override fun isComputerRequestCode(text: String) = dev.metalcated.mirador.core.isComputerRequestCode(text)
     }
 }

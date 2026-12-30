@@ -115,6 +115,12 @@ fun SettingsView(state: AppState, actions: SettingsActions, backup: @Composable 
                     ListRowChevron()
                 }
             }
+            // Settings › Set up a computer, with accounts to send there.
+            if (state.allAccounts.isNotEmpty()) {
+                ListRow(stringResource(R.string.handover), icon = MiradorIcon.Qr, onClick = { actions.open(SettingsPage.GiveToComputer) }) {
+                    ListRowChevron()
+                }
+            }
         }
 
         SettingsHeader(stringResource(R.string.settings_mail_header))
