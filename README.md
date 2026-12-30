@@ -58,8 +58,6 @@ Mirador for Android is early, and matches [Mirador for iOS](https://github.com/m
 - **Settings and themes.** Six color themes in light and dark, profile picture sources, signatures and addresses per account, and senders' pictures and your contacts, only if you want them.
 - **Tablets and foldables.** The sidebar, list and thread side by side on a tablet, two columns across a foldable's hinge, and keyboard shortcuts.
 
-- **Push.** Gmail and Microsoft accounts get new mail the moment it arrives, even while Mirador is closed, through Mirador's push relay and Firebase Cloud Messaging, in a build made with Firebase set up ([Developing](docs/development.md#push)). The relay never sees your mail: it only wakes the phone, which fetches and notifies itself. Accounts with their own servers, and builds without Firebase, keep the background check.
-
 ## Get it
 
 Mirador for Android isn't on Google Play yet. To try it, build it with Android Studio or Gradle:
@@ -86,36 +84,14 @@ adb shell am start -n dev.metalcated.mirador/.MainActivity --ez signedIn true
 - **Secrets sealed by the Keystore.** Sign-ins and passwords are encrypted with AES-256-GCM under a key that lives in the Android Keystore and never leaves it, and kept in the app's own storage. Mail lives in the engine's encrypted store. Neither is ever in a backup or a device transfer, in logs or in the repo.
 - **Your own resolver.** Finding an address's servers asks the system's DNS (Private DNS included), never a DNS-over-HTTPS service of ours.
 - **Sign-in pages in your browser.** Google's and Microsoft's pages open in a Custom Tab, never in a web view the app could read. The answer comes back only to a sign-in the app started, and only once.
-- **Push without your mail.** A push from Mirador's relay carries an account's random hint and an id, never an address, a subject or a sender, and is data only, so neither Google nor the system shows anything of it: Mirador fetches and notifies itself. Firebase is only Cloud Messaging, started by the app when push is on, with no analytics.
+- **No push server.** Your phone checks your accounts itself in the background, so an alert can come a little later than the mail, and no one else is told that you have mail.
 - **Checked connections.** Every connection is TLS, with certificates checked against Mozilla's roots; cleartext traffic is off for the whole app.
 
 ## Telemetry
 
-Mirador counts two things, anonymously, as the Mac and iOS apps do: how many Android phones open it each day, and how many times it's opened. Each time Mirador comes to the front, it sends this one event to [PostHog](https://posthog.com), hosted in the EU:
+Mirador sends none. The code it is based on can count how often the app is opened, but only in a build made with a PostHog key (`MIRADOR_POSTHOG_KEY`), and metalcated builds Mirador without one. [`UsageCounts.kt`](app/src/main/java/dev/metalcated/mirador/background/UsageCounts.kt) is all of that code.
 
-```json
-{
-  "api_key": "<Mirador's PostHog project key: public, and can only send events>",
-  "event": "app_opened",
-  "distinct_id": "<random, new for every event>",
-  "properties": {
-    "$process_person_profile": false,
-    "$geoip_disable": true,
-    "first_today": true,
-    "app_version": "0.1.0",
-    "os": "android",
-    "os_version": "16"
-  }
-}
-```
-
-- `os` is `android`, as the other apps' are `macos`, `windows`, `linux` and `ios`, and `os_version` is the Android major version.
-- `first_today` is true on the first open of the day on that device. Counting those gives daily users; counting every event gives opens. The day of the last open is kept on the device and never sent.
-- `distinct_id` is random and new every time, so two opens can't be linked to each other or to you. `$process_person_profile: false` tells PostHog to keep no profile, and `$geoip_disable: true` to skip working out where you are.
-- **Never sent:** your name, your addresses, your accounts or which providers you use, anything about your mail (senders, subjects, counts, labels), what you do in the app, crash data, or any ID that lasts beyond one event.
-- Nothing is sent from debug builds, test runs, builds made without `MIRADOR_POSTHOG_KEY` (any build you make yourself), or while you're offline. Settings › Privacy & Security › Anonymous usage counts turns it off, as on iOS, once the Settings screen arrives.
-
-[`background/UsageCounts.kt`](app/src/main/java/dev/metalcated/mirador/background/UsageCounts.kt) is all of the code, and its tests fail if the event ever carries anything more.
+The [privacy policy](https://metalcated.dev/mirador/privacy) has every detail, and the [terms](https://metalcated.dev/mirador/terms) cover using the app.
 
 ## Documentation
 

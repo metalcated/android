@@ -34,6 +34,7 @@ import org.junit.Test
 @OptIn(ExperimentalCoroutinesApi::class)
 class PushTest {
     private val now = 1_800_000_000_000
+    private val relay = "https://push.example.com"
     private val microsoft = Account(id = "m1", email = "ana@outlook.com", kind = AccountKind.MICROSOFT, isDefault = false, aliases = emptyList())
 
     // The relay's data
@@ -60,9 +61,9 @@ class PushTest {
     // What is kept
 
     @Test fun theDeviceIsMadeOnceAndAgainAfterAReset() {
-        val store = PushStore(null) { MemorySecrets() }
+        val store = PushStore(null, relay) { MemorySecrets() }
         val server = store.server()!!
-        assertEquals(PushConfig.SERVER_URL, server.url)
+        assertEquals(relay, server.url)
         assertTrue(Regex("^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$").matches(server.deviceId))
         assertTrue(Regex("^[A-Za-z0-9_-]{43}$").matches(server.deviceSecret))
         assertEquals(server, store.server())
@@ -70,6 +71,14 @@ class PushTest {
         store.resetDevice()
         assertNull(store.device)
         assertNotEquals(server.deviceId, store.server()!!.deviceId)
+    }
+
+    /** Mirador has no push server, and its privacy policy says so. */
+    @Test fun withoutAPushServerNothingIsMade() {
+        val secrets = MemorySecrets()
+        assertNull(PushStore(null, null) { secrets }.server())
+        assertNull(PushConfig.serverUrl)
+        assertFalse(PushConfig.available)
     }
 
     @Test fun theDeviceIsRegisteredAgainWhenItsTokenChangesOrADayPasses() {
@@ -82,7 +91,7 @@ class PushTest {
     }
 
     @Test fun anAccountsHintIsRandomKeptAndNeverAnAddress() {
-        val store = PushStore(null) { MemorySecrets() }
+        val store = PushStore(null, relay) { MemorySecrets() }
         val hint = store.hint("g1")
         assertEquals(hint, store.hint("g1"))
         assertNotEquals(hint, store.hint("g2"))
@@ -174,7 +183,7 @@ class PushTest {
     }
 
     @Test fun aDaysRegistrationsStayUnderTheServersLimit() {
-        val store = PushStore(null) { MemorySecrets() }
+        val store = PushStore(null, relay) { MemorySecrets() }
         repeat(PushConfig.DAILY_REGISTRATIONS - 1) { assertTrue(store.spendRegistration(now + it)) }
         assertTrue(store.spendRegistration(now + 1_000))
         assertFalse(store.spendRegistration(now + 1_500))
@@ -251,7 +260,7 @@ class PushTest {
     ): Pushing {
         val engine = PushEngine(NotifyEngine(FakeEngine(accounts)))
         val push = PushUpkeep(
-            store = PushStore(null) { MemorySecrets() },
+            store = PushStore(null, relay) { MemorySecrets() },
             tokens = { "token-1" },
             registrar = { _, server, token -> engine.register(server, token) },
             gmailTopic = gmailTopic,
