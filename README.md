@@ -13,6 +13,9 @@
     The same mail engine as the other two, and your mail kept on your phone.
   </p>
 
+  <p>© 2026 <a href="https://metalcated.dev">metalcated.dev</a><br />
+    Based on <a href="https://github.com/nimbra-mail/android">Nimbra</a>, © 2026 Luan Gjokaj.</p>
+
   <p>
     <img src="https://img.shields.io/badge/Android-10%2B-3ddc84?style=flat&logo=android&logoColor=white" alt="Android 10 or newer" />
     <img src="https://img.shields.io/badge/Kotlin-2.4-7f52ff?style=flat&logo=kotlin&logoColor=white" alt="Kotlin 2.4" />
@@ -128,7 +131,7 @@ Questions or ideas? Talk to us on [GitHub](https://github.com/metalcated/mirador
 
 ## Credits
 
-Mirador for Android is a spin-off of [Nimbra](https://github.com/nimbra-mail/android), made by Luan Gjokaj and its contributors. Most of what is here is their work: thank you. Mirador is developed on its own, and the Nimbra project has no part in it.
+Mirador for Android is a spin-off of [Nimbra](https://github.com/nimbra-mail/android), made by Luan Gjokaj and its contributors. Most of what is here is their work: thank you. Mirador is developed on its own by [metalcated.dev](https://metalcated.dev), and the Nimbra project has no part in it.
 
 ## License
 
