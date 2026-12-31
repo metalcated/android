@@ -99,8 +99,10 @@ android {
         minSdk = 29
         // At 37, a computer's code needs ACCESS_LOCAL_NETWORK too, asked for before it is used.
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        // A test version says its own (scripts/play-testing), a number that rises with each: Google
+        // Play and a phone never take a lower one over a higher.
+        versionCode = providers.gradleProperty("mirador.versionCode").orNull?.toInt() ?: 1
+        versionName = providers.gradleProperty("mirador.versionName").orNull ?: "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // The engine is built for phones and for the emulator on Intel and CI.
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }

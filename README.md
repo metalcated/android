@@ -60,7 +60,7 @@ Mirador for Android is early, and matches [Mirador for iOS](https://github.com/m
 
 ## Get it
 
-Mirador for Android isn't on Google Play yet. To try it, build it with Android Studio or Gradle:
+Mirador for Android isn't on Google Play yet. Test versions go to invited testers through Google Play's internal testing ([how](docs/fork-releases.md)). To try it yourself, build it with Android Studio or Gradle:
 
 ```sh
 git clone https://github.com/metalcated/mirador-android
