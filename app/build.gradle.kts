@@ -134,6 +134,13 @@ android {
         buildConfig = true
     }
 
+    lint {
+        // About the old androidx.fragment that Google's libraries bring: its FragmentActivity loses
+        // the answers to permission questions. MainActivity is a ComponentActivity, which doesn't,
+        // and nothing here uses a fragment.
+        disable += "InvalidFragmentVersionForActivityResult"
+    }
+
     testOptions {
         unitTests.isReturnDefaultValues = true
     }
