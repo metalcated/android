@@ -8,6 +8,8 @@ build's name over that section when it makes one.
 
 ## [Unreleased]
 
+## [0.1.0 (26123119)] - 2026-12-31
+
 ### New
 
 - **Set up a computer from your phone.** The new computer shows a code, you scan it under Settings › Set up a computer,
