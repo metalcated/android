@@ -5,7 +5,7 @@
     <string name="computer_scan_detail">The accounts Mirador has on your Mac or PC</string>
     <!-- The camera's page. -->
     <string name="computer_camera">Camera</string>
-    <string name="computer_how">In Mirador on your computer, open Settings › Accounts and choose Show QR code under Set up your phone. Then point the camera at the code.</string>
+    <string name="computer_how">In Mirador on your computer, open Settings › Accounts and choose Show code… under Set up a phone or computer. Then point the camera at the code.</string>
     <string name="computer_same_network">Both must be on the same network.</string>
     <string name="computer_camera_denied">Mirador needs the camera to read the code.</string>
     <string name="computer_camera_none">This device has no camera Mirador can use.</string>
@@ -21,6 +21,7 @@
     <string name="computer_newer">The computer has a newer version of Mirador. Update Mirador here, then scan again.</string>
     <string name="computer_not_found">The computer did not answer. Connect both to the same Wi-Fi, then scan a new code.</string>
     <string name="computer_interrupted">The computer sent nothing: someone chose Don’t send there, the code was used already, or the connection was lost. Scan a new code to try again.</string>
+    <string name="computer_asks_for_accounts">This computer has no accounts yet and asks for some. To send it the ones on this phone, open Settings and choose Set up a computer.</string>
     <string name="computer_cancelled">The scan was cancelled.</string>
     <!-- What came, before and after it is added. -->
     <string name="computer_accounts">Accounts</string>
@@ -68,6 +69,31 @@
     <string name="computers_remove_named">Remove %1$s</string>
     <string name="computers_remove_title">Remove %1$s?</string>
     <string name="computers_remove_message">It can’t send accounts here any more. The ones you have stay. Scan its code to pair again.</string>
+    <!-- Settings › Set up a computer: this phone's accounts go to a computer that shows a QR code (iOS: ComputerHandoverView).
+         “From another computer or phone” and “Show a code to scan” are buttons in Mirador there. -->
+    <string name="handover">Set up a computer</string>
+    <string name="handover_how">In Mirador on the new computer, choose From another computer or phone, then Show a code to scan. Point the camera at that code.</string>
+    <!-- The computer, by its name or as "your computer". -->
+    <string name="handover_number_title">Does %1$s show this number?</string>
+    <string name="handover_number_help">Send your accounts only if it does.</string>
+    <string name="handover_there">Already on that computer</string>
+    <string name="handover_signs_in_again">Google asks you to sign in again there</string>
+    <string name="handover_with_account">Goes only with its mail account</string>
+    <string name="handover_private">Passwords and sign-ins go along: encrypted, straight to that computer, through no server.</string>
+    <string name="handover_nothing_new">Nothing to send to %1$s</string>
+    <string name="handover_nothing_new_detail">It has every account and calendar that can go there already.</string>
+    <string name="handover_send">Send</string>
+    <string name="handover_sending">Sending…</string>
+    <string name="handover_dont_send">Don’t send</string>
+    <string name="handover_sent">Your accounts are on %1$s</string>
+    <string name="handover_sent_detail">They stay on this phone too. An account you add here later does not go there by itself.</string>
+    <string name="handover_sign_in_again">On the computer, sign in again to %1$s.</string>
+    <string name="handover_lost">Look at %1$s</string>
+    <string name="handover_lost_detail">Your accounts were sent, but the connection was lost before the computer said that it has them. If they are not there, scan a new code.</string>
+    <string name="handover_failed">Your accounts did not go over</string>
+    <string name="handover_has_accounts">That computer has accounts to send, and does not ask for any. To add its accounts here, choose Add account, then Scan code from computer.</string>
+    <string name="handover_not_found">The computer did not answer. Connect both to the same Wi-Fi, and let Mirador through the computer’s firewall if it asks. Then scan a new code.</string>
+    <string name="handover_interrupted">Nothing was sent: the computer waited too long, or the connection was lost. Scan a new code to try again.</string>
     <!-- Sign in again, for a Google account whose sign-in could not come from the computer. -->
     <string name="sign_in_again_google">Google opens this account here with an app password, not its own. Make one in your Google Account, with 2-Step Verification on, and paste it above.</string>
     <string name="sign_in_again_google_footnote">The app password is kept in secure storage on this phone.</string>

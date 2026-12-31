@@ -37,6 +37,7 @@ import dev.metalcated.mirador.features.filters.FilterFormScreen
 import dev.metalcated.mirador.features.filters.FiltersScreen
 import dev.metalcated.mirador.model.AppModel
 import dev.metalcated.mirador.model.AppState
+import dev.metalcated.mirador.model.ComputerHandover
 import dev.metalcated.mirador.model.loadFilters
 import dev.metalcated.mirador.model.SampleSecurity
 import dev.metalcated.mirador.model.SettingsOpening
@@ -99,12 +100,14 @@ sealed interface SettingsPage {
     @Serializable data object Spaces : SettingsPage
     /** The computers accounts come from. */
     @Serializable data object Computers : SettingsPage
+    /** A computer that gets the accounts here. */
+    @Serializable data object GiveToComputer : SettingsPage
 
     companion object {
         /**
          * Debug builds open a page of Settings at launch, for screenshots: `--es present settings
          * --es settings account|personal|signed-out|signature|addresses|addresses-imap|address|new-address|always-bcc|mailbox-behaviors|security|security-none|security-key|import-key|import-certificate|keys|key|key-changed|notifications|filters|
-         * appearance|app-icon|focused-inbox|profile-pictures|images-from|privacy|gatekeeper|about|spaces|computers`
+         * appearance|app-icon|focused-inbox|profile-pictures|images-from|privacy|gatekeeper|about|spaces|computers|set-up-computer`
          * (`signed-out`: the account with its own servers, its password refused).
          */
         fun atLaunch(name: String?, work: String, personal: String): List<SettingsPage> = when (name) {
@@ -140,6 +143,7 @@ sealed interface SettingsPage {
             "about" -> listOf(About)
             "spaces" -> listOf(Spaces)
             "computers" -> listOf(Computers)
+            "set-up-computer" -> listOf(GiveToComputer)
             else -> emptyList()
         }
 
@@ -181,8 +185,9 @@ fun SettingsSheet(model: AppModel, state: AppState, centred: Boolean = false, wi
     val close: () -> Unit = {
         scope.launch { sheet.hide() }.invokeOnCompletion { model.closeSettings() }
     }
-    // A filter being written is not lost to a tap beside the sheet or a pull.
-    val holds = state.filterForm?.isChanged == true
+    // A filter being written is not lost to a tap beside the sheet or a pull, nor is a computer
+    // that waits for an answer left without one.
+    val holds = state.filterForm?.isChanged == true || state.computerHandover != ComputerHandover.Looking
     ModalBottomSheet(
         onDismissRequest = { model.closeSettings() },
         sheetState = sheet,
@@ -295,6 +300,7 @@ private fun SettingsNav(model: AppModel, state: AppState, nav: NavHostController
         composable<SettingsPage.About> { AboutScreen(model, back) }
         composable<SettingsPage.Spaces> { SpacesSettingsScreen(model, state, back) }
         composable<SettingsPage.Computers> { PairedComputersScreen(model, state, back) }
+        composable<SettingsPage.GiveToComputer> { ComputerHandoverScreen(model, state, back) }
     }
     // Once the graph is set: the pages a debug launch asked for.
     LaunchedEffect(Unit) {

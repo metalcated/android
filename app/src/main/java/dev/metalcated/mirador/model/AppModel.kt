@@ -6,6 +6,7 @@ import dev.metalcated.mirador.core.Account
 import dev.metalcated.mirador.core.AppPasswordProvider
 import dev.metalcated.mirador.core.KnownOpenPgpKey
 import dev.metalcated.mirador.core.ChosenSender
+import dev.metalcated.mirador.core.ComputerSetup
 import dev.metalcated.mirador.core.InboxCategories
 import dev.metalcated.mirador.core.InboxSorting
 import dev.metalcated.mirador.core.MailFilter
@@ -195,6 +196,8 @@ data class AppState(
     val appPasswords: Map<String, AppPasswordProvider> = emptyMap(),
     /** Scan code from computer, while its page is up: how far it is (AppModelComputer). */
     val computerScan: ComputerScan = ComputerScan.Looking,
+    /** Set up a computer, while its page is up: how far it is (AppModelComputerHandover). */
+    val computerHandover: ComputerHandover = ComputerHandover.Looking,
     /** The computers this phone was set up from, which can send it accounts added there later. */
     val pairedComputers: List<PhoneComputer> = emptyList(),
     /** They are being asked now. */
@@ -545,6 +548,8 @@ class AppModel(
     internal var pending: PendingSignIn? = null
     /** The scan of a computer's code under way ([sawCode]); another one's answer is passed over. */
     internal var phoneSetup: PhoneSetup? = null
+    /** The computer being set up from here ([sawComputerWithoutAccounts]); another one's answer is passed over. */
+    internal var computerSetup: ComputerSetup? = null
     /**
      * The Microsoft accounts that did not come back signed in when they were asked for their
      * calendars too: the next time for their mail alone, so that it is not lost over them.
