@@ -5,6 +5,7 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -16,7 +17,7 @@ import kotlinx.coroutines.launch
  * The ids of those set are kept in [NotificationStore.pendingReturns], as the system does not
  * list alarms.
  *
- * Exact when Android lets Mirador set exact alarms (granted at install on Android 12 and 13,
+ * Exact when Android lets Mirador set exact alarms (always before Android 12, granted at install on 12 and 13,
  * allowed in Settings after that); otherwise allowed while idle but inexact, so a return may
  * show a few minutes late while the phone dozes (the system holds it at most about an hour).
  * Mirador never asks for the exact alarm permission: a late return is not worth a prompt. Alarms
@@ -38,7 +39,8 @@ internal class SnoozeAlarms(private val context: Context, private val store: Not
             .putExtra(SOUND, notification.sound)
         val pending = PendingIntent.getBroadcast(context, notification.id.hashCode(), intent, SystemNotifier.FLAGS)
         try {
-            if (alarms.canScheduleExactAlarms()) {
+            // Android 10 and 11 have no such question: every app may set exact alarms there.
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()) {
                 alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
             } else {
                 alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
