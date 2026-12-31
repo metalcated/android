@@ -48,7 +48,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -225,7 +224,8 @@ internal fun ScannedRow(
             ) {
                 Icon(icon, tint = tint)
                 Column(Modifier.weight(1f)) {
-                    Text(title, style = MiradorTextStyle.Body.style, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                    // On as many lines as it takes: an address cut short may not say which account it is.
+                    Text(title, style = MiradorTextStyle.Body.style, color = colors.textPrimary)
                     if (detail != null) {
                         Text(detail, style = MiradorTextStyle.Footnote.style, color = if (tint == colors.accentAmber) colors.accentAmber else colors.textTertiary)
                     }
