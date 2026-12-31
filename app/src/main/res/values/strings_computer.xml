@@ -80,7 +80,8 @@
     <string name="handover_signs_in_again">Google asks you to sign in again there</string>
     <string name="handover_with_account">Goes only with its mail account</string>
     <string name="handover_private">Passwords and sign-ins go along: encrypted, straight to that computer, through no server.</string>
-    <string name="handover_nothing_new">Everything that can go is on %1$s already.</string>
+    <string name="handover_nothing_new">Nothing to send to %1$s</string>
+    <string name="handover_nothing_new_detail">It has every account and calendar that can go there already.</string>
     <string name="handover_send">Send</string>
     <string name="handover_sending">Sending…</string>
     <string name="handover_dont_send">Don’t send</string>

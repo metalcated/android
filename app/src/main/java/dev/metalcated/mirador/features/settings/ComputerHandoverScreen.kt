@@ -132,6 +132,13 @@ private fun Answer(asking: ComputerHandover.Asking, send: () -> Unit, leave: () 
 @Composable
 private fun Review(asking: ComputerHandover.Asking, pick: (ForComputer, Boolean) -> Unit) {
     val computer = title(asking.computer)
+    // No number to compare: there is nothing to say yes to.
+    if (asking.hasNothingNew) {
+        return Message(
+            MiradorIcon.Check, MiradorTheme.colors.accentMint,
+            stringResource(R.string.handover_nothing_new, computer), stringResource(R.string.handover_nothing_new_detail),
+        )
+    }
     Column(
         Modifier.fillMaxWidth().padding(vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -144,9 +151,7 @@ private fun Review(asking: ComputerHandover.Asking, pick: (ForComputer, Boolean)
     val (calendars, mail) = asking.offered.partition { it.calendar }
     Rows(stringResource(R.string.computer_accounts), mail, asking, pick)
     Rows(stringResource(R.string.computer_calendars), calendars, asking, pick)
-    GroupFootnote(
-        if (asking.hasNothingNew) stringResource(R.string.handover_nothing_new, computer) else stringResource(R.string.handover_private),
-    )
+    GroupFootnote(stringResource(R.string.handover_private))
 }
 
 @Composable
@@ -185,15 +190,15 @@ private fun Sent(sent: ComputerHandover.Sent) {
     val colors = MiradorTheme.colors
     val computer = title(sent.computer)
     if (sent.hasThem) {
-        Message(MiradorIcon.Check, colors.accentMint, stringResource(R.string.handover_sent, computer), stringResource(R.string.handover_sent_detail))
-        if (sent.signInAgain.isNotEmpty()) GroupFootnote(stringResource(R.string.handover_sign_in_again, listed(sent.signInAgain)))
+        val again = if (sent.signInAgain.isEmpty()) null else stringResource(R.string.handover_sign_in_again, listed(sent.signInAgain))
+        Message(MiradorIcon.Check, colors.accentMint, stringResource(R.string.handover_sent, computer), stringResource(R.string.handover_sent_detail), again)
     } else {
         Message(MiradorIcon.WifiOff, colors.accentAmber, stringResource(R.string.handover_lost, computer), stringResource(R.string.handover_lost_detail))
     }
 }
 
 @Composable
-private fun Message(icon: MiradorIcon, tint: Color, title: String, detail: String) {
+private fun Message(icon: MiradorIcon, tint: Color, title: String, detail: String, toDo: String? = null) {
     Column(
         Modifier.fillMaxWidth().padding(top = 88.dp).semantics { liveRegion = LiveRegionMode.Polite },
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -201,6 +206,7 @@ private fun Message(icon: MiradorIcon, tint: Color, title: String, detail: Strin
     ) {
         Icon(icon, size = 32.dp, tint = tint)
         CentredTitle(title)
+        if (toDo != null) Centred(toDo, MiradorTheme.colors.textPrimary)
         Centred(detail, MiradorTheme.colors.textSecondary)
     }
 }
