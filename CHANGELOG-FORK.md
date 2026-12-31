@@ -8,6 +8,8 @@ build's name over that section when it makes one.
 
 ## [Unreleased]
 
+## [0.1.0 (26123115)] - 2026-12-31
+
 The first test version of Mirador for Android. It has everything in Nimbra for Android, and:
 
 ### New
