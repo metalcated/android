@@ -132,6 +132,14 @@
     <string name="notifications_badge_all_folders_footnote">One for each new conversation in your inboxes, with the sender and subject. Blocked senders never notify. The badge counts your own folders and labels too, never Spam, Trash or Sent.</string>
     <!-- The note under the first group while Notify about and Badge counts are both All folders. -->
     <string name="notifications_all_folders_badge_footnote">One for each new conversation in your inboxes and your own folders and labels, with the sender and subject. Never Spam, Trash or Sent, and blocked senders never notify. The badge counts your own folders and labels too.</string>
+    <!-- While Android's battery saving holds Mirador's background checks back. -->
+    <string name="battery_header">BATTERY</string>
+    <string name="battery_holds_back">To save battery, Android holds back Mirador’s checks for new mail while your phone rests. Notifications can then come hours late.</string>
+    <string name="open_battery_settings">Open battery settings</string>
+    <!-- Android 12 and later. Unrestricted and Allow background usage: Android's own words. -->
+    <string name="battery_unrestricted_footnote">Choose Unrestricted there. If you don’t see it, tap the words Allow background usage first. Mirador then uses a little more battery.</string>
+    <!-- Android 10 and 11, whose page lists every app. Don't optimize: Android's own words. -->
+    <string name="battery_dont_optimize_footnote">Show all apps there, tap Mirador and choose Don’t optimize. Mirador then uses a little more battery.</string>
     <string name="from_header">FROM</string>
     <string name="notification_buttons_header">NOTIFICATION BUTTONS</string>
     <string name="notification_actions_footnote">Press a notification to use its buttons without opening Mirador.</string>

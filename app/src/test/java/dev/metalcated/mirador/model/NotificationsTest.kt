@@ -452,6 +452,33 @@ class NotificationsTest {
         assertTrue(notifier.delivered.isEmpty())
     }
 
+    // Battery saving
+
+    @Test fun saysWhenBatterySavingHoldsNewMailBackUntilItNoLongerDoes() = runTest {
+        val notifier = FakeNotifier().apply { status = NotificationPermission.Allowed }
+        val scheduler = FakeScheduler()
+        val model = notifyingModel(NotifyEngine(FakeEngine(listOf(imap))), this, notifier, scheduler)
+        model.start()
+        suspend fun late(): Boolean {
+            model.loadNotificationSettings()
+            return model.state.value.notifications.canComeLate
+        }
+        assertFalse(late())
+        scheduler.isHeldBack = true
+        assertTrue(late())
+        // Before Android's own question about notifications too.
+        notifier.status = NotificationPermission.NotAsked
+        assertTrue(late())
+        // None come at all: the battery is not why.
+        notifier.status = NotificationPermission.Denied
+        assertFalse(late())
+        // Back from Android's settings with Unrestricted chosen.
+        notifier.status = NotificationPermission.Allowed
+        assertTrue(late())
+        scheduler.isHeldBack = false
+        assertFalse(late())
+    }
+
     // Buttons
 
     @Test fun notificationsShowDoneAndMarkReadUntilChosen() = runTest {

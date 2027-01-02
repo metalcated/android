@@ -4,14 +4,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import dev.metalcated.mirador.R
+import dev.metalcated.mirador.background.BatterySettings
 import dev.metalcated.mirador.background.NotificationButton
 import dev.metalcated.mirador.background.NotificationSound
 import dev.metalcated.mirador.background.NotificationSoundPreview
 import dev.metalcated.mirador.design.GroupCard
 import dev.metalcated.mirador.design.GroupFootnote
+import dev.metalcated.mirador.design.ListRow
 import dev.metalcated.mirador.design.MenuRow
 import dev.metalcated.mirador.design.MiradorIcon
+import dev.metalcated.mirador.design.MiradorTheme
+import dev.metalcated.mirador.design.NoticeRow
 import dev.metalcated.mirador.design.SheetLeading
 import dev.metalcated.mirador.design.ToggleRow
 import dev.metalcated.mirador.model.AppModel
@@ -29,13 +36,18 @@ import dev.metalcated.mirador.model.standardPreferences
 /**
  * 08 · Settings · Notifications (iOS: NotificationSettingsView): whether new mail notifies,
  * about which folders (the Mac's Notify about), with a sound and which one, the badge, which accounts notify, and the buttons a notification shows (the
- * Mac's Notification buttons). What is notified is Notifications' own work; this page keeps
+ * Mac's Notification buttons). While Android's battery saving can make notifications late, it
+ * says so and opens the page that changes it. What is notified is Notifications' own work; this page keeps
  * the switches (the engine's preferences, each account's, and the buttons, kept on the device).
  */
 @Composable
 fun NotificationSettingsScreen(model: AppModel, state: AppState, onBack: () -> Unit) {
     val preferences = state.preferences ?: standardPreferences
-    LaunchedEffect(Unit) { model.loadNotificationSettings() }
+    // Battery and notifications may have changed in the system's settings while the app was away.
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(Unit) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { model.loadNotificationSettings() }
+    }
     SettingsScreen(stringResource(R.string.notifications), SheetLeading.Back, onBack) {
         GroupCard {
             ToggleRow(
@@ -96,6 +108,8 @@ fun NotificationSettingsScreen(model: AppModel, state: AppState, onBack: () -> U
             ),
         )
 
+        if (preferences.notifications && state.notifications.canComeLate) BatteryHint()
+
         SettingsHeader(stringResource(R.string.from_header))
         GroupCard {
             state.accounts.forEachIndexed { index, account ->
@@ -119,4 +133,22 @@ fun NotificationSettingsScreen(model: AppModel, state: AppState, onBack: () -> U
         }
         GroupFootnote(stringResource(R.string.notification_actions_footnote))
     }
+}
+
+/** Why new mail can notify late on this phone, and the way to the setting of Android's that changes it. */
+@Composable
+private fun BatteryHint() {
+    val colors = MiradorTheme.colors
+    val context = LocalContext.current
+    SettingsHeader(stringResource(R.string.battery_header))
+    GroupCard {
+        NoticeRow(MiradorIcon.Clock, colors.accent, stringResource(R.string.battery_holds_back))
+        ListRow(
+            stringResource(R.string.open_battery_settings),
+            icon = MiradorIcon.Settings,
+            titleColor = colors.accent,
+            onClick = { BatterySettings.open(context) },
+        )
+    }
+    GroupFootnote(stringResource(if (BatterySettings.hasUnrestricted) R.string.battery_unrestricted_footnote else R.string.battery_dont_optimize_footnote))
 }

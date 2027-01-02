@@ -62,6 +62,9 @@ object BackgroundRefresh {
 fun interface RefreshScheduler {
     fun schedule(atMs: Long)
 
+    /** Whether Android's battery saving holds the refreshes back while the phone rests. */
+    val isHeldBack: Boolean get() = false
+
     companion object {
         /** Nothing asked for: previews, the demo and tests. */
         val None = RefreshScheduler {}
@@ -71,6 +74,8 @@ fun interface RefreshScheduler {
 /** WorkManager's: a refresh at the time asked for, with a network. */
 class SystemRefreshScheduler(private val context: Context) : RefreshScheduler {
     override fun schedule(atMs: Long) = BackgroundRefresh.scheduleNext(context, atMs, System.currentTimeMillis())
+
+    override val isHeldBack: Boolean get() = BatterySettings.holdsBack(context)
 }
 
 /** A background refresh: the model's `runBackgroundRefresh`, on the shared engine. */
