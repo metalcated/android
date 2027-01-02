@@ -561,6 +561,17 @@ class AppModel(
      */
     internal val everyPerAccount = mutableMapOf<Mailbox, UInt>()
     /**
+     * Ordering and coverage of each account's latest response in All inboxes and in the halves
+     * of an inbox (AppModelAllInboxes). Read and written on the main thread.
+     */
+    internal var inboxRevision = 0
+    internal val inboxParts = mutableMapOf<ListingKey, Map<String, InboxPart>>()
+    /**
+     * The accounts a check found changes in that no list has yet: a background refresh brings
+     * their inboxes up to date, whether they notified or not. Read and written on the main thread.
+     */
+    internal val inboxesBehind = mutableSetOf<String>()
+    /**
      * Threads that left a listing here and are kept out of what it brings back, until the
      * server's listing agrees (AppModelLeft). Read and written on the main thread.
      */

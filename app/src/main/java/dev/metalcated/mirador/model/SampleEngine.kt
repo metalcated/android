@@ -664,8 +664,15 @@ class SampleEngine(
      */
     private fun row(accountId: String, item: SampleData.Item, filedIn: Mailbox?): ThreadRow {
         val row = labelling.row(accountId, item.row)
-        if (filedIn == null) return row
+        if (filedIn == null) return row.copy(labels = namingHalf(item, row.labels))
         return row.copy(labels = listOfNotNull(systemLabel(filedIn)) + row.labels.filter { it != "INBOX" })
+    }
+
+    /** [labels] with a category of the half of the inbox [item] is in, as the engine's are, also where a choice put it there. */
+    private fun namingHalf(item: SampleData.Item, labels: List<String>): List<String> {
+        val isOther = isIn(InboxSplit.OTHER, item)
+        if (isOther == (item.category == SplitCategory.PROMOTIONS)) return labels
+        return labels.filterNot { it.startsWith("CATEGORY_") } + if (isOther) "CATEGORY_PROMOTIONS" else "CATEGORY_UPDATES"
     }
 
     /** The label the engine gives a thread in a mailbox out of the inbox (none for Done). */

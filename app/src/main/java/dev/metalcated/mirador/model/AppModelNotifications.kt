@@ -15,6 +15,7 @@ import dev.metalcated.mirador.core.MiradorException
 import dev.metalcated.mirador.core.SnoozedThread
 import dev.metalcated.mirador.core.ThreadAction
 import dev.metalcated.mirador.core.ThreadRow
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -175,6 +176,7 @@ internal suspend fun AppModel.checkForNewMail(canAsk: Boolean) {
             val result = engine(account) { it.checkForChanges(account, cursor) } ?: continue
             reached(account)
             store.setCursor(result.cursor, account)
+            if (result.changedThreads.isNotEmpty() || result.expired) inboxesBehind += account
             // The badge counts all folders: what is unread outside the inbox, kept for it.
             if (preferences.badgeAllFolders) countUnreadElsewhere(account)
             if (result.expired) shownInbox(account)?.let { refresh(it) }
@@ -384,14 +386,24 @@ internal suspend fun AppModel.withdrawReadNotifications() {
 }
 
 /**
- * In the background: the inboxes of the accounts with new mail notifications showing are
- * brought up to date, and those read elsewhere go. Network, only when something shows.
+ * In the background: the inboxes of the accounts with new mail notifications showing, and of those
+ * the check found changes in, notified or not, are brought up to date side by side, so the lists
+ * are as they should be when Mirador is opened; and the notifications read elsewhere go. Network,
+ * only for those accounts.
  */
 internal suspend fun AppModel.withdrawReadNotificationsInBackground() {
     val showing = upkeep.notifier.delivered().filter { !it.isReturn }.mapNotNull { NotificationId.parse(it.id)?.account }.toSet()
-    if (showing.isEmpty()) return
-    for (account in showing) shownInbox(account)?.let { refresh(it) }
-    withdrawReadNotifications()
+    val keys = _state.value.accounts.map { it.id }.filter { it in showing || it in inboxesBehind }.mapNotNull { shownInbox(it) }
+    if (keys.isEmpty()) return
+    coroutineScope {
+        for (key in keys) launch { refresh(key) }
+    }
+    // Messages listed one by one: each list is fetched by itself.
+    if (_state.value.listsMessages(Mailbox.Inbox)) {
+        _state.value.inboxKey?.takeIf { it.isEveryAccount }?.let { refreshEveryMessages(it.mailbox) }
+        refreshHiddenHalf()
+    }
+    if (showing.isNotEmpty()) withdrawReadNotifications()
 }
 
 // Badge

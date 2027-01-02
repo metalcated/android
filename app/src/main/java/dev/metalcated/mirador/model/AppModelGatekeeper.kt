@@ -128,12 +128,9 @@ internal suspend fun AppModel.relistInboxes(accountId: String?) {
         }
         val space = spaceGeneration
         val look = rowsGeneration
+        val having = _state.value.accountsWith(key.mailbox)
         val rows = engine(key.accountId.ifEmpty { null }) {
-            when {
-                !key.isEveryAccount -> it.cachedThreads(key.accountId, key.mailbox)
-                key.mailbox == Mailbox.Inbox -> it.cachedAllInboxes()
-                else -> it.cachedEveryMailbox(key.mailbox)
-            }
+            if (key.isEveryAccount) it.keptEvery(key.mailbox, having) else it.keptThreads(key.accountId, key.mailbox)
         } ?: continue
         if (space != spaceGeneration || look != rowsGeneration) return
         val shown = keepingOutLeft(rows, key, fresh = false)

@@ -45,6 +45,7 @@ internal suspend fun AppModel.refreshAll() {
     // What came in, kept before it is opened.
     readInboxAhead()
     afterRefresh()
+    refreshHiddenHalf()
 }
 
 /**

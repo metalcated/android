@@ -75,5 +75,17 @@ val AppState.shownSplit: InboxSplit?
 /** The half of the inbox [mailbox] lists, where a sender's mail can go to the other one; null anywhere else. */
 fun InboxSplit.Companion.half(mailbox: Mailbox): InboxSplit? = of(mailbox)?.takeIf { it in halves }
 
+/**
+ * Whether this half of an inbox has a conversation with these [labels], as the engine divides it
+ * (`View::holds`): Other, what a category put there, and Focused all the rest of the inbox, in no
+ * category yet or in several. False for a category that is no half.
+ */
+fun InboxSplit.holdsHalf(labels: List<String>): Boolean {
+    // A shared mailbox's is in its own folders alone.
+    if (this !in InboxSplit.halves || "INBOX" !in labels || "SHARED" in labels) return false
+    val isOther = labels.any { it.startsWith("CATEGORY_") } && "CATEGORY_PERSONAL" !in labels && "CATEGORY_UPDATES" !in labels
+    return isOther == (this == InboxSplit.OTHER)
+}
+
 /** The other half: Other for Focused. */
 val InboxSplit.otherHalf: InboxSplit get() = if (this == InboxSplit.IMPORTANT) InboxSplit.OTHER else InboxSplit.IMPORTANT
