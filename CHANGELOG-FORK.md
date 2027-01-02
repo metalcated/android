@@ -8,6 +8,12 @@ build's name over that section when it makes one.
 
 ## [Unreleased]
 
+### New
+
+- **Notifications on time.** To save battery, Android holds back checks for new mail while your phone rests, so
+  notifications can come hours late. Settings › Notifications now says so while that is the case, and opens Android's
+  battery settings, where choosing Unrestricted ends it.
+
 ### Fixed
 
 - **Focused and Other keep up by themselves.** New mail a background check finds is in both lists when you open Mirador,

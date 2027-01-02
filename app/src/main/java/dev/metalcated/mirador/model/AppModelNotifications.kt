@@ -51,17 +51,23 @@ data class NotificationsState(
     val buttons: List<NotificationButton> = NotificationButton.standard,
     /** The sound new mail and snoozes' returns play, as chosen in Settings. */
     val sound: NotificationSound = NotificationSound.MiradorChime,
-)
+    /** Whether Android's battery saving holds background checks back, as last read. */
+    val isHeldBack: Boolean = false,
+) {
+    /** New mail can notify hours late, and a setting of Android's changes that (Settings › Notifications). */
+    val canComeLate: Boolean get() = isHeldBack && permission != NotificationPermission.Denied
+}
 
 internal fun AppModel.updateNotifications(change: (NotificationsState) -> NotificationsState) =
     _state.update { it.copy(notifications = change(it.notifications)) }
 
 // Permission
 
-/** Reads again whether Android lets Mirador notify, and what is chosen for notifications. */
+/** Reads again whether Android lets Mirador notify and check in the background, and what is chosen for notifications. */
 internal suspend fun AppModel.loadNotificationSettings() {
     val permission = upkeep.notifier.permission()
-    updateNotifications { it.copy(permission = permission, buttons = upkeep.store.buttons, sound = upkeep.store.sound) }
+    val isHeldBack = upkeep.scheduler.isHeldBack
+    updateNotifications { it.copy(permission = permission, buttons = upkeep.store.buttons, sound = upkeep.store.sound, isHeldBack = isHeldBack) }
 }
 
 /**

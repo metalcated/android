@@ -210,9 +210,10 @@ class FakeNotifier : Notifier {
     }
 }
 
-/** A scheduler that records the times asked for. */
+/** A scheduler that records the times asked for; battery saving holds it back when told so. */
 class FakeScheduler : RefreshScheduler {
     val asked = mutableListOf<Long>()
+    override var isHeldBack = false
     override fun schedule(atMs: Long) {
         asked += atMs
     }
