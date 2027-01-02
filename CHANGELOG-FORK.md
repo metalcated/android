@@ -8,6 +8,8 @@ build's name over that section when it makes one.
 
 ## [Unreleased]
 
+## [0.1.0 (27010217)] - 2027-01-02
+
 ### New
 
 - **Notifications on time.** To save battery, Android holds back checks for new mail while your phone rests, so
