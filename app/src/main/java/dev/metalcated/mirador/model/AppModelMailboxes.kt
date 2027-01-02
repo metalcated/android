@@ -93,7 +93,7 @@ internal suspend fun AppModel.loadCached(key: ListingKey) {
     val generation = rowsGeneration
     val (cached, wasListed) = engine(key.accountId) {
         val wasListed = !key.mailbox.isInboxHalf || it.mailboxWasListed(key.accountId, key.mailbox)
-        it.cachedThreads(key.accountId, key.mailbox) to wasListed
+        it.keptThreads(key.accountId, key.mailbox) to wasListed
     } ?: return
     // Only while nothing lists it yet: a second reader, or a refresh, came first.
     if (generation != rowsGeneration || _state.value.listings[key] != null) return
@@ -128,10 +128,13 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
     try {
         val started = upkeep.now()
         val labelIds = countedLabels(key.accountId)
-        // Half of the inbox: all of it too, which notifications and the copies in Sent go by.
+        // Half of the inbox: all of it first, which notifications, the other half and the copies in
+        // Sent go by.
         val whole = key.mailbox == Mailbox.Inbox || key.mailbox.isInboxHalf
-        val fetched = engine(key.accountId) { engine ->
-            if (key.mailbox.isInboxHalf) engine.refreshKept(key.accountId, Mailbox.Inbox)
+        val revision = if (whole) ++inboxRevision else 0
+        val space = spaceGeneration
+        val got = !key.mailbox.isInboxHalf || refreshWholeInbox(key.accountId, revision, space)
+        val fetched = if (!got) null else engine(key.accountId) { engine ->
             val page = engine.refreshKept(key.accountId, key.mailbox)
             val rows = engine.cachedThreads(key.accountId, key.mailbox)
             val boxes = engine.mailboxes(key.accountId)
@@ -145,6 +148,7 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
         reached(key.accountId)
         if (whole) {
             upkeep.inboxCurrentSince[key.accountId] = started
+            inboxesBehind -= key.accountId
             // A check got through: the copies in Sent an IMAP account kept can be filed now.
             fileKeptCopies(key.accountId, checked = true)
         }
@@ -162,12 +166,26 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
                 listings = state.listings + (key to fresh),
             )
         }
+        if (key.mailbox == Mailbox.Inbox) publishInbox(key.accountId, fetched.rows, fetched.page.nextPage != null, revision, space)
         if (key.mailbox.isInboxLike) firstSyncEnded(key.accountId, succeeded = true)
         askAttachmentFlags(key)
         if (key.mailbox.isInboxLike) inboxRefreshed(key, answers)
     } finally {
         if (generation == rowsGeneration) updateListingIfPresent(key) { it.copy(isRefreshing = false) }
     }
+}
+
+/**
+ * An account's whole inbox up to date behind the half shown, and in every list of it at once: that
+ * half does not wait for its own listing, nor the other until it is shown. Whether it got through.
+ * Network.
+ */
+private suspend fun AppModel.refreshWholeInbox(accountId: String, revision: Int, space: Int): Boolean {
+    val (hasMore, rows) = engine(accountId) {
+        (it.refreshKept(accountId, Mailbox.Inbox).nextPage != null) to it.cachedThreads(accountId, Mailbox.Inbox)
+    } ?: return false
+    if (_state.value.accounts.any { it.id == accountId }) publishInbox(accountId, rows, hasMore, revision, space)
+    return true
 }
 
 /** The server's counts; what was kept when they cannot be fetched. */
@@ -195,6 +213,7 @@ internal suspend fun AppModel.refreshBehindMessages(key: ListingKey) {
     reached(key.accountId)
     if (whole) {
         upkeep.inboxCurrentSince[key.accountId] = started
+        inboxesBehind -= key.accountId
         fileKeptCopies(key.accountId, checked = true)
     }
     _state.update { state ->

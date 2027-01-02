@@ -8,6 +8,12 @@ build's name over that section when it makes one.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Focused and Other keep up by themselves.** New mail a background check finds is in both lists when you open Mirador,
+  and in All inboxes. They no longer wait for every account to answer, and Other no longer starts to load only when you
+  switch to it.
+
 ## [0.1.0 (26123119)] - 2026-12-31
 
 ### New

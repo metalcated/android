@@ -71,6 +71,9 @@ internal suspend fun AppModel.refreshEvery(mailbox: Mailbox) {
     // unread, first syncs), nor touches that Space's list.
     val generation = spaceGeneration
     val answers = gatekeeperGeneration
+    val revision = ++inboxRevision
+    // All inboxes and the halves of an inbox: each account's own refresh lists them too ([publishInbox]).
+    val isOfInbox = mailbox == Mailbox.Inbox || mailbox.isInboxHalf
     try {
         val perAccount = everyPerAccount[mailbox] ?: ALL_INBOXES_PAGE
         val page = engine(null) {
@@ -84,11 +87,18 @@ internal suspend fun AppModel.refreshEvery(mailbox: Mailbox) {
         val mayHaveMore = page.threads.groupBy { it.accountId.orEmpty() }.values.any { it.size >= perAccount.toInt() }
         // What the device keeps past the page (an account's older mail), and of an account that
         // did not answer all of it, stays listed: a list does not shorten as it comes up to date.
-        val kept = engine(null) { if (mailbox == Mailbox.Inbox) it.cachedAllInboxes() else it.cachedEveryMailbox(mailbox) }
+        val having = _state.value.accountsWith(mailbox)
+        val kept = engine(null) { it.keptEvery(mailbox, having) }
         if (generation != spaceGeneration) return
-        val merged = everyUpToDate(page, kept ?: _state.value.listings[key]?.threads.orEmpty(), perAccount.toInt())
-        // Every account's whole listing only when none failed.
-        val rows = keepingOutLeft(merged, key, fresh = page.failedAccounts == 0u)
+        val rows = if (isOfInbox) {
+            inboxesUpToDate(key, page, kept, perAccount.toInt(), revision)
+        } else {
+            val merged = everyUpToDate(page, kept ?: _state.value.listings[key]?.threads.orEmpty(), perAccount.toInt())
+            // Every account's whole listing only when none failed.
+            keepingOutLeft(merged, key, fresh = page.failedAccounts == 0u)
+        }
+        // A count that came with a newer response of an account's own stays.
+        val counted = page.unread.filter { (inboxParts[key]?.get(it.labelId)?.revision ?: 0) <= revision }
         _state.update { state ->
             val listing = (state.listings[key] ?: Listing()).copy(
                 threads = rows,
@@ -98,7 +108,7 @@ internal suspend fun AppModel.refreshEvery(mailbox: Mailbox) {
             )
             // `labelId` is the account here: each account's count of the inbox.
             val unread = if (mailbox == Mailbox.Inbox) {
-                page.unread.fold(state.unread) { all, count ->
+                counted.fold(state.unread) { all, count ->
                     all + (count.labelId to (all[count.labelId].orEmpty() + ("INBOX" to count.unread.toInt())))
                 }
             } else {
@@ -116,6 +126,107 @@ internal suspend fun AppModel.refreshEvery(mailbox: Mailbox) {
         // A refresh of another Space's list is not this one's to end.
         if (generation == spaceGeneration) updateListingIfPresent(key) { it.copy(isRefreshing = false) }
     }
+}
+
+/** How much of an account's inbox the newest request established, in one list of it (iOS: `AllInboxesPart`). */
+internal class InboxPart(val revision: Int, val oldestMs: Long?, val hasMore: Boolean)
+
+/**
+ * An account's inbox, just fetched ([rows], newest first), in every list of it without waiting for
+ * the other accounts: in All inboxes, and where the inbox is Focused and Other in both halves,
+ * every account's and the account's own, shown now or not. Only lists already there: one opened
+ * later reads the same mail from the phone. Whether a list has more pages is its own listing's to
+ * say: the inbox having more ([hasMore]) does not mean that a half does.
+ */
+internal fun AppModel.publishInbox(accountId: String, rows: List<ThreadRow>, hasMore: Boolean, revision: Int, generation: Int) {
+    if (generation != spaceGeneration) return
+    val state = _state.value
+    val inbox = rows.map { if (it.accountId == null) it.copy(accountId = accountId) else it }
+    // All of the inbox down to here was read, whatever of it a half holds.
+    val oldest = inbox.minOfOrNull { it.timestampMs }
+    fun publish(key: ListingKey, held: List<ThreadRow>) {
+        val listed = _state.value.listings[key]?.threads ?: return
+        val now = withInboxPart(listed, accountId, key, held, InboxPart(revision, oldest, hasMore))
+        updateListingIfPresent(key) { it.copy(threads = now) }
+        askAttachmentFlags(key)
+    }
+    val isInSpace = state.spaceAccounts.any { it.id == accountId }
+    if (isInSpace) publish(ListingKey.allInboxes, inbox)
+    for (half in state.splits(accountId).filter { it in InboxSplit.halves }) {
+        val held = inbox.filter { half.holdsHalf(it.labels) }
+        if (isInSpace) publish(ListingKey.every(half.mailbox), held)
+        publish(ListingKey(accountId, half.mailbox), held)
+    }
+}
+
+/**
+ * [listed], the rows of [key], with [accountId]'s as [part], a response of [rows], has them. A later
+ * response replaces the part of the account it covered, down to its oldest. An earlier one may
+ * still contribute older rows beyond that part, for example when loading more. [cached]: what the
+ * phone keeps of the list, for the rows past a merged page.
+ */
+private fun AppModel.withInboxPart(
+    listed: List<ThreadRow>, accountId: String, key: ListingKey, rows: List<ThreadRow>, part: InboxPart, cached: List<ThreadRow>? = null,
+): List<ThreadRow> {
+    fun isOfAccount(row: ThreadRow) = (row.accountId ?: key.accountId) == accountId
+    val old = listed.filter(::isOfAccount)
+    val newer = inboxParts[key]?.get(accountId)?.takeIf { it.revision > part.revision }
+    val updated = when {
+        newer != null -> {
+            val boundary = newer.oldestMs
+            // The earlier request may still cover a tail which the newer one did not.
+            if (!newer.hasMore || boundary == null || (part.hasMore && (part.oldestMs == null || part.oldestMs > boundary))) {
+                old
+            } else {
+                val kept = old.filter { it.timestampMs >= boundary }
+                val ids = kept.map { it.id }.toSet()
+                val tail = kept + rows.filter { it.timestampMs <= boundary && it.id !in ids }
+                val known = tail.map { it.id }.toSet()
+                val past = part.oldestMs
+                if (part.hasMore && past != null) tail + old.filter { it.timestampMs < past && it.id !in known } else tail
+            }
+        }
+        !part.hasMore -> rows
+        // A merged page keeps its cached tail only where the two ranges meet. The phone's copy is
+        // the newer one: mail read or moved elsewhere follows it.
+        cached != null -> rows + olderThan(rows, cached, whole = false)
+        else -> {
+            val known = rows.map { it.id }.toSet()
+            rows + old.filter { it.id !in known && (part.oldestMs == null || it.timestampMs <= part.oldestMs) }
+        }
+    }
+    if (newer == null) inboxParts[key] = inboxParts[key].orEmpty() + (accountId to part)
+    val kept = keepingOutLeft(updated, key, fresh = newer == null, accountId = accountId)
+    return (listed.filterNot(::isOfAccount) + kept).sortedByDescending { it.timestampMs }
+}
+
+/**
+ * All inboxes, or half of every inbox, as [page] has it over what the phone keeps ([kept]), each
+ * account by itself: one that answered its own refresh since [revision] began keeps what that
+ * brought, and one that could not be reached keeps its rows.
+ */
+private fun AppModel.inboxesUpToDate(key: ListingKey, page: AllInboxesPage, kept: List<ThreadRow>?, perAccount: Int, revision: Int): List<ThreadRow> {
+    val state = _state.value
+    val accounts = state.spaceAccounts.map { it.id }
+    val fresh = page.threads.groupBy { it.accountId }
+    val cached = kept?.groupBy { it.accountId }
+    // Each account that answered is counted there (`labelId` is its id).
+    val answered = page.unread.map { it.labelId }.toSet() + fresh.keys
+    var listed = state.listings[key]?.threads.orEmpty().filter { it.accountId in accounts }
+    for (id in accounts) {
+        if (page.failedAccounts > 0u && id !in answered) {
+            if ((inboxParts[key]?.get(id)?.revision ?: 0) > revision) continue
+            val rows = cached?.let { it[id].orEmpty() } ?: continue
+            listed = listed.filter { it.accountId != id } + keepingOutLeft(rows, key, fresh = false)
+            continue
+        }
+        val rows = fresh[id].orEmpty()
+        val part = InboxPart(revision, rows.minOfOrNull { it.timestampMs }, hasMore = rows.size >= perAccount)
+        listed = withInboxPart(listed, id, key, rows, part, cached?.let { it[id].orEmpty() })
+    }
+    // Of the same time, in the page's order.
+    val order = page.threads.withIndex().associate { (index, row) -> (row.accountId to row.id) to index }
+    return listed.sortedWith(compareByDescending<ThreadRow> { it.timestampMs }.thenBy { order[it.accountId to it.id] ?: Int.MAX_VALUE })
 }
 
 /**
@@ -183,10 +294,11 @@ private suspend fun AppModel.loadCachedEvery(mailbox: Mailbox) {
     val generation = spaceGeneration
     // All inboxes is the engine's every inbox; its own call says so.
     val listed = _state.value.spaceAccounts.map { it.id }
+    val having = _state.value.accountsWith(mailbox)
     val (rows, wasListed) = engine(null) { engine ->
         // Half of an inbox may be new on this phone, the inbox just divided.
         val wasListed = !mailbox.isInboxHalf || listed.all { id -> runCatching { engine.mailboxWasListed(id, mailbox) }.getOrDefault(false) }
-        (if (mailbox == Mailbox.Inbox) engine.cachedAllInboxes() else engine.cachedEveryMailbox(mailbox)) to wasListed
+        engine.keptEvery(mailbox, having) to wasListed
     } ?: return
     if (generation != spaceGeneration || _state.value.listings[key] != null) return
     val shown = keepingOutLeft(rows, key, fresh = false)

@@ -133,8 +133,20 @@ internal suspend fun AppModel.loadMoreMessages(key: ListingKey) {
     }
 }
 
+/**
+ * The half of the inbox that is not shown, while messages are listed one by one: no other refresh
+ * brings it anything, as nothing keeps it on the phone, and it would wait for the network each
+ * time it is shown. Network.
+ */
+internal suspend fun AppModel.refreshHiddenHalf() {
+    val state = _state.value
+    if (!state.listsMessages(Mailbox.Inbox) || !state.isInboxHalved) return
+    val half = state.shownSplit?.takeIf { it in InboxSplit.halves }?.otherHalf?.mailbox ?: return
+    if (state.isInboxMerged) refreshEveryMessages(half) else state.accountId?.let { refreshMessages(ListingKey(it, half)) }
+}
+
 /** The accounts of the Space shown that have [mailbox], as the engine's own every-account lists take them. */
-private fun AppState.accountsWith(mailbox: Mailbox): List<String> = spaceAccounts.filter { account ->
+internal fun AppState.accountsWith(mailbox: Mailbox): List<String> = spaceAccounts.filter { account ->
     val split = InboxSplit.of(mailbox)
     when {
         split != null -> split in splits(account.id)
@@ -255,6 +267,7 @@ internal suspend fun AppModel.rowsChanged() {
     rowsGeneration++
     spaceGeneration++
     everyPerAccount.clear()
+    inboxParts.clear()
     everyMessagesNext.clear()
     left.clear()
     preparing?.cancel()
@@ -264,6 +277,40 @@ internal suspend fun AppModel.rowsChanged() {
     loadInbox()
     val state = _state.value
     state.lastShown?.takeIf { it != state.inboxKey }?.let { refreshListing(it) }
+}
+
+/**
+ * A mailbox as kept on the phone. The whole inbox is brought up to date more often than the half
+ * of it that is not shown, so a half is what the kept inbox has of it ([keptHalf]). Disk.
+ */
+internal fun MailEngine.keptThreads(accountId: String, mailbox: Mailbox): List<ThreadRow> {
+    val rows = cachedThreads(accountId, mailbox)
+    val half = InboxSplit.half(mailbox) ?: return rows
+    return keptHalf(half, cachedThreads(accountId, Mailbox.Inbox), mailboxWasListed(accountId, Mailbox.Inbox), rows)
+}
+
+/** [keptThreads] of every account at once, newest first; [accounts]: those that have the mailbox. Disk. */
+internal fun MailEngine.keptEvery(mailbox: Mailbox, accounts: List<String>): List<ThreadRow> {
+    if (mailbox == Mailbox.Inbox) return cachedAllInboxes()
+    val rows = cachedEveryMailbox(mailbox)
+    val half = InboxSplit.half(mailbox) ?: return rows
+    val kept = rows.groupBy { it.accountId }
+    val inboxes = cachedAllInboxes().groupBy { it.accountId }
+    return accounts.flatMap { id ->
+        val wasListed = runCatching { mailboxWasListed(id, Mailbox.Inbox) }.getOrDefault(false)
+        keptHalf(half, inboxes[id].orEmpty(), wasListed, kept[id].orEmpty())
+    }.sortedByDescending { it.timestampMs }
+}
+
+/**
+ * Half of an inbox from the [inbox] kept, and what was kept of the half itself ([rows]) only from
+ * before the oldest of that: what it has since then the inbox knows better. An inbox never listed
+ * here says nothing of its halves.
+ */
+private fun keptHalf(half: InboxSplit, inbox: List<ThreadRow>, wasListed: Boolean, rows: List<ThreadRow>): List<ThreadRow> {
+    val oldest = inbox.minOfOrNull { it.timestampMs } ?: return if (wasListed) emptyList() else rows
+    val known = inbox.map { it.id }.toSet()
+    return inbox.filter { half.holdsHalf(it.labels) } + rows.filter { it.timestampMs <= oldest && it.id !in known }
 }
 
 /** Refreshes an account's inbox behind a list of messages: what is kept, its counts and its changes; the engine says if the feed was too old. */

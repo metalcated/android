@@ -162,7 +162,7 @@ class CategoriesTest {
     private fun halved(vararg accounts: dev.metalcated.mirador.core.Account) = FakeEngine(accounts.toList()).apply {
         halved = true
         for (account in accounts) {
-            cached[ListingKey(account.id, Mailbox.Inbox)] = listOf(row("t1"), row("t2"))
+            cached[ListingKey(account.id, Mailbox.Inbox)] = listOf(row("t1"), row("t2").copy(labels = listOf("INBOX", "CATEGORY_PROMOTIONS")))
             cached[ListingKey(account.id, Mailbox.Priority)] = listOf(row("t1"))
             cached[ListingKey(account.id, Mailbox.Other)] = listOf(row("t2"))
         }
@@ -340,11 +340,12 @@ class CategoriesTest {
         // The server is out of reach: what is kept here moves all the same.
         engine.failing["refreshMailbox"] = MiradorException.Offline()
         val focused = ListingKey("i1", Mailbox.Priority)
-        engine.sortedAgain[focused] = listOf(row("t9"))
+        // As the engine sorts it: the kept inbox with its halves.
+        for (key in listOf(ListingKey("i1", Mailbox.Inbox), focused)) engine.sortedAgain[key] = listOf(row("t9"))
         model.setSortingStrength(SortingStrength.STRICT)
         assertTrue(model.state.value.inboxSorting!!.let { it.strength == SortingStrength.STRICT && it.receipts })
         assertEquals(listOf("t9"), model.state.value.inboxListing?.threads?.map { it.id })
-        engine.sortedAgain[focused] = listOf(row("t8"))
+        for (key in listOf(ListingKey("i1", Mailbox.Inbox), focused)) engine.sortedAgain[key] = listOf(row("t8"))
         model.setGoesToOther(SortedKind.LISTS, false)
         assertTrue(model.state.value.inboxSorting!!.let { !it.lists && it.newsletters })
         assertEquals(listOf("t8"), model.state.value.inboxListing?.threads?.map { it.id })

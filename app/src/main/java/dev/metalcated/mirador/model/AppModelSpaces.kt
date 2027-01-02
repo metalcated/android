@@ -35,6 +35,7 @@ internal suspend fun AppModel.readSpaces(accounts: List<Account>): SpacesRead =
  */
 internal fun AppModel.everyListingsRescoped(keys: Set<ListingKey>) {
     for (key in keys) everyPerAccount.remove(key.mailbox)
+    inboxParts -= keys
     _state.update { state -> if (state.selection?.key?.let { it in keys } == true) state.copy(selection = null) else state }
     work.launch { for (key in keys) showEvery(key.mailbox) }
 }
